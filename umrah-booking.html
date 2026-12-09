@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 
 <head>
   <meta charset="UTF-8">
@@ -71,7 +71,7 @@
       </ul>
     </div>
 
-    <a href="http://wa.me/+201150337383" target="_blank" class="whats d-block mb-3">
+    <a href="https://wa.me/201150337383" target="_blank" class="whats d-block mb-3">
       <img src="./img/icons/whatsapp.svg" alt="whatsapp icon">
     </a>
 
@@ -201,9 +201,9 @@
         <div
           class="head-page-text d-flex align-items-center justify-content-center text-white text-center position-relative z-3">
           <div>
-            <h1 class="fs-1 mb-3 mt-3">شرح العمرة</h1>
+            <h1 class="fs-1 mb-3 mt-3">استفسار عن حجز العمرة</h1>
             <p class="fs-3 lh-lg">
-              أرسل بيانات الحجز والاستفسار وسنتواصل معك
+              اختار الشهر وعدد المسافرين وكمّل الاستفسار على واتساب
             </p>
             <p class="head-slogan fs-4 mb-0 mx-auto bg-secondary rounded-5 px-5 user-select-none">
               اغتنم الفرصة واستمتع معنا بمناسك العمرة
@@ -215,225 +215,35 @@
   </header><!-- start booking form -->
   <section class="section bg-secondary">
     <div class="container">
-      <div class="booking-form bg-white rounded-5 shadow p-5 mx-auto" style="max-width: 900px;">
-        <h3 class="booking-title fs-1 text-center text-secondary mx-auto mt-2 mb-5">حجـز رحلـة عمـرة</h3>
-        <form class="text-regular" action="">
-
-          <div class="row mb-3">
-            <div class="col">
-              <label class="text-gray mb-1 mb-1" for="name">الاسم</label>
-              <input type="text" name="name" id="name" class="form-control form-control-lg rounded-4">
+      <div class="booking-form bg-white rounded-5 shadow p-3 p-md-5 mx-auto" style="max-width: 900px;">
+        <h3 class="booking-title fs-1 text-center text-secondary mx-auto mt-2 mb-5">بيانات الاستفسار</h3>
+        <form class="text-regular" id="umrah-enquiry" aria-describedby="umrah-enquiry-help">
+          <div class="row g-3">
+            <div class="col-12 col-md-6">
+              <label for="enquiry-name" class="form-label">الاسم</label>
+              <input id="enquiry-name" autocomplete="name" maxlength="80" required class="form-control form-control-lg rounded-4">
             </div>
-            <div class="col">
-              <label class="text-gray mb-1" for="phone">الموبايل</label>
-              <input type="text" name="phone" id="phone" class="form-control form-control-lg rounded-4">
+            <div class="col-12 col-md-6">
+              <label for="enquiry-phone" class="form-label">رقم الموبايل</label>
+              <input id="enquiry-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="25" required class="form-control form-control-lg rounded-4">
             </div>
-          </div>
-
-          <div class="row mb-3">
-            <div class="col">
-              <label class="text-gray mb-1 mb-1" for="address">العنوان</label>
-              <input type="text" name="address" id="address" class="form-control form-control-lg rounded-4">
+            <div class="col-12 col-md-6">
+              <label for="enquiry-month" class="form-label">الشهر المناسب</label>
+              <select id="enquiry-month" class="form-select form-select-lg rounded-4">
+                <option>لم أحدد بعد</option><option>رجب</option><option>شعبان</option><option>آخر شعبان وأول رمضان</option><option>رمضان</option><option>شهر آخر</option>
+              </select>
             </div>
-            <div class="col">
-              <label class="text-gray mb-1" for="governorate">المحافظة</label>
-              <input type="text" name="governorate" id="governorate" class="form-control form-control-lg rounded-4">
+            <div class="col-12 col-md-6">
+              <label for="enquiry-travelers" class="form-label">عدد المسافرين</label>
+              <input id="enquiry-travelers" type="number" inputmode="numeric" min="1" step="1" required class="form-control form-control-lg rounded-4">
             </div>
           </div>
-
-          <div class="row mb-3">
-            <div class="col">
-              <label class="text-gray mb-1" for="trip-name">الرحلـة</label>
-              <input type="text" name="trip-name" id="trip-name" class="form-control form-control-lg rounded-4">
-
-              <!-- <div class="dropdown">
-                <button class="select text-start btn bg-white border rounded-4 w-100 dropdown-toggle" name="trip-name"
-                  id="trip-name" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                  *حدد الرحلة
-                </button>
-                <ul class="dropdown-menu rounded-4">
-                  <li class="dropdown-item">عمرة ترانزيت</li>
-                  <li class="dropdown-item">عرض خاص</li>
-                  <li class="dropdown-item">رحلة عمرة المولد النبوي</li>
-                  <li class="dropdown-item">رحلة عمرة اقتصادي</li>
-                  <li class="dropdown-item">رحلة عمرة 3 نجــوم</li>
-                  <li class="dropdown-item">رحلة عمرة 4 نجــوم</li>
-                  <li class="dropdown-item">رحلة عمرة 5 نجــوم</li>
-                  <li class="dropdown-item">رحلة عمرة رجــب</li>
-                  <li class="dropdown-item">رحلة عمرة شعبـان</li>
-                  <li class="dropdown-item">رحلة عمرة شعبـان رمضـان</li>
-                  <li class="dropdown-item">رحلة عمرة رمضــان</li>
-                </ul>
-              </div> -->
-
-            </div>
-            <div class="col">
-              <label class="text-gray mb-1 mb-1">تاريخ الرحلـة</label>
-              <div class="form-control form-control-lg rounded-4 ps-2 pb-0"
-                style="min-height: 46px; padding-top: .35rem ;">
-                <input type="text" class="day p-0 pt-2 border-0 text-center" placeholder="يوم" style="width: 35px;">
-                <span class="d-inline-block text-gray fs-6 mt-1 user-select-none">/</span>
-                <input type="text" class="month p-0 pt-2 border-0 text-center" placeholder="شهر" style="width: 35px;">
-                <span class="d-inline-block text-gray fs-6 mt-1 user-select-none">/</span>
-                <input type="text" class="year p-0 pt-2 border-0 text-center" style="width: 55px;">
-              </div>
-            </div>
+          <p id="umrah-enquiry-help" class="mt-4 mb-3">هنفتح واتساب بالنص جاهز؛ الرسالة مش هتتبعت غير لما تضغط إرسال هناك. الاستفسار لا يؤكد الحجز.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="submit" disabled class="btn btn-secondary btn-lg rounded-4">كمّل على واتساب</button>
+            <a class="btn btn-outline-secondary btn-lg rounded-4" href="https://wa.me/201150337383" target="_blank" rel="noopener">اتكلم معانا مباشرة</a>
           </div>
-
-          <div class="row mb-4">
-            <div class="col">
-              <label class="text-gray mb-1" for="adults-count">عدد الأفراد (الكبار)</label>
-              <input type="text" name="adults-count" id="adults-count" class="form-control form-control-lg rounded-4">
-            </div>
-            <div class="col">
-              <label class="text-gray mb-1" for="children-count">عدد الأفراد (الصغار)</label>
-              <input type="text" name="children-count" id="children-count"
-                class="form-control form-control-lg rounded-4">
-            </div>
-          </div>
-
-          <span class="text-gray d-block mb-3">نوع الغرفة</span>
-          <div class="row row-cols-sm-2 row-cols-md-3 row-cols-lg-5 mb-4" style="padding-right: 12px;">
-
-            <div class="col form-check mb-3">
-              <input class="form-check-input" type="radio" name="room-type" id="five">
-              <label class="form-check-label" for="five">
-                خماسـي
-              </label>
-            </div>
-
-            <div class="col form-check mb-3 ">
-              <input class="form-check-input" type="radio" name="room-type" id="five-four">
-              <label class="form-check-label max-content" for="five-four">
-                خماسـي / رباعـي
-              </label>
-            </div>
-
-            <div class="col form-check mb-3">
-              <input class="form-check-input" type="radio" name="room-type" id="four" checked>
-              <label class="form-check-label" for="four">
-                رباعـي
-              </label>
-            </div>
-
-            <div class="col form-check mb-3">
-              <input class="form-check-input" type="radio" name="room-type" id="three">
-              <label class="form-check-label" for="three">
-                ثلاثـي
-              </label>
-            </div>
-
-            <div class="col form-check">
-              <input class="form-check-input" type="radio" name="room-type" id="two">
-              <label class="form-check-label" for="two">
-                ثنائــي
-              </label>
-            </div>
-
-
-          </div>
-
-          <div class="row mb-4">
-            <span class="text-gray mb-3">الوجبــات</span>
-            <div class="d-flex">
-              <div class="form-check m-left">
-                <input class="form-check-input" type="radio" name="meals" id="meals-yes">
-                <label class="form-check-label mt-2px" for="meals-yes">
-                  نعم
-                </label>
-              </div>
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="meals" id="meals-no" checked>
-                <label class="form-check-label mt-2px" for="meals-no">
-                  لا
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="row mb-4">
-            <span class="text-gray mb-3">طريقة الدفع</span>
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-auto ps-4">
-              <div class="col form-check me-lg-5 mb-3">
-                <input class="form-check-input" type="radio" name="payment-method" id="payment-cash" checked>
-                <label class="form-check-label mt-2px" for="payment-cash">
-                  كاش
-                </label>
-              </div>
-              <div class="col form-check me-lg-5 mb-3">
-                <input class="form-check-input" type="radio" name="payment-method" id="payment-wallet-cash">
-                <label class="form-check-label mt-2px max-content" for="payment-wallet-cash">
-                  محفظة كاش
-                </label>
-              </div>
-              <div class="col form-check me-lg-5 mb-3">
-                <input class="form-check-input" type="radio" name="payment-method" id="payment-bank">
-                <label class="form-check-label mt-2px max-content" for="payment-bank">
-                  تحويل بنكى
-                </label>
-              </div>
-              <div class="col form-check mb-3">
-                <input class="form-check-input" type="radio" name="payment-method" id="payment-visa">
-                <label class="form-check-label mt-2px" for="payment-visa">
-                  فيزا
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="row mb-4" style="margin-top: -1rem;">
-            <label class="form-label text-gray" for="msg">رسالــة / استفســار</label>
-            <textarea class="form-control rounded-4" id="msg" rows="5" style="padding: 1rem;"></textarea>
-          </div>
-
-          <div class="row">
-            <span class="text-gray mb-3">مين بلغك بالرحلة ؟</span>
-            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 ps-4">
-              <div class="col form-check mb-3">
-                <input class="form-check-input" type="radio" name="who-told-you" id="friend" checked>
-                <label class="form-check-label mt-2px" for="friend">
-                  صديق رشحنا ليك
-                </label>
-              </div>
-              <div class="col form-check mb-3">
-                <input class="form-check-input" type="radio" name="who-told-you" id="by-facebook">
-                <label class="form-check-label mt-2px" for="by-facebook">
-                  عن طريق الفيسبوك
-                </label>
-              </div>
-              <div class="col form-check mb-3">
-                <input class="form-check-input" type="radio" name="who-told-you" id="by-whats">
-                <label class="form-check-label mt-2px max-content" for="by-whats">
-                  عن طريق الواتساب
-                </label>
-              </div>
-              <div class="col form-check mb-3">
-                <input class="form-check-input" type="radio" name="who-told-you" id="by-web">
-                <label class="form-check-label mt-2px max-content" for="by-web">
-                  عن طريق الموقع
-                </label>
-              </div>
-              <div class="col form-check">
-                <input class="form-check-input" type="radio" name="who-told-you" id="former-client">
-                <label class="form-check-label mt-2px max-content" for="former-client">
-                  عميل سابق
-                </label>
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-5">
-            <button type="button" class="send btn btn-secondary btn-lg rounded-4 px-5 d-inline-flex align-items-center"
-              style="padding-top: .75rem; width: 200px;">
-              <span class="mx-2">إرسال</span>
-              <img src="./img/icons/send.svg" width="25px" alt="send-icon" style="margin-top: -4px;">
-            </button>
-            <button type="button" class="cencel btn btn-light btn-lg transition rounded-4 px-5 ms-3"
-              style="padding-top: .75rem; width: 200px;">
-              إلغاء
-            </button>
-          </div>
-
+          <noscript><p class="mt-3">لو الفورم ما اشتغلش، استخدم زر واتساب المباشر.</p></noscript>
         </form>
       </div>
     </div>
@@ -549,7 +359,7 @@
                     <div class="contact-icon rounded-circle d-flex align-items-center justify-content-center">
                       <img src="./img/icons/whats.png" alt="whats icon">
                     </div>
-                    <a href="http://wa.me/+201150337383" target="_blank" class="fs-4 text-gray m-0 mt-2 ms-3"
+                    <a href="https://wa.me/201150337383" target="_blank" class="fs-4 text-gray m-0 mt-2 ms-3"
                       style="letter-spacing: 1.15px">01150337383</a>
                   </li>
 
@@ -629,7 +439,7 @@
   <script src="./js/SharePage.js" defer></script>
   <script src="./js/scroll-up.js" defer></script>
   <script src="./js/send-to-whatsapp.js" defer></script>
-  <script src="./js/umrah-booking.js" defer></script>
+  <script src="./js/umrah-booking.js?v=20261209" defer></script>
   <script>function scrollToUp(){scrollTo(0,0)}</script>
 </body>
 </html>

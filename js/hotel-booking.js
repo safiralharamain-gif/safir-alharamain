@@ -30,25 +30,22 @@ function date() {
 
 sendButton.addEventListener("click", () => {
   
-  let whatsURL = `https://wa.me/+201150337383?text=
-  ${bookingTitle}%0a
-  الاسم : ${customerName.value}%0a
-  الموبايل : ${phone.value}%0a
-  العنوان : ${address.value}%0a
-  المحافظة : ${governorate.value}%0a
-  تاريخ الحجز : ${date()}%0a
-  عدد الأيام : ${parseInt(daysCount.value) + ' يوم'}%0a
-  اسم الفندق أو ما يماثله : ${hotelName.value}%0a
-  مكان الفندق : ${hotelLocation.textContent.trim()}%0a
-  مستوى الفندق : ${hotelLevel.textContent.trim()}%0a
-  موقع الفندق من الحرم : ${hotelLocationHaram.textContent.trim()}%0a
-  نوع الغرفة : ${roomType.textContent.trim()}%0a
+  let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+  الاسم : ${customerName.value}
+  الموبايل : ${phone.value}
+  العنوان : ${address.value}
+  المحافظة : ${governorate.value}
+  تاريخ الحجز : ${date()}
+  عدد الأيام : ${parseInt(daysCount.value) + ' يوم'}
+  اسم الفندق أو ما يماثله : ${hotelName.value}
+  مكان الفندق : ${hotelLocation.textContent.trim()}
+  مستوى الفندق : ${hotelLevel.textContent.trim()}
+  موقع الفندق من الحرم : ${hotelLocationHaram.textContent.trim()}
+  نوع الغرفة : ${roomType.textContent.trim()}
   سعر الغرفة
   أكبر من : ${priceGreaterThan.value} ريال
-  وأقل من : ${priceLessThan.value} ريال
-
-  `
-  window.open(whatsURL)
+  وأقل من : ${priceLessThan.value} ريال`.trim())
+  window.open(whatsURL, "_blank", "noopener,noreferrer")
   
 })
 

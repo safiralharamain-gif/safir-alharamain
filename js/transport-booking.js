@@ -70,32 +70,28 @@ function date(day, month, year) {
 
 sendButton.addEventListener("click", () => {
     if (checked == 'ذهاب فقط') {
-    let whatsURL = `https://wa.me/+201150337383?text=
-    ${bookingTitle}%0a
-    الاسم : ${customerName.value}%0a
-    الموبايل : ${phone.value}%0a
-    العنوان : ${address.value}%0a
-    المحافظة : ${governorate.value}%0a
-    الوجهة : ${destination.value}%0a
-    نوع الخدمة : ${serviceType.textContent.trim()}%0a
-    ${checked}%0a
-    تاريخ الذهاب : ${date(goingOnly_Day, goingOnly_Month, goingOnly_Year)}
-    `
-    window.open(whatsURL)
+    let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+    الاسم : ${customerName.value}
+    الموبايل : ${phone.value}
+    العنوان : ${address.value}
+    المحافظة : ${governorate.value}
+    الوجهة : ${destination.value}
+    نوع الخدمة : ${serviceType.textContent.trim()}
+    ${checked}
+    تاريخ الذهاب : ${date(goingOnly_Day, goingOnly_Month, goingOnly_Year)}`.trim())
+    window.open(whatsURL, "_blank", "noopener,noreferrer")
   } else {
-    let whatsURL = `https://wa.me/+201150337383?text=
-    ${bookingTitle}%0a
-    الاسم : ${customerName.value}%0a
-    الموبايل : ${phone.value}%0a
-    العنوان : ${address.value}%0a
-    المحافظة : ${governorate.value}%0a
-    الوجهة : ${destination.value}%0a
-    نوع الخدمة : ${serviceType.textContent.trim()}%0a
-    ${checked}%0a
-    تاريخ الذهاب : ${date(going_Day, going_Month, going_Year)}%0a
-    تاريخ العودة : ${date(return_Day, return_Month, return_Year)}
-    `
-    window.open(whatsURL)
+    let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+    الاسم : ${customerName.value}
+    الموبايل : ${phone.value}
+    العنوان : ${address.value}
+    المحافظة : ${governorate.value}
+    الوجهة : ${destination.value}
+    نوع الخدمة : ${serviceType.textContent.trim()}
+    ${checked}
+    تاريخ الذهاب : ${date(going_Day, going_Month, going_Year)}
+    تاريخ العودة : ${date(return_Day, return_Month, return_Year)}`.trim())
+    window.open(whatsURL, "_blank", "noopener,noreferrer")
   }
 })
 

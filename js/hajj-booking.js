@@ -39,17 +39,15 @@ options.forEach( option => {
 
 sendButton.addEventListener("click", () => {
 
-  let whatsURL = `https://wa.me/+201150337383?text=
-  ${bookingTitle}%0a
-  الاسم : ${customerName.value}%0a
-  الموبايل : ${phone.value}%0a
-  العنوان : ${address.value}%0a
-  المحافظة : ${governorate.value}%0a
-  نوح الحج : ${tripName.textContent.trim()}%0a
-  هل قمت بالحج من قبل ؟ : ${mealsChecked}%0a
-  رسالة / استفسار : ${msg.value}%0a
-  `
-  window.open(whatsURL)
+  let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+  الاسم : ${customerName.value}
+  الموبايل : ${phone.value}
+  العنوان : ${address.value}
+  المحافظة : ${governorate.value}
+  نوح الحج : ${tripName.textContent.trim()}
+  هل قمت بالحج من قبل ؟ : ${mealsChecked}
+  رسالة / استفسار : ${msg.value}`.trim())
+  window.open(whatsURL, "_blank", "noopener,noreferrer")
     
 })
 

@@ -23,16 +23,14 @@ function date() {
 
 sendButton.addEventListener("click", () => {
 
-  let whatsURL = `https://wa.me/+201150337383?text=
-  ${bookingTitle}%0a
-  الاسم : ${customerName.value}%0a
-  الموبايل : ${phone.value}%0a
-  العنوان : ${address.value}%0a
-  المحافظة : ${governorate.value}%0a
-  نوع الخدمة : ${serviceType.textContent.trim()}%0a
-  تاريخ السفر : ${date()}
-  `
-  window.open(whatsURL)
+  let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+  الاسم : ${customerName.value}
+  الموبايل : ${phone.value}
+  العنوان : ${address.value}
+  المحافظة : ${governorate.value}
+  نوع الخدمة : ${serviceType.textContent.trim()}
+  تاريخ السفر : ${date()}`.trim())
+  window.open(whatsURL, "_blank", "noopener,noreferrer")
   
 })
 
