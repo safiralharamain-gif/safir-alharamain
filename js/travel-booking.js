@@ -77,40 +77,36 @@ options.forEach( option => {
 
 sendButton.addEventListener("click", () => {
   if (finalTripName == 'رحلة السيــرك') {
-      let whatsURL = `https://wa.me/+201150337383?text=
-      ${bookingTitle}%0a
-      الاسم : ${customerName.value}%0a
-      الموبايل : ${phone.value}%0a
-      العنوان : ${address.value}%0a
-      المحافظة : ${governorate.value}%0a
-      الرحلة : ${tripName.textContent.trim()}%0a
-      تاريخ الحجز : ${date()}%0a
-      عدد الأفراد (الكبار) : ${adultsCount.value}%0a
-      عدد الأفراد (الصغار) : ${childrenCount.value}%0a
-      نوع الحجز : ${bookTypeChecked}%0a
-      حجز مقعد بالباص : ${seatChecked}%0a
-      طريقة الدفع : ${paymentChecked}%0a
-      رسالة / استفسار : ${msg.value}%0a
-      مين بلغك بالرحلة : ${whoChecked}
-      `
-      window.open(whatsURL)
+      let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+      الاسم : ${customerName.value}
+      الموبايل : ${phone.value}
+      العنوان : ${address.value}
+      المحافظة : ${governorate.value}
+      الرحلة : ${tripName.textContent.trim()}
+      تاريخ الحجز : ${date()}
+      عدد الأفراد (الكبار) : ${adultsCount.value}
+      عدد الأفراد (الصغار) : ${childrenCount.value}
+      نوع الحجز : ${bookTypeChecked}
+      حجز مقعد بالباص : ${seatChecked}
+      طريقة الدفع : ${paymentChecked}
+      رسالة / استفسار : ${msg.value}
+      مين بلغك بالرحلة : ${whoChecked}`.trim())
+      window.open(whatsURL, "_blank", "noopener,noreferrer")
   } else {
-      let whatsURL = `https://wa.me/+201150337383?text=
-      ${bookingTitle}%0a
-      الاسم : ${customerName.value}%0a
-      الموبايل : ${phone.value}%0a
-      العنوان : ${address.value}%0a
-      المحافظة : ${governorate.value}%0a
-      الرحلة : ${tripName.textContent.trim()}%0a
-      تاريخ الحجز : ${date()}%0a
-      عدد الأفراد (الكبار) : ${adultsCount.value}%0a
-      عدد الأفراد (الصغار) : ${childrenCount.value}%0a
-      حجز مقعد بالباص : ${seatChecked}%0a
-      طريقة الدفع : ${paymentChecked}%0a
-      رسالة / استفسار : ${msg.value}%0a
-      مين بلغك بالرحلة : ${whoChecked}
-      `
-      window.open(whatsURL)
+      let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+      الاسم : ${customerName.value}
+      الموبايل : ${phone.value}
+      العنوان : ${address.value}
+      المحافظة : ${governorate.value}
+      الرحلة : ${tripName.textContent.trim()}
+      تاريخ الحجز : ${date()}
+      عدد الأفراد (الكبار) : ${adultsCount.value}
+      عدد الأفراد (الصغار) : ${childrenCount.value}
+      حجز مقعد بالباص : ${seatChecked}
+      طريقة الدفع : ${paymentChecked}
+      رسالة / استفسار : ${msg.value}
+      مين بلغك بالرحلة : ${whoChecked}`.trim())
+      window.open(whatsURL, "_blank", "noopener,noreferrer")
     }
 })
 

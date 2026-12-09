@@ -13,17 +13,15 @@ let visaDuration    = document.querySelector(".booking-form .select-duration")
 
 sendButton.addEventListener("click", () => {
   
-  let whatsURL = `https://wa.me/+201150337383?text=
-  ${bookingTitle}%0a
-  الاسم : ${customerName.value}%0a
-  الموبايل : ${phone.value}%0a
-  العنوان : ${address.value}%0a
-  المحافظة : ${governorate.value}%0a
-  تأشيرة دولة : ${countryVisa.textContent.trim()}%0a
-  نوع التأشيرة : ${visaType.textContent.trim()}%0a
-  مدة التأشيرة : ${visaDuration.textContent.trim()}
-  `
-  window.open(whatsURL)
+  let whatsURL = 'https://wa.me/201150337383?text=' + encodeURIComponent(`${bookingTitle}
+  الاسم : ${customerName.value}
+  الموبايل : ${phone.value}
+  العنوان : ${address.value}
+  المحافظة : ${governorate.value}
+  تأشيرة دولة : ${countryVisa.textContent.trim()}
+  نوع التأشيرة : ${visaType.textContent.trim()}
+  مدة التأشيرة : ${visaDuration.textContent.trim()}`.trim())
+  window.open(whatsURL, "_blank", "noopener,noreferrer")
   
 })
 

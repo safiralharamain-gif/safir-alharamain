@@ -42,9 +42,18 @@
    col.appendChild(more);
    return col;
  }
+ const timeout=setTimeout(showError,6000);
  function showError(){
+   clearTimeout(timeout);
    sections.forEach(function(section){
-     if(section.status)section.status.textContent='تعذّر تحميل الرحلات الآن. تقدر تفتح صفحة برامج العمرة من الرابط أدناه.';
+     if(section.status){
+       section.status.textContent='تعذّر تحميل العروض الآن. ';
+       const link=document.createElement('a');
+       link.href='https://wa.me/201150337383';
+       link.textContent='اسألنا على واتساب';
+       link.rel='noopener';
+       section.status.append(link);
+     }
      else section.host.hidden=true;
    });
  }
@@ -53,6 +62,7 @@
      showError();
      return;
    }
+   clearTimeout(timeout);
    const published=payload.offers.filter(function(offer){
      return offer&&offer.id&&offer.status==='منشور';
    }).sort(function(a,b){
