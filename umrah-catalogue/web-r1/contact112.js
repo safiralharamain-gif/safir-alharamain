@@ -34,6 +34,7 @@ const referenceIDs113=new Set(["asl1448_01","asl1448_02","asl1448_03","asl1448_0
 function referenceSignature113(o){return JSON.stringify([String(o.id||''),String(o.license||''),String(o.company||''),String(o.title||''),String(o.period||''),String(o.start||''),String(o.returnDate||o.end||''),String(o.until||''),Number.isFinite(o.days)?o.days:null,String(o.hotel||''),String(o.madina||''),String(o.airport||''),String(o.flight||''),Array.isArray(o.prices)?o.prices.slice(0,3).map(n=>Number.isFinite(n)&&n>0?n:null):[],Number.isFinite(o.kid)?o.kid:null,Number.isFinite(o.baby)?o.baby:null,!!o.flightExcluded105,!!o.estimateOnly106,!!o.airfareUnknown108,!!o.paused,!!o.installments,String(o.verified||'')])}
 referenceIDs113.add('hamsa2244_116_0');
 const referenceV118=new Set(["royalty651_117_20270103_0","royalty651_117_20270103_1","royalty651_117_20270203_0","royalty651_117_20270203_1","royalty651_117_20270203_2","royalty651_117_20270212_0","royalty651_117_20270212_1","royalty651_117_20270212_2","royalty651_117_20270215_0","royalty651_117_20270225_0","royalty651_117_20270225_1","royalty651_117_20270225_2","royalty651_117_20270225_3","asl1448_13_jan21","asl1448_02","asl1448_07"]);for(const id of referenceV118)referenceIDs113.add(id);
+const referenceV127=new Set(["classy1183_r8_feb08","classy1183_r8_feb22","classy1183_r8_feb24"]);for(const id of referenceV127)referenceIDs113.add(id);
 const referenceExpected113=new Map(),referencePublicNotes114=new Map(),referenceFull115=new Map();
 function canonical115(v){if(Array.isArray(v))return v.map(canonical115);if(v&&typeof v==='object'){const o=Object.create(null);for(const k of Object.keys(v).sort())if(v[k]!==undefined)o[k]=canonical115(v[k]);return o}return typeof v==='string'?v.normalize('NFC').replace(/\r\n/g,'\n'):v}
 function snapshot115(o){if(!o)return '';const row={...o};delete row.thumb;delete row.bundled;const p=firmResolution100(o.company,o.license).record;return JSON.stringify(canonical115({row,profile:{name:companyName(o),license:p?.license||'',gov:p?.gov||''}}))}
@@ -44,7 +45,7 @@ function referenceURL113(o){
  if(!o||viewLocal||!referenceIDs113.has(o.id)||!activeBooking112(o.id))return '';
  const expected=referenceExpected113.get(o.id);
  if(!expected||expected!==referenceSignature113(o)||!fullMatch115(o))return '';
- return 'https://safiralharamain.com/umrah-reference/'+(referenceV118.has(o.id)?'releases/1.0.18/?v=1.0.18':o.id==='hamsa2244_116_0'?'releases/1.0.16/?v=1.0.16':'?v=1.0.12')+'&id='+encodeURIComponent(o.id)+'&season=1448H';
+ return 'https://safiralharamain.com/umrah-reference/'+(referenceV127.has(o.id)?'releases/1.0.27/?v=1.0.27':referenceV118.has(o.id)?'releases/1.0.18/?v=1.0.18':o.id==='hamsa2244_116_0'?'releases/1.0.16/?v=1.0.16':'?v=1.0.12')+'&id='+encodeURIComponent(o.id)+'&season=1448H';
 }
 function bookingText113(o,index=room){
  if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';
