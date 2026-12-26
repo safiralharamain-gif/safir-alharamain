@@ -4,7 +4,7 @@ let booking112=null,bookingFocus112=null,companyTripBack112=null;
 function activeBooking112(id){return id?data().find(o=>o.id===id&&publicEligibleOffer105(o)):null}
 function bookingDetails114(o,index=room){
  if(!o)return [];
- const safe=x=>safePublicText100(String(x||'')),record=firmResolution100(o.company,o.license).record,baseline=referenceExpected113.get(o.id),publicNotes=baseline&&baseline===referenceSignature113(o)?referencePublicNotes114.get(o.id)||'':'';
+ const safe=x=>safePublicText100(String(x||'')),record=firmResolution100(o.company,o.license).record,baseline=referenceExpected113.get(o.id),publicNotes=baseline&&baseline===referenceSignature113(o)&&fullMatch115(o)?referencePublicNotes114.get(o.id)||'':'';
  const parts=['البرنامج: '+safe(o.title),'الجهة المعلنة: '+safe(companyName(o))];
  if(record)parts.push('ترخيص الشركة: '+record.license+' · المقر: '+safe(record.gov));
  else if(isAslBrand105(o.company))parts.push('الجهة المسوّقة: أصل المقام – سفير الحرمين؛ اسم الشركة المنفذة غير معلن.');
@@ -32,13 +32,18 @@ function bookingMessage112(o,index=room){
 // Versioned reference URLs are enabled only after the matching public snapshot is verified.
 const referenceIDs113=new Set(["asl1448_01","asl1448_02","asl1448_03","asl1448_04","asl1448_05","asl1448_06","asl1448_07","asl1448_08","asl1448_09","asl1448_10","asl1448_11","asl1448_12","rashed1101","rashed3001","rashedram1","rashedram2","kadmar21","kadmar28","kadmar01","royal18","royal24a","royal24b","classy28","moon5a","moon5b","moon23a","moon23b","moon23c","moon3feb","dreamers101_0","dreamers101_1","dreamers101_2","dreamers101_3","beh2297_101_0","beh2297_101_1","bavly101_0_0","bavly101_0_1","bavly101_0_2","bavly101_0_3","bavly101_1_0","bavly101_1_1","bavly101_1_2","bavly101_1_3","bavly101_2_0","bavly101_2_1","bavly101_2_2","bavly101_2_3","bavly101_3_0","bavly101_3_1","bavly101_3_2","bavly101_3_3","bavly101_4_0","bavly101_4_1","bavly101_4_2","bavly101_4_3","bavly101_5_0","bavly101_5_1","bavly101_5_2","bavly101_5_3","bavly101_6_0","bavly101_6_1","bavly101_6_2","bavly101_6_3","bavly101_7_0","bavly101_7_1","hawai101_0","hawai101_1","beh2297_101_2","alex415_101_0","alex415_101_1","alex415_101_2","alex415_101_3","alex415_101_4","hawai101_2","fly1292_101_0","fly1292_101_1","rts2112_105_0","rts2112_105_1","rts2112_105_2","toqa2015_106_0_0","toqa2015_106_0_1","toqa2015_106_0_2","toqa2015_106_1_0","toqa2015_106_1_1","toqa2015_106_1_2","toqa2015_106_2_0","toqa2015_106_2_1","toqa2015_106_2_2","marble2444_106_0","truedream1161_107_0_0","truedream1161_107_0_1","truedream1161_107_0_2","truedream1161_107_0_3","truedream1161_107_1_0","truedream1161_107_1_1","truedream1161_107_1_2","truedream1161_107_1_3","truedream1161_107_2_0","truedream1161_107_2_1","truedream1161_107_2_2","truedream1161_107_2_3","branch324_107_0","branch324_107_1","branch324_107_2","branch324_107_3","branch324_107_4","branch324_107_5","branch167_107_0","branch167_107_1","branch167_107_2","branch525_107_0","img1719_108_0_0","img1719_108_0_1","img1719_108_0_2","img1719_108_1_0","img1719_108_1_1","img1719_108_1_2","img1719_108_2_0","img1719_108_2_1","img1719_108_2_2","img1719_108_3_0","img1719_108_3_1","img1719_108_3_2","img1719_108_4_0","img1719_108_4_1","img1719_108_4_2","img1719_108_5_0","img1719_108_5_1","img1719_108_5_2","img1719_108_6_0","img1719_108_6_1","img1719_108_6_2","offer1219_109_0","offer1219_109_1","offer1219_109_2","offer1219_109_3","offer1219_109_4","offer1219_109_5","offer1219_109_6","offer1219_109_7","offer1219_109_8","offer1219_109_9","offer1219_109_10","offer1219_109_11","offer1588_109_12","offer1588_109_13","offer1588_109_14","offer1588_109_15","offer249_109_16","offer249_109_17","offer249_109_18","offer249_109_19","offer249_109_20","offer249_109_21","offer2090_109_22","offer2090_109_23","offer2090_109_24","offer2090_109_25","offer2090_109_26","offer2090_109_27","offer2090_109_28","offer2090_109_29","offer2189_111_0","offer2189_111_1","offer2189_111_2","offer2189_111_3","offer2189_111_4","offer2189_111_5","offer2189_111_6","offer2189_111_7","offer2189_111_8","offer2189_111_9","offer2189_111_10","offer2189_111_11","offer2189_111_12","offer2189_111_13","offer2189_111_14","offer2189_111_15","offer2189_111_16","offer2189_111_17","offer2189_111_18","offer2189_111_19","offer2189_111_20","offer2189_111_21","offer2189_111_22","offer2189_111_23","offer2189_111_24","offer2189_111_25","offer2189_111_26","offer2189_111_27","offer2189_111_28","offer2189_111_29","offer2189_111_30","offer790_111_31","offer790_111_32","offer2202_111_33","offer2554_111_34","offer2554_111_35","offer2554_111_36","offer2554_111_37","offer2554_111_38","offer2554_111_39","offer2554_111_40","offer2554_111_41","offer2554_111_42","offer2554_111_43","offer2554_111_44","offer2554_111_45","offer2184_111_46","offer2184_111_47","offer2184_111_48","offer2184_111_49","offer2184_111_50","offer2184_111_51","offer2184_111_52","offer2184_111_53","offer2184_111_54","offer2184_111_55","offer2184_111_56","offer2184_111_57","offer2184_111_58","offer2184_111_59","offer2184_111_60","offer2184_111_61","offer2184_111_62","offer2184_111_63","offer2184_111_64","offer2184_111_65","offer2184_111_66","offer2184_111_67","offer2184_111_68","offer2184_111_69","offer2184_111_70","offer2184_111_71","offer2184_111_72","offer2184_111_73","offer2184_111_74","offer2184_111_75","offer2184_111_76","offer2184_111_77","offer2184_111_78","offer2184_111_79","offer2184_111_80","offer2184_111_81","offer2184_111_82","offer2184_111_83","offer2184_111_84","offer2184_111_85","offer2184_111_86","offer2184_111_87","offer2184_111_88","offer2184_111_89","offer2184_111_90","offer2184_111_91","offer2184_111_92","offer2184_111_93"]); // audited live reference snapshot 1.0.12, 1448H
 function referenceSignature113(o){return JSON.stringify([String(o.id||''),String(o.license||''),String(o.company||''),String(o.title||''),String(o.period||''),String(o.start||''),String(o.returnDate||o.end||''),String(o.until||''),Number.isFinite(o.days)?o.days:null,String(o.hotel||''),String(o.madina||''),String(o.airport||''),String(o.flight||''),Array.isArray(o.prices)?o.prices.slice(0,3).map(n=>Number.isFinite(n)&&n>0?n:null):[],Number.isFinite(o.kid)?o.kid:null,Number.isFinite(o.baby)?o.baby:null,!!o.flightExcluded105,!!o.estimateOnly106,!!o.airfareUnknown108,!!o.paused,!!o.installments,String(o.verified||'')])}
-const referenceExpected113=new Map(),referencePublicNotes114=new Map();
-function initReferences113(){if(referenceExpected113.size)return;for(const o of bundledFeed.offers)if(referenceIDs113.has(o.id)){referenceExpected113.set(o.id,referenceSignature113(o));referencePublicNotes114.set(o.id,String(o.notes||''))}}
+referenceIDs113.add('hamsa2244_116_0');
+const referenceExpected113=new Map(),referencePublicNotes114=new Map(),referenceFull115=new Map();
+function canonical115(v){if(Array.isArray(v))return v.map(canonical115);if(v&&typeof v==='object'){const o=Object.create(null);for(const k of Object.keys(v).sort())if(v[k]!==undefined)o[k]=canonical115(v[k]);return o}return typeof v==='string'?v.normalize('NFC').replace(/\r\n/g,'\n'):v}
+function snapshot115(o){if(!o)return '';const row={...o};delete row.thumb;delete row.bundled;const p=firmResolution100(o.company,o.license).record;return JSON.stringify(canonical115({row,profile:{name:companyName(o),license:p?.license||'',gov:p?.gov||''}}))}
+function fullMatch115(o){const c=o&&activeBooking112(o.id),s=o&&referenceFull115.get(o.id);return !!s&&!viewLocal&&s===snapshot115(o)&&!!c&&s===snapshot115(c)}
+
+function initReferences113(){if(referenceExpected113.size)return;for(const o of bundledFeed.offers)if(referenceIDs113.has(o.id)){referenceExpected113.set(o.id,referenceSignature113(o));referenceFull115.set(o.id,snapshot115(o));referencePublicNotes114.set(o.id,String(o.notes||''))}}
 function referenceURL113(o){
  if(!o||viewLocal||!referenceIDs113.has(o.id)||!activeBooking112(o.id))return '';
  const expected=referenceExpected113.get(o.id);
- if(!expected||expected!==referenceSignature113(o))return '';
- return 'https://safiralharamain.com/umrah-reference/?v=1.0.12&id='+encodeURIComponent(o.id)+'&season=1448H';
+ if(!expected||expected!==referenceSignature113(o)||!fullMatch115(o))return '';
+ return 'https://safiralharamain.com/umrah-reference/'+(o.id==='hamsa2244_116_0'?'releases/1.0.16/?v=1.0.16':'?v=1.0.12')+'&id='+encodeURIComponent(o.id)+'&season=1448H';
 }
 function bookingText113(o,index=room){
  if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';
@@ -46,12 +51,12 @@ function bookingText113(o,index=room){
  if(url)return ['السلام عليكم، عايز أحجز الرحلة دي',url,'كود الرحلة: '+o.id,...bookingDetails114(o,index)].join(String.fromCharCode(10));
  return bookingMessage112(o,index);
 }
-function bookingLink112(number,text){const c=businessContacts112.find(x=>x.international===number);return c?'https://wa.me/'+c.international.slice(1)+'?text='+encodeURIComponent(String(text||'').slice(0,3500)):''}
+function bookingLink112(number,text){const c=businessContacts112.find(x=>x.international===number);return c?'https://wa.me/'+c.international.slice(1)+'?text='+encodeURIComponent(String(text||'')):''}
 function openBooking112(id='',custom=''){
  const o=activeBooking112(id);
  if(id&&!o)return notice('العرض غير متاح حاليًا؛ راجع البدائل.');
  closeBooking112(false);bookingFocus112=document.activeElement;
- booking112={id,channel:'',number:'',text:custom||bookingText113(o),room,custom:!!custom};
+ booking112={id,channel:'',number:'',text:custom||bookingText113(o),room,custom:!!custom,snapshot:snapshot115(o)};
  drawBooking112();
 }
 function drawBooking112(){
@@ -69,8 +74,8 @@ function selectBooking112(i){if(!booking112||!businessContacts112[i])return;book
 function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))return false;const el=$('bookingOverlay112');if(el)el.remove();booking112=null;if(restore&&bookingFocus112?.isConnected)bookingFocus112.focus();bookingFocus112=null;return true}
 function launchBooking112(){
  const b=booking112;if(!b||!businessContacts112.some(c=>c.international===b.number))return;
- if(b.id&&!activeBooking112(b.id)){closeBooking112();return notice('العرض لم يعد متاحًا.')}
- if(b.channel==='wa'){const current=b.id?activeBooking112(b.id):null;const text=b.custom?b.text:bookingText113(current,b.room);const url=bookingLink112(b.number,text);if(url)location.href=url;return}
+ if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id)))){closeBooking112();return notice('العرض اتغير أو انتهى، افتح تفاصيله من جديد.')}
+ if(b.channel==='wa'){const current=b.id?activeBooking112(b.id):null;const text=b.custom?b.text:bookingText113(current,b.room);if(text.length>3500)return notice('الرسالة أطول من الحد المسموح، تواصل مع المكتب.');const url=bookingLink112(b.number,text);if(url)location.href=url;return}
  if(b.channel==='call'&&typeof window.Device?.dial==='function'){try{Device.dial(b.number)}catch(e){notice('تعذر فتح الهاتف، انسخ الرقم للاتصال.')}return}
  copyBooking112();
 }
