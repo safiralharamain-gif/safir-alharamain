@@ -1,0 +1,78 @@
+// Match only published active offers; no inference from absent fields.
+const advisor117=(()=>{
+const blank=()=>({party:'أسرة',adults:2,room:2,kids:0,babies:0,budget:'',basis:'person',season:'',from:'',to:'',airport:'',priority:'price',mobility:false,install:false});
+let p=blank(),step=0,draft=null;
+const clean=s=>String(s??'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[\u064b-\u065f]/g,'').trim();
+const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+const pos=n=>Number.isFinite(n)&&n>0;
+const airportOf=o=>{let s=clean(o.airport);return ['برج العرب','مطار برج العرب'].includes(s)?'borg':['القاهره','مطار القاهره'].includes(s)?'cairo':''};
+const seasons=['رجب','شعبان','رمضان','العشر الأواخر','شوال'];
+function validate(x){
+ if(!['فرد','أسرة','أصدقاء','مجموعة'].includes(x.party)||![x.adults,x.kids,x.babies].every((n,i)=>Number.isInteger(n)&&n>=(i===0?1:0)&&n<=50)||x.adults+x.kids+x.babies>100||![0,1,2].includes(x.room))return 'راجع أعداد المسافرين والتسكين.';
+ if(!['person','total'].includes(x.basis)||x.budget!==''&&(!pos(+x.budget)||+x.budget>100000000))return 'اكتب ميزانية صحيحة بالجنيه.';
+ if(x.from&&!date(x.from)||x.to&&!date(x.to)||x.from&&x.to&&x.from>x.to)return 'راجع تاريخ بداية ونهاية السفر.';
+ if(x.season&&!seasons.includes(x.season)||!['','borg','cairo'].includes(x.airport)||!['price','short','early','near'].includes(x.priority))return 'راجع اختياراتك.';
+ return '';
+}
+const near=o=>{ // Only a structured advertised distance; never infer it from a hotel's name or neighbourhood.
+ let s=clean(o.distance);let m=s.match(/^(\d+(?:\.\d+)?)\s*(متر|م|km|كيلومتر|كم|m)$/i);if(!m)return null;let n=+m[1]*(/^(كم|كيلومتر|km)$/i.test(m[2])?1000:1);return pos(n)?n:null;
+};
+function match(rows,x,opts={}){
+ const error=validate(x);if(error)return {error,matches:[],count:0};
+ const partial=opts.partial||(()=>false),eligible=opts.eligible||(()=>true),hidden=opts.hidden||(()=>false);
+ let a=[];
+ for(const o of rows||[]){
+  if(!o||!eligible(o)||hidden(o)||partial(o)||!pos(o.prices?.[x.room]))continue;
+  let per=o.prices[x.room],d=near(o),total=per*x.adults;
+  if(x.kids&&!pos(o.kid)||x.babies&&!pos(o.baby))continue;
+  total+=x.kids*(o.kid||0)+x.babies*(o.baby||0);
+  if(x.budget!==''&&(x.basis==='total'?total:per)>+x.budget)continue;
+  if(x.season&&!clean([o.title,o.period,o.season].join(' ')).includes(clean(x.season)))continue;
+  if(x.from&&(!date(o.start)||o.start<x.from)||x.to&&(!date(o.start)||o.start>x.to))continue;
+  if(x.airport&&airportOf(o)!==x.airport||x.install&&o.installments!==true)continue;
+  if(x.mobility&&o.accessibilityConfirmed!==true)continue;
+  if(x.priority==='near'&&d===null||x.priority==='short'&&!pos(o.days)||x.priority==='early'&&!date(o.start))continue;
+  a.push({o,per,total,d});
+ }
+ let by=(u,v)=>x.priority==='short'?u.o.days-v.o.days||u.total-v.total:x.priority==='early'?u.o.start.localeCompare(v.o.start)||u.total-v.total:x.priority==='near'?u.d-v.d||u.total-v.total:u.total-v.total;
+ a.sort((u,v)=>by(u,v)||String(u.o.id).localeCompare(String(v.o.id)));
+ const seen=new Set, chosen=[];for(let row of a){let key=[clean(row.o.hotel),clean(row.o.madina),row.o.start||clean(row.o.period),row.o.days,airportOf(row.o)].join('|');if(seen.has(key))continue;seen.add(key);chosen.push(row)}
+ return {matches:chosen.slice(0,3),count:chosen.length};
+}
+const option=(v,n,cur)=>'<option value="'+esc(v)+'" '+(String(cur)===String(v)?'selected':'')+'>'+esc(n)+'</option>';
+const select=(label,k,items)=>'<label>'+label+'<select onchange="advisor117.set(&quot;'+k+'&quot;,this.value)">'+items.map(([v,n])=>option(v,n,p[k])).join('')+'</select></label>';
+const input=(label,k,type='number',extra='')=>'<label>'+label+'<input '+extra+' type="'+type+'" value="'+esc(p[k])+'" oninput="advisor117.set(&quot;'+k+'&quot;,this.value)"></label>';
+const check=(label,k)=>'<label class="advCheck117"><input type="checkbox" '+(p[k]?'checked':'')+' onchange="advisor117.set(&quot;'+k+'&quot;,this.checked)">'+label+'</label>';
+const rules=()=>({partial:partialCost106,eligible:o=>!viewLocal&&publicEligibleOffer105(o),hidden:isHidden102});
+const result=()=>match(data(),p,rules());
+const start=()=>{p=blank();step=0;draft=null;go('advisor117Page')};
+function set(k,v){if(!(k in p))return;p[k]=['room','adults','kids','babies'].includes(k)?Number(v):v;draft=null;if(k==='party'&&v==='فرد'){p.adults=1;render()}}
+const partyLine=()=>p.party+' · '+p.adults+' بالغ'+(p.kids?' · '+p.kids+' طفل':'')+(p.babies?' · '+p.babies+' رضيع':'')+' · تسكين '+rooms[p.room];
+const needLine=()=>[partyLine(),p.budget!==''?'ميزانية '+fmt(+p.budget)+' '+(p.basis==='total'?'إجمالي المجموعة':'للبالغ'):null,p.season,p.from||p.to?'السفر '+(p.from||'أي بداية')+' حتى '+(p.to||'أي نهاية'):null,p.airport?'مطار '+(p.airport==='borg'?'برج العرب':'القاهرة'):null,p.install?'تقسيط معلن فقط':null,['السعر','أقصر مدة','أقرب موعد','القرب المعلن'][['price','short','early','near'].indexOf(p.priority)],p.mobility?'أحتاج تأكيد سهولة الوصول':null].filter(Boolean).join(' · ');
+const validateStep=()=>validate(p);
+function next(){if(validateStep())return notice(validateStep());if(step<3)step++;draft=null;render()}
+function backStep(){if(step>0){step--;draft=null;render()}else goBack()}
+function preview(id){let r=result().matches.find(x=>x.o.id===id);if(!r)return notice('العرض اتغير، حدّث الاختيار.');draft={id,signature:snapshot115(r.o),text:bookingText113(r.o,p.room)+'\nاحتياجي: '+needLine()+'\nالمجموع حسب الأسعار المعلنة: '+fmt(r.total)+' جنيه (قبل تأكيد التسكين والشروط).'};render();document.getElementById('advDraft117')?.scrollIntoView({block:'nearest'})}
+function open(){if(!draft)return;let r=result().matches.find(x=>x.o.id===draft.id);if(!r||snapshot115(r.o)!==draft.signature){draft=null;render();return notice('العرض اتغير؛ اختار من جديد.')}room=p.room;openBooking112(draft.id,draft.text)}
+function ask(){draft={id:'',text:'السلام عليكم، محتاج مساعدة في اختيار عمرة.\nاحتياجي: '+needLine()};render()}
+function openAsk(){if(draft&&!draft.id)openBooking112('',draft.text)}
+const labelReason=r=>[p.priority==='price'?'سعر معلن من أقل النتائج المطابقة':p.priority==='short'?'مدة معلنة '+r.o.days+' يوم':p.priority==='early'?'موعد سفر معلن '+r.o.start:'مسافة معلنة '+r.d+' متر (ليست قياس طريق مشي)',p.airport?'المطار مطابق':null,p.season?'الموسم مطابق للنص المعلن':null,p.budget!==''?'داخل الميزانية المذكورة':null].filter(Boolean).join(' · ');
+function page(){
+ let content='';
+ if(step===0)content=select('مين مسافر معاك؟','party',[['فرد','لوحدي'],['أسرة','مع الأسرة'],['أصدقاء','مع أصحاب'],['مجموعة','مجموعة']])+ '<div class="pair">'+input('عدد البالغين','adults','number','min="1" max="50"')+select('تسكين مفضل','room',rooms.map((r,i)=>[i,r]))+'</div><div class="pair">'+input('أطفال (إن وجد)','kids','number','min="0" max="50"')+input('رضّع (إن وجد)','babies','number','min="0" max="50"')+'</div><small>هنحسب الأسعار المعلنة لكل شخص؛ توزيع الغرف والخصوصية وأعمار الأطفال تحتاج اتفاقًا مع المكتب.</small>';
+ if(step===1)content=select('الميزانية','basis',[['person','للبالغ الواحد'],['total','إجمالي المجموعة']])+input('الحد الأقصى بالجنيه (اختياري)','budget','number','min="1" max="100000000" inputmode="numeric"')
+ if(step===1)content+=check('تقسيط معلن فقط (إن وجد)','install')+'<small>هنتجنب العروض الناقصة صراحة؛ السعر المعلن مش فاتورة نهائية.</small>';
+ if(step===2)content=select('الموسم (حسب المُعلن)','season',[['','أي موسم'],...seasons.map(s=>[s,s])])+'<div class="pair">'+input('السفر من','from','date')+input('السفر حتى','to','date')+'</div>'+select('مطار السفر','airport',[['','أي مطار'],['borg','برج العرب فقط'],['cairo','القاهرة فقط']])+select('الأولوية','priority',[['price','الأوفر'],['short','أقصر مدة معلنة'],['early','أقرب موعد محدد'],['near','أقرب مسافة معلنة']])+check('سهـولة وصول مؤكدة شرط أساسي','mobility')+'<small>أي شرط غير موثق يستبعد العرض؛ لا نفترض مسافة أو سهولة وصول أو تقسيط.</small>';
+ if(step===3){let r=result();content='<h3>ترشيحاتك المناسبة</h3><p>'+esc(needLine())+'</p><small>النتائج من عروض الكتالوج النشطة. التوفر وتفاصيل السعر حسب وقت الحجز، ولا يعني الترشيح وجود مقاعد مؤكدة.</small>'+(!r.matches.length?'<p class="notice">ملقيناش عرضًا بيحقق كل الشروط المعلنة. جرّب تعدّل اختيارك أو اطلب مساعدة من فريقنا.</p>':r.matches.map(x=>'<article class="card advResult117"><strong>'+esc(x.o.title)+'</strong><span>'+esc(companyName(x.o))+' · '+esc(x.o.start||x.o.period)+'</span><span>'+esc(x.o.hotel||'فندق غير محدد')+' · '+esc(x.o.airport||'مطار غير محدد')+'</span><b>'+fmt(x.per)+' / بالغ · '+fmt(x.total)+' إجمالي معلن</b><small>'+esc(labelReason(x))+'</small><div class="actions"><button onclick="go(&quot;details&quot;,'+esc(JSON.stringify(x.o.id))+')">التفاصيل</button><button class="shopBook112" onclick="advisor117.preview('+esc(JSON.stringify(x.o.id))+')">احجزلي الرحلة</button></div></article>').join(''))+'<button class="full minor" onclick="advisor117.ask()">اسأل فريقنا عن بديل</button>'+(draft?'<section id="advDraft117" class="card"><h3>راجع رسالة الاستفسار</h3><textarea readonly rows="8" aria-label="مسودة رسالة قبل فتح واتساب">'+esc(draft.text)+'</textarea><small>الرسالة لن تُرسل تلقائيًا، ويمكنك تعديلها داخل واتساب.</small><button class="primary full" onclick="advisor117.'+(draft.id?'open()':'openAsk()')+'">اختار طريقة التواصل</button></section>':'')}
+ return head('خلينا نساعدك')+'<section class="adv117 card"><div class="advProgress117" aria-label="خطوة '+(step+1)+' من 4">'+[0,1,2,3].map(i=>'<i '+(i<=step?'class="on"':'')+'></i>').join('')+'</div><small>خطوة '+(step+1)+' من 4</small><h2>'+['مين هيسافر؟','هنحسبها معاك','إمتى وإزاي؟','اختياراتك'][step]+'</h2>'+content+'<div class="actions"><button onclick="advisor117.backStep()">رجوع</button>'+(step<3?'<button class="primary" onclick="advisor117.next()">التالي</button>':'<button onclick="advisor117.start()">ابدأ من جديد</button>')+'</div></section>';
+}
+return {blank,validate,match,near,airportOf,page,start,set,next,backStep,preview,open,ask,openAsk};
+})();
+function advisor117Page(){return advisor117.page()}
+function advisor117Button(){return '<button class="advEntry117" onclick="advisor117.start()"><b>مش عارف تختار؟ خلينا نساعدك</b><small>جاوب ٣ خطوات واختار من عروض حقيقية مناسبة ليك</small><span aria-hidden="true">←</span></button>'}
+
+let marketAlert117=0,marketScanned117=false;
+function marketOpts117(){return {offers:()=>data(),storage:webStore,now:()=>Date.now(),eligible:o=>!viewLocal&&publicEligibleOffer105(o)&&!isHidden102(o),partial:partialCost106,defaultCurrency:"EGP",ownerSource:o=>isAslBrand105(o.company),openOffer:id=>go("details",id)}}
+function market117Page(){return head("مؤشر الأسعار وصياد الفرص")+'<div id="market117Root"></div>'}
+function market117Draw(){if($("market117Root"))UmrahMarket117.mount($("market117Root"),marketOpts117())}
+function market117Button(){if(!marketScanned117&&!viewLocal){marketScanned117=true;try{marketAlert117=UmrahMarket117.scan(marketOpts117()).alerts.length}catch(e){}}return '<button class="advEntry117 marketEntry117" onclick="go(&quot;market117Page&quot;)"><b>مؤشر الأسعار وصياد الفرص'+(marketAlert117?' · '+marketAlert117+' فرصة جديدة':'')+'</b><small>شوف أسعار متقاربة واحفظ بحثك على جهازك</small><span aria-hidden="true">←</span></button>'}
