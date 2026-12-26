@@ -534,7 +534,84 @@ body:not(:has(.webHeaderR2))>#nav button{min-height:51px;border:0;border-radius:
 
 .shopGrid110>.stories121Band{grid-column:1/-1;margin:4px 0}.darkType .filterSheet121{background:#201f1d;color:#f4eee3}
 .stories121StageZoom{touch-action:pan-x pan-y}
+/* Appearance 121: optional local theme. Default light outside new controls is unchanged. */
+#appearanceToolbar121[hidden],#appearanceTop121[hidden]{display:none!important}
+.appearanceToolbar121{display:flex;gap:7px;align-items:stretch;margin:0 0 7px;padding:0;direction:rtl;min-height:44px}
+.appearanceToolbar121>button,.appearanceDeco121{flex:1 1 0;min-width:0;border-radius:10px;border:1px solid #dbc9a5;background:#fffdf7;color:#634718}
+.appearanceMode121,.appearanceDeco121{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;font-weight:bold;font-size:12px;min-height:44px;padding:4px 7px}
+.appearanceDeco121 select{flex:1;min-width:0;text-align:right;font-size:12px;font-weight:400;border:0;background:transparent;color:inherit;max-width:100%;min-height:40px;padding:4px 0}
+.appearanceIcon121{width:20px;height:20px;display:inline-block;vertical-align:middle;flex:none;color:inherit}
+.shopSearch110 button .appearanceIcon121{width:19px;height:19px;color:inherit}
+.appearanceBack121{display:inline-flex;align-items:center;gap:4px;justify-content:center}
+.appearanceTop121{position:fixed;z-index:20;bottom:calc(84px + env(safe-area-inset-bottom, 0px));left:max(12px,calc((100vw - 660px)/2 + 12px));border:1px solid #e9c67d;border-radius:50%;height:48px;width:48px;min-height:48px;display:grid;place-items:center;padding:0;background:#68491c;color:#fff9ed;box-shadow:0 3px 10px #291b1740}
+.appearanceTop121 .appearanceIcon121{width:24px;height:24px}
+#appearanceMode121:focus-visible,#appearanceDeco121:focus-visible,#appearanceTop121:focus-visible{outline:3px solid #92651e;outline-offset:3px}
+.appearanceHint121::placeholder{color:#746348;animation:appearanceHintIn121 280ms ease-out}
+@keyframes appearanceHintIn121{from{opacity:.58}to{opacity:1}}
+/* Optional decorations do not encode a real or inferred date. The title strip remains legible. */
+body[data-appearance121="crescent"] .motionIntro119{isolation:isolate;background-image:radial-gradient(ellipse at 15% 15%,#eedaa966,transparent 53%),linear-gradient(115deg,#fff8e7,#f2e0b7,#fffdf6)}
+body[data-appearance121="crescent"] .motionIntro119:before{content:"";width:30px;height:30px;border-radius:50%;box-shadow:-7px 2px 0 #b48b3e70;position:absolute;top:7px;left:47%;pointer-events:none;z-index:-1;opacity:.7;transform:rotate(-27deg)}
+body[data-appearance121="geometry"] .motionIntro119{background-image:repeating-linear-gradient(45deg,#caa86122 0 1px,transparent 1px 14px),repeating-linear-gradient(-45deg,#caa86122 0 1px,transparent 1px 14px),linear-gradient(120deg,#fff8e7,#f2e0b7,#fffdf6)}
+/* Premium dark appearance uses the existing persisted darkType setting; no forced opt-in. */
+body.darkType{color-scheme:dark;--ap121-bg:#171d26;--ap121-surface:#252e3a;--ap121-raised:#313d4d;--ap121-ink:#f6f1e7;--ap121-gold:#f1d39b;--ap121-line:#58657a}
+body.darkType,body.darkType #viewport,body.darkType.intro #viewport{background:var(--ap121-bg);color:var(--ap121-ink)}
+body.darkType .card,body.darkType .firmRow,body.darkType details,body.darkType .guideGrid button,body.darkType .service,body.darkType nav,body.darkType input,body.darkType select,body.darkType textarea,body.darkType button:not(.primary){background-color:var(--ap121-surface);color:var(--ap121-ink);border-color:var(--ap121-line)}
+body.darkType header{border-color:var(--ap121-line)}
+body.darkType .appearanceToolbar121 button,body.darkType .appearanceDeco121{background:var(--ap121-surface);color:var(--ap121-gold);border-color:var(--ap121-line)}
+body.darkType .appearanceDeco121 select{background-color:transparent;color:var(--ap121-gold)}
+body.darkType .appearanceDeco121 option{background:#252e3a;color:#f6f1e7}
+body.darkType .appearanceTop121{background:#e9c987!important;color:#211d17!important;border-color:#ffe1ab}
+body.darkType .appearanceTop121 .appearanceIcon121,body.darkType .shopSearch110 button .appearanceIcon121{color:inherit}
+body.darkType .motionIntro119{background:#2b3748;border-color:#78684b;color:var(--ap121-gold)}
+body.darkType[data-appearance121="crescent"] .motionIntro119{background-image:radial-gradient(ellipse at 12% 12%,#665639,transparent 58%),linear-gradient(120deg,#233143,#313744)}
+body.darkType[data-appearance121="geometry"] .motionIntro119{background-image:repeating-linear-gradient(45deg,#caa86120 0 1px,transparent 1px 14px),repeating-linear-gradient(-45deg,#caa86120 0 1px,transparent 1px 14px),linear-gradient(120deg,#233143,#313744)}
+body.darkType .shopCurated110,body.darkType .shopGroup110,body.darkType .discover101,body.darkType .life108Tabs,body.darkType .life108Archive{background:var(--ap121-surface);color:var(--ap121-ink);border-color:var(--ap121-line)}
+body.darkType .advEntry117{background:#343e4c;color:#f8e6bf;border-color:#9d8457}body.darkType .advEntry117 small,body.darkType .advResult117 b{color:#f7e2b5}
+body.darkType .shopTrip110,.darkType .discoverCard101{background:var(--ap121-surface);color:var(--ap121-ink);border-color:var(--ap121-line)}
+body.darkType .shopTrip110 h3,body.darkType .discoverCard101 strong,body.darkType .shopMini110 strong,body.darkType .resultsTitle button,body.darkType .firmRow strong,body.darkType .shopResultsHead110 h2{color:var(--ap121-ink)}
+body.darkType .discoverCard101 span:not(.discoverRank101),body.darkType .shopTrip110 .gold,body.darkType .shopTrip110 .price,body.darkType .shopMini110 b,body.darkType .shopMini110 .featuredDateR3,body.darkType .shopResultsHead110 small{color:var(--ap121-gold)}
+body.darkType .shopChips110 button[aria-pressed=true],body.darkType #nav button.sel,body.darkType nav .sel{background:#ead19a;color:#252019;border-color:#ead19a}
+body.darkType .shopTrip110 button.shopBook112,.darkType button.bookRed113{background:#b4232b!important;color:#fff!important}
+body.darkType .shopSearch110 input::placeholder,body.darkType .appearanceHint121::placeholder{color:#d7c59e}
+body.darkType .pill{background:#304c45;color:#ddf4e8}
+body.darkType .notice,body.darkType .tag,body.darkType .wide,body.darkType .minor,body.darkType .seal{background:#40372b;color:#f7e5bf}
+body.darkType .appearanceToolbar121 :focus-visible,body.darkType #appearanceTop121:focus-visible{outline-color:#f1d39b}
+@media(min-width:900px){.appearanceToolbar121{max-width:440px;margin:0 auto 8px}.appearanceTop121{left:24px}}
+@media(max-width:350px){.appearanceMode121,.appearanceDeco121 select{font-size:11px}.appearanceToolbar121{gap:4px}.appearanceIcon121{width:18px;height:18px}}
+.largeType .appearanceMode121,.largeType .appearanceDeco121 select{font-size:16px;min-height:48px}
+@media(prefers-reduced-motion:reduce){.appearanceHint121::placeholder{animation:none!important}.appearanceToolbar121 *,#appearanceTop121{transition:none!important;animation:none!important}}
+
+/* The factual artwork cards deliberately keep their original light palette, also at night. */
+body.darkType .programCard106 .program106firm,body.darkType .programCard106 .program106lodging small{color:var(--accent)!important}
+body.darkType .programCard106 .program106caption{color:#695d47!important}
+body.darkType .programCard106 .program106price small,body.darkType .programCard106 .program106amount{color:#fff!important}
+body.darkType .programCard106 .program106flight{color:#603400!important}
+body.darkType .programCard106 .program106title,body.darkType .programCard106 .program106lodging b{color:var(--ink)!important}
+body.darkType .programCard106 .program106meta span{color:#534a36!important}
+.it121-welcome{font-weight:700;font-size:1.1rem;margin:8px 4px;overflow-wrap:anywhere}.it121-count{border-inline-start:4px solid #b69b5d}.it121-count strong{font-size:1.15rem}.it121-count small{display:block;line-height:1.65}.it121-stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.it121-place{border:1px solid #cab78a;border-radius:12px;padding:10px;min-width:0;overflow-wrap:anywhere}.it121-place strong{display:block}.it121-ordered{grid-template-columns:1fr}.it121-order{font-weight:bold}.it121-timeline time{direction:ltr;unicode-bidi:isolate}.it121-count button{min-height:44px;width:100%;margin-top:8px}.it121-timeline p{line-height:1.65}.it121-timeline{animation:none!important}.darkType .it121-place{border-color:#8e7950}@media(max-width:340px){.it121-stops{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){.it121-count,.it121-welcome,.it121-timeline{animation:none!important;transition:none!important}}
+
+.appearanceMode121{flex:none;min-width:44px;width:44px;height:44px;padding:8px;border-radius:50%}
+.appearanceHead122{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}.appearanceDeco121{flex:1}
+#page .appearanceToolbar121{max-width:none;margin:8px 0}.appearanceToolbar121>.appearanceMode121{display:none}
+.it121-homeCompact122{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;margin:3px 0;padding:8px 10px;border-inline-start:4px solid #be944a}.it121-homeCompact122 b{font-size:13px}.it121-homeCompact122 small{display:block;font-size:11px}.it121-homeCompact122 button{margin:0;width:auto;min-height:44px;font-size:12px}
+.darkType .webHeaderR2,.darkType .webFooterR2{background:#252e3a;color:#f6f1e7;border-color:#58657a}.darkType .webBrandR2 b,.darkType .webBrandR2 small,.darkType .webFooterR2 small,.darkType .webFooterR2 b,.darkType .webHeaderR2 #nav button{color:#f6f1e7}.darkType .webHeaderR2 #nav button.sel{color:#252019}.darkType .webSearchWrapR2,.darkType .webSidebarR2,.darkType .quickR4,.darkType .statsR4,.darkType .webModeR2,.darkType .bookingSheet112,.darkType .filterSheet121,.darkType .reviewFold121{background:#252e3a!important;color:#f6f1e7!important;border-color:#58657a}
+.darkType .webSidebarR2 h2,.darkType .statsR4 b,.darkType .shopResultsHead110 small,.darkType .bookingSheet112 h2,.darkType .bookingSheet112 h3,.darkType .bookingSheet112 small,.darkType .stories121Dialog h2,.darkType .stories121Prices h3,.darkType .it121-count strong,.darkType .it121-place strong{color:#f1d39b!important}
+.darkType .bookingSheet112 label,.darkType .bookingSheet112 p,.darkType .bookingSheet112 button:not(.primary),.darkType .filterSheet121 label,.darkType .filterSheet121 h2,.darkType .stories121Dialog small,.darkType .stories121Dialog p,.darkType .it121-count small,.darkType .it121-timeline .sub{color:#f6f1e7}
+.darkType .bookingSheet112 button[aria-pressed=true]{background:#ead19a!important;color:#252019!important}
+.darkType .filterSheet121 select,.darkType .filterSheet121 input{background:#313d4d;color:#f6f1e7}
+@media(max-width:540px){.appearanceHead122{gap:3px}.webHeaderR2 .appearanceMode121{min-width:44px;width:44px}.webHeaderR2 .webContactR2{padding:5px 6px;font-size:11px}.webHeaderR2 .webBrandR2 .brandWide{max-width:64px}.webHeaderR2 .webBrandR2 b{font-size:14px}}
+
+
+body[data-appearance121="geometry"] .heroTextR4{background-image:repeating-linear-gradient(45deg,#be944a16 0 1px,transparent 1px 17px),repeating-linear-gradient(-45deg,#be944a16 0 1px,transparent 1px 17px),linear-gradient(122deg,#22282c,#1b2023f5)}
+body[data-appearance121="crescent"] .heroTextR4{position:relative;isolation:isolate;background-image:radial-gradient(ellipse at 12% 12%,#795d342e,transparent 48%),linear-gradient(122deg,#22282c,#1b2023f5)}
+body[data-appearance121="crescent"] .heroTextR4::after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:15px auto auto 25px;width:36px;height:36px;border-radius:50%;box-shadow:-8px 3px 0 #be944a55;transform:rotate(-25deg)}
+
+
+.darkType .webHeaderR2 #nav button.sel{background:#ead19a!important;color:#252019!important;border-color:#ead19a!important}
+.darkType .logoTileR4 img,.darkType .stories121Circle img{background:#fffdf6;padding:2px;border-radius:5px}
+.darkType .logoTileR4 img[src*="firm955."],.darkType .stories121Circle img[src*="firm955."],.darkType .firmLogo[src*="firm955."],.darkType .logoTileR4 img[src*="firm789."],.darkType .stories121Circle img[src*="firm789."],.darkType .firmLogo[src*="firm789."],.darkType .logoTileR4 img[src*="firm798."],.darkType .stories121Circle img[src*="firm798."],.darkType .firmLogo[src*="firm798."],.darkType .logoTileR4 img[src*="firm2059."],.darkType .stories121Circle img[src*="firm2059."],.darkType .firmLogo[src*="firm2059."],.darkType .logoTileR4 img[src*="firm2112."],.darkType .stories121Circle img[src*="firm2112."],.darkType .firmLogo[src*="firm2112."],.darkType .logoTileR4 img[src*="firm1454."],.darkType .stories121Circle img[src*="firm1454."],.darkType .firmLogo[src*="firm1454."],.darkType .logoTileR4 img[src*="firm1719."],.darkType .stories121Circle img[src*="firm1719."],.darkType .firmLogo[src*="firm1719."],.darkType .logoTileR4 img[src*="firm1588."],.darkType .stories121Circle img[src*="firm1588."],.darkType .firmLogo[src*="firm1588."],.darkType .logoTileR4 img[src*="firm2423."],.darkType .stories121Circle img[src*="firm2423."],.darkType .firmLogo[src*="firm2423."]{background:#28303a!important;border-radius:5px}
+.darkType input::placeholder,.darkType textarea::placeholder{color:#c6cddd;opacity:1}
 </style>
 <body><header class="webHeaderR2"><div class="webHeaderInnerR2"><button class="webBrandR2" onclick="goHomeWebR2()" aria-label="الرئيسية"><img class="brandWide" src="logowide.png" alt="أصل المقام · سفير الحرمين"><span><b>برامج العمرة</b><small>رحلة تليق بمقامك</small></span></button><nav id="nav" aria-label="التنقل الرئيسي"></nav><button class="webContactR2" onclick="openBooking112()">تواصل معنا</button></div></header>
 <div id="viewport"><main id="page"></main><footer class="webFooterR2"><div><img src="logowide.png" alt="سفير الحرمين"><b>برامج العمرة</b><small>رحلة تليق بمقامك · دليل العروض المنشورة ومقارنة البرامج</small></div><div class="footerLinksR4"><button onclick="goHomeWebR2()">الرئيسية</button><button onclick="goProgramsWebR2()">البرامج</button><button onclick="go('companies')">الشركات</button><button onclick="go('more')">الخدمات</button><button onclick="go('contact')">التواصل والمساعدة</button></div><div id="status"></div></footer></div>
-<div id="toast" role="status"></div><script src="browser.js"></script><script src="ui.js?site=r10"></script><script src="data.js?site=r7"></script><script src="common.js"></script><script src="catalog.js?site=r8"></script><script src="profiles.js"></script><script src="seed.js?site=r8"></script><script src="directory.js"></script><script src="guide08.js"></script><script src="extra09.js?site=r8"></script><script src="catalog100.js"></script><script src="public.js"></script><script src="discovery101.js?site=r8"></script><script src="planning102.js?site=r8"></script><script src="travel103.js?site=r7"></script><script src="travelPhase2.js?site=r7"></script><script src="majlis106.js"></script><script src="offerThumb106.js?site=r7"></script><script src="contact112.js?site=r8"></script><script src="arabicMarketSearch117.js?site=r7"></script><script src="advisorMarket117.js?site=r8"></script><script src="advisor117.js?site=r8"></script><script src="duration119.js?site=r8"></script><script src="motion119.js?site=r8"></script><script src="stories121.js?site=r10"></script><script src="filter121.js?site=r10"></script><script src="views.js?site=r10"></script><script src="comparison103.js?site=r10"></script><script src="seasons.js?site=r3"></script><script src="academy118.js?site=r7"></script><script src="polish121.js?site=r10"></script></html>
+<div id="toast" role="status"></div><script src="browser.js"></script><script src="ui.js?site=r10"></script><script src="data.js?site=r7"></script><script src="common.js"></script><script src="catalog.js?site=r8"></script><script src="profiles.js"></script><script src="seed.js?site=r8"></script><script src="directory.js"></script><script src="guide08.js"></script><script src="extra09.js?site=r8"></script><script src="catalog100.js"></script><script src="public.js"></script><script src="discovery101.js?site=r8"></script><script src="planning102.js?site=r8"></script><script src="travel103.js?site=r7"></script><script src="travelPhase2.js?site=r7"></script><script src="majlis106.js"></script><script src="offerThumb106.js?site=r7"></script><script src="contact112.js?site=r8"></script><script src="arabicMarketSearch117.js?site=r7"></script><script src="advisorMarket117.js?site=r8"></script><script src="advisor117.js?site=r8"></script><script src="duration119.js?site=r8"></script><script src="motion119.js?site=r8"></script><script src="stories121.js?site=r10"></script><script src="filter121.js?site=r10"></script><script src="views.js?site=r10"></script><script src="comparison103.js?site=r10"></script><script src="seasons.js?site=r3"></script><script src="academy118.js?site=r7"></script><script src="polish121.js?site=r10"></script><script src="appearance121.js?site=r11"></script><script src="itinerary121.js?site=r11"></script></html>
