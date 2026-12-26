@@ -36,7 +36,7 @@
    +'<div class="program106lodging"><div><small>مكة</small><b>'+html(m.makkah)+'</b></div><div><small>المدينة</small><b>'+html(m.madina)+'</b></div></div>'
    +'<div class="program106price"><div><small>للفرد · غرفة '+html(m.room)+'</small><b class="program106amount">'+html(m.priceText)+'</b></div>'
    +(m.airfareUnknown?'<span class="program106flight">شمول الطيران غير مؤكد</span>':m.noFlight?'<span class="program106flight">بدون تذكرة طيران</span>':m.estimate?'<span class="program106flight">سعر ابتدائي · التفاصيل غير مكتملة</span>':'')+'</div>'
-   +'<small class="program106caption">تصميم ملخص البرنامج · السعر والتوفر يحتاجان تأكيد الشركة'+(m.noFlight||m.estimate||m.airfareUnknown?' · لا يمثل التكلفة الكاملة':'')+'</small></div>';
+   +(m.noFlight||m.estimate||m.airfareUnknown?'<small class="program106caption">لا يمثل التكلفة الكاملة</small>':'')+'</div>';
  }
  const api={model,markup};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
