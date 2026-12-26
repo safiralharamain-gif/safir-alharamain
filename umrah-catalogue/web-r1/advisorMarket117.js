@@ -25,6 +25,7 @@ const isPrice=x=>typeof x==='number'&&Number.isFinite(x)&&x>0&&x<=100000000;
 const validID=x=>typeof x==='string'&&/^[-A-Za-z0-9_]{1,80}$/.test(x);
 function isComplete(o,opts){
  const now=nowOf(opts);
+ if(typeof DurationPrice119!=='undefined'&&!DurationPrice119.duration(o))return false;
  if(!o||!validID(o.id)||o.paused||o.demo||o.estimateOnly106||o.flightExcluded105||o.airfareUnknown108||o.central107&&!o.flightIncluded||!Number.isFinite(Date.parse(o.until))||Date.parse(o.until)<=now||!Number.isInteger(o.days)||o.days<1||o.days>99||!Array.isArray(o.prices)||o.prices.length!==3||!String(o.hotel||'').trim()||!String(o.madina||'').trim())return false;
  if(o.start&&(!day(o.start)||o.start<new Date(now).toISOString().slice(0,10)))return false;
  const end=o.returnDate||o.end;if(end&&(!day(end)||o.start&&(end<o.start||(Date.parse(end)-Date.parse(o.start))/86400000+1!==o.days)))return false;

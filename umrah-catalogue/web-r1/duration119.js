@@ -1,0 +1,33 @@
+(function(g){'use strict';
+const n=x=>String(x||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
+function iso(s){if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return NaN;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:NaN}
+function duration(o){
+ if(!o||!Number.isInteger(o.days)||o.days<1||o.days>99)return null;
+ const end=o.returnDate||o.end;
+ if(o.returnDate&&o.end&&o.returnDate!==o.end)return null;
+ if(o.start&&!Number.isFinite(iso(o.start))||end&&!Number.isFinite(iso(end)))return null;
+ if(o.start&&end&&(iso(end)-iso(o.start))/86400000+1!==o.days)return null;
+ if(Number.isInteger(o.makkahNights)&&Number.isInteger(o.medinaNights)&&(o.makkahNights<0||o.medinaNights<0||o.makkahNights+o.medinaNights+1!==o.days))return null;
+ for(const t of [o.title,o.period]){const x=n(t);for(const m of x.matchAll(/(?:^|[^\d])(\d{1,2})\s*(?:أيام|ايام|يوم(?:ا|اً|ًا)?)(?![\u0600-\u06ff])/g))if(Number(m[1])!==o.days)return null;
+ if(/\d{1,2}\s*[-–—/إلى]+\s*\d{1,2}\s*(?:يوم|أيام|ايام)/.test(x))return null}
+ return o.days
+}
+function currency(o,defaultCurrency='EGP'){return String(o?.currency||defaultCurrency).toUpperCase()}
+function price(o,opts){if(!o||!Number.isInteger(opts.room)||opts.room<0||opts.room>2||!duration(o)||currency(o,opts.defaultCurrency)!==(opts.currency||'EGP')||opts.partial(o)||o.paused||o.demo)return null;
+ const v=o.prices?.[opts.room];return typeof v==='number'&&Number.isFinite(v)&&v>0?v:null}
+function groups(rows,opts){const map=new Map(),unranked=[];for(const o of rows){const v=price(o,opts);if(v===null){unranked.push(o);continue}const d=duration(o);if(!map.has(d))map.set(d,[]);map.get(d).push(o)}let result=[...map].sort((a,b)=>a[0]-b[0]).map(([days,rows])=>{rows.sort((a,b)=>price(a,opts)-price(b,opts)||String(a.start||'9999').localeCompare(String(b.start||'9999'))||String(a.id).localeCompare(String(b.id)));const lowest=price(rows[0],opts);return {days,rows,lowest,highest:price(rows.at(-1),opts),winners:rows.filter(o=>price(o,opts)===lowest)}});return {groups:result,unranked}}
+function sameDuration(a,b,opts){return price(a,opts)!==null&&price(b,opts)!==null&&duration(a)===duration(b)}
+function flatten(rows,opts){let x=groups(rows,opts);return x.groups.flatMap(g=>g.rows).concat(x.unranked)}
+g.DurationPrice119={duration,price,currency,groups,flatten,sameDuration};
+})(typeof window==='undefined'?globalThis:window);
+// Host adapters; invoked after app UI/global helpers loaded.
+let priceDuration119=15,priceChoices119=[],priceUnranked119=0,discoverDuration119=15,discoverChoices119=[];
+function priceOpts119(r=room){return {room:r,currency:'EGP',partial:partialCost106}}
+function chooseDuration119(groups,wanted){return groups.some(x=>x.days===wanted)?wanted:groups.some(x=>x.days===15)?15:groups[0]?.days||0}
+function durationRows119(a){const x=DurationPrice119.groups(a,priceOpts119());priceChoices119=x.groups.map(g=>g.days);priceUnranked119=x.unranked.length;priceDuration119=chooseDuration119(x.groups,priceDuration119);return x.groups.find(g=>g.days===priceDuration119)?.rows||[]}
+function durationSelector119(){return '<label>نفس مدة الرحلة<select aria-label="مدة مقارنة السعر" onchange="priceDuration119=Number(this.value);shopPage110=1;showResults()">'+priceChoices119.map(n=>'<option value="'+n+'" '+(n===priceDuration119?'selected':'')+'>'+n+' يوم</option>').join('')+'</select></label><small>نقارن نفس المدة والتسكين فقط. '+(priceUnranked119?priceUnranked119+' عرض خارج الترتيب لعدم اكتمال المدة أو السعر.':'')+'</small>'}
+function discoverySelector119(){return '<select aria-label="مدة المختارات" onchange="pickDiscoverDuration119(this.value)">'+discoverChoices119.map(n=>'<option value="'+n+'" '+(n===discoverDuration119?'selected':'')+'>'+n+' يوم</option>').join('')+'</select>'}
+function pickDiscoverDuration119(v){if(!discoverChoices119.includes(Number(v)))return;discoverDuration119=Number(v);discoveryIndex101=0;holdDiscover101();render()}
+function rankedGroupsMarkup119(a,markup){const x=DurationPrice119.groups(a,priceOpts119());return x.groups.map(g=>'<h3>'+g.days+' يوم · ترتيب السعر</h3>'+g.rows.map(markup).join('')).join('')+(x.unranked.length?'<h3>خارج ترتيب السعر · مدة أو سعر غير مكتمل</h3>'+x.unranked.map(markup).join(''):'')}
+function compareNotice119(a){const x=DurationPrice119.groups(a,priceOpts119());return '<p class="notice">المقارنة السعرية داخل نفس المدة والتسكين فقط.'+x.groups.filter(g=>g.rows.length>1).map(g=>' · '+g.days+' يوم: '+(g.highest===g.lowest?'الأسعار متساوية':'فرق السعر '+fmt(g.highest-g.lowest))).join('')+'</p>'}
+function compareBadge119(o,a){const x=DurationPrice119.groups(a,priceOpts119()).groups.find(g=>g.days===DurationPrice119.duration(o));return x&&x.rows.length>=2&&x.highest>x.lowest&&x.winners.some(w=>w.id===o.id)?'<span class="pill">الأقل سعرًا لمدة '+x.days+' يوم</span>':''}

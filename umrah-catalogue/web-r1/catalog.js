@@ -72,10 +72,10 @@ function webCompareTableR2(rows){
 function summary(a){
  const rows=compareOrder102(pair.map(id=>a.find(o=>o.id===id)).filter(o=>o&&!partialCost106(o)))
  if(rows.length<2)return compare(a)
- const known=rows.map(o=>o.prices[room]).filter(Boolean),low=Math.min(...known),diff=Math.max(...known)-low
+ 
  const breakdown=(title,keys)=>'<details><summary>'+title+'</summary>'+keys.filter(k=>rows.some(o=>o[k])&&differenceField102(rows,k)).map(k=>'<div class="wide">'+esc(fields[k])+'</div>'+rows.map((o,i)=>line((i+1)+' · '+o.title+' / '+companyName(o),o[k])).join('')).join('')+'</details>'
- return head('مقارنة البرامج')+roomSelect('render()')+'<label><input type="checkbox" '+(onlyDifferences102?'checked':'')+' onchange="toggleDiff102(this.checked)"> اعرض اختلافات التفاصيل فقط</label>'+'<p class="notice">'+(known.length<2?'الأسعار غير مكتملة للتسكين المختار':diff?'فرق أعلى وأقل سعر متاح للفرد '+fmt(diff):'الأسعار المتاحة متساوية')+'</p>'+
- webCompareTableR2(rows)+'<div class="webCompareGridR2">'+rows.map((o,i)=>`<section class="card"><span class="sub">${i+1} · ${esc(companyName(o))}</span><h3>${esc(o.title)}</h3><div class="sub">${esc(o.hotel)} · ${esc(o.period)}</div><strong class="price">${fmt(o.prices[room])}</strong> ${known.length>1&&diff&&o.prices[room]===low?'<span class="pill">الأقل سعرًا</span>':''}${pin102===o.id?'<span class="pill">مرجع مثبت</span>':pinDifference102(o,rows)}</section>`).join('')+'</div>'+
+ return head('مقارنة البرامج')+roomSelect('render()')+'<label><input type="checkbox" '+(onlyDifferences102?'checked':'')+' onchange="toggleDiff102(this.checked)"> اعرض اختلافات التفاصيل فقط</label>'+compareNotice119(rows)+
+ webCompareTableR2(rows)+'<div class="webCompareGridR2">'+rows.map((o,i)=>`<section class="card"><span class="sub">${i+1} · ${esc(companyName(o))}</span><h3>${esc(o.title)}</h3><div class="sub">${esc(o.hotel)} · ${esc(o.period)}</div><strong class="price">${fmt(o.prices[room])}</strong> ${compareBadge119(o,rows)}${pin102===o.id?'<span class="pill">مرجع مثبت</span>':pinDifference102(o,rows)}</section>`).join('')+'</div>'+
  '<details><summary>كل أسعار التسكين للفرد</summary>'+rows.map(o=>'<div class="wide">'+esc(o.title)+' · '+esc(companyName(o))+'</div>'+rooms.map((r,i)=>line(r,fmt(o.prices[i]))).join('')).join('')+'</details>'+
  familyCompareRows(rows)+breakdown('المواعيد والسفر',['period','days','airport','flight','first'])+breakdown('الفنادق والإقامة',['hotel','area','distance','mekkaDays','madina','madinaDays','meals'])+breakdown('السداد والخدمات',['plan','deposit','months','included','excluded','notes'])+btn('مشاركة المقارنة','shareOffers(pair)','primary')+navigate('compare','تعديل السلة','full')
 }

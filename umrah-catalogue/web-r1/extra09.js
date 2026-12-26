@@ -18,10 +18,10 @@ function extraFilter(o){
  return true
 }
 function sortOffers(a){const price=o=>partialCost106(o)?Infinity:(o.prices[room]||Infinity);const start=o=>o.start?Date.parse(o.start):Infinity;const days=o=>o.days||Infinity;
- if(sortMode==='price')a.sort((a,b)=>price(a)-price(b)||start(a)-start(b));
+ if(sortMode==='price')a.splice(0,a.length,...DurationPrice119.flatten(a,priceOpts119()));
  else if(sortMode==='date')a.sort((a,b)=>start(a)-start(b)||price(a)-price(b));
  else if(sortMode==='days')a.sort((a,b)=>days(a)-days(b)||price(a)-price(b));
- else if(sortMode==='dayPrice')a.sort((a,b)=>(a.days?price(a)/a.days:Infinity)-(b.days?price(b)/b.days:Infinity));
+ else if(sortMode==='dayPrice')a.splice(0,a.length,...DurationPrice119.flatten(a,priceOpts119()));
  else a.sort((a,b)=>priority(areaFor(a))-priority(areaFor(b)));
  return a
 }
@@ -33,8 +33,8 @@ function matcher(){
 function matchSearch(e){
  e.preventDefault();const num=Number($('matchCount').value),budget=Number($('matchBudget').value);if(!Number.isInteger(num)||num<1||num>50||!Number.isFinite(budget)||budget<1)return notice('راجع العدد والميزانية');
  matchSubmitted=true;matchPrefs={count:num,budget,room:+$('matchRoom').value,season:$('matchSeason').value,gov:$('matchGov').value};save('match09',matchPrefs);room=matchPrefs.room;
- const a=data().filter(o=>!partialCost106(o)&&o.prices[room]&&o.prices[room]*num<=budget&&(!matchPrefs.gov||areaFor(o)===matchPrefs.gov)&&(matchPrefs.season==='الكل'||o.title.includes(matchPrefs.season))).sort((a,b)=>a.prices[room]-b.prices[room]);
- $('matchResults').innerHTML='<h2>النتائج '+a.length+'</h2>'+(a.length?a.map(o=>'<div class="card"><b>الإجمالي التقريبي: '+localFmt(o.prices[room]*num)+'</b>'+card(o)+'</div>').join(''):'<p class="notice">مفيش عرض مطابق حاليًا. جرّب ميزانية أو موسم مختلف.</p>');
+ const a=data().filter(o=>!partialCost106(o)&&o.prices[room]&&o.prices[room]*num<=budget&&(!matchPrefs.gov||areaFor(o)===matchPrefs.gov)&&(matchPrefs.season==='الكل'||o.title.includes(matchPrefs.season)));
+ $('matchResults').innerHTML='<h2>النتائج '+a.length+'</h2>'+(a.length?rankedGroupsMarkup119(a,o=>'<div class="card"><b>الإجمالي التقريبي: '+localFmt(o.prices[room]*num)+'</b>'+card(o)+'</div>'):'<p class="notice">مفيش عرض مطابق حاليًا. جرّب ميزانية أو موسم مختلف.</p>');
 }
 function trip09(){
  const t=read('myTrip09',{title:'',departure:'',returnDate:'',hotel:'',guide:'',notes:''});
