@@ -5,7 +5,7 @@ const rooms=['رباعي','ثلاثي','ثنائي'],tabs={home:'البرامج'
 const btn=(label,action,cls='')=>'<button class="'+cls+'" onclick="'+action+'">'+label+'</button>',back=()=>btn('→ رجوع','goBack()'),line=(k,v)=>'<div class="row line"><span>'+k+'</span><b>'+esc(v||'غير محدد')+'</b></div>',wa=(m,label='استفسر على واتساب')=>'<a class="primary" href="https://wa.me/201155011636?text='+encodeURIComponent(m)+'">'+label+'</a>'
 
 function norm(s){return s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').trim().toLowerCase()}
-function roomSelect(fn){return `<select aria-label="تسكين" onchange="room=+this.value;${fn}">${rooms.map((r,i)=>`<option value="${i}" ${room===i?'selected':''}>غرفة ${r}</option>`).join('')}</select>`}
+function roomSelect(fn){return `<select aria-label="تسكين" onchange="let changed121=roomTransition121(+this.value);${fn};priceMotion121(changed121)">${rooms.map((r,i)=>`<option value="${i}" ${room===i?'selected':''}>غرفة ${r}</option>`).join('')}</select>`}
 // Compact customer landing: discovery/search and the genuine catalogue take priority.
 let heroIndexR4=0,heroPausedR4=read('heroPausedR4',false),heroHoldR4=0;
 const heroSlidesR4=[
