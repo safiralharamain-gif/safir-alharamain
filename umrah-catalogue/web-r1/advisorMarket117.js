@@ -137,7 +137,10 @@ function mount(root,opts){
    for(const r of hit.slice(0,6)){const line=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency));if(typeof opts.openOffer==='function')line.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id)));item.append(line)}
    item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);budgetValue=String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
   }
-  root.append(watch)
+  root.append(watch);
+  if(g.ArabicMarketSearch117&&typeof g.ArabicMarketSearch117.mount==='function'){
+   const box=section('بحث بالكلمات');root.append(box);g.ArabicMarketSearch117.mount(box,{defaultCurrency:opts.defaultCurrency||'EGP',onApply:c=>{editID='';watchSpec=c;budgetValue=String(c.budget);dateFrom=c.from||'';dateTo=c.to||'';msg='راجع المعايير المقروءة ثم اضغط حفظ. لم يتم حفظها تلقائيًا.';render()}})
+  }
  }
  root.setAttribute('dir','rtl');root.classList.add('market117');render();return {refresh:render}
 }
