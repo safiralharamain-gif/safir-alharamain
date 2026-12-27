@@ -112,6 +112,6 @@ for(const name of ['applySearch','resetSearch']){
  };
 }
 if(active==='home'&&d.querySelector('#results .shopTrip110'))showResults();
-function ready(){requestAnimationFrame(()=>requestAnimationFrame(()=>root.removeAttribute('data-start29')))}
+function ready(){const until=performance.now()+2400;function check(){const s=window.release126Debug?.();if(!s||active==='welcome'||s.stage==='network'||navigator.onLine===false&&s.stage==='cache'||performance.now()>=until){requestAnimationFrame(()=>requestAnimationFrame(()=>root.removeAttribute('data-start29')));return}setTimeout(check,80)}check()}
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
 })();
