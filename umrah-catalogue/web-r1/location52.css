@@ -14,3 +14,18 @@
 #loc52ServiceSpot{max-width:1280px;margin:8px auto;padding:7px 12px;max-width:min(calc(100% - 22px),1280px)}
 html.safirNative43 .loc52Consent{bottom:calc(88px + env(safe-area-inset-bottom));right:10px;left:10px}
 @media(max-width:360px){.loc52Consent{padding:12px}.loc52Consent h2{font-size:16px}.loc52Consent p{font-size:12px}.loc52Small{font-size:9px}.loc52Geo{font-size:10px;padding:5px 6px}.loc52Actions{grid-template-columns:1fr 1.3fr}.loc52Primary,.loc52Secondary{font-size:11px;padding:6px}.loc52Spot .loc52Link{font-size:10px}}
+
+/* R53: customer-first confirmation, without the technical settings form. */
+.loc53Compact{max-width:440px;padding:14px 16px;text-align:center}
+.loc53Compact .loc53Heading{font-size:20px;margin:0 0 4px;line-height:1.4;color:#5a3e17}
+.loc53Compact .loc53Description{font-size:13px;margin:0 0 12px;line-height:1.6;color:#695233}
+.loc53Compact .loc53Confirm{grid-template-columns:1fr 1fr}
+.loc53Compact .loc53Manual{grid-template-columns:1fr;margin-top:8px}
+.loc53Compact .loc52Primary,.loc53Compact .loc52Secondary{min-height:43px;font-size:13px}
+.loc53Compact .loc52Entry{text-align:right;margin:0 0 7px}
+.loc53Compact .loc52Status{margin:6px 0 0!important;font-size:11px!important}
+.loc53Note{display:block;margin:8px 0 3px;color:#736345;font-size:11px}
+.loc53Foot{display:flex;justify-content:center;align-items:center;gap:6px 12px;flex-wrap:wrap;margin-top:6px}
+.loc53Foot a,.loc53Foot .loc53TextBtn{border:0!important;border-radius:0!important;padding:1px 0!important;min-height:0!important;height:auto!important;width:auto!important;background:transparent!important;box-shadow:none!important;display:inline!important;color:#745b32!important;text-decoration:underline;font-size:10px!important;font-weight:400!important;line-height:1.5!important}
+.loc52Spot .loc52Link{color:#634618!important;background:#f4e6c8!important}
+@media(max-width:360px){.loc53Compact{padding:13px 12px}.loc53Compact .loc53Heading{font-size:18px}.loc53Compact .loc53Description{font-size:12px}}

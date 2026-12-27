@@ -20,7 +20,7 @@
  let mode=modeOK(readCookie())?readCookie():savedMode;
  let province=mode==='personal'&&PROVINCES.includes(storage(GK))?storage(GK):'';
  if(!mode||mode==='essential')set(GK,null);
- let panel=null,select,status,saveBtn,geoBtn,loading=false,queued=false,boundaries=null;
+ let panel=null,select,status,saveBtn,geoBtn,loading=false,queued=false,boundaries=null,stageTicket=0;
  const localBorg=new Set(['الإسكندرية','البحيرة','مطروح','كفر الشيخ']);
  const preferred=()=>province?(localBorg.has(province)?'برج العرب':'القاهرة'):'';
  const air=o=>{let a=String(o?.airport||'').trim();return a==='مطار برج العرب'?'برج العرب':a==='مطار القاهرة'?'القاهرة':a};
@@ -38,22 +38,48 @@
     if(active==='companies'&&typeof showFirms==='function'){firmPage=1;showFirms()}
    }
  }
- function close(){if(panel){panel.remove();panel=null;select=status=saveBtn=geoBtn=null}}
+ function close(){stageTicket++;if(panel){panel.remove();panel=null;select=status=saveBtn=geoBtn=null}}
  function button(txt,cls,cb){let x=E('button',cls,txt);x.type='button';x.addEventListener('click',cb);return x}
+ function clearPanel(title,desc){stageTicket++;
+   if(!panel){panel=E('aside','loc52Consent loc53Compact');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');D.body.append(panel)}
+   panel.replaceChildren();select=status=saveBtn=geoBtn=null;
+   panel.append(E('h2','loc53Heading',title),E('p','loc53Description',desc));
+ }
+ function smallFooter(showMap=false){
+   const foot=E('div','loc52Small loc53Foot');
+   const skip=button('تخطي','loc53TextBtn',()=>save('essential'));skip.setAttribute('aria-label','تخطي التخصيص والاكتفاء بالكوكيز الضرورية');
+   const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
+   foot.append(skip,privacy);if(showMap){
+     const source=E('a','','خرائط geoBoundaries · © OpenStreetMap');source.href='https://www.geoboundaries.org/';source.target='_blank';source.rel='noopener';foot.append(source)
+   }panel.append(foot);
+ }
+ function confirmProvince(g){
+   if(!PROVINCES.includes(g))return manual();
+   clearPanel('هل أنت من '+g+'؟','ده هيسهل علينا نلاقي لك الرحلة المناسبة بسرعة.');
+   const row=E('div','loc52Actions loc53Confirm');
+   const yes=button('أيوه','loc52Primary',()=>save('personal',g));yes.setAttribute('aria-label','أيوه، احفظ محافظتي للتخصيص');
+   const no=button('لا، محافظة تانية','loc52Secondary',()=>manual(''));row.append(yes,no);panel.append(row,E('small','loc53Note','هنحفظ اسم المحافظة بس بعد موافقتك.'));smallFooter(!native);
+ }
+ function manual(prefill='',message=''){
+   clearPanel('أنت من أنهي محافظة؟','اختار محافظتك علشان نلاقي لك الرحلة المناسبة أسرع.');
+   const row=E('div','loc52Entry');const lab=E('label','', 'المحافظة');
+   select=E('select','');select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of PROVINCES)select.append(new Option(g,g));select.value=PROVINCES.includes(prefill)?prefill:'';
+   lab.append(select);row.append(lab);panel.append(row);
+   if(message){status=E('p','loc52Status',message);status.setAttribute('role','status');panel.append(status)}
+   const actions=E('div','loc52Actions loc53Manual');
+   saveBtn=button('تأكيد المحافظة','loc52Primary',()=>confirmProvince(select.value));saveBtn.disabled=!PROVINCES.includes(select.value);
+   select.addEventListener('change',()=>{saveBtn.disabled=!PROVINCES.includes(select.value)});
+   actions.append(saveBtn);panel.append(actions);smallFooter(false);
+ }
  function choose(prefill=''){
-   if(panel){if(prefill&&select)select.value=prefill;return}
-   panel=E('aside','loc52Consent');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');
-   const title=E('h2','', 'نخصص عروضك من محافظتك؟');panel.append(title,E('p','','بنستخدم الكوكيز الضرورية لتشغيل الموقع. لو حابب، اختار محافظتك عشان نعرض لك الرحلات الأقرب. تقدر تكمل من غير تخصيص.'));
-   const row=E('div','loc52Entry');const lab=E('label','', 'محافظتك');select=E('select','');select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of PROVINCES)select.append(new Option(g,g));select.value=PROVINCES.includes(prefill)?prefill:province;lab.append(select);row.append(lab);
-   if(!native&&navigator.geolocation&&window.isSecureContext){geoBtn=button('📍 حدد محافظتي','loc52Geo',detect);row.append(geoBtn)}
-   panel.append(row);
-   status=E('p','loc52Status',native?'اختيار المحافظة يدويًا على التطبيق.':'لو سمحت بتحديد الموقع، المعالجة بتتم على جهازك، ومش هنحفظ إحداثياتك.');status.setAttribute('role','status');panel.append(status);
-   const actions=E('div','loc52Actions');const essential=button('الضرورية فقط','loc52Secondary',()=>save('essential'));saveBtn=button('حفظ المحافظة وتخصيص العروض','loc52Primary',()=>save('personal',select.value));saveBtn.disabled=!PROVINCES.includes(select.value);
-   select.addEventListener('change',()=>{if(saveBtn)saveBtn.disabled=!PROVINCES.includes(select.value)});
-   actions.append(essential,saveBtn);panel.append(actions);
-   const foot=E('div','loc52Small');const privacy=E('a','','الخصوصية وإدارة التفضيلات');privacy.href=ROOT+'services/privacy.html';foot.append(privacy);
-   if(!native){const ref=E('a','','خرائط: geoBoundaries · © OpenStreetMap');ref.href='https://www.geoboundaries.org/';ref.target='_blank';ref.rel='noopener';foot.append(ref)}
-   panel.append(foot);D.body.append(panel)
+   if(panel){if(prefill&&PROVINCES.includes(prefill))confirmProvince(prefill);return}
+   if(PROVINCES.includes(prefill))return confirmProvince(prefill);
+   if(province||native||!navigator.geolocation||!window.isSecureContext)return manual(province);
+   clearPanel('تحب نعرف أنت منين؟','هنلاقي لك الرحلة المناسبة بسرعة حسب محافظتك.');
+   const actions=E('div','loc52Actions loc53Confirm');
+   geoBtn=button('📍 حدد محافظتي','loc52Primary',detect);
+   actions.append(geoBtn,button('اختار بنفسي','loc52Secondary',()=>manual()));panel.append(actions);
+   status=E('p','loc52Status','بنستخدم موقعك على جهازك فقط لو سمحت بالتحديد.');status.setAttribute('role','status');panel.append(status);smallFooter(true)
  }
  function pointInRing(x,y,r){let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){let a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
  function match(f,x,y){
@@ -68,7 +94,7 @@
  }
  async function detect(){
    if(native||!navigator.geolocation||loading||!panel)return;
-   loading=true;const ownPanel=panel;geoBtn.disabled=true;status.textContent='بنحدد المحافظة فقط…';
+   loading=true;const ownPanel=panel,ticket=stageTicket;geoBtn.disabled=true;status.textContent='بنحدد المحافظة فقط…';
    try{
     const position=new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:8500,maximumAge:300000}));position.catch(()=>{});
     if(!boundaries){
@@ -78,15 +104,14 @@
       const d=await r.json();if(d?.type!=='FeatureCollection'||d.features?.length!==27||!d.features.every(f=>PROVINCES.includes(EN[f.properties?.shapeName])))throw Error('map');
       boundaries=d
     }
-    if(panel!==ownPanel)return;
+    if(panel!==ownPanel||ticket!==stageTicket)return;
     // Explicit click only. The position object stays transient in this closure; no logging, storage or requests with coordinates.
     const pos=await position;
-    if(panel!==ownPanel)return;
+    if(panel!==ownPanel||ticket!==stageTicket)return;
     const c=pos.coords,g=resolve(boundaries,c.latitude,c.longitude,c.accuracy);
-    if(g){select.value=g;saveBtn.disabled=false;status.textContent='المحافظة المقترحة: '+g+'، راجع الاختيار واضغط حفظ.'}
-    else status.textContent='مش قادرين نحدد المحافظة بثقة. اختارها بنفسك من القائمة.'
-   }catch(_){if(panel===ownPanel)status.textContent='تحديد الموقع مش متاح حاليًا. اختار المحافظة بنفسك.'}
-   finally{loading=false;if(panel===ownPanel&&geoBtn)geoBtn.disabled=false}
+    if(g)confirmProvince(g);else manual('','مش قادرين نحدد المحافظة بثقة. اختارها بنفسك.')
+   }catch(_){if(panel===ownPanel&&ticket===stageTicket)manual('','تحديد الموقع مش متاح حاليًا. اختار محافظتك بنفسك.')}
+   finally{loading=false;if(panel===ownPanel&&ticket===stageTicket&&geoBtn)geoBtn.disabled=false}
  }
  function mountFooter(){
    const f=D.querySelector('footer');if(!f||f.querySelector('.loc52Footer'))return;
@@ -120,7 +145,7 @@
    const orig=window.priority;window.priority=function(g){return province?g===province?0:g?1:2:orig.call(this,g)}
  }
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r52';D.head.append(link)}
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r53';D.head.append(link)}
    refresh();if(!mode||mode==='personal'&&!province)setTimeout(()=>{if(!mode||mode==='personal'&&!province)choose()},main?2200:450);
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});o.observe(root,{childList:true,subtree:true});
    if(main&&province&&typeof active==='string'&&active==='home'){shopPage110=1;showResults()}
