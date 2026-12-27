@@ -5,7 +5,7 @@
  if(location.pathname.indexOf(ROOT)!==0)return;
  let current='',pending='',running=false,changing=false,lastInteraction=Date.now(),formDirty=false;
  const isMain=()=>typeof active==='string'&&typeof go==='function'&&typeof data==='function';
- const routes=new Set(['home','companies','fav','compare','details','firm']);
+ const routes=new Set(['home','companies','fav','compare','details','firm','national46','nationalCompany46']);
  const bounded=(s,n=120)=>typeof s==='string'?s.slice(0,n):'';
  const number=(x,a,b)=>Number.isFinite(x)?Math.max(a,Math.min(b,Math.round(x))):a;
  const edit=()=>!!document.activeElement?.matches('input,textarea,select,[contenteditable=true]');
@@ -22,7 +22,7 @@
     Object.assign(s,{route:active,id:bounded(detail,128),firm:typeof chosenFirm==='string'?bounded(chosenFirm,160):'',q:bounded(q),chip:bounded(chip,40),room:number(room,0,2),limit:bounded(String(limit||''),12),area:bounded(area),airport:bounded(airport),region:bounded(region),sortMode:typeof sortMode==='string'?bounded(sortMode,40):'',shopPage:typeof shopPage110==='number'?number(shopPage110,1,20):1});
     if(typeof dateFrom==='string')s.dateFrom=bounded(dateFrom,20);if(typeof dateTo==='string')s.dateTo=bounded(dateTo,20);
     if(typeof durationMin!=='undefined')s.durationMin=bounded(String(durationMin||''),5);if(typeof durationMax!=='undefined')s.durationMax=bounded(String(durationMax||''),5);
-    if(typeof searchCompany==='string')s.searchCompany=bounded(searchCompany,160);
+    if(typeof searchCompany==='string')s.searchCompany=bounded(searchCompany,160);if(typeof national46Snapshot==='function')s.national46=national46Snapshot();
    }else{const f=document.getElementById('archive-search');if(f)s.archive=bounded(f.value)}
    return s;
  }
@@ -36,7 +36,7 @@
      if(typeof durationMin!=='undefined')durationMin=bounded(s.durationMin,5);if(typeof durationMax!=='undefined')durationMax=bounded(s.durationMax,5);
      if(typeof searchCompany==='string')searchCompany=bounded(s.searchCompany,160);
      if(typeof shopPage110==='number')shopPage110=number(s.shopPage,1,20);
-     if(s.route==='details'){
+     if(['national46','nationalCompany46'].includes(s.route)){national46Restore(s.national46);national46State.restoreY=s.y;go(s.route)}else if(s.route==='details'){
       if(data().some(o=>o.id===s.id))go('details',s.id);
       else {go('home');notice('البرنامج اللي كنت بتشاهده لم يعد متاحًا. اختر من البرامج الحالية.')}
      }else if(s.route==='firm'){
