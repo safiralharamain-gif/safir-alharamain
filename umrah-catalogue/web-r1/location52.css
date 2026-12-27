@@ -1,0 +1,16 @@
+/* Safir R52, compact non-modal visitor preference. */
+.loc52Consent,.loc52Spot,.loc52Footer{box-sizing:border-box;direction:rtl;font-family:inherit}
+.loc52Consent{position:fixed;z-index:70;bottom:12px;right:12px;left:12px;max-width:580px;margin:auto;background:#fffdf7;color:#392c18;border:1px solid #d3b780;border-radius:18px;padding:15px;box-shadow:0 7px 28px #513b2730;text-align:right;line-height:1.6}
+.loc52Consent h2{margin:0 0 4px;font-size:18px;line-height:1.4;color:#62471e}.loc52Consent p{margin:0 0 8px;font-size:13px;line-height:1.55}
+.loc52Entry{display:flex;align-items:flex-end;gap:7px}.loc52Entry label{flex:1;min-width:0;font-weight:bold;font-size:12px;display:grid;gap:3px}.loc52Entry select{width:100%;min-height:42px;padding:4px 8px;border:1px solid #ddca9e;border-radius:10px;background:white;color:#32281d;font-family:inherit;font-size:14px}
+.loc52Geo,.loc52Primary,.loc52Secondary,.loc52Link{border-radius:10px;border:1px solid #d4bc8a;color:#573d1a;background:#fffaf0;padding:7px 10px;min-height:40px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.loc52Geo{flex:none;white-space:nowrap}.loc52Status{color:#736345;margin-top:6px!important;font-size:11px!important}
+.loc52Actions{display:grid;grid-template-columns:1fr 1.45fr;gap:8px}.loc52Primary{background:#a8782a;color:white;border-color:#a8782a;font-size:12px}.loc52Primary:disabled,.loc52Geo:disabled{opacity:.5;cursor:default}
+.loc52Small{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:7px;font-size:10px}.loc52Small a{color:#705128;text-decoration:underline}
+.loc52Spot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;margin:0 0 9px;border:1px solid #d9c398;border-radius:12px;background:#fffdf7;color:#503e20}
+.loc52SpotText{min-width:0;display:grid;gap:3px;flex:1}.loc52SpotText strong{font-size:13px;line-height:1.4}.loc52SpotText small{font-size:10px;line-height:1.55;color:#736445}
+.loc52Spot .loc52Link{white-space:nowrap;background:#f8edda;flex:none;min-height:36px;padding:5px 8px;font-size:11px}
+.loc52Footer{margin:12px auto;text-align:center;max-width:100%}.loc52Footer button{min-height:34px}
+#loc52ServiceSpot{max-width:1280px;margin:8px auto;padding:7px 12px;max-width:min(calc(100% - 22px),1280px)}
+html.safirNative43 .loc52Consent{bottom:calc(88px + env(safe-area-inset-bottom));right:10px;left:10px}
+@media(max-width:360px){.loc52Consent{padding:12px}.loc52Consent h2{font-size:16px}.loc52Consent p{font-size:12px}.loc52Small{font-size:9px}.loc52Geo{font-size:10px;padding:5px 6px}.loc52Actions{grid-template-columns:1fr 1.3fr}.loc52Primary,.loc52Secondary{font-size:11px;padding:6px}.loc52Spot .loc52Link{font-size:10px}}

@@ -65,7 +65,7 @@ function national46Draw(){
  filtered.sort((a,b)=>{
   if(numeric){const exact=Number(b.license===numeric)-Number(a.license===numeric);if(exact)return exact}
   if(st.sort==='name')return name(a,b);if(st.sort==='license')return Number(a.license)-Number(b.license);if(st.sort==='offers')return noffers(b)-noffers(a)||name(a,b);
-  return Number(b.gov==='الإسكندرية')-Number(a.gov==='الإسكندرية')||Number(!!noffers(b))-Number(!!noffers(a))||name(a,b)
+  const near=typeof window.safirLocationGov52==='function'&&window.safirLocationGov52()||'الإسكندرية';return Number(b.gov===near)-Number(a.gov===near)||Number(!!noffers(b))-Number(!!noffers(a))||name(a,b)
  });
  const size=20,pages=Math.max(1,Math.ceil(filtered.length/size));st.page=Math.min(pages,Math.max(1,st.page));
  const cards=filtered.slice((st.page-1)*size,st.page*size).map(r=>{const hit=national46Match(r,m),count=hit?.g.offers.length||0,logo=hit&&verifiedLogo105(hit.g.name,r.license);return '<button type="button" class="national46Row" data-license="'+r.license+'" onclick="national46Open(this.dataset.license)">'+(logo?'<img loading="lazy" decoding="async" src="'+esc(logo)+'" alt="شعار '+esc(r.name)+'">':'<span class="national46Icon" aria-hidden="true">'+icon(1)+'</span>')+'<span class="national46Info"><strong>'+esc(r.name)+'</strong><small>'+esc(r.gov)+(r.district?' · '+esc(r.district):'')+'</small><span class="national46License">ترخيص رقم '+r.license+'</span><small class="'+(count?'national46Available':'')+'">'+(count?national46Number(count)+' برنامج في سفير':'لا توجد عروض منشورة عندنا حاليًا')+'</small></span><span aria-hidden="true" class="chev">‹</span></button>'}).join('');
