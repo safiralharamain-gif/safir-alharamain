@@ -89,15 +89,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 const serviceItems137=Object.freeze([
- ['🕋','برامج العمرة','البرامج الحالية وأسعارها'],
- ['🚌','الرحلات الداخلية','استفسر عن المصايف ورحلات اليوم الواحد.'],
- ['🕌','الحج','اسأل عن أنواع الحج ومواعيد التقديم وشروط الموسم.'],
- ['🏨','الفنادق','اطلب إقامة تناسب وجهتك وموعدك وميزانيتك.'],
- ['✈️','الطيران','استفسر عن الرحلات الداخلية والدولية.'],
- ['🛂','التأشيرات','نسّق نوع التأشيرة ومتطلباتها مع فريقنا.'],
- ['▦','الباركود','استفسر عن متطلبات باركود السفر.'],
- ['🚐','النقل والليموزين','اسأل عن الانتقالات والمطار والحافلات.'],
- ['📖','المقالات والأدلة','اقرأ دليل الحج والعمرة داخل التطبيق.']
+ ['🕋','برامج العمرة'],
+ ['🚌','الرحلات الداخلية'],
+ ['🕌','الحج'],
+ ['🏨','الفنادق'],
+ ['✈️','الطيران'],
+ ['🛂','التأشيرات'],
+ ['▦','الباركود'],
+ ['🚐','النقل والليموزين'],
+ ['📖','المقالات والأدلة']
 ]);
 function serviceStrip137(){return '<section id="serviceStrip137" class="service137" aria-label="خدمات سفير الحرمين"><h2>خدمات سفير الحرمين</h2><small>اسحب واختار الخدمة</small><div class="service137Rail" role="group" aria-label="اختيار الخدمة">'+serviceItems137.map((s,i)=>'<button type="button" aria-pressed="false" onclick="chooseService137('+i+')"><span aria-hidden="true">'+esc(s[0])+'</span><b>'+esc(s[1])+'</b></button>').join('')+'</div><div id="serviceChoice137" hidden aria-live="polite"></div></section>'}
 function chooseService137(i){const s=serviceItems137[i],box=$('serviceChoice137');if(!s||!box)return;document.querySelectorAll('.service137Rail button').forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));if(i===1){openDomestic138(box);return}if(i===0||i===8){box.hidden=true;if(i===8){go('guides');return}document.querySelector('.shopSearch110')?.scrollIntoView({block:'center',behavior:motionReduced119()?'auto':'smooth'});return}os139(i,box)}
