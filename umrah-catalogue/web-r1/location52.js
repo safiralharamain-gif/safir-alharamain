@@ -2,7 +2,7 @@
  * No analytics, tracking pixels, coordinates, account identifiers or external IP geolocation. */
 'use strict';
 (()=>{
- const D=document,ROOT='/umrah-catalogue/web-r1/',CK='safir_consent52',PK='safir-privacy52',GK='safir-province52',DAYS=180,now=()=>Date.now();
+ const D=document,ROOT='/umrah-catalogue/web-r1/',CK='safir_consent52',PK='safir-privacy52',GK='safir-province52',COUNTRY='safir-country54',DAYS=180,now=()=>Date.now();
  if(!location.pathname.startsWith(ROOT)||window.safirLocationGov52)return;
  const PROVINCES=['الإسكندرية','القاهرة','البحيرة','الجيزة','مطروح','الغربية','الدقهلية','الشرقية','القليوبية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','شمال سيناء','جنوب سيناء'];
  const EN={
@@ -19,17 +19,20 @@
  // A cookie by itself may remember the choice; coordinates and province are never stored in it.
  let mode=modeOK(readCookie())?readCookie():savedMode;
  let province=mode==='personal'&&PROVINCES.includes(storage(GK))?storage(GK):'';
- if(!mode||mode==='essential')set(GK,null);
- let panel=null,select,status,saveBtn,geoBtn,loading=false,queued=false,boundaries=null,stageTicket=0;
+ const validCountry=c=>!!c&&typeof c.code==='string'&&/^[A-Z]{2}$/.test(c.code)&&c.code!=='EG'&&typeof c.name==='string'&&c.name.trim().length>0&&c.name.length<=90;
+ let country=null;try{const c=JSON.parse(storage(COUNTRY)||'null');if(mode==='personal'&&!province&&validCountry(c))country={code:c.code,name:c.name}}catch(_){}
+ if(!mode||mode==='essential'){set(GK,null);set(COUNTRY,null)}
+ let panel=null,select,status,saveBtn,geoBtn,loading=false,queued=false,boundaries=null,world=null,stageTicket=0;
  const localBorg=new Set(['الإسكندرية','البحيرة','مطروح','كفر الشيخ']);
  const preferred=()=>province?(localBorg.has(province)?'برج العرب':'القاهرة'):'';
  const air=o=>{let a=String(o?.airport||'').trim();return a==='مطار برج العرب'?'برج العرب':a==='مطار القاهرة'?'القاهرة':a};
  function currentRows(){try{return typeof data==='function'?data():[]}catch(_){return []}}
  function countAirport(a){return currentRows().filter(o=>air(o)===a).length}
- function save(m,g=''){
-   if(!modeOK(m)||m==='personal'&&!PROVINCES.includes(g))return;
-   mode=m;province=m==='personal'?g:'';
-   set(PK,JSON.stringify({mode:m,expires:now()+DAYS*86400000}));set(GK,province||null);
+ function save(m,g='',c=null){
+   if(!modeOK(m)||m==='personal'&&!PROVINCES.includes(g)&&!validCountry(c))return;
+   mode=m;province=m==='personal'&&PROVINCES.includes(g)?g:'';
+   country=m==='personal'&&!province&&validCountry(c)?{code:c.code,name:c.name}:null;
+   set(PK,JSON.stringify({mode:m,expires:now()+DAYS*86400000}));set(GK,province||null);set(COUNTRY,country?JSON.stringify(country):null);
    writeCookie(m);
    close();refresh();
    if(main&&typeof active==='string'){
@@ -50,7 +53,7 @@
    const skip=button('تخطي','loc53TextBtn',()=>save('essential'));skip.setAttribute('aria-label','تخطي التخصيص والاكتفاء بالكوكيز الضرورية');
    const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
    foot.append(skip,privacy);if(showMap){
-     const source=E('a','','خرائط geoBoundaries · © OpenStreetMap');source.href='https://www.geoboundaries.org/';source.target='_blank';source.rel='noopener';foot.append(source)
+     const source=E('a','','خرائط geoBoundaries · © OpenStreetMap');source.href='https://www.geoboundaries.org/';source.target='_blank';source.rel='noopener';const ne=E('a','','Natural Earth');ne.href='https://www.naturalearthdata.com/about/terms-of-use/';ne.target='_blank';ne.rel='noopener';foot.append(source,ne)
    }panel.append(foot);
  }
  function confirmProvince(g){
@@ -59,6 +62,11 @@
    const row=E('div','loc52Actions loc53Confirm');
    const yes=button('أيوه','loc52Primary',()=>save('personal',g));yes.setAttribute('aria-label','أيوه، احفظ محافظتي للتخصيص');
    const no=button('لا، محافظة تانية','loc52Secondary',()=>manual(''));row.append(yes,no);panel.append(row,E('small','loc53Note','هنحفظ اسم المحافظة بس بعد موافقتك.'));smallFooter(!native);
+ }
+ function confirmCountry(c){
+   if(!validCountry(c))return manual('','اختار محافظة السفر في مصر.');
+   clearPanel('هل أنت موجود في '+c.name+'؟','الرحلات المتاحة حاليًا بتنطلق من مصر. تقدر تختار مطار السفر أو تتصفح كل العروض.');
+   const row=E('div','loc52Actions loc53Confirm');row.append(button('أيوه','loc52Primary',()=>save('personal','',c)),button('اختار محافظة السفر','loc52Secondary',()=>manual('')));panel.append(row,E('small','loc53Note','هنحفظ اسم البلد بس بعد موافقتك.'));smallFooter(true);
  }
  function manual(prefill='',message=''){
    clearPanel('أنت من أنهي محافظة؟','اختار محافظتك علشان نلاقي لك الرحلة المناسبة أسرع.');
@@ -92,26 +100,33 @@
    const matches=d.features.filter(f=>match(f,lon,lat));if(matches.length!==1)return '';
    const g=EN[matches[0].properties?.shapeName];return PROVINCES.includes(g)?g:''
  }
- async function detect(){
-   if(native||!navigator.geolocation||loading||!panel)return;
-   loading=true;const ownPanel=panel,ticket=stageTicket;geoBtn.disabled=true;status.textContent='بنحدد المحافظة فقط…';
+ async function geoFile(name,check){
+   const u=new URL(ROOT+name,location.origin);const r=await fetch(u,{credentials:'omit',cache:'force-cache',redirect:'error'});
+   if(!r.ok||r.url!==u.href)throw Error('map');const d=await r.json();if(!check(d))throw Error('map');return d;
+ }
+ async function detect(auto=false){
+   if(native||!navigator.geolocation||loading||!panel||!geoBtn||!status)return;
+   loading=true;const ownPanel=panel,ticket=stageTicket;geoBtn.disabled=true;status.textContent='بنحدد مكانك بشكل تقريبي فقط…';
+   const still=()=>panel===ownPanel&&ticket===stageTicket;
    try{
-    const position=new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:8500,maximumAge:300000}));position.catch(()=>{});
-    if(!boundaries){
-      const u=new URL(ROOT+'egypt-governorates52.geojson',location.origin);
-      const r=await fetch(u,{credentials:'omit',cache:'force-cache',redirect:'error'});
-      if(!r.ok||r.url!==u.href)throw Error('map');
-      const d=await r.json();if(d?.type!=='FeatureCollection'||d.features?.length!==27||!d.features.every(f=>PROVINCES.includes(EN[f.properties?.shapeName])))throw Error('map');
-      boundaries=d
+    // In automatic mode an existing, explicitly granted browser permission is required.
+    // New visitors are asked only after their own button click; opt-out never queries location.
+    if(auto){const perm=await navigator.permissions.query({name:'geolocation'});if(!still()||mode||perm.state!=='granted')return;}
+    const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:8500,maximumAge:300000}));
+    if(!still())return;
+    // The position stays transient in this closure. It is never saved, logged, or sent in a URL/request.
+    const c=pos.coords,lat=c.latitude,lon=c.longitude,acc=c.accuracy;
+    if(!Number.isFinite(lat)||!Number.isFinite(lon)||!Number.isFinite(acc)||acc<0||acc>75000){manual('','الموقع التقريبي مش واضح، اختار محافظتك بنفسك.');return}
+    if(lat>=21&&lat<=32.2&&lon>=24&&lon<=37){
+      if(!boundaries)boundaries=await geoFile('egypt-governorates52.geojson',d=>d?.type==='FeatureCollection'&&d.features?.length===27&&d.features.every(f=>PROVINCES.includes(EN[f.properties?.shapeName])));
+      if(!still())return;const g=resolve(boundaries,lat,lon,acc);if(g){confirmProvince(g);return}
     }
-    if(panel!==ownPanel||ticket!==stageTicket)return;
-    // Explicit click only. The position object stays transient in this closure; no logging, storage or requests with coordinates.
-    const pos=await position;
-    if(panel!==ownPanel||ticket!==stageTicket)return;
-    const c=pos.coords,g=resolve(boundaries,c.latitude,c.longitude,c.accuracy);
-    if(g)confirmProvince(g);else manual('','مش قادرين نحدد المحافظة بثقة. اختارها بنفسك.')
-   }catch(_){if(panel===ownPanel&&ticket===stageTicket)manual('','تحديد الموقع مش متاح حاليًا. اختار محافظتك بنفسك.')}
-   finally{loading=false;if(panel===ownPanel&&ticket===stageTicket&&geoBtn)geoBtn.disabled=false}
+    if(!world)world=await geoFile('countries54.geojson',d=>d?.type==='FeatureCollection'&&d.features?.length>=160&&d.features.length<=200&&d.features.every(f=>typeof f.properties?.code==='string'&&f.properties.code.length===2&&typeof f.properties.nameAr==='string'));
+    if(!still())return;const found=world.features.filter(f=>match(f,lon,lat));
+    if(found.length===1){const p=found[0].properties,q={code:p.code,name:p.nameAr};if(validCountry(q)){confirmCountry(q);return}}
+    manual('','مش قادرين نحدد المحافظة بثقة. اختار محافظة السفر بنفسك.')
+   }catch(_){if(still())manual('','تحديد الموقع مش متاح حاليًا. اختار محافظتك بنفسك.')}
+   finally{loading=false;if(still()&&geoBtn)geoBtn.disabled=false}
  }
  function mountFooter(){
    const f=D.querySelector('footer');if(!f||f.querySelector('.loc52Footer'))return;
@@ -119,19 +134,19 @@
  }
  function makeSpot(){
    const p=E('section','loc52Spot');p.setAttribute('aria-label','ترشيحات حسب المحافظة');
-   const title=E('div','loc52SpotText');title.append(E('strong','','أنت من '+(province||'أنهي محافظة؟')),E('small','',''));p.append(title);
-   const c=button(province?'تغيير المحافظة':'اختار محافظتك','loc52Link',()=>choose());p.append(c);return p
+   const title=E('div','loc52SpotText');title.append(E('strong','',country?'مكانك: '+country.name:'أنت من '+(province||'أنهي محافظة؟')),E('small','',''));p.append(title);
+   const c=button(province||country?'تغيير المكان':'اختار محافظتك','loc52Link',()=>choose());p.append(c);return p
  }
  function refresh(){
    mountFooter();const airportCard=D.getElementById('r25AirportChooser'),onHome=main&&D.body?.dataset?.view==='home';
    if(onHome&&airportCard){
      let spot=airportCard.querySelector('.loc52Spot');if(!spot){spot=makeSpot();airportCard.prepend(spot)}
      const a=preferred(),n=a?countAirport(a):0;const text=spot.querySelector('strong'),desc=spot.querySelector('small'),ctl=spot.querySelector('button');
-     const heading=province?'محافظتك: '+province:'أنت من أنهي محافظة؟',subtitle=province?(n?'نرشح لك '+n.toLocaleString('ar-EG')+' برنامج من '+a+'، وكل العروض متاحة.':'لا توجد رحلات مؤكدة من المطار المقترح حاليًا؛ شوف كل العروض.'):'اختار محافظتك علشان نرتب لك رحلات السفر الأنسب.';
-     if(text.textContent!==heading)text.textContent=heading;if(desc.textContent!==subtitle)desc.textContent=subtitle;if(ctl.textContent!==(province?'تغيير المحافظة':'اختار محافظتك'))ctl.textContent=province?'تغيير المحافظة':'اختار محافظتك';
-   }else if(!main){let spot=D.getElementById('loc52ServiceSpot');const header=D.querySelector('header');if(!spot&&header){spot=makeSpot();spot.id='loc52ServiceSpot';header.after(spot)}if(spot){const h=spot.querySelector('strong'),s=spot.querySelector('small'),b=spot.querySelector('button');const ht=province?'محافظتك: '+province:'اختار محافظتك',st=province?'تفضيلك محفوظ على جهازك.':'اعرف العروض الأنسب لمكانك.';if(h.textContent!==ht)h.textContent=ht;if(s.textContent!==st)s.textContent=st;if(b.textContent!==(province?'تغيير المحافظة':'اختار محافظتك'))b.textContent=province?'تغيير المحافظة':'اختار محافظتك'}}
+     const heading=province?'محافظتك: '+province:country?'مكانك: '+country.name:'أنت من أنهي محافظة؟',subtitle=province?(n?'نرشح لك '+n.toLocaleString('ar-EG')+' برنامج من '+a+'، وكل العروض متاحة.':'لا توجد رحلات مؤكدة من المطار المقترح حاليًا؛ شوف كل العروض.'):country?'البرامج الحالية من مصر. اختار مطار السفر المناسب ليك.':'اختار محافظتك علشان نرتب لك رحلات السفر الأنسب.';
+     if(text.textContent!==heading)text.textContent=heading;if(desc.textContent!==subtitle)desc.textContent=subtitle;if(ctl.textContent!==(province||country?'تغيير المكان':'اختار محافظتك'))ctl.textContent=province||country?'تغيير المكان':'اختار محافظتك';
+   }else if(!main){let spot=D.getElementById('loc52ServiceSpot');const header=D.querySelector('header');if(!spot&&header){spot=makeSpot();spot.id='loc52ServiceSpot';header.after(spot)}if(spot){const h=spot.querySelector('strong'),s=spot.querySelector('small'),b=spot.querySelector('button');const ht=province?'محافظتك: '+province:country?'مكانك: '+country.name:'اختار محافظتك',st=province||country?'تفضيلك محفوظ على جهازك.':'اعرف العروض الأنسب لمكانك.';if(h.textContent!==ht)h.textContent=ht;if(s.textContent!==st)s.textContent=st;if(b.textContent!==(province||country?'تغيير المكان':'اختار محافظتك'))b.textContent=province||country?'تغيير المكان':'اختار محافظتك'}}
  }
- window.safirLocationGov52=()=>province;
+ window.safirLocationGov52=()=>province;window.safirLocationCountry54=()=>country?.code||'';
  window.safirLocationSortLabel52=()=>province?'رحلات أقرب للمحافظة أولًا':'الإسكندرية أولًا';
  window.safirLocationOpen52=()=>choose();
  if(main&&typeof window.sortOffers==='function'){
@@ -145,8 +160,16 @@
    const orig=window.priority;window.priority=function(g){return province?g===province?0:g?1:2:orig.call(this,g)}
  }
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r53';D.head.append(link)}
-   refresh();if(!mode||mode==='personal'&&!province)setTimeout(()=>{if(!mode||mode==='personal'&&!province)choose()},main?2200:450);
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r54';D.head.append(link)}
+   refresh();if(!mode||mode==='personal'&&!province&&!country)setTimeout(async()=>{
+    if(panel||mode==='essential'||province||country)return;
+    if(!native&&!mode&&navigator.geolocation&&navigator.permissions&&window.isSecureContext){
+     let perm=null;try{perm=await Promise.race([navigator.permissions.query({name:'geolocation'}),new Promise(ok=>setTimeout(()=>ok(null),600))])}catch(_){}
+     if(panel||mode==='essential'||province||country)return;
+     if(perm?.state==='denied'){manual('','اختار محافظتك بنفسك.');return}
+     choose();if(perm?.state==='granted'&&geoBtn&&!mode)detect(true);
+    }else choose()
+   },main?2200:450);
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});o.observe(root,{childList:true,subtree:true});
    if(main&&province&&typeof active==='string'&&active==='home'){shopPage110=1;showResults()}
  }
