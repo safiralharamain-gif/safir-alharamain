@@ -6,4 +6,4 @@ document.querySelectorAll('form[data-service]').forEach(form=>{
  form.addEventListener('reset',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
 });
 const search=document.getElementById('archive-search');
-if(search){let cards=[...document.querySelectorAll('[data-archive-card]')],count=document.getElementById('archive-count');const norm=s=>String(s).normalize('NFKC').replace(/[\u064b-\u065f\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase();search.addEventListener('input',()=>{let q=norm(search.value.trim());let n=0;for(const c of cards){c.hidden=q&&!norm(c.textContent).includes(q);if(!c.hidden)n++}count.textContent=n+' نتيجة من الأرشيف';})}
+if(search){let cards=[...document.querySelectorAll('[data-archive-card]')],count=document.getElementById('archive-count');const norm=s=>String(s).normalize('NFKC').replace(/[\u064b-\u065f\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase();search.addEventListener('input',()=>{let q=norm(search.value.trim());let n=0;for(const c of cards){c.hidden=q&&!norm(c.textContent+" "+(c.dataset.search||"")).includes(q);if(!c.hidden)n++}count.textContent=n+' رحلة سابقة';})}
