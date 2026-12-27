@@ -23,7 +23,7 @@ function initMotion119(){
  document.addEventListener('pointerup',release,{passive:true});document.addEventListener('pointercancel',release,{passive:true});window.addEventListener('blur',()=>{for(const el of held.values())el.classList.remove('motionTouch119');held.clear()});
  document.addEventListener('keydown',e=>{if(!$('artworkOverlay119'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeArtwork119()}else if(e.key==='Tab'){e.preventDefault();$('artClose119')?.focus() }},true);
  let observer=null,scheduled=false;
- if(typeof IntersectionObserver==='function'){
+ if(typeof IntersectionObserver==='function'&&!document.querySelector('script[src^="motion125.js"]')){
   observer=new IntersectionObserver(entries=>{for(const entry of entries){const n=entry.target;if(entry.isIntersecting){if(!motionReduced119()&&!document.hidden)n.classList.add('motionEnter119');observer.unobserve(n)}}},{threshold:.12});
  }
  const scan=()=>{scheduled=false;if($('artworkOverlay119')&&!artworkAllowed119(activeBooking112('asl1448_13_jan21')))closeArtwork119();document.querySelectorAll('#nav button.sel').forEach(el=>el.setAttribute('aria-current','page'));if(!observer||motionReduced119())return;observer.disconnect();document.querySelectorAll('.shopTrip110:not(.motionEnter119),.firmRow:not(.motionEnter119),.logoTileR4:not(.motionEnter119)').forEach(el=>observer.observe(el))};

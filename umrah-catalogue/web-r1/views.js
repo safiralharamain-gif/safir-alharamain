@@ -50,9 +50,22 @@ function filteredOffers100(){
 function showResults(){
  const a=filteredOffers100(),filtered=!!(q||area||airport||limit||region||chip!=='الكل'||dateFrom||dateTo||durationMin||durationMax||searchCompany||sortMode!=='default');
  const rail=$('shopDiscovery110');if(rail)rail.hidden=filtered;const selected=airport==='برج العرب'||airport==='مطار برج العرب'?'borg':chip==='تقسيط'?'installments':chip==='رمضان'?'ramadan':sortMode==='price'?'price':sortMode==='date'?'date':'all';document.querySelectorAll('.shopChips110 button').forEach((b,i)=>b.setAttribute('aria-pressed',String(['all','price','borg','installments','ramadan','date'][i]===selected)));
- const count=Math.min(a.length,shopPage110*24);
+ const initial=shopInitial127(),count=Math.min(a.length,initial+(shopPage110-1)*24);
  $('results').innerHTML=`<div class="shopResultsHead110"><h2>البرامج <small role="status" aria-live="polite">(${a.length})</small></h2><div>${roomSelect('shopPage110=1;render()')}<select aria-label="ترتيب البرامج" onchange="sortMode=this.value;shopPage110=1;showResults()">${[['default','الإسكندرية أولًا'],['price','الأقل سعرًا لنفس المدة'],['date','أقرب سفر'],['days','أقصر مدة'],['dayPrice','الأقل / يوم لنفس المدة']].map(([v,t])=>'<option value="'+v+'" '+(sortMode===v?'selected':'')+'>'+t+'</option>').join('')}</select></div></div>`
- +(sortMode==='price'||sortMode==='dayPrice'?durationSelector119():'')+(filtered?'<button class="shopReset110 minor" onclick="shopPage110=1;resetSearch()">مسح الفلاتر ×</button>':'')+(a.length?'<div class="shopGrid110">'+a.slice(0,count).map((o,i)=>card(o)+(!filtered&&i===Math.min(count-1,storyRow121()-1)?stories121Rail():'')).join('')+'</div>'+(count<a.length?'<button class="full" onclick="shopPage110++;showResults()">عرض المزيد · '+count+' من '+a.length+'</button>':'')+'<button class="full minor" onclick="openCatalog100(filteredOffers100())">كتالوج النتائج ('+a.length+')</button>':'<section class="card empty">مفيش برامج مطابقة حاليًا.'+(!data().length?'<p>مفيش عروض حالية موثقة؛ الموسم بيتجدد.</p>':'')+btn('مسح الفلاتر',"shopPage110=1;resetSearch()",'full')+(data().length?'':navigate('season108','استعد للموسم القادم','full')+navigate('archive108','الأرشيف الموسمي','full'))+'</section>');
+ +(sortMode==='price'||sortMode==='dayPrice'?durationSelector119():'')+(filtered?'<button class="shopReset110 minor" onclick="shopPage110=1;resetSearch()">مسح الفلاتر ×</button>':'')+(a.length?'<div class="shopGrid110">'+a.slice(0,count).map((o,i)=>card(o)+(!filtered&&i===Math.min(count-1,storyRow121()-1)?stories121Rail():'')).join('')+'</div>'+(count<a.length?'<button class="full" id="showMore127" onclick="showMore127()">عرض المزيد · '+count+' من '+a.length+'</button>':'')+'<button class="full minor" onclick="openCatalog100(filteredOffers100())">كتالوج النتائج ('+a.length+')</button>':'<section class="card empty">مفيش برامج مطابقة حاليًا.'+(!data().length?'<p>مفيش عروض حالية موثقة؛ الموسم بيتجدد.</p>':'')+btn('مسح الفلاتر',"shopPage110=1;resetSearch()",'full')+(data().length?'':navigate('season108','استعد للموسم القادم','full')+navigate('archive108','الأرشيف الموسمي','full'))+'</section>');
+ $('results').renderRows127={ids:a.map(o=>o.id),feed:effectiveFeed(),room,shown:count,initial,storyRow:storyRow121()};
+}
+function shopInitial127(){return matchMedia('(max-width: 767px)').matches?8:24}
+function showMore127(){
+ const r=$('results'),before=r?.renderRows127,g=r?.querySelector('.shopGrid110'),button=$('showMore127'),a=filteredOffers100(),initial=shopInitial127();
+ shopPage110++;
+ if(viewLocal||!before||!g||!button||before.feed!==effectiveFeed()||before.room!==room||before.initial!==initial||before.storyRow!==storyRow121()||before.ids.length!==a.length||!a.every((o,i)=>o.id===before.ids[i])||g.querySelectorAll('.shopTrip110').length!==before.shown)return showResults();
+ const count=Math.min(a.length,initial+(shopPage110-1)*24);
+ g.insertAdjacentHTML('beforeend',a.slice(before.shown,count).map(o=>card(o)).join(''));
+ before.shown=count;
+ if(count<a.length)button.textContent='عرض المزيد · '+count+' من '+a.length;
+ else {button.textContent='تم عرض كل النتائج · '+count;button.disabled=true;button.setAttribute('aria-disabled','true')}
+ button.setAttribute('aria-live','polite');
 }
 function shareOffers(ids){if(!ids.some(id=>data().some(o=>o.id===id)))return notice('لا توجد برامج متاحة للمشاركة')
  let msg=(isDemo()?'أمثلة للتجربة فقط، غير متاحة للحجز\n':viewLocal?'مسودة للمراجعة فقط\n':'')+'برامج العمرة · سفير الحرمين\n'+ids.map(id=>data().find(o=>o.id===id)).filter(Boolean).map(o=>companyName(o)+' · '+short(o)+'\n'+rooms.map((r,i)=>r+' '+priceDisplay106(o,i)).join(' | ')+'\n'+(partialCost106(o)?incompletePriceLabel106(o)+'\n':'')+(o.plan||'')).join('\n\n')+'\nالأسعار تخضع لتأكيد التوفر.\nsafiralharamain.com'

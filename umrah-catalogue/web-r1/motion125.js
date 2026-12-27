@@ -6,7 +6,7 @@ const ease='cubic-bezier(.22,.72,.22,1)';
 function animate(el,frames,opts={}){if(!can()||!el?.isConnected)return null;try{let a=el.animate(frames,{duration:570,easing:ease,fill:'backwards',...opts});running.add(a);a.finished.then(()=>running.delete(a),()=>running.delete(a));return a}catch(_){return null}}
 function cancel(){for(let a of running)try{a.cancel()}catch(_){}running.clear();for(let n of effects)n.remove();effects.clear()}
 mq?.addEventListener?.('change',()=>{if(mq.matches)cancel();else register(document.body)});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancel();else register(document.body)});
-function reveal(e,delay=0){if(seen.has(e)||!e.isConnected)return;seen.add(e);if(!can())return;
+function reveal(e,delay=0){if(seen.has(e)||!e.isConnected)return;seen.add(e);if(!can()||window.flowRoute128&&e.closest('#page'))return;
  const i=serial++,tag=e.matches('.shopTrip110')?'card':e.matches('.statsR4')?'facts':e.matches('.stories121Tile,.discoverCard101,.logoTileR4')?'tile':e.matches('#heroR4,.heroR4,.appHero123')?'hero':'section';
  let sign=i%2===0?-1:1,from=tag==='hero'?'translateY(22px) scale(.98)':tag==='tile'?'translateY(13px) scale(.94)':tag==='card'?'translate('+sign*30+'px,18px) scale(.985)':tag==='facts'?'translateY(-18px)':i%3===0?'translateY(26px)':'translateX('+sign*30+'px)';
  e.dataset.motion125=tag;animate(e,[{opacity:.55,transform:from},{opacity:1,transform:'none'}],{duration:tag==='hero'?650:tag==='card'?620:510,delay});
