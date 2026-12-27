@@ -31,7 +31,7 @@ window.calmRail129=(el,delta)=>{
 (()=>{
 'use strict';
 if(window.glide130Installed)return;window.glide130Installed=true;
-const mq=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover: hover)'),sel='#stories121Rail,#discoverRail101,#logoRailR4',states=new Map(),held=new Map(),paused={};
+const mq=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover: hover)'),sel='#stories121Rail,#discoverRail101,#logoRailR4,[data-loop134]',states=new Map(),held=new Map(),paused={};
 let frame=0,timer=0,scanPending=false,blocked=false;
 const prefs=id=>{if(!(id in paused)){try{paused[id]=!!read('glide130Paused_'+id,false)}catch(_){paused[id]=false}}return paused[id]};
 const savePause=(id,v)=>{paused[id]=v;try{save('glide130Paused_'+id,v)}catch(_){}};
@@ -69,6 +69,7 @@ function tick(t){frame=0;let moved=false;
  if(s.pos===null||Math.abs(s.pos-actual)>2.5)s.pos=actual;
  if(!s.last){s.last=t;moved=true;continue}
  const dt=Math.min(.06,Math.max(0,(t-s.last)/1000));s.last=t;
+ const loop=Number(el.dataset.loop134)||0;if(loop>0&&loop<=extent){s.speed=Math.min(39,s.speed+95*dt);s.pos=(s.pos+s.speed*dt)%loop;el.scrollLeft=(s.rtl?-1:1)*s.pos;moved=true;continue}
  let remain=s.dir>0?extent-s.pos:s.pos;
  if(remain<.65){s.dir*=-1;s.speed=0;remain=s.dir>0?extent-s.pos:s.pos}
  const speed=Math.min(el.id==='discoverRail101'?30:39,Math.max(6,Math.sqrt(2*55*remain)));

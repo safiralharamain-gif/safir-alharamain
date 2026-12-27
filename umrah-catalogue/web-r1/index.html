@@ -754,27 +754,79 @@ body[data-appearance121="crescent"] .heroTextR4::after{content:"";position:absol
 #heroR4.hero133 .hero132-owner-name{gap:1px;padding:0 2px}
 #heroR4.hero133 .hero132-owner-name>b{font-size:14px}
 #heroR4.hero133 .hero132-owner-name>small{font-size:10px}
-#heroR4.hero133[data-slide="1"] .hero131-pictures{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;padding:4px 0 4px 4px}
+#heroR4.hero133[data-slide="2"] .hero131-pictures{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;padding:4px 0 4px 4px}
 #heroR4.hero133 .hero133-founder{margin:0;min-width:0;min-height:0;width:100%;height:100%;position:relative;overflow:hidden;border:1px solid #d6bc86;border-radius:10px;box-shadow:0 3px 9px #5d451f2b;background:linear-gradient(140deg,#fff8e6,#e3c687)}
 #heroR4.hero133 .hero133-founder>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:50% 50%;aspect-ratio:auto;filter:none;background:transparent}
-#heroR4.hero133[data-slide="1"] .heroTextR4 h2{color:#262e30;font-weight:900}
+#heroR4.hero133[data-slide="2"] .heroTextR4 h2{color:#262e30;font-weight:900}
 #heroR4.hero133 .hero133-founder{animation:hero132Fade 700ms cubic-bezier(.24,.62,.25,1) both}
-.darkType #heroR4.hero133[data-slide="1"] .heroTextR4 h2{color:#fff5de}
+.darkType #heroR4.hero133[data-slide="2"] .heroTextR4 h2{color:#fff5de}
 .largeType #heroR4.hero133 .hero132-owner-name>b{font-size:17px}
 .largeType #heroR4.hero133 .hero132-owner-name>small{font-size:13px}
 @media(min-width:650px){#heroR4.hero133 .hero132-owner{min-height:54px;padding:5px 14px}
 #heroR4.hero133 .hero132-owner-name>b{font-size:18px}
 #heroR4.hero133 .hero132-owner-name>small{font-size:12px}
-#heroR4.hero133[data-slide="1"] .hero131-pictures{padding:6px 0 6px 6px}
+#heroR4.hero133[data-slide="2"] .hero131-pictures{padding:6px 0 6px 6px}
 #heroR4.hero133 .hero133-founder{max-width:440px;justify-self:center}}
 @media(prefers-reduced-motion:reduce){#heroR4.hero133 .hero133-founder{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 /* Founder is intentionally larger than normal feature artwork; retain wider text for enlarged-font mode. */
-@media(max-width:649px){body:not(.largeType) #heroR4.hero133[data-slide="1"]{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
+@media(max-width:649px){body:not(.largeType) #heroR4.hero133[data-slide="2"]{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}}
 /* Keep the source's natural near-square crop: no stretched gold letterbox. */
 #heroR4.hero133 .hero133-founder{width:min(100%,152px);height:auto;aspect-ratio:1/1;align-self:center;justify-self:center}
 @media(min-width:650px){#heroR4.hero133 .hero133-founder{width:min(100%,210px);max-width:210px}}
-@media(max-width:649px){.largeType #heroR4.hero133[data-slide="1"]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:649px){.largeType #heroR4.hero133[data-slide="2"]{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+/* R24 scoped home motion. No external assets, no persistent decorative effects during reduced motion. */
+#heroR4.hero133[data-slide="0"],#heroR4.hero133[data-slide="1"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#heroR4.hero133[data-slide="0"] .hero131-pictures,#heroR4.hero133[data-slide="1"] .hero131-pictures{grid-column:1/-1;grid-row:2;display:block;position:relative;padding:0;overflow:hidden;z-index:0;border-radius:0}
+#heroR4.hero133[data-slide="0"] .heroTextR4,#heroR4.hero133[data-slide="1"] .heroTextR4{grid-column:1;grid-row:2;z-index:1;background:linear-gradient(90deg,rgba(255,250,235,.84),rgba(255,250,235,.98) 40%);position:relative;padding:10px 8px}
+#heroR4 .hero134-cinema{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat;background-position:center 54%;transform:translateY(var(--home134-scroll,0px));animation:home134Zoom 12s ease-in-out both;opacity:1}
+#heroR4 .hero134-cinema.hero131-makkah{background-position:50% 60%}
+@keyframes home134Zoom{from{transform:translateY(var(--home134-scroll,0px)) scale(1)}to{transform:translateY(var(--home134-scroll,0px)) scale(1.09)}}
+#heroR4.hero133[data-slide="2"] .hero131-pictures{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:stretch;padding:4px 0 4px 4px}
+#heroR4.hero133[data-slide="2"] .hero133-founder{align-self:center;justify-self:center}
+#heroR4 .hero131-pictures{touch-action:pan-y}
+.home134-wrap{display:grid;gap:10px;margin:10px 0;min-width:0}
+.home134-section,.home134-note{border:1px solid #e4cf9e;background:var(--card,#fffdf9);border-radius:13px;padding:9px 10px;min-width:0;overflow:hidden}
+.home134-head{display:grid;gap:3px;margin-bottom:6px}.home134-head h2{font-size:15px;margin:0;color:inherit}.home134-head small,.home134-note p{font-size:11px;opacity:.85;margin:0}
+.home134-rail{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;scrollbar-width:none;touch-action:pan-x pan-y;min-height:106px;padding:2px 1px 4px}.home134-rail::-webkit-scrollbar{display:none}
+.home134-card{display:flex;flex-direction:column;text-align:start;justify-content:center;gap:4px;flex:0 0 158px;min-width:0;min-height:100px;background:#fffdf5;border:1px solid #e3d0a6;border-radius:10px;padding:8px;color:#27282a;white-space:normal}.home134-card strong{font-size:12px;line-height:1.4}.home134-card small,.home134-meta{font-size:10px;line-height:1.4}.home134-price{color:#795509;font-size:13px}
+.home134-city{height:66px;border-radius:6px;background-size:cover;background-position:center}.home134-makkah{background-image:var(--photo-makkah)}.home134-madina{background-image:var(--photo-madina)}.home134-hotel{min-height:130px}.home134-feature{align-items:center;text-align:center;min-height:92px;flex-basis:115px}
+.home134-icon{font-size:23px;color:#9a7432;animation:home134Icon 4s ease-in-out infinite}.home134-note{display:grid;gap:6px}.home134-note strong{font-size:13px}.home134-note button{align-self:start;justify-self:start;min-height:44px}
+@keyframes home134Icon{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.home134-in{animation:home134Reveal 650ms cubic-bezier(.2,.7,.2,1) both}@keyframes home134Reveal{from{opacity:.55;transform:translateY(8px)}to{opacity:1;transform:none}}
+#heroR4.hero133 .hero132-owner-name>b{position:relative}.brandWide{filter:drop-shadow(0 0 3px #d8b86a55)}
+@media(min-width:650px){.home134-card{flex-basis:210px}.home134-feature{flex-basis:160px}.home134-city{height:100px}.home134-head h2{font-size:18px}.home134-section,.home134-note{padding:12px}.home134-hotel:hover .home134-city{transform:scale(1.035);transition:transform .8s ease}.home134-wrap{gap:14px}}
+.webHeaderR2,#viewport>header{transition:transform 420ms cubic-bezier(.22,.7,.2,1)}.home134-headhide .webHeaderR2,.home134-headhide #viewport>header{transform:translateY(-105%)}
+.darkType .home134-card{background:#272622;color:#eee5cc;border-color:#6c542e}.darkType #heroR4.hero133[data-slide="0"] .heroTextR4,.darkType #heroR4.hero133[data-slide="1"] .heroTextR4{background:linear-gradient(90deg,#302c1edc,#302c1efe)}
+@media(prefers-reduced-motion:reduce){.home134-in,.home134-icon,#heroR4 .hero134-cinema{animation:none!important;transform:none!important}.webHeaderR2,#viewport>header{transition:none!important;transform:none!important}}
+
+@media(prefers-reduced-motion:no-preference){.brandWide{animation:home134Shimmer 12s ease-in-out infinite}@keyframes home134Shimmer{0%,85%,100%{filter:drop-shadow(0 0 2px #c39b4e33)}92%{filter:drop-shadow(0 0 7px #dfbf6d80)}}}
+#heroR4.hero133 .hero132-owner{background-image:repeating-linear-gradient(45deg,transparent 0 16px,#bfa25b12 16px 17px,transparent 17px 32px),linear-gradient(110deg,#fffdf6,#f4e3b9)}
+.darkType #heroR4.hero133 .hero132-owner{background:#3d3322}
+
+.home134-paused .brandWide,.home134-paused .home134-icon,.home134-paused #heroR4 .hero134-cinema{animation-play-state:paused!important}
+/* R24 geometric edge: tiny decorative-only drifting pattern, disabled by system/global motion preferences. */
+#heroR4.hero133 .hero132-owner{position:relative;overflow:hidden}
+#heroR4.hero133 .hero132-owner::before{content:"";position:absolute;inset:-20px -35px;pointer-events:none;z-index:0;opacity:.13;background-image:repeating-linear-gradient(45deg,transparent 0 13px,#a9813f 14px 15px,transparent 16px 28px),repeating-linear-gradient(-45deg,transparent 0 13px,#a9813f 14px 15px,transparent 16px 28px);animation:home134Geometry 30s ease-in-out infinite alternate;will-change:transform}
+#heroR4.hero133 .hero132-owner>*{position:relative;z-index:1}
+@keyframes home134Geometry{from{transform:translate3d(-8px,0,0)}to{transform:translate3d(10px,3px,0)}}
+.home134-paused #heroR4.hero133 .hero132-owner::before{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#heroR4.hero133 .hero132-owner::before{animation:none!important;transform:none!important;will-change:auto}}
+/* R24 final cinematic first two slides: full bleed, no opaque split panel. */
+#heroR4.hero133[data-slide="0"] .heroTextR4,#heroR4.hero133[data-slide="1"] .heroTextR4{background:transparent!important;color:#fff;z-index:2;text-shadow:0 1px 3px #0a0a08;justify-content:center}
+#heroR4.hero133[data-slide="0"] .heroTextR4 h2,#heroR4.hero133[data-slide="1"] .heroTextR4 h2{color:#fff!important;text-shadow:0 2px 5px #151411;font-weight:900}
+#heroR4.hero133[data-slide="0"] .heroTextR4 small,#heroR4.hero133[data-slide="1"] .heroTextR4 small{color:#ffe2a1!important;font-weight:800}
+#heroR4.hero133[data-slide="0"] .heroTextR4 p,#heroR4.hero133[data-slide="1"] .heroTextR4 p{color:#fff!important}
+#heroR4.hero133[data-slide="0"] .hero131-pictures::after,#heroR4.hero133[data-slide="1"] .hero131-pictures::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(to left,rgba(20,22,17,.88) 0%,rgba(20,22,17,.70) 27%,rgba(20,22,17,.36) 46%,rgba(20,22,17,.08) 64%,transparent 75%)}
+#heroR4.hero133[data-slide="0"] .heroTextR4 .appGold123,#heroR4.hero133[data-slide="1"] .heroTextR4 .appGold123{background:#e2ba6a;color:#211c13;text-shadow:none;border-color:#d5b16a;box-shadow:0 2px 8px #17150c40}
+#heroR4.hero133[data-slide="0"] .hero134-cinema,#heroR4.hero133[data-slide="1"] .hero134-cinema{background-size:cover;animation:home135Cinema 12s ease-in-out both}
+@keyframes home135Cinema{0%{opacity:.82;transform:translateY(var(--home134-scroll,0px)) scale(1)}12%{opacity:1}100%{opacity:1;transform:translateY(var(--home134-scroll,0px)) scale(1.08)}}
+@media(max-width:649px){body:not(.largeType) #heroR4.hero133[data-slide="0"],body:not(.largeType) #heroR4.hero133[data-slide="1"]{grid-template-columns:minmax(0,1.04fr) minmax(0,1fr)}
+#heroR4.hero133[data-slide="0"] .hero134-cinema,#heroR4.hero133[data-slide="1"] .hero134-cinema{background-position:55% 62%}}
+@media(min-width:650px){#heroR4.hero133[data-slide="0"] .hero134-cinema,#heroR4.hero133[data-slide="1"] .hero134-cinema{background-position:center 62%}
+#heroR4.hero133[data-slide="0"] .heroTextR4,#heroR4.hero133[data-slide="1"] .heroTextR4{padding-inline:24px}}
+.home134-paused #heroR4 .hero134-cinema{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#heroR4 .hero134-cinema{animation:none!important;transform:none!important;opacity:1!important}}
 </style>
 <body><header class="webHeaderR2"><div class="webHeaderInnerR2"><button class="webBrandR2" onclick="goHomeWebR2()" aria-label="الرئيسية"><img class="brandWide" src="logowide.png" alt="أصل المقام · سفير الحرمين"><span><b>برامج العمرة</b><small>رحلة تليق بمقامك</small></span></button><nav id="nav" aria-label="التنقل الرئيسي"></nav><button class="webContactR2" onclick="openBooking112()">تواصل معنا</button></div></header>
 <div id="viewport"><main id="page"></main><footer class="webFooterR2"><div><img src="logowide.png" alt="سفير الحرمين"><b>برامج العمرة</b><small>رحلة تليق بمقامك · دليل العروض المنشورة ومقارنة البرامج</small></div><div class="footerLinksR4"><button onclick="goHomeWebR2()">الرئيسية</button><button onclick="goProgramsWebR2()">البرامج</button><button onclick="go('companies')">الشركات</button><button onclick="go('more')">الخدمات</button><button onclick="go('contact')">التواصل والمساعدة</button></div><div id="status"></div></footer></div>
-<div id="toast" role="status"></div><script src="browser.js"></script><script src="ui.js?site=r22"></script><script src="data.js?site=gen5"></script><script src="common.js"></script><script src="catalog.js?site=r15"></script><script src="profiles.js"></script><script src="seed.js?site=r8"></script><script src="directory.js"></script><script src="guide08.js"></script><script src="extra09.js?site=r15"></script><script src="catalog100.js"></script><script src="public.js"></script><script src="discovery101.js?site=r18"></script><script src="planning102.js?site=r15"></script><script src="travel103.js?site=r7"></script><script src="travelPhase2.js?site=r7"></script><script src="majlis106.js"></script><script src="offerThumb106.js?site=r7"></script><script src="contact112.js?site=gen5"></script><script src="arabicMarketSearch117.js?site=r7"></script><script src="advisorMarket117.js?site=r8"></script><script src="advisor117.js?site=r8"></script><script src="duration119.js?site=r8"></script><script src="motion119.js?site=r17"></script><script src="stories121.js?site=r18"></script><script src="filter121.js?site=r10"></script><script src="explorer118.js?site=r15"></script><script src="visual122.js?site=r15"></script><script src="customer127.js?site=r15"></script><script src="views.js?site=r17"></script><script src="comparison103.js?site=r10"></script><script src="seasons.js?site=r3"></script><script src="academy118.js?site=r7"></script><script src="polish121.js?site=r10"></script><script src="appearance121.js?site=r11"></script><script src="itinerary121.js?site=r12"></script><script src="motion125.js?site=r18"></script><script src="council122.js?site=r15"></script><script src="renderPerf127.js?site=r17"></script><script src="flow128.js?site=r18"></script><script src="calm129.js?site=gen5"></script></html>
+<div id="toast" role="status"></div><script src="browser.js"></script><script src="ui.js?site=r24"></script><script src="data.js?site=gen5"></script><script src="common.js"></script><script src="catalog.js?site=r15"></script><script src="profiles.js"></script><script src="seed.js?site=r8"></script><script src="directory.js"></script><script src="guide08.js"></script><script src="extra09.js?site=r15"></script><script src="catalog100.js"></script><script src="public.js"></script><script src="discovery101.js?site=r24"></script><script src="planning102.js?site=r15"></script><script src="travel103.js?site=r7"></script><script src="travelPhase2.js?site=r7"></script><script src="majlis106.js"></script><script src="offerThumb106.js?site=r7"></script><script src="contact112.js?site=gen5"></script><script src="arabicMarketSearch117.js?site=r7"></script><script src="advisorMarket117.js?site=r8"></script><script src="advisor117.js?site=r8"></script><script src="duration119.js?site=r8"></script><script src="motion119.js?site=r17"></script><script src="stories121.js?site=r18"></script><script src="filter121.js?site=r10"></script><script src="explorer118.js?site=r15"></script><script src="visual122.js?site=r15"></script><script src="customer127.js?site=r15"></script><script src="views.js?site=r17"></script><script src="comparison103.js?site=r10"></script><script src="seasons.js?site=r3"></script><script src="academy118.js?site=r7"></script><script src="polish121.js?site=r10"></script><script src="appearance121.js?site=r11"></script><script src="itinerary121.js?site=r12"></script><script src="motion125.js?site=r24"></script><script src="council122.js?site=r15"></script><script src="renderPerf127.js?site=r17"></script><script src="flow128.js?site=r18"></script><script src="calm129.js?site=r24"></script></html>
