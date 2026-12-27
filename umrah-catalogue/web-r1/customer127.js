@@ -1,7 +1,7 @@
 // Additional local catalogue tools; no external/private data.
 function explorer118Page(){return head('اكتشف الفنادق وخطط رحلتك')+'<div id="explorer118Root"></div>'}
 function explorer118Draw(){UmrahExplorer118.mount($('explorer118Root'),{
- ...marketOpts117(),storage:window.localStorage,reference:referenceURL113,
+ ...marketOpts117(),storage:window.localStorage,reference:publicTripURL49,
  duration:o=>DurationPrice119.duration(o),
  confirmedPayment:(o,r,n)=>paymentTerms102(o,r,n),
  share:(typeof Device!=='undefined'&&typeof Device.share==='function')?t=>Device.share(t):

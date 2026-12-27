@@ -1,2 +1,8 @@
 'use strict';
 (()=>{if(!(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'))return;document.documentElement.classList.add('safirNative43');if(location.pathname.includes('/services/'))document.documentElement.classList.add('safirService43')})();
+
+/* R50: all service views use the public revision watcher, without reloading active viewing/form sessions. */
+(()=>{if(!location.pathname.startsWith('/umrah-catalogue/web-r1/services/'))return;
+ function start(){if([...document.scripts].some(s=>s.src.includes('/live-update-r41.js')))return;const script=document.createElement('script');script.src='/umrah-catalogue/web-r1/live-update-r41.js?site=r50';document.head.append(script)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();

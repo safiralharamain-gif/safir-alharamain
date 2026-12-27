@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
  const ROOT='/umrah-catalogue/web-r1/',KEY='safir-public-reload-r41',PERIOD=30000;
- if(location.pathname.indexOf(ROOT)!==0)return;
+ if(location.pathname.indexOf(ROOT)!==0||window.safirRevisionWatch50)return;window.safirRevisionWatch50=true;
  let current='',pending='',running=false,changing=false,lastInteraction=Date.now(),formDirty=false;const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
  const isMain=()=>typeof active==='string'&&typeof go==='function'&&typeof data==='function';
  const routes=new Set(['home','companies','fav','compare','details','firm','national46','nationalCompany46']);
@@ -15,7 +15,7 @@
  document.addEventListener('input',e=>{if(e.target.closest('form[data-service]'))formDirty=true},true);
  document.addEventListener('change',e=>{if(e.target.closest('form[data-service]'))formDirty=true},true);
  document.addEventListener('reset',e=>{if(e.target.matches('form[data-service]'))formDirty=false},true);
- function safe(){return !document.hidden&&!edit()&&!modal()&&!formDirty&&Date.now()-lastInteraction>=2500&&(!isMain()||(routes.has(active)&&!(typeof booking112!=='undefined'&&booking112)))}
+ function safe(){return !document.hidden&&!edit()&&!modal()&&!formDirty&&!document.querySelector('#v48Screen iframe')&&![...document.querySelectorAll('video,audio')].some(x=>!x.paused&&!x.ended)&&Date.now()-lastInteraction>=2500&&(!isMain()||(routes.has(active)&&!(typeof booking112!=='undefined'&&booking112)))}
  function checkpoint(v){
    const s={v,path:location.pathname,y:number(scrollY,0,1000000),z:number(document.getElementById('viewport')?.scrollTop||0,0,1000000),at:Date.now()};
    if(isMain()){
