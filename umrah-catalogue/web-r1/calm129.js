@@ -52,3 +52,66 @@ function open(id){if(!Object.hasOwn(records,id)||document.getElementById("flyerO
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-flyer-r23]');if(!b)return;e.preventDefault();e.stopPropagation();open(b.dataset.flyerR23)},true);
 document.addEventListener('keydown',e=>{const el=document.getElementById('flyerOverlayR23');if(!el)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key==='Tab'){e.preventDefault();const buttons=[...el.querySelectorAll('button')],i=buttons.indexOf(document.activeElement);buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length]?.focus()}},true);
 })();
+
+;(()=>{
+"use strict";
+const d=document,root=d.documentElement;
+let tones=null;
+function palette(){
+ const groups=new Map(),m=new Map();
+ for(const o of data()){
+  const key=groupKey(companyName(o));
+  if(!groups.has(key))groups.set(key,new Set());
+  groups.get(key).add(o.id);
+ }
+ for(const ids of groups.values())if(ids.size>1){
+  [...ids].sort().forEach((id,i)=>m.set(id,Math.round((38+i*137.508)%360*100)/100));
+ }
+ return m;
+}
+const original=window.card;
+window.card=function(o){
+ const html=original.apply(this,arguments);
+ if(!tones){tones=palette();Promise.resolve().then(()=>{tones=null})}
+ const h=tones.get(o.id);
+ return h===undefined?html:html.replace('class="trip card shopTrip110"','class="trip card shopTrip110 tint29" style="--tone29:'+h+'"');
+};
+let seq=0;
+function align(){
+ const run=++seq;
+ function place(){
+  if(run!==seq||active!=='home')return;
+  const node=d.getElementById('results'),v=d.getElementById('viewport');
+  if(!node||!v)return;
+  const header=d.querySelector('.webHeaderR2');
+  const nested=/auto|scroll/.test(getComputedStyle(v).overflowY)&&v.scrollHeight>v.clientHeight;
+  const top=nested?v.getBoundingClientRect().top:header&&['sticky','fixed'].includes(getComputedStyle(header).position)?header.getBoundingClientRect().bottom:0;
+  const delta=node.getBoundingClientRect().top-top-10;
+  if(Math.abs(delta)>1)(nested?v:window).scrollBy({top:delta,behavior:'instant'});
+ }
+ place();requestAnimationFrame(()=>{place();requestAnimationFrame(place)});
+ setTimeout(place,320);setTimeout(place,750);
+}
+for(const event of ['pointerdown','wheel','touchstart','keydown'])d.addEventListener(event,()=>{seq++},{passive:true,capture:true});
+const choose=window.shopChip110;
+window.shopChip110=function(k){
+ if(active!=='home')return choose.apply(this,arguments);
+ q=limit=area=airport=region='';chip='الكل';clearExtraFilters();shopPage110=1;
+ if(k==='price'||k==='date')sortMode=k;
+ if(k==='borg')airport='برج العرب';
+ if(k==='installments')chip='تقسيط';
+ if(k==='ramadan')chip='رمضان';
+ render();align();
+};
+for(const name of ['applySearch','resetSearch']){
+ const fn=window[name];
+ window[name]=function(){
+  const prev=d.getElementById('results'),value=fn.apply(this,arguments);
+  if(active==='home'&&prev!==d.getElementById('results'))align();
+  return value;
+ };
+}
+if(active==='home'&&d.querySelector('#results .shopTrip110'))showResults();
+function ready(){requestAnimationFrame(()=>requestAnimationFrame(()=>root.removeAttribute('data-start29')))}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready,{once:true});else ready();
+})();
