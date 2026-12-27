@@ -41,6 +41,7 @@ const art=[paths[0],'M3 21H21M5 21V3H15V21M15 10H20V21M8 7H9M11 7H12M8 11H9M11 1
 function icon(i){return `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${art[i]}"/></svg>`}
 function drawTabs(){
  let selected=active==='firm'?'companies':active==='summary'?'compare':active==='details'?prev:active
+ if(SAFIR_LIVE42){$('nav').innerHTML=mainTabs.map((t,i)=>navigate(t,`<span class="symbol">${icon(i)}${t==='compare'&&availableCart105().length?'<b class="counter">'+availableCart105().length+'</b>':''}</span><span>${i===0?'الرئيسية':labels[i]}</span>`,(mainTabs.includes(selected)?selected:'more')===t?'sel':'')).join('');const homeTab=$('nav').querySelector('button');if(homeTab)homeTab.setAttribute('onclick','goHomeWebR2()');return}
  $('nav').innerHTML='<button onclick="goHomeWebR2()">الرئيسية</button>'+mainTabs.map((t,i)=>navigate(t,`<span class="symbol">${icon(i)}${t==='compare'&&availableCart105().length?'<b class="counter">'+availableCart105().length+'</b>':''}</span><span>${labels[i]}</span>`,(mainTabs.includes(selected)?selected:'more')===t?'sel':'')).join('');const programTab=$('nav').querySelectorAll('button')[1];if(programTab)programTab.setAttribute('onclick','goProgramsWebR2()')
 }
 function more(){

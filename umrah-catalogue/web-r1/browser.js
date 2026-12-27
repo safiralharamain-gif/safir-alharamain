@@ -4,7 +4,7 @@ const webStore={getItem(k){try{return window.localStorage.getItem(WEB_PREFIX+k)?
 const webMotionKeys32=['heroPausedR4','discoveryPaused101',...['stories121Rail','logoRailR4','home134Lowest','home134Newest','home134Install','home134Makkah','home134Madina','home134Features','home134Majlis'].map(id=>'glide130Paused_'+id)];
 for(const k of webMotionKeys32)webStore.setItem(k,'false');
 function webMotionOS32(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
-function webMotionReduced32(){return false}
+function webMotionReduced32(){return SAFIR_LIVE42&&webMotionOS32()}
 function webMotionModal32(){return [...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden')}
 function webMotionContentFocused32(el){const f=document.activeElement;return !!(f&&f!==el&&el.contains(f)&&!f.matches('[data-web-motion32]'))}
 
@@ -14,6 +14,8 @@ const viewLocal=false,local=()=>bundledFeed.offers;
 
 /* R42: only public preference state, no native JavaScript bridge. */
 const SAFIR_LIVE42=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),SAFIR_PATH42='/umrah-catalogue/web-r1/';
+if(SAFIR_LIVE42)document.documentElement.classList.add('safirNative43');
+
 function safirLocalTools42(){return SAFIR_LIVE42?'<section class="card shopHubFoot110"><a class="full" href="'+SAFIR_PATH42+'native-tools">أدوات التطبيق المحلية ←</a></section>':''}
 if(SAFIR_LIVE42){(()=>{
  const MAX=131072,LIMIT=512,id=/^[A-Za-z0-9_-]{1,120}$/;

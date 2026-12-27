@@ -1,0 +1,24 @@
+
+html.safirService43{scroll-behavior:auto!important}
+html.safirService43 body{padding-bottom:82px;overflow-x:hidden}
+html.safirService43 .serviceHeader37{position:sticky;top:0;z-index:35;box-shadow:0 1px 6px #76552616}
+html.safirService43 .serviceHeader37 .servicePrimary37,html.safirService43 .serviceHeader37 nav{display:none!important}
+html.safirService43 .serviceHeader37 .brand{margin:0 auto!important;max-width:100%;gap:8px}
+html.safirService43 .serviceHeader37 .brand img{width:95px!important;height:54px!important}
+html.safirService43 .serviceHeader37 .brand b{font-size:19px!important}
+html.safirService43 .serviceHeader37 .brand small{font-size:11px!important}
+html.safirService43 .serviceHeader37 .topbar{min-height:0!important;padding:6px!important}
+.safirServiceNav43{position:fixed;bottom:max(5px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:calc(100% - 14px);max-width:560px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:5px;border:1px solid #e4d6bb;border-radius:18px;background:#fffdf8;box-shadow:0 4px 16px #4f361d20;z-index:65;box-sizing:border-box}
+.safirServiceNav43 a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:53px;padding:4px 2px;gap:3px;color:#594d38;text-decoration:none;font-weight:bold;font-size:11px;line-height:1.35;border-radius:10px;white-space:nowrap}
+.safirServiceNav43 svg{width:23px;height:23px}
+.safirServiceNav43 a.sel{background:#f1e5c9;color:#77501c}
+
+/* No duplicated web comparison/favorites in an app header. */
+html.safirService43 .serviceHeader37{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:6px!important;padding:6px 10px!important}
+html.safirService43 .serviceHeader37 .brand{justify-self:stretch!important;min-width:0!important;margin:0!important}
+html.safirService43 .serviceHeader37 .brand img{width:87px!important;height:49px!important;flex:0 0 auto!important}
+html.safirService43 .serviceHeader37 .brand b{font-size:17px!important;line-height:1.35!important}
+html.safirService43 .serviceHeader37 .brand small{font-size:9px!important;line-height:1.35!important}
+html.safirService43 .serviceHeader37 .serviceUtility37{display:flex!important;gap:0!important;justify-self:end!important}
+html.safirService43 .serviceHeader37 .serviceUtility37>a:not(.contact37){display:none!important}
+html.safirService43 .serviceHeader37 .serviceUtility37 .contact37{font-size:11px!important;min-height:39px!important;padding:5px 8px!important;white-space:nowrap!important}
