@@ -68,7 +68,7 @@ function showMore127(){
  button.setAttribute('aria-live','polite');
 }
 function shareOffers(ids){if(!ids.some(id=>data().some(o=>o.id===id)))return notice('لا توجد برامج متاحة للمشاركة')
- let msg=(isDemo()?'أمثلة للتجربة فقط، غير متاحة للحجز\n':viewLocal?'مسودة للمراجعة فقط\n':'')+'برامج العمرة · سفير الحرمين\n'+ids.map(id=>data().find(o=>o.id===id)).filter(Boolean).map(o=>companyName(o)+' · '+short(o)+'\n'+rooms.map((r,i)=>r+' '+priceDisplay106(o,i)).join(' | ')+'\n'+(partialCost106(o)?incompletePriceLabel106(o)+'\n':'')+(o.plan||'')).join('\n\n')+'\nالأسعار تخضع لتأكيد التوفر.\nsafiralharamain.com'
+ let msg=(isDemo()?'أمثلة للتجربة فقط، غير متاحة للحجز\n':viewLocal?'مسودة للمراجعة فقط\n':'')+'برامج العمرة · سفير الحرمين\n'+ids.map(id=>data().find(o=>o.id===id)).filter(Boolean).map(o=>companyName(o)+' · '+short(o)+'\n'+rooms.map((r,i)=>r+' '+priceDisplay106(o,i)).join(' | ')+'\n'+(partialCost106(o)?incompletePriceLabel106(o)+'\n':'')+(o.plan||'')+(publicTripURL49(o)?'\nرابط البرنامج: '+publicTripURL49(o):'')).join('\n\n')+'\nالأسعار تخضع لتأكيد التوفر.'
  if(window.Device)Device.share(msg)
 }
 function details(o){

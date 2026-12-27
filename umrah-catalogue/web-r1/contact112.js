@@ -51,9 +51,13 @@ function referenceURL113(o){
  if(typeof revised==='string')return 'https://safiralharamain.com/umrah-reference/releases/'+revised+'/?v='+revised+'&id='+encodeURIComponent(o.id)+'&season=1448H';
  return 'https://safiralharamain.com/umrah-reference/'+(referenceV127.has(o.id)?'releases/1.0.27/?v=1.0.27':referenceV118.has(o.id)?'releases/1.0.18/?v=1.0.18':o.id==='hamsa2244_116_0'?'releases/1.0.16/?v=1.0.16':'?v=1.0.12')+'&id='+encodeURIComponent(o.id)+'&season=1448H';
 }
+function publicTripURL49(o){
+ if(!o||viewLocal||isDemo()||!/^[A-Za-z0-9_-]{1,120}$/.test(String(o.id||''))||!activeBooking112(o.id))return '';
+ return 'https://safiralharamain.com/umrah-catalogue/web-r1/?trip='+encodeURIComponent(o.id);
+}
 function bookingText113(o,index=room){
  if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';
- const url=referenceURL113(o);
+ const url=publicTripURL49(o);
  if(url)return ['السلام عليكم، عايز أحجز الرحلة دي',url,'كود الرحلة: '+o.id,...bookingDetails114(o,index)].join(String.fromCharCode(10));
  return bookingMessage112(o,index);
 }

@@ -3,7 +3,7 @@
 (()=>{
  const ROOT='/umrah-catalogue/web-r1/',KEY='safir-public-reload-r41',PERIOD=30000;
  if(location.pathname.indexOf(ROOT)!==0)return;
- let current='',pending='',running=false,changing=false,lastInteraction=Date.now(),formDirty=false;
+ let current='',pending='',running=false,changing=false,lastInteraction=Date.now(),formDirty=false;const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
  const isMain=()=>typeof active==='string'&&typeof go==='function'&&typeof data==='function';
  const routes=new Set(['home','companies','fav','compare','details','firm','national46','nationalCompany46']);
  const bounded=(s,n=120)=>typeof s==='string'?s.slice(0,n):'';
@@ -61,12 +61,12 @@
     const data=JSON.parse(text);if(data.schema!==1||typeof data.revision!=='string'||!/^[a-f0-9]{64}$/.test(data.revision))return;
     // Initial visit does not interrupt; subsequent published revision activates safely.
     // A reload target is only a checkpoint; never trust a query as an executable URL.
-    if(!current){current=data.revision;return}
+    if(!current){current=data.revision;const newer=Number.isSafeInteger(data.build)&&data.build>build&&build>0;if(newer&&new URL(location.href).searchParams.get('live')!==data.revision){current='';pending=data.revision;apply()}return}
     if(data.revision!==current){pending=data.revision;apply()}
    }catch(_){}finally{running=false}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){probe();apply()}});
- window.addEventListener('focus',()=>{probe();apply()});
+ window.addEventListener('focus',()=>{probe();apply()});window.addEventListener('pageshow',()=>{probe();apply()});window.addEventListener('online',()=>{probe();apply()});
  probe();setInterval(probe,PERIOD);setInterval(apply,2000);
 })();

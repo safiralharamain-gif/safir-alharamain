@@ -10,11 +10,19 @@ const v48Videos=Object.freeze([
  {key:'nov',group:'own',title:'٣ نوفمبر ٢٠٢٦',source:'قناة سفير الحرمين · من الأرشيف',id:'HF431fGM3Bo',cover:'../logowide.png',duration:'٥:٣٥'},
  {key:'fadl',group:'own',title:'فضل',source:'قناة سفير الحرمين · ٢ نوفمبر ٢٠٢٦',id:'nYqtRXc5GlQ',cover:'../logowide.png',duration:'١٠:٢٦'},
  {key:'umrah',group:'guide',title:'صفة العمرة من النية إلى تمامها',source:'الهيئة العامة للعناية بشؤون الحرمين',id:'IUjFKJGa9Jw',cover:'../hero31/makkah-original.jpg',duration:'١٠:٠٥',start:10},
- {key:'hajj',group:'guide',title:'مناسك الحج خطوة بخطوة',source:'قناة اقرأ',id:'hb2KwtxJpj8',cover:'../hero31/makkah-original.jpg',duration:'٣:٢٥',start:63}
+ {key:'hajj',group:'hajj',title:'مناسك الحج خطوة بخطوة',source:'قناة اقرأ',id:'hb2KwtxJpj8',cover:'../hero31/makkah-original.jpg',duration:'٣:٢٥',start:63},
+{"key":"azab","group":"guide","title":"شرح العمرة من داخل الحرم","source":"أحمد العزب","id":"Hq9iO61beTQ","cover":"../hero31/makkah-original.jpg","duration":"19:00"},
+{"key":"animated","group":"guide","title":"تعلم العمرة بالرسوم المتحركة","source":"ATA Animation Studio","id":"eH3TRkPWCSk","cover":"../hero31/makkah-original.jpg","duration":"24:13"},
+{"key":"nusuk","group":"prep","title":"طريقة حجز العمرة والروضة عبر نسك","source":"مناسك لتوعية الحجاج و المعتمرين","id":"Zv7svqutkbg","cover":"../hero31/madina-original.jpg","duration":"13:03"},
+{"key":"detailed","group":"guide","title":"شرح خطوات العمرة بالتفصيل","source":"Tunisie Promo","id":"9fd1E1buhfE","cover":"../hero31/makkah-original.jpg","duration":"12:04"},
+{"key":"quick","group":"guide","title":"العمرة من الإحرام إلى التحلل","source":"Issa Twawa","id":"t45Dbkvo6f8","cover":"../hero31/makkah-original.jpg","duration":"5:15"},
+{"key":"women","group":"women","title":"إحرام المرأة · الشيخ صالح الفوزان","source":"قناة الشيخ محمد بن ابراهيم السبر","id":"yn3R8AYn94w","cover":"../hero31/makkah-original.jpg","duration":"0:51"},
+{"key":"hajjfull","group":"hajj","title":"مناسك الحج بالترتيب","source":"بالترتيب","id":"kw3UHpoJzuQ","cover":"../hero31/makkah-original.jpg","duration":"14:45"},
+{"key":"ihram","group":"guide","title":"الإحرام للعمرة والأخطاء الشائعة","source":"Heba Omar","id":"srdyLDTALqw","cover":"../hero31/makkah-original.jpg","duration":"11:48"}
 ]);
 const v48=n=>document.getElementById(n);
 const v48Native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');
-const v48Categories={live:'البث الرسمي',own:'قناة سفير الحرمين',guide:'شرح المناسك'};
+const v48Categories={live:'البث الرسمي',own:'قناة سفير الحرمين',guide:'مناسك العمرة',hajj:'مناسك الحج',women:'للمعتمرات',prep:'الاستعداد للرحلة'};
 let v48Selected=v48Videos.find(x=>x.key===new URLSearchParams(location.search).get('v'))||v48Videos[0],v48Group='all',v48Frame=null;
 function v48Node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function v48ExternalUrl(o){return 'https://www.youtube.com/watch?v='+o.id+(o.start?'&t='+o.start+'s':'')+(o.playlist?'&list='+o.playlist:'')}
@@ -53,6 +61,6 @@ function v48Play(){
  v48Frame=frame;v48('v48Preview').hidden=true;v48('v48Screen').append(frame);v48('v48Stop').hidden=false;v48('v48Status').textContent='جاري فتح المشغل الرسمي داخل الموقع…'
 }
 v48('v48Play').addEventListener('click',v48Play);v48('v48Stop').addEventListener('click',()=>{v48Stop();v48('v48Status').textContent='تم إغلاق المشغل. تقدر تختار فيديو تاني.'});
-for(const b of document.querySelectorAll('.v48Tabs button'))b.addEventListener('click',()=>{if(['all','live','own','guide'].includes(b.dataset.group)){v48Group=b.dataset.group;v48DrawList()}});
+for(const b of document.querySelectorAll('.v48Tabs button'))b.addEventListener('click',()=>{if(['all','live','own','guide','hajj','women','prep'].includes(b.dataset.group)){v48Group=b.dataset.group;v48DrawList()}});
 window.addEventListener('pagehide',()=>v48Stop());
 v48Draw();
