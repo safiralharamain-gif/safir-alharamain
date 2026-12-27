@@ -3,7 +3,7 @@
 (()=>{
  const ROOT='/umrah-catalogue/web-r1/',KEY='safir-public-reload-r41',PERIOD=30000;
  if(location.pathname.indexOf(ROOT)!==0||window.safirRevisionWatch50)return;window.safirRevisionWatch50=true;
- let current='',pending='',running=false,changing=false,lastInteraction=Date.now(),formDirty=false;const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
+ let current='',pending='',pendingBuild=0,running=false,changing=false,preparing=false,lastAttempt=0,lastInteraction=Date.now(),formDirty=false;const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
  const isMain=()=>typeof active==='string'&&typeof go==='function'&&typeof data==='function';
  const routes=new Set(['home','companies','fav','compare','details','firm','national46','nationalCompany46']);
  const bounded=(s,n=120)=>typeof s==='string'?s.slice(0,n):'';
@@ -45,10 +45,25 @@
    }else if(s.archive){const input=document.getElementById('archive-search');if(input){input.value=bounded(s.archive);input.dispatchEvent(new Event('input',{bubbles:true}))}}
    requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=document.getElementById('viewport');if(v)v.scrollTop=number(s.z,0,1000000);scrollTo(0,number(s.y,0,1000000))}));
  }
- function apply(){
-   if(changing||!pending||pending===current||!safe())return;
-   try{sessionStorage.setItem(KEY,JSON.stringify(checkpoint(pending)))}catch(_){return}
-   changing=true;const u=new URL(location.href);u.searchParams.set('live',pending);location.replace(u.href);
+ async function apply(){
+   if(changing||preparing||!pending||pending===current||!safe()||navigator.onLine===false||Date.now()-lastAttempt<12000)return;
+   preparing=true;lastAttempt=Date.now();const target=pending,targetBuild=pendingBuild;
+   const u=new URL(location.href);u.searchParams.set('live',target);u.searchParams.set('fresh',String(Date.now()));
+   const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),10000);
+   try{
+    // A published marker alone is insufficient: the HTML itself must be reachable.
+    // Refreshing this exact URL also warms the HTTP cache before navigation.
+    const response=await fetch(u,{cache:'reload',credentials:'same-origin',redirect:'error',signal:ctrl.signal});
+    if(!response.ok||response.url!==u.href||!String(response.headers.get('content-type')||'').includes('text/html'))return;
+    const html=await response.text();
+    if(html.length>1800000)return;
+    const m=html.slice(0,8192).match(/<meta\s+name=["']safir-site-build["']\s+content=["'](\d+)["']/i);
+    if(!m||!Number.isSafeInteger(Number(m[1]))||Number(m[1])<build)return;
+    if(isMain()&&Number(m[1])<targetBuild)return; // CDN still serving the old shell; wait, never navigate to stale HTML.
+    if(changing||pending!==target||!safe()||navigator.onLine===false)return;
+    try{sessionStorage.setItem(KEY,JSON.stringify(checkpoint(target)))}catch(_){return}
+    changing=true;location.replace(u.href);
+   }catch(_){}finally{clearTimeout(timeout);preparing=false}
  }
  async function probe(){
    if(running||changing||document.hidden)return;
@@ -61,8 +76,14 @@
     const data=JSON.parse(text);if(data.schema!==1||typeof data.revision!=='string'||!/^[a-f0-9]{64}$/.test(data.revision))return;
     // Initial visit does not interrupt; subsequent published revision activates safely.
     // A reload target is only a checkpoint; never trust a query as an executable URL.
-    if(!current){current=data.revision;const newer=Number.isSafeInteger(data.build)&&data.build>build&&build>0;if(newer&&new URL(location.href).searchParams.get('live')!==data.revision){current='';pending=data.revision;apply()}return}
-    if(data.revision!==current){pending=data.revision;apply()}
+    if(!current){
+     const newer=Number.isSafeInteger(data.build)&&data.build>build&&build>0;
+     const mainNeedsRefresh=isMain()&&newer;
+     const serviceNeedsRefresh=!isMain()&&newer&&new URL(location.href).searchParams.get('live')!==data.revision;
+     if(mainNeedsRefresh||serviceNeedsRefresh){if(pending!==data.revision)lastAttempt=0;pending=data.revision;pendingBuild=data.build;apply();return}
+     current=data.revision;pending='';return
+    }
+    if(data.revision!==current){if(pending!==data.revision)lastAttempt=0;pending=data.revision;pendingBuild=Number.isSafeInteger(data.build)?data.build:0;apply()}
    }catch(_){}finally{running=false}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
