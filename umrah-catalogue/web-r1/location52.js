@@ -7,7 +7,7 @@
  const PROVINCES=['الإسكندرية','القاهرة','البحيرة','الجيزة','مطروح','الغربية','الدقهلية','الشرقية','القليوبية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','شمال سيناء','جنوب سيناء'];
  const EN={
  'North Sinai Governorate':'شمال سيناء','South Sinai Governorate':'جنوب سيناء','Aswan Governorate':'أسوان','Red Sea Governorate':'البحر الأحمر','Matrouh Governorate':'مطروح','New Valley Governorate':'الوادي الجديد','Alexandria Governorate':'الإسكندرية','Ismailia Governorate':'الإسماعيلية','Suez Governorate':'السويس','Gharbiyya Governorate':'الغربية','Faiyum Governorate':'الفيوم','Beni Suef Governorate':'بني سويف','Minya Governate':'المنيا','Asyut Governorate':'أسيوط','Sohag Governorate':'سوهاج','Qena Governorate':'قنا','Luxor Governate':'الأقصر','Giza Governorate':'الجيزة','Monufia Governorate':'المنوفية','Beheira Governorate':'البحيرة','Cairo Governorate':'القاهرة','Qalyubia Governorate':'القليوبية','Dakahlia Governorate':'الدقهلية','Damietta Governorate':'دمياط','Kafr el-Sheikh Governorate':'كفر الشيخ','Port Said Governorate':'بورسعيد','Al Sharqia Governorate':'الشرقية'};
- const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),nativeGeo=native&&(navigator.userAgent||'').split(/\s+/).includes('SafirGeo/1'),geoOK=()=>!!navigator.geolocation&&window.isSecureContext&&(!native||nativeGeo),main=location.pathname===ROOT||location.pathname===ROOT+'index.html';
+ const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),nativeGeo=native&&(navigator.userAgent||'').split(/\s+/).includes('SafirGeo/1'),geoOK=()=>!!navigator.geolocation&&window.isSecureContext&&!native,main=location.pathname===ROOT||location.pathname===ROOT+'index.html';
  const E=(t,cls,txt)=>{let e=D.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
  const storage=(k)=>{try{return localStorage.getItem(k)}catch(_){return null}};
  const set=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(_){return false}};
@@ -82,7 +82,7 @@
  function choose(prefill=''){
    if(panel){if(prefill&&PROVINCES.includes(prefill))confirmProvince(prefill);return}
    if(PROVINCES.includes(prefill))return confirmProvince(prefill);
-   if(!geoOK())return manual(province);
+   if(!geoOK())return manual(province,native?'اختار محافظتك يدويًا دلوقتي. التحديد التلقائي داخل التطبيق متوقف مؤقتًا.':'');
    clearPanel('تحب نعرف أنت منين؟','هنلاقي لك الرحلة المناسبة بسرعة حسب محافظتك.');
    const actions=E('div','loc52Actions loc53Confirm');
    geoBtn=button('📍 حدد محافظتي','loc52Primary',()=>detect(false));
