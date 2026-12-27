@@ -16,14 +16,14 @@ function discovery101(){
 }
 function pickDiscover101(m){if(!discoverModes101.some(x=>x[0]===m))return;discoveryMode101=m;discoveryIndex101=0;holdDiscover101();render()}
 function holdDiscover101(){discoveryInteracted101=Date.now()+25000}
-function toggleDiscover101(){discoveryPaused101=!discoveryPaused101;save('discoveryPaused101',discoveryPaused101);holdDiscover101();const b=$('pauseDiscover119');if(b){b.setAttribute('aria-pressed',String(discoveryPaused101));b.textContent=discoveryPaused101?'▶':'Ⅱ'}}
+function toggleDiscover101(){discoveryPaused101=!discoveryPaused101;if(discoveryPaused101&&typeof calmStop129==='function')calmStop129($('discoverRail101'));save('discoveryPaused101',discoveryPaused101);holdDiscover101();const b=$('pauseDiscover119');if(b){b.setAttribute('aria-pressed',String(discoveryPaused101));b.textContent=discoveryPaused101?'▶':'Ⅱ'}}
 function stepDiscover101(delta,manual=false){
  const rail=$('discoverRail101');if(!rail||(!manual&&(discoveryPaused101||Date.now()<discoveryInteracted101||!motionAuto119(rail))))return;
  const cards=[...rail.querySelectorAll('.discoverCard101')];if(!cards.length)return;
  if(manual)holdDiscover101();
  discoveryIndex101=(discoveryIndex101+delta+cards.length)%cards.length;
  const card=cards[discoveryIndex101],offset=card.getBoundingClientRect().right-rail.getBoundingClientRect().right;
- if(typeof rail.scrollBy==='function')rail.scrollBy({left:offset,behavior:motionReduced101()?'auto':'smooth'});
+ if(typeof calmRail129==='function')calmRail129(rail,offset);else if(typeof rail.scrollBy==='function')rail.scrollBy({left:offset,behavior:motionReduced101()?'auto':'smooth'});
 }
 function motionReduced101(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
-setInterval(()=>{if(active==='home'&&!discoveryPaused101&&Date.now()>=discoveryInteracted101&&typeof motionAuto119==='function'&&motionAuto119($('discoverRail101')))stepDiscover101(1)},5500)
+setInterval(()=>{if(active==='home'&&!discoveryPaused101&&Date.now()>=discoveryInteracted101&&typeof motionAuto119==='function'&&motionAuto119($('discoverRail101')))stepDiscover101(1)},10000)

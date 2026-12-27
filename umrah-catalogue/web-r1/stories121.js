@@ -13,7 +13,7 @@ function stories121Rail(){
  const g=stories121Groups();if(!g.length)return '';
  return '<section class="stories121Band" aria-label="عروض الشركات"><div class="stories121Title"><h2>عروض الشركات</h2><span>البرامج المنشورة حاليًا</span></div><div class="stories121Row"><button class="stories121RailArrow" type="button" aria-label="الشركات السابقة" onclick="stories121Scroll(-1)">›</button><div class="stories121Rail" id="stories121Rail" tabindex="0" aria-label="اسحب لاستعراض الشركات">'+g.map(x=>'<button type="button" class="stories121Tile" data-key="'+esc(x.key)+'" onclick="openStories121(this.dataset.key)" aria-label="'+esc(x.name)+'، '+x.ids.length+' برنامج"><span class="stories121Circle">'+stories121Mark(x.name,x.logo)+'</span><b>'+esc(x.name)+'</b><small>'+x.ids.length+' برنامج</small></button>').join('')+'</div><button class="stories121RailArrow" type="button" aria-label="الشركات التالية" onclick="stories121Scroll(1)">‹</button></div></section>'
 }
-function stories121Scroll(d){const x=$('stories121Rail');x?.scrollBy({left:-d*Math.max(150,x.clientWidth*.78),behavior:motionReduced119()?'auto':'smooth'})}
+function stories121Scroll(d){const x=$('stories121Rail');if(typeof calmRail129==='function'&&x)calmRail129(x,-d*Math.max(150,x.clientWidth*.78));else x?.scrollBy({left:-d*Math.max(150,x.clientWidth*.78),behavior:motionReduced119()?'auto':'smooth'})}
 function stories121Offer(){if(!stories121)return null;return data().find(o=>o.id===stories121.ids[stories121.pos])||null}
 function stories121Stop(){clearTimeout(storyTimer121);storyTimer121=null;if(stories121)stories121.play=false}
 function closeStories121(restore=true){
@@ -33,7 +33,7 @@ function openStories121(key){
  renderStories121();$('stories121Close')?.focus({preventScroll:true})
 }
 function stories121Schedule(){
- clearTimeout(storyTimer121);storyTimer121=null;if(stories121?.play&&!stories121.zoom&&!document.hidden&&!motionReduced119())storyTimer121=setTimeout(()=>stories121Step(1,true),9000)
+ clearTimeout(storyTimer121);storyTimer121=null;if(stories121?.play&&!stories121.zoom&&!document.hidden&&!motionReduced119())storyTimer121=setTimeout(()=>stories121Step(1,true),15000)
 }
 function stories121Step(d,auto=false){
  if(!stories121)return;if(!auto)stories121Stop();let i=stories121.pos+d;const alive=new Set(data().map(o=>o.id));while(i>=0&&i<stories121.ids.length&&!alive.has(stories121.ids[i]))i+=d;
