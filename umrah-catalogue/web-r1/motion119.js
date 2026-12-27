@@ -1,7 +1,7 @@
 // Local visual polish only: no network, no new data or persistent storage.
 function motionReduced119(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
 function motionVisible119(el){if(!el||!el.isConnected||!el.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}
-function motionAuto119(el){return !document.hidden&&!motionReduced119()&&motionVisible119(el)&&!el.classList.contains('motionTouch119')&&!el.contains(document.activeElement)&&!(typeof matchMedia==='function'&&matchMedia('(hover: hover)').matches&&el.matches(':hover'))}
+function motionAuto119(el){return !document.hidden&&!motionReduced119()&&motionVisible119(el)&&!el.classList.contains('motionTouch119')&&!el.contains(document.activeElement)}
 function artworkAllowed119(o){return !!(o&&o.id==='asl1448_13_jan21'&&fullMatch115(o))}
 function compactArtwork119(o){
  let terms=o.installments&&o.plan?'<span class="motionTerms119">'+esc(o.plan)+'</span>':'';
