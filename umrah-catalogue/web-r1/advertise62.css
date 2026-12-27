@@ -1,0 +1,13 @@
+/* One unobtrusive first-party advertising enquiry. No third-party ads or tracking. */
+#page .advertiseSlot62{display:flex;align-items:center;gap:15px;padding:13px 17px;margin:13px 0;border:1px dashed #c9aa68;border-radius:16px;background:linear-gradient(125deg,#fffdf8,#fbf4e4);color:#463821;min-width:0;box-sizing:border-box}
+#page .advertiseSlot62 .advertiseIcon62{display:grid;place-items:center;flex:0 0 49px;height:49px;border:1px solid #e5d0a0;border-radius:14px;background:#f1e2bc;color:#8d6426;font-size:31px;line-height:1}
+#page .advertiseSlot62 .advertiseText62{flex:1;min-width:0}
+#page .advertiseSlot62 .advertiseLabel62{display:inline-block;color:#6e5126;background:#f1e4ca;border:1px solid #ddc89a;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;line-height:1.8}
+#page .advertiseSlot62 .advertiseTitle62{font-size:20px;line-height:1.4;margin:2px 0 0;color:inherit}
+#page .advertiseSlot62 p{font-size:13px;line-height:1.5;color:#6b5b42;margin:3px 0 0}
+#page .advertiseSlot62 .advertiseCta62{display:flex;align-items:center;justify-content:center;text-align:center;flex-shrink:0;min-height:42px;max-width:48%;padding:7px 13px;border:1px solid #b18b42;border-radius:12px;background:#b99451;color:#211b10;font-weight:700;font-size:13px;text-decoration:none;line-height:1.6}
+#page .advertiseSlot62 .advertiseCta62:focus-visible{outline:3px solid #a17833;outline-offset:3px}
+.darkType #page .advertiseSlot62{background:var(--ap121-surface,#352d25);border-color:var(--ap121-line,#66543c);color:var(--ap121-text,#fff1d9)}
+.darkType #page .advertiseSlot62 p{color:#f3e4c8}
+@media(max-width:650px){#page .advertiseSlot62{gap:8px;margin:9px 0;padding:10px;border-radius:12px}#page .advertiseSlot62 .advertiseIcon62{flex-basis:32px;height:35px;font-size:22px;border-radius:9px}#page .advertiseSlot62 .advertiseTitle62{font-size:15px}#page .advertiseSlot62 .advertiseLabel62{font-size:10px;padding:0 5px}#page .advertiseSlot62 p{font-size:10px}#page .advertiseSlot62 .advertiseCta62{font-size:11px;max-width:35%;min-height:43px;padding:6px 7px;border-radius:9px}}
+@media(max-width:360px){#page .advertiseSlot62 .advertiseIcon62{display:none}}

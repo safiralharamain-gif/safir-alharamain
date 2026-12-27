@@ -1,0 +1,29 @@
+/* Compact, website-first install invitation in the Safir champagne palette. */
+.safirDownload62{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:16px 0 18px;padding:16px 20px;border-radius:22px;background:linear-gradient(115deg,#fffaf0,#f4e5bf);border:1px solid #d9c18a;color:#35281a;box-shadow:0 7px 22px #5e401b12;min-width:0}
+.safirDownload62 .sd62Brand{display:flex;align-items:center;gap:15px;min-width:0}
+.safirDownload62 .sd62Icon{width:70px;height:70px;flex:0 0 70px;border-radius:18px;background:#fff;display:grid;place-items:center;box-shadow:0 3px 12px #92703724;border:1px solid #d8bd87;overflow:hidden}
+.safirDownload62 .sd62Icon img{width:58px;height:58px;object-fit:contain;border-radius:13px}
+.safirDownload62 .sd62Copy{min-width:0}
+.safirDownload62 .sd62Tag{display:block;font-size:12px;line-height:1.4;color:#73501a;font-weight:700;margin-bottom:2px}
+.safirDownload62 h2{font-family:inherit!important;font-size:clamp(19px,2.1vw,30px)!important;margin:0!important;line-height:1.45!important;color:#382b1a!important}
+.safirDownload62 p{font-size:14px;margin:3px 0 0!important;line-height:1.6;color:#6d5535}
+.safirDownload62 .sd62Actions{display:flex;flex-direction:column;align-items:center;gap:6px;flex-shrink:0}
+.sd62Button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;box-sizing:border-box;padding:10px 18px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none!important;color:#fff!important;background:#8b651f;border:1px solid #704c14;box-shadow:0 5px 9px #70521a1b;transition:background .18s,transform .18s;text-align:center}
+.sd62Button:hover,.sd62Button:focus-visible{background:#755416;transform:translateY(-2px)}
+.sd62Button span{font:700 22px/1 sans-serif}
+.sd62More{color:#694a20!important;text-decoration:underline!important;text-underline-offset:3px;font-size:12px;font-weight:700;padding:2px 5px}
+.safirNative43 .downloadNativeHide62,.safirNative43 .safirDownload62{display:none!important}
+.sd62Landing{padding:24px 0;max-width:980px;margin:auto;color:#382b1a}
+.sd62Landing .sd62Panel{margin:0 0 20px;padding:clamp(15px,4vw,36px);border:1px solid #dfc791;background:#fffcf5;border-radius:24px;box-shadow:0 7px 22px #89612712}
+.sd62Landing .sd62Top{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center}
+.sd62Landing .sd62Top img{max-width:100%;border-radius:24px;background:white;border:1px solid #d8bd87;padding:8px;box-sizing:border-box}
+.sd62Landing h1{font-size:clamp(25px,4vw,45px);line-height:1.4;margin:5px 0 10px}
+.sd62Landing p,.sd62Landing li{line-height:1.9}
+.sd62Landing h2{margin-top:0}
+.sd62Landing .sd62Meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.sd62Landing .sd62Meta span{border:1px solid #e3cda1;background:#fff4d7;border-radius:99px;padding:5px 12px;font-size:13px}
+.sd62Landing .sd62Hash{overflow-wrap:anywhere;font-size:12px;direction:ltr;text-align:left}
+.sd62Landing .sd62Button{margin-top:8px}
+@media(max-width:700px){.safirDownload62{display:grid;grid-template-columns:minmax(0,1fr);padding:12px 13px;border-radius:18px;gap:10px;margin:10px 0 13px}.safirDownload62 .sd62Brand{gap:10px}.safirDownload62 .sd62Icon{width:53px;height:53px;flex-basis:53px;border-radius:13px}.safirDownload62 .sd62Icon img{width:46px;height:46px}.safirDownload62 p{font-size:12px}.safirDownload62 .sd62Actions{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px}.safirDownload62 .sd62Button{font-size:13px;padding:8px 9px;min-height:44px}.safirDownload62 .sd62More{font-size:10px;max-width:92px;text-align:center}.sd62Landing .sd62Top{grid-template-columns:68px minmax(0,1fr);gap:12px}.sd62Landing .sd62Button{width:100%}.sd62Landing h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.sd62Button{transition:none!important;transform:none!important}}
+@media(prefers-color-scheme:dark){.safirDownload62,.sd62Landing .sd62Panel{color:#382b1a}}
