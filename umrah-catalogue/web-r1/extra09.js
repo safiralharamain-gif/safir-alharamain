@@ -19,6 +19,7 @@ function extraFilter(o){
 }
 function sortOffers(a){const price=o=>partialCost106(o)?Infinity:(o.prices[room]||Infinity);const start=o=>o.start?Date.parse(o.start):Infinity;const days=o=>o.days||Infinity;
  if(sortMode==='price')a.splice(0,a.length,...DurationPrice119.flatten(a,priceOpts119()));
+ else if(sortMode==='latest60')a.sort((a,b)=>String(b.verified||'').localeCompare(String(a.verified||''))||start(a)-start(b));
  else if(sortMode==='date')a.sort((a,b)=>start(a)-start(b)||price(a)-price(b));
  else if(sortMode==='days')a.sort((a,b)=>days(a)-days(b)||price(a)-price(b));
  else if(sortMode==='dayPrice')a.splice(0,a.length,...DurationPrice119.flatten(a,priceOpts119()));

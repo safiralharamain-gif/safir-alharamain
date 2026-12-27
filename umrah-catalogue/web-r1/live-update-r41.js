@@ -31,7 +31,7 @@
    if(!s||s.path!==location.pathname||Date.now()-s.at>120000||s.v!==new URL(location.href).searchParams.get('live'))return;
    if(isMain()&&routes.has(s.route)){
      q=bounded(s.q);chip=bounded(s.chip,40)||'الكل';room=number(s.room,0,2);limit=bounded(s.limit,12);area=bounded(s.area);airport=bounded(s.airport);region=bounded(s.region);
-     if(typeof sortMode==='string')sortMode=['default','price','date','duration','dayPrice'].includes(s.sortMode)?s.sortMode:'default';
+     if(typeof sortMode==='string')sortMode=['default','price','date','duration','dayPrice','days','latest60'].includes(s.sortMode)?s.sortMode:'default';
      if(typeof dateFrom==='string')dateFrom=bounded(s.dateFrom,20);if(typeof dateTo==='string')dateTo=bounded(s.dateTo,20);
      if(typeof durationMin!=='undefined')durationMin=bounded(s.durationMin,5);if(typeof durationMax!=='undefined')durationMax=bounded(s.durationMax,5);
      if(typeof searchCompany==='string')searchCompany=bounded(s.searchCompany,160);

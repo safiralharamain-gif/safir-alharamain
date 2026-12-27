@@ -1,0 +1,29 @@
+/* Safir partner enquiries, scoped to this service; no external assets or tracking. */
+.affiliate59 .affHero59{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(16px,3vw,38px);align-items:center;padding:clamp(22px,4vw,55px);border:1px solid #e1cfac;border-radius:26px;background:radial-gradient(circle at 14% 14%,#f8e8c9 0%,transparent 45%),linear-gradient(120deg,#fffdf9,#f9f1df);overflow:hidden;box-shadow:0 12px 34px #705b2910}
+.affiliate59 .affBadge59{display:inline-flex;font-size:15px;font-weight:700;align-items:center;gap:6px;background:#f0e1bc;color:#765521;border:1px solid #dfc88e;border-radius:999px;padding:5px 15px}
+.affiliate59 .affHero59 h1{font-size:clamp(32px,4.1vw,58px);line-height:1.3;margin:15px 0 12px;color:#31271c}
+.affiliate59 .affLead59{font-size:clamp(17px,1.6vw,23px);line-height:1.85;color:#5e5242;max-width:65ch;margin-bottom:18px}
+.affiliate59 .affMicro59{font-size:13px;color:#6d5837;margin:12px 0 0}
+.affiliate59 .affVisual59{isolation:isolate;position:relative;display:grid;justify-items:center;align-content:center;gap:6px;min-height:283px;border:1px solid #d9bf7e;border-radius:23px;padding:23px;text-align:center;background:linear-gradient(150deg,#fffdf7,#eedbb3);box-shadow:inset 0 0 25px #fff9e799,0 12px 25px #533d1513;overflow:hidden}
+.affiliate59 .affGlow59{position:absolute;z-index:-1;inset:6px;border-radius:18px;border:1px solid #fff9e7;pointer-events:none}
+.affiliate59 .affSymbol59{color:#a17833;max-width:90%;height:auto;filter:drop-shadow(0 6px 7px #9c783a29)}
+.affiliate59 .affVisual59 strong{font-size:clamp(18px,2vw,27px);color:#5b411c;line-height:1.5}
+.affiliate59 .affVisual59>span{font-size:15px;color:#665131}
+.affiliate59 .affPills59{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:11px 0 0}
+.affiliate59 .affPills59 span{background:#fff9ed;border:1px solid #e1cfaa;border-radius:16px;font-size:12px;padding:3px 9px;color:#6c4d20}
+.affiliate59 .affGrid59{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.affiliate59 .affCard59{padding:20px;border-radius:18px;background:#fff;border:1px solid #e1cfac;min-width:0}
+.affiliate59 .affIcon59{display:grid;place-items:center;min-width:42px;min-height:38px;width:max-content;padding:6px 10px;border-radius:11px;background:#f3e4c4;color:#765521;font-weight:700;margin-bottom:12px;font-variant-numeric:tabular-nums}
+.affiliate59 .affCard59 p,.affiliate59 .affSteps59 p{font-size:16px;color:#5c5040;margin:0;line-height:1.8}
+.affiliate59 .affSteps59{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.affiliate59 .affSteps59 li{display:flex;gap:13px;align-items:flex-start;background:#fffdf8;border:1px solid #e5d6b7;border-radius:15px;padding:17px;min-width:0}
+.affiliate59 .affSteps59 li>span{display:grid;place-items:center;flex:0 0 38px;height:38px;background:#a17833;color:#fff;border-radius:50%;font-size:16px;font-weight:700}
+.affiliate59 .affSteps59 h3{font-size:19px;margin:0 0 4px}
+.affiliate59 .affNote59{margin:25px 0 0}
+.affiliate59 .affNote59 p{margin:4px 0 0}
+.affiliate59 .affForm59 h2{margin-top:0}
+.affiliate59 .affForm59 small{font-size:12px;color:#685c4a}
+.affiliate59 .affForm59 #preview{font:inherit;line-height:1.7;white-space:pre-wrap}
+.affiliate59 #request,.affiliate59 #how{scroll-margin-top:20px}
+@media(max-width:800px){.affiliate59 .affHero59{grid-template-columns:1fr;gap:14px;padding:21px}.affiliate59 .affVisual59{min-height:170px;gap:4px;padding:15px}.affiliate59 .affSymbol59{width:84px}.affiliate59 .affGrid59{grid-template-columns:1fr}.affiliate59 .affSteps59{grid-template-columns:1fr}}
+@media(max-width:650px){.affiliate59 .affHero59{padding:17px;border-radius:20px}.affiliate59 .affHero59 h1{font-size:29px;margin-top:10px}.affiliate59 .affLead59{font-size:15px;margin-bottom:11px}.affiliate59 .affBadge59{font-size:12px}.affiliate59 .affMicro59{font-size:12px}.affiliate59 .affVisual59{min-height:132px;padding:12px}.affiliate59 .affSymbol59{width:66px}.affiliate59 .affVisual59>span,.affiliate59 .affPills59 span{font-size:11px}.affiliate59 .affCard59{padding:15px}.affiliate59 .affCard59 p,.affiliate59 .affSteps59 p{font-size:14px}.affiliate59 .affSteps59 li{padding:13px}.affiliate59 .affSteps59 h3{font-size:17px}.affiliate59 .affForm59 .actions{display:grid;grid-template-columns:1fr}.affiliate59 .affForm59 .actions>*{width:100%}}

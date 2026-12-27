@@ -50,7 +50,7 @@
  }
  function smallFooter(showMap=false){
    const foot=E('div','loc52Small loc53Foot');
-   const skip=button('تخطي','loc53TextBtn',()=>save('essential'));skip.setAttribute('aria-label','تخطي التخصيص والاكتفاء بالكوكيز الضرورية');
+   const skip=button('الضرورية فقط','loc53TextBtn',()=>save('essential'));skip.setAttribute('aria-label','تخطي التخصيص والاكتفاء بالكوكيز الضرورية');
    const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
    foot.append(skip,privacy);if(showMap){
      const source=E('a','','خرائط geoBoundaries · © OpenStreetMap');source.href='https://www.geoboundaries.org/';source.target='_blank';source.rel='noopener';const ne=E('a','','Natural Earth');ne.href='https://www.naturalearthdata.com/about/terms-of-use/';ne.target='_blank';ne.rel='noopener';foot.append(source,ne)
@@ -87,7 +87,7 @@
    const actions=E('div','loc52Actions loc53Confirm');
    geoBtn=button('📍 حدد محافظتي','loc52Primary',()=>detect(false));
    actions.append(geoBtn,button('اختار بنفسي','loc52Secondary',()=>manual(province)));panel.append(actions);
-   status=E('p','loc52Status','بنستخدم موقعك على جهازك فقط لو سمحت بالتحديد.');status.setAttribute('role','status');panel.append(status);smallFooter(true)
+   status=E('p','loc52Status','بنستخدم الكوكيز الضرورية للتشغيل، والتخصيص اختياري. موقعك التقريبي على جهازك فقط بعد السماح.');status.setAttribute('role','status');panel.append(status);smallFooter(true)
  }
  function pointInRing(x,y,r){let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){let a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
  function match(f,x,y){
