@@ -699,7 +699,57 @@ body[data-appearance121="crescent"] .heroTextR4::after{content:"";position:absol
 #heroR4.hero131 figcaption{font-size:13px;padding:5px}
 #heroR4.hero131 .heroControlsR4{justify-content:center}}
 @media(prefers-reduced-motion:reduce){#heroR4.hero131 .hero131-photo,#heroR4.hero131 .heroTextR4>*{transition:none!important;animation:none!important;filter:none!important;opacity:1!important;transform:none!important}}
+/* R21 owner-first feature carousel. 21 slides: overview + 20 real application screenshots. */
+#heroR4.hero132{grid-template-areas:'owner owner' 'copy photos' 'resume resume';grid-template-rows:auto auto auto;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:stretch}
+#heroR4.hero132 .hero132-owner{grid-area:owner;display:flex;align-items:center;gap:6px;min-width:0;padding:4px 7px;border-bottom:1px solid #e6d7b8;background:linear-gradient(110deg,#fffdf6,#f4e3b9)}
+#heroR4.hero132 .hero132-portrait{display:block;flex:none;width:54px;height:54px;object-fit:cover;object-position:50% 30%;border-radius:12px;background:#d6b26d;border:1px solid #c49b4d;box-shadow:0 2px 7px #634b242b}
+#heroR4.hero132 .hero132-owner-name{display:flex;flex-direction:column;justify-content:center;gap:1px;min-width:0;flex:1;text-align:right;color:#272a2b}
+#heroR4.hero132 .hero132-owner-name>b{font-size:15px;font-weight:800;line-height:1.25;white-space:normal}
+#heroR4.hero132 .hero132-owner-name>small{font-size:10px;line-height:1.3;color:#795e2e;white-space:normal}
+#heroR4.hero132 .heroControlsR4{position:static;display:flex;justify-content:center;align-items:center;gap:1px;width:auto;min-width:0;flex:none;border:0;padding:0;background:transparent}
+#heroR4.hero132 .heroControlsR4 span{min-width:30px;font-size:10px;direction:ltr}
+#heroR4.hero132 .heroControlsR4 button{width:44px;min-width:44px;height:44px;min-height:44px}
+#heroR4.hero132 .heroTextR4{padding:9px 8px;min-height:163px;gap:3px;justify-content:center}
+#heroR4.hero132 .heroTextR4 h2{font-size:clamp(18px,5vw,22px);line-height:1.23}
+#heroR4.hero132 .heroTextR4 p{font-size:12px;line-height:1.44}
+#heroR4.hero132 .heroTextR4 .appGold123{align-self:flex-start;max-width:100%;min-height:44px;min-width:44px;padding:4px 8px;background:#bd944d;color:#20262a}
+#heroR4.hero132 .hero131-pictures{grid-area:photos;min-width:0;min-height:0;padding:5px 0 5px 5px;overflow:hidden}
+#heroR4.hero132:not([data-slide="0"]) .hero131-pictures{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);align-items:center;justify-items:stretch}
+#heroR4.hero132 .hero132-feature{margin:0;min-width:0;overflow:hidden;border:1px solid #d4bc8b;border-radius:8px;background:#fffdf6;box-shadow:0 3px 9px #72603c26}
+#heroR4.hero132 .hero132-feature img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:white;image-rendering:auto}
+#heroR4.hero132 .hero132-resume{grid-area:resume;background:#fff5db;color:#573d12;font-size:12px;min-height:44px;border:0;border-top:1px solid #e5d1aa;border-radius:0;padding:4px 8px;font-weight:bold}
+#heroR4.hero132 .hero132-resume[hidden]{display:none!important}
+#heroR4.hero132 .hero132-feature figcaption{font-size:9px;padding:4px 1px;white-space:normal}
+#heroR4.hero132 .heroTextR4>*,#heroR4.hero132 .hero132-feature,#heroR4.hero132 .hero131-figure{animation:hero132Fade 700ms cubic-bezier(.24,.62,.25,1) both}
+@keyframes hero132Fade{from{opacity:.24;transform:translateY(4px)}to{opacity:1;transform:none}}
+#heroR4.hero132[data-paused=true] .heroTextR4>*,#heroR4.hero132[data-paused=true] .hero132-feature,#heroR4.hero132[data-paused=true] .hero131-figure{animation:none}
+#pauseDiscover119,button[data-glide130]{display:none!important}
+.largeType #heroR4.hero132 .hero132-owner-name>b{font-size:18px}
+.largeType #heroR4.hero132 .hero132-owner-name>small{font-size:12px}
+.largeType #heroR4.hero132 .heroTextR4 h2{font-size:23px}
+.largeType #heroR4.hero132 .heroTextR4 p{font-size:16px;line-height:1.5}
+.darkType #heroR4.hero132 .hero132-owner{background:#3d3322;border-bottom-color:#846b3e}
+.darkType #heroR4.hero132 .hero132-owner-name>b{color:#fff5db}
+.darkType #heroR4.hero132 .hero132-owner-name>small{color:#f1d196}
+@media(min-width:650px){#heroR4.hero132{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#heroR4.hero132 .hero132-owner{gap:12px;padding:7px 14px}
+#heroR4.hero132 .hero132-portrait{width:68px;height:68px;border-radius:14px}
+#heroR4.hero132 .hero132-owner-name>b{font-size:21px}
+#heroR4.hero132 .hero132-owner-name>small{font-size:13px}
+#heroR4.hero132 .heroTextR4{padding:12px 20px;min-height:226px;gap:6px}
+#heroR4.hero132 .heroTextR4 h2{font-size:clamp(24px,3.1vw,43px)}
+#heroR4.hero132 .heroTextR4 p{font-size:clamp(14px,1.4vw,18px)}
+#heroR4.hero132 .hero131-pictures{padding:7px 0 7px 7px;gap:7px}
+#heroR4.hero132 .hero132-feature{max-width:300px;justify-self:center;width:100%}
+#heroR4.hero132 .hero132-feature figcaption{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#heroR4.hero132 .heroTextR4>*,#heroR4.hero132 .hero132-feature,#heroR4.hero132 .hero131-figure{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}}
+
+/* Stable mobile row geometry: measured maxima of all 21 actual titles/texts. */
+@media(max-width:340px){#heroR4.hero132 .heroTextR4{min-height:185px}.largeType #heroR4.hero132 .heroTextR4{min-height:254px}}
+@media(min-width:341px) and (max-width:380px){.largeType #heroR4.hero132 .heroTextR4{min-height:250px}}
+@media(min-width:381px) and (max-width:649px){#heroR4.hero132 .heroTextR4{min-height:166px}.largeType #heroR4.hero132 .heroTextR4{min-height:226px}}
 </style>
 <body><header class="webHeaderR2"><div class="webHeaderInnerR2"><button class="webBrandR2" onclick="goHomeWebR2()" aria-label="الرئيسية"><img class="brandWide" src="logowide.png" alt="أصل المقام · سفير الحرمين"><span><b>برامج العمرة</b><small>رحلة تليق بمقامك</small></span></button><nav id="nav" aria-label="التنقل الرئيسي"></nav><button class="webContactR2" onclick="openBooking112()">تواصل معنا</button></div></header>
 <div id="viewport"><main id="page"></main><footer class="webFooterR2"><div><img src="logowide.png" alt="سفير الحرمين"><b>برامج العمرة</b><small>رحلة تليق بمقامك · دليل العروض المنشورة ومقارنة البرامج</small></div><div class="footerLinksR4"><button onclick="goHomeWebR2()">الرئيسية</button><button onclick="goProgramsWebR2()">البرامج</button><button onclick="go('companies')">الشركات</button><button onclick="go('more')">الخدمات</button><button onclick="go('contact')">التواصل والمساعدة</button></div><div id="status"></div></footer></div>
-<div id="toast" role="status"></div><script src="browser.js"></script><script src="ui.js?site=r20"></script><script src="data.js?site=r15"></script><script src="common.js"></script><script src="catalog.js?site=r15"></script><script src="profiles.js"></script><script src="seed.js?site=r8"></script><script src="directory.js"></script><script src="guide08.js"></script><script src="extra09.js?site=r15"></script><script src="catalog100.js"></script><script src="public.js"></script><script src="discovery101.js?site=r18"></script><script src="planning102.js?site=r15"></script><script src="travel103.js?site=r7"></script><script src="travelPhase2.js?site=r7"></script><script src="majlis106.js"></script><script src="offerThumb106.js?site=r7"></script><script src="contact112.js?site=r15"></script><script src="arabicMarketSearch117.js?site=r7"></script><script src="advisorMarket117.js?site=r8"></script><script src="advisor117.js?site=r8"></script><script src="duration119.js?site=r8"></script><script src="motion119.js?site=r17"></script><script src="stories121.js?site=r18"></script><script src="filter121.js?site=r10"></script><script src="explorer118.js?site=r15"></script><script src="visual122.js?site=r15"></script><script src="customer127.js?site=r15"></script><script src="views.js?site=r17"></script><script src="comparison103.js?site=r10"></script><script src="seasons.js?site=r3"></script><script src="academy118.js?site=r7"></script><script src="polish121.js?site=r10"></script><script src="appearance121.js?site=r11"></script><script src="itinerary121.js?site=r12"></script><script src="motion125.js?site=r18"></script><script src="council122.js?site=r15"></script><script src="renderPerf127.js?site=r17"></script><script src="flow128.js?site=r18"></script><script src="calm129.js?site=r19"></script></html>
+<div id="toast" role="status"></div><script src="browser.js"></script><script src="ui.js?site=r21"></script><script src="data.js?site=r15"></script><script src="common.js"></script><script src="catalog.js?site=r15"></script><script src="profiles.js"></script><script src="seed.js?site=r8"></script><script src="directory.js"></script><script src="guide08.js"></script><script src="extra09.js?site=r15"></script><script src="catalog100.js"></script><script src="public.js"></script><script src="discovery101.js?site=r18"></script><script src="planning102.js?site=r15"></script><script src="travel103.js?site=r7"></script><script src="travelPhase2.js?site=r7"></script><script src="majlis106.js"></script><script src="offerThumb106.js?site=r7"></script><script src="contact112.js?site=r15"></script><script src="arabicMarketSearch117.js?site=r7"></script><script src="advisorMarket117.js?site=r8"></script><script src="advisor117.js?site=r8"></script><script src="duration119.js?site=r8"></script><script src="motion119.js?site=r17"></script><script src="stories121.js?site=r18"></script><script src="filter121.js?site=r10"></script><script src="explorer118.js?site=r15"></script><script src="visual122.js?site=r15"></script><script src="customer127.js?site=r15"></script><script src="views.js?site=r17"></script><script src="comparison103.js?site=r10"></script><script src="seasons.js?site=r3"></script><script src="academy118.js?site=r7"></script><script src="polish121.js?site=r10"></script><script src="appearance121.js?site=r11"></script><script src="itinerary121.js?site=r12"></script><script src="motion125.js?site=r18"></script><script src="council122.js?site=r15"></script><script src="renderPerf127.js?site=r17"></script><script src="flow128.js?site=r18"></script><script src="calm129.js?site=r21"></script></html>
