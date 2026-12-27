@@ -1,13 +1,9 @@
 // Local visual polish only: no network, no new data or persistent storage.
-function motionReduced119(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
+function motionReduced119(){return webMotionReduced32()}
 function motionVisible119(el){if(!el||!el.isConnected||!el.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}
-function motionAuto119(el){return !document.hidden&&!motionReduced119()&&motionVisible119(el)&&!el.classList.contains('motionTouch119')&&!el.contains(document.activeElement)}
+function motionAuto119(el){return !document.hidden&&!motionReduced119()&&motionVisible119(el)&&!el.classList.contains('motionTouch119')&&!webMotionContentFocused32(el)&&!webMotionModal32()}
 function artworkAllowed119(o){return !!(o&&o.id==='asl1448_13_jan21'&&fullMatch115(o))}
-function compactArtwork119(o){
- let terms=o.installments&&o.plan?'<span class="motionTerms119">'+esc(o.plan)+'</span>':'';
- if(!artworkAllowed119(o))return terms?'<div class="compactArtwork119">'+terms+'</div>':'';
- return '<div class="compactArtwork119"><button class="artMini119" type="button" aria-haspopup="dialog" aria-label="تكبير صورة إعلان 21 يناير" onclick="openArtwork119()"><img src="aslJan21Flyer.webp" alt="إعلان أصل المقام لعمرة 21 يناير" loading="lazy"></button><div><b>إعلان الرحلة الأصلي</b><small>اضغط على الصورة للتكبير</small>'+terms+'</div></div>';
-}
+function compactArtwork119(o){const terms=o.installments&&o.plan?'<span class="motionTerms119">'+esc(o.plan)+'</span>':'';return terms?'<div class="compactArtwork119">'+terms+'</div>':''}
 let artworkFocus119=null;
 function openArtwork119(){
  const o=activeBooking112('asl1448_13_jan21');if(!artworkAllowed119(o))return notice('العرض اتغير أو انتهى؛ راجع التفاصيل.');
@@ -18,8 +14,8 @@ function initMotion119(){
  if(window.motionInstalled119)return;window.motionInstalled119=true;
  const back=window.goBack;if(typeof back==='function')window.goBack=function(){return closeArtwork119()||back.apply(this,arguments)};
  const visibility=()=>document.body.classList.toggle('motionHidden119',document.hidden);document.addEventListener('visibilitychange',visibility);visibility();
- const held=new Map();document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('#discoverRail101,#heroR4');if(!el)return;held.set(e.pointerId,el);el.classList.add('motionTouch119');if(el.id==='discoverRail101'&&typeof holdDiscover101==='function')holdDiscover101();if(el.id==='heroR4'&&typeof heroHoldR4!=='undefined')heroHoldR4=Date.now()+20000},{passive:true});
- function release(e){const el=held.get(e.pointerId);if(!el)return;held.delete(e.pointerId);if(![...held.values()].includes(el))el.classList.remove('motionTouch119');if(el.id==='discoverRail101'&&typeof holdDiscover101==='function')holdDiscover101();if(el.id==='heroR4'&&typeof heroHoldR4!=='undefined')heroHoldR4=Date.now()+20000}
+ const held=new Map();document.addEventListener('pointerdown',e=>{const el=e.target.closest?.('#discoverRail101,#heroR4');if(!el)return;held.set(e.pointerId,el);el.classList.add('motionTouch119');if(el.id==='discoverRail101'&&typeof holdDiscover101==='function')holdDiscover101();if(el.id==='heroR4'&&typeof heroHoldR4!=='undefined')heroHoldR4=Date.now()+3500},{passive:true});
+ function release(e){const el=held.get(e.pointerId);if(!el)return;held.delete(e.pointerId);if(![...held.values()].includes(el))el.classList.remove('motionTouch119');if(el.id==='discoverRail101'&&typeof holdDiscover101==='function')holdDiscover101();if(el.id==='heroR4'&&typeof heroHoldR4!=='undefined')heroHoldR4=Date.now()+3500}
  document.addEventListener('pointerup',release,{passive:true});document.addEventListener('pointercancel',release,{passive:true});window.addEventListener('blur',()=>{for(const el of held.values())el.classList.remove('motionTouch119');held.clear()});
  document.addEventListener('keydown',e=>{if(!$('artworkOverlay119'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeArtwork119()}else if(e.key==='Tab'){e.preventDefault();$('artClose119')?.focus() }},true);
  let observer=null,scheduled=false;
