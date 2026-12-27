@@ -1,19 +1,19 @@
 /* Display-only personalization. No login tokens, account privileges, telemetry or gender inference. */
 (()=>{'use strict';
 const d=document,KEY='safir-personal63',styles=['neutral','masculine','feminine'],BASE='/umrah-catalogue/web-r1/';
-const clean=x=>{if(!x||typeof x.name!=='string'||!styles.includes(x.style))return null;const name=x.name.normalize('NFC').trim().replace(/\s+/g,' ');if(name.length>32||name&&!/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(name))return null;return {name,style:name?x.style:'neutral'}};
-let p={name:'',style:'neutral'},pending=null;
+const clean=x=>{if(!x||typeof x.name!=='string'||!styles.includes(x.style))return null;const name=x.name.normalize('NFC').trim().replace(/\s+/g,' ');if(name.length>32||name&&!/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(name))return null;return {name,style:'neutral'}};
+let p={name:'',style:'neutral'},pending=null,accountChange=null;
 try{p=clean(JSON.parse(localStorage.getItem(KEY)))||p}catch{}
-function save(x){p=clean(x)||{name:'',style:'neutral'};try{if(p.name)localStorage.setItem(KEY,JSON.stringify(p));else localStorage.removeItem(KEY)}catch{}}
+function save(x){p=clean(x)||{name:'',style:'neutral'};if(accountChange){accountChange({...p});return}try{if(p.name)localStorage.setItem(KEY,JSON.stringify(p));else localStorage.removeItem(KEY)}catch{}}
 if(location.hash.startsWith('#safir-personal=')){
  try{const raw=location.hash.slice(16);if(raw.length<=700){const v=clean(JSON.parse(decodeURIComponent(raw)));if(v){if(new URL(d.referrer||location.origin).origin==='https://safir-accounts.web.app')save(v);else pending=v}}}catch{}
  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
 }
-const say=(neutral,male,female)=>p.style==='masculine'?male:p.style==='feminine'?female:neutral;
+const say=neutral=>neutral;
 const voc=()=>p.name?' يا '+p.name:'';
 const el=(tag,cls,text)=>{const x=d.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x};
 const button=(text,fn)=>{const b=el('button','personal63-button',text);b.type='button';b.addEventListener('click',fn);return b};
-let bar,greeting,context,toggle,edit,formName,formStyle,status;
+let bar,greeting,context,toggle,edit,formName,status;
 function phrase(){
  const r=d.body.dataset.view||'';
  switch(r){
@@ -25,7 +25,7 @@ function phrase(){
  case 'companies':case 'national46':return 'اختيارات من شركات سياحة مختلفة'+voc()+'، شوف البرامج وقارن براحتك.';
  case 'firm':case 'nationalCompany46':return 'دي برامج الشركة'+voc()+'، خلّينا نشوف اللي يناسبك.';
  case 'custom':case 'contact':return 'إحنا معاك'+voc()+'، احكي لنا عن الرحلة اللي بتتمناها.';
- default:return 'ربنا يرزقك زيارة بيته الحرام. إحنا معاك خطوة بخطوة.';
+ default:return p.name?'ربنا يكتبلك العمرة قريب'+voc()+' ❤️ إحنا معاك خطوة بخطوة.':'ربنا يرزقك زيارة بيته الحرام. إحنا معاك خطوة بخطوة.';
  }
 }
 const mappings={
@@ -43,7 +43,7 @@ function refresh(){
  const title=p.name?'أهلًا وسهلًا'+voc():'أهلًا بيك في سفير';
  if(greeting.textContent!==title)greeting.textContent=title;
  const msg=phrase();if(context.textContent!==msg)context.textContent=msg;
- const bt=p.name?'تغيير الاسم':'نناديك بإيه؟';if(toggle.textContent!==bt)toggle.textContent=bt;
+ const bt=p.name?'اسمك إيه صحيح؟':'نناديك بإيه؟';if(toggle.textContent!==bt)toggle.textContent=bt;
  // Restrict text changes to headings; never change offer data, prices, controls or link accessible names.
  for(const h of d.querySelectorAll('#page h1,#page h2,#page h3')){
   if(h.children.length)continue;
@@ -53,7 +53,7 @@ function refresh(){
   if(h.textContent!==target)h.textContent=target;
  }
 }
-function open(){edit.hidden=false;toggle.setAttribute('aria-expanded','true');formName.value=pending?pending.name:p.name;formStyle.value=pending?pending.style:p.style;refresh();formName.focus()}
+function open(){edit.hidden=false;toggle.setAttribute('aria-expanded','true');formName.value=pending?pending.name:p.name;refresh();formName.focus()}
 function close(){edit.hidden=true;toggle.setAttribute('aria-expanded','false');pending=null;status.textContent=''}
 function mount(){
  const header=d.querySelector('header.webHeaderR2,header.serviceHeader37');if(!header||bar)return;
@@ -65,18 +65,18 @@ function mount(){
  const trust=el('p','personal63-trust','مساعدتنا ليك مجانية ❤️ بنساعدك تختار وتحجز بسعر شركة السياحة، من غير أي رسوم إضافية لسفير على المعتمر. الحجز حسب سعر وشروط الشركة وقت التأكيد.');
  bar.append(trust);
  edit=el('form','personal63-edit');edit.id='personal63-edit';edit.hidden=true;
- const desc=el('p','','اختياري تمامًا. الاسم وطريقة الكلام بيتحفظوا على الجهاز ده فقط، وتقدر تمسحهم في أي وقت. ده مش تسجيل دخول.');
+ const desc=el('p','','اختياري تمامًا. الاسم بيتحفظ في حسابك لو سجلت دخول، أو على الجهاز لو بتتصفح كضيف. تقدر تعدله أو تمسحه.');
  const nameLabel=el('label','','تحب نناديك بإيه؟');formName=el('input');formName.type='text';formName.maxLength=32;formName.autocomplete='given-name';formName.placeholder='مثلاً أحمد أو منى';nameLabel.append(formName);
- const styleLabel=el('label','','طريقة الكلام اللي تريحك');formStyle=el('select');for(const [v,t] of [['neutral','كلام محايد'],['masculine','بصيغة المذكر'],['feminine','بصيغة المؤنث']]){const o=el('option','',t);o.value=v;formStyle.append(o)}styleLabel.append(formStyle);
  const controls=el('div','personal63-controls'),submit=el('button','personal63-save','تمام، احفظ');submit.type='submit';
  const account=el('a','personal63-link','حسابي في سفير');account.href=BASE+'services/account.html';
  controls.append(submit,button('امسح اسمي',()=>{save({name:'',style:'neutral'});close();refresh();toggle.focus()}),account,button('إلغاء',()=>{close();toggle.focus()}));
  status=el('p','personal63-status');status.setAttribute('role','status');
- edit.append(desc,nameLabel,styleLabel,controls,status);bar.append(edit);header.after(bar);
- edit.addEventListener('submit',e=>{e.preventDefault();const v=clean({name:formName.value,style:formStyle.value});if(!v){status.textContent='اكتب اسم بسيط من حروف فقط، لحد ٣٢ حرف.';return}save(v);close();refresh();toggle.focus()});
+ edit.append(desc,nameLabel,controls,status);bar.append(edit);header.after(bar);
+ edit.addEventListener('submit',e=>{e.preventDefault();const v=clean({name:formName.value,style:'neutral'});if(!v){status.textContent='اكتب اسم بسيط من حروف فقط، لحد ٣٢ حرف.';return}save(v);close();refresh();toggle.focus()});
  refresh();if(pending)open();
  const page=d.getElementById('page');if(page){let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})};new MutationObserver(schedule).observe(page,{childList:true,subtree:true});new MutationObserver(schedule).observe(d.body,{attributes:true,attributeFilter:['data-view']})}
- window.addEventListener('storage',e=>{if(e.key===KEY){try{p=clean(JSON.parse(e.newValue))||{name:'',style:'neutral'}}catch{p={name:'',style:'neutral'}}refresh()}});
+ window.addEventListener('storage',e=>{if(!accountChange&&e.key===KEY){try{p=clean(JSON.parse(e.newValue))||{name:'',style:'neutral'}}catch{p={name:'',style:'neutral'}}refresh()}});
 }
+window.safirPersonal65={enter(value,cb){accountChange=cb;p=clean(value)||{name:'',style:'neutral'};pending=null;refresh()},leave(){accountChange=null;try{p=clean(JSON.parse(localStorage.getItem(KEY)))||{name:'',style:'neutral'}}catch{p={name:'',style:'neutral'}}refresh()}};
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

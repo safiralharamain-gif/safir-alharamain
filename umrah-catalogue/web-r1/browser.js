@@ -1,5 +1,10 @@
 const WEB_PREFIX='safir-umrah-web-r1:',webMemory=new Map();
-const webStore={getItem(k){try{return window.localStorage.getItem(WEB_PREFIX+k)??webMemory.get(k)??null}catch(e){return webMemory.get(k)??null}},setItem(k,v){webMemory.set(k,String(v));try{window.localStorage.setItem(WEB_PREFIX+k,String(v))}catch(e){}}};
+// R65 verified-account choices are isolated from guest storage in this page.
+const accountKeys65=new Set(['fav','liveCart','pair','r27RecentPublicOfferIds','companyFav09']);
+let accountStore65=null;
+const webStore={getItem(k){if(accountStore65&&accountKeys65.has(k))return accountStore65.get(k)??null;try{return window.localStorage.getItem(WEB_PREFIX+k)??webMemory.get(k)??null}catch(e){return webMemory.get(k)??null}},setItem(k,v){v=String(v);if(accountStore65&&accountKeys65.has(k)){if(accountStore65.get(k)!==v){accountStore65.set(k,v);window.dispatchEvent(new CustomEvent('safir-account-choice65',{detail:{key:k}}))}return}webMemory.set(k,v);try{window.localStorage.setItem(WEB_PREFIX+k,v)}catch(e){}}};
+window.safirAccountStore65={active:()=>accountStore65!==null,enter(values){accountStore65=new Map(Object.entries(values).map(([k,v])=>[k,JSON.stringify(v)]))},leave(){accountStore65=null}};
+
 /* R32 web only: retire legacy invisible motion pauses once, preserve all other preferences. */
 const webMotionKeys32=['heroPausedR4','discoveryPaused101',...['stories121Rail','logoRailR4','home134Lowest','home134Newest','home134Install','home134Makkah','home134Madina','home134Features','home134Majlis'].map(id=>'glide130Paused_'+id)];
 for(const k of webMotionKeys32)webStore.setItem(k,'false');

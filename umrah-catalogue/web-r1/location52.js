@@ -40,11 +40,12 @@
    if(scroll){requestAnimationFrame(()=>requestAnimationFrame(()=>{const results=D.getElementById('results');if(active==='home'&&results)results.scrollIntoView({block:'start',behavior:'auto'})}))}
    return true;
  }
+ let accountLocation65=null;
  function save(m,g='',c=null){
    if(!modeOK(m)||m==='personal'&&!PROVINCES.includes(g)&&!validCountry(c))return;
    mode=m;province=m==='personal'&&PROVINCES.includes(g)?g:'';
    country=m==='personal'&&!province&&validCountry(c)?{code:c.code,name:c.name}:null;
-   set(PK,JSON.stringify({mode:m,expires:now()+DAYS*86400000}));set(GK,province||null);set(COUNTRY,country?JSON.stringify(country):null);
+   set(PK,JSON.stringify({mode:m,expires:now()+DAYS*86400000}));if(accountLocation65){accountLocation65.change(province);if(m==='essential'){set(GK,null);set(COUNTRY,null)}}else{set(GK,province||null);set(COUNTRY,country?JSON.stringify(country):null);}
    writeCookie(m);
    close();refresh();
    if(main&&typeof active==='string'){
@@ -159,6 +160,7 @@
      if(text.textContent!==heading)text.textContent=heading;if(desc.textContent!==subtitle)desc.textContent=subtitle;if(ctl.textContent!==(province||country?'تغيير المكان':'اختار محافظتك'))ctl.textContent=province||country?'تغيير المكان':'اختار محافظتك';
    }else if(!main){let spot=D.getElementById('loc52ServiceSpot');const header=D.querySelector('header');if(!spot&&header){spot=makeSpot();spot.id='loc52ServiceSpot';header.after(spot)}if(spot){const h=spot.querySelector('strong'),s=spot.querySelector('small'),b=spot.querySelector('button');const ht=province?'محافظتك: '+province:country?'مكانك: '+country.name:'اختار محافظتك',st=province||country?'تفضيلك محفوظ على جهازك.':'اعرف العروض الأنسب لمكانك.';if(h.textContent!==ht)h.textContent=ht;if(s.textContent!==st)s.textContent=st;if(b.textContent!==(province||country?'تغيير المكان':'اختار محافظتك'))b.textContent=province||country?'تغيير المكان':'اختار محافظتك'}}
  }
+ window.safirAccountLocation65={enter(g,change){if(!main||native)return;if(!accountLocation65)accountLocation65={guest:province,guestCountry:country,change};else accountLocation65.change=change;province=PROVINCES.includes(g)?g:'';country=null;refresh();if(typeof active==='string'&&active==='home'){if(province){pendingAirport=true;selectRecommendedAirport(false)}else if(locationAirport&&airport===locationAirport){airport='';locationAirport='';showResults()}}},leave(){if(!accountLocation65)return;const a=accountLocation65;accountLocation65=null;province=mode==='personal'?a.guest:'';country=mode==='personal'?a.guestCountry:null;refresh();if(typeof active==='string'&&active==='home'){if(province){pendingAirport=true;selectRecommendedAirport(false)}else if(locationAirport&&airport===locationAirport){airport='';locationAirport='';showResults()}}}};
  window.safirLocationGov52=()=>province;window.safirLocationCountry54=()=>country?.code||'';
  window.safirLocationSortLabel52=()=>province?'رحلات أقرب للمحافظة أولًا':'الإسكندرية أولًا';
  window.safirLocationOpen52=()=>choose();
@@ -175,10 +177,10 @@
  function init(){
    if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r54';D.head.append(link)}
    refresh();if(!mode||mode==='personal'&&!province&&!country)setTimeout(async()=>{
-    if(panel||mode==='essential'||province||country)return;
+    if(accountLocation65||panel||mode==='essential'||province||country)return;
     if(!native&&!mode&&navigator.geolocation&&navigator.permissions&&window.isSecureContext){
      let perm=null;try{perm=await Promise.race([navigator.permissions.query({name:'geolocation'}),new Promise(ok=>setTimeout(()=>ok(null),600))])}catch(_){}
-     if(panel||mode==='essential'||province||country)return;
+     if(accountLocation65||panel||mode==='essential'||province||country)return;
      if(perm?.state==='denied'){manual('','اختار محافظتك بنفسك.');return}
      choose();if(perm?.state==='granted'&&geoBtn&&!mode)detect(true);
     }else choose()
