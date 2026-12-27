@@ -27,3 +27,60 @@ window.calmRail129=(el,delta)=>{
  job.frame=requestAnimationFrame(tick)
 };
 })();
+// Continuous, reversible glide of real catalogue cards. No clones, synthetic prices, or network.
+(()=>{
+'use strict';
+if(window.glide130Installed)return;window.glide130Installed=true;
+const mq=matchMedia('(prefers-reduced-motion: reduce)'),hover=matchMedia('(hover: hover)'),sel='#stories121Rail,#discoverRail101,#logoRailR4',states=new Map(),held=new Map(),paused={};
+let frame=0,timer=0,scanPending=false,blocked=false;
+const prefs=id=>{if(!(id in paused)){try{paused[id]=!!read('glide130Paused_'+id,false)}catch(_){paused[id]=false}}return paused[id]};
+const savePause=(id,v)=>{paused[id]=v;try{save('glide130Paused_'+id,v)}catch(_){}};
+const pauseGlobal=()=>typeof heroPausedR4!=='undefined'&&heroPausedR4;
+const pauseLocal=s=>s.el.id==='discoverRail101'?typeof discoveryPaused101!=='undefined'&&discoveryPaused101:prefs(s.el.id);
+function kick(){if(frame||timer||document.hidden||mq.matches)return;frame=requestAnimationFrame(tick)}
+function later(){if(!frame&&!timer&&!document.hidden&&!mq.matches)timer=setTimeout(()=>{timer=0;kick()},160)}
+function wake(){if(timer){clearTimeout(timer);timer=0}kick()}
+function releaseStyle(s){if(s.snap===null)return;s.el.style.scrollSnapType=s.snap;s.el.style.scrollBehavior=s.behavior;s.snap=null}
+function freeze(s,delay=3200){s.ready=Math.max(s.ready,performance.now()+delay);s.last=0;s.speed=0;s.pos=null;wake()}
+function controls(s){
+ const el=s.el;if(el.id==='discoverRail101'){s.button=document.getElementById('pauseDiscover119');return}
+ const section=el.closest('section'),head=section?.querySelector('.stories121Title,.logoHeadR4');if(!head)return;
+ let b=head.querySelector('button[data-glide130]');if(!b){b=document.createElement('button');b.type='button';b.dataset.glide130=el.id;b.style.cssText='min-width:44px;min-height:44px;flex:none;padding:4px 8px;margin-inline-start:auto';head.insertBefore(b,head.lastElementChild);b.addEventListener('click',()=>{savePause(el.id,!prefs(el.id));freeze(s,450);syncButton(s);wake()})}s.button=b
+}
+function syncButton(s){const b=s.button;if(!b)return;let local=pauseLocal(s);if(s.el.id!=='discoverRail101'){const label=pauseGlobal()?'الحركة العامة متوقفة':local?'تشغيل الحركة':'إيقاف الحركة';if(b.textContent!==(local?'▶':'Ⅱ'))b.textContent=local?'▶':'Ⅱ';b.setAttribute('aria-label',label);b.setAttribute('title',label);b.setAttribute('aria-pressed',String(local))}b.disabled=mq.matches||pauseGlobal();if(s.el.id==='discoverRail101')b.setAttribute('title',pauseGlobal()?'الحركة العامة متوقفة':'إيقاف أو تشغيل الحركة')}
+const observer=new IntersectionObserver(items=>{for(const x of items){let s=states.get(x.target);if(!s)continue;s.visible=x.isIntersecting&&x.intersectionRatio>.1;if(s.visible)freeze(s,350);else {s.last=0;s.speed=0;s.pos=null}}wake()},{threshold:[0,.12,.5]});
+function scan(){scanPending=false;const heroButton=document.querySelector('#heroR4 .heroControlsR4 button:last-child');if(heroButton){heroButton.setAttribute('aria-label','إيقاف أو تشغيل الحركة التلقائية العامة');heroButton.setAttribute('title','إيقاف أو تشغيل الحركة التلقائية العامة')}blocked=!!document.querySelector('[aria-modal="true"]:not([hidden])');for(const [el,s]of states){if(!el.isConnected){observer.unobserve(el);states.delete(el)}}for(const el of document.querySelectorAll(sel)){let s=states.get(el);if(!s){s={el,visible:false,ready:performance.now()+350,last:0,pos:null,speed:0,dir:1,snap:null,behavior:'',rtl:getComputedStyle(el).direction==='rtl'};states.set(el,s);observer.observe(el);controls(s);syncButton(s)}}wake()}
+function queue(){if(!scanPending){scanPending=true;requestAnimationFrame(scan)}}
+function tick(t){frame=0;let moved=false;
+ for(const s of states.values()){
+ const el=s.el;if(!el.isConnected)continue;
+ if(blocked||document.hidden||mq.matches||pauseGlobal()||pauseLocal(s)||!s.visible||t<s.ready||[...held.values()].includes(el)||el.contains(document.activeElement)||(hover.matches&&el.matches(':hover'))){s.last=0;s.speed=0;s.pos=null;continue}
+ const extent=el.scrollWidth-el.clientWidth;if(extent<4)continue;
+ if(s.snap===null){s.snap=el.style.scrollSnapType;s.behavior=el.style.scrollBehavior}
+ if(el.style.scrollSnapType!=='none')el.style.scrollSnapType='none';if(el.style.scrollBehavior!=='auto')el.style.scrollBehavior='auto';
+ const actual=Math.max(0,Math.min(extent,(s.rtl?-1:1)*el.scrollLeft));
+ if(s.pos===null||Math.abs(s.pos-actual)>2.5)s.pos=actual;
+ if(!s.last){s.last=t;moved=true;continue}
+ const dt=Math.min(.06,Math.max(0,(t-s.last)/1000));s.last=t;
+ let remain=s.dir>0?extent-s.pos:s.pos;
+ if(remain<.65){s.dir*=-1;s.speed=0;remain=s.dir>0?extent-s.pos:s.pos}
+ const speed=Math.min(el.id==='discoverRail101'?30:39,Math.max(6,Math.sqrt(2*55*remain)));
+ s.speed=Math.min(speed,s.speed+95*dt);s.pos=Math.max(0,Math.min(extent,s.pos+s.dir*s.speed*dt));el.scrollLeft=(s.rtl?-1:1)*s.pos;moved=true
+ }
+ if(moved)kick();else later()
+}
+function stateFor(e){const el=e.target.closest?.(sel);return el&&states.get(el)}
+document.addEventListener('pointerdown',e=>{const s=stateFor(e);if(s){held.set(e.pointerId,s.el);freeze(s)}},{passive:true,capture:true});
+for(const type of ['pointerup','pointercancel'])document.addEventListener(type,e=>{const el=held.get(e.pointerId);held.delete(e.pointerId);const s=states.get(el);if(s)freeze(s)},{passive:true,capture:true});
+for(const type of ['wheel','keydown','focusin','focusout','scroll'])document.addEventListener(type,e=>{const s=stateFor(e);if(s&&type!=='scroll')freeze(s)},{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);if(timer)clearTimeout(timer);frame=timer=0}else{for(const s of states.values())freeze(s,350)}});
+mq.addEventListener?.('change',()=>{if(mq.matches){if(frame)cancelAnimationFrame(frame);if(timer)clearTimeout(timer);frame=timer=0;for(const s of states.values()){releaseStyle(s);syncButton(s)}}else{for(const s of states.values()){syncButton(s);freeze(s,350)}}});
+const prevRail=window.calmRail129,prevStop=window.calmStop129;
+window.calmStop129=function(el){const s=states.get(el);if(s)freeze(s,450);return prevStop?.apply(this,arguments)};
+window.calmRail129=function(el,delta){const s=states.get(el);if(s)freeze(s,4200);return prevRail?.apply(this,arguments)};
+const oldStep=window.stepDiscover101;if(oldStep)window.stepDiscover101=function(delta,manual=false){if(!manual)return;const el=document.getElementById('discoverRail101');if(el){const cards=[...el.querySelectorAll('.discoverCard101')],edge=el.getBoundingClientRect().right;if(cards.length)discoveryIndex101=cards.reduce((a,c,i)=>Math.abs(c.getBoundingClientRect().right-edge)<Math.abs(cards[a].getBoundingClientRect().right-edge)?i:a,0)}return oldStep.apply(this,arguments)};
+const oldToggle=window.toggleDiscover101;if(oldToggle)window.toggleDiscover101=function(){const out=oldToggle.apply(this,arguments),s=states.get(document.getElementById('discoverRail101'));if(s){freeze(s,450);syncButton(s)}return out};
+const oldHeroPause=window.pauseHeroR4;if(oldHeroPause)window.pauseHeroR4=function(){const out=oldHeroPause.apply(this,arguments);for(const s of states.values()){freeze(s,350);syncButton(s)}return out};
+const start=()=>{scan();new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});window.addEventListener('resize',queue,{passive:true})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
