@@ -1,7 +1,7 @@
 /* Website-only hero quality. Genuine site originals; fresh screenshots of same feature routes at 3x DPR.
  * Embedded originals kept as mobile and failed-load fallback. No alteration to signed app. */
 ;(()=>{
- const desktop=matchMedia('(min-width:720px)');
+ const desktop=matchMedia('(min-width:0px)');
  const rules=document.createElement('style');
  rules.textContent=`@media(min-width:720px){
  #heroR4.hero131 .hero131-makkah,#heroR4.hero133[data-slide="0"] .hero131-makkah{
