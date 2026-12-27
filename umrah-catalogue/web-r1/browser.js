@@ -9,5 +9,30 @@ function webMotionModal32(){return [...document.querySelectorAll('[aria-modal="t
 function webMotionContentFocused32(el){const f=document.activeElement;return !!(f&&f!==el&&el.contains(f)&&!f.matches('[data-web-motion32]'))}
 
 const WEB_PUBLIC_NUMBERS=new Set(['+201150337383','+201155011636']);
-const Device=Object.freeze({dial(n){if(WEB_PUBLIC_NUMBERS.has(n))location.href='tel:'+n},async copyPublicNumber(n){if(!WEB_PUBLIC_NUMBERS.has(n))return;try{await navigator.clipboard.writeText(n);notice('تم نسخ الرقم')}catch(e){const input=document.createElement('input');input.value=n;input.readOnly=true;document.getElementById('bookingOverlay112')?.querySelector('section')?.append(input);input.select();notice('حدد الرقم وانسخه يدويًا.')}},async share(text){const value=String(text||'');try{if(navigator.share){await navigator.share({text:value});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(value);notice('تم نسخ النص')}catch(e){const t=document.createElement('textarea');t.value=value;t.readOnly=true;document.getElementById('page').append(t);t.select();notice('حدد النص وانسخه يدويًا.')}}});window.Device=Device;
+const Device=Object.freeze({dial(n){if(WEB_PUBLIC_NUMBERS.has(n))location.href='tel:'+n},async copyPublicNumber(n){if(!WEB_PUBLIC_NUMBERS.has(n))return;try{await navigator.clipboard.writeText(n);notice('تم نسخ الرقم')}catch(e){const input=document.createElement('input');input.value=n;input.readOnly=true;document.getElementById('bookingOverlay112')?.querySelector('section')?.append(input);input.select();notice('حدد الرقم وانسخه يدويًا.')}},async share(text){const value=String(text||'');if(SAFIR_LIVE42&&navigator.userActivation?.isActive){if(!value||value.length>10000)return;try{location.assign(SAFIR_PATH42+'native-share?text='+encodeURIComponent(value))}catch(_){}return;}try{if(navigator.share){await navigator.share({text:value});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(value);notice('تم نسخ النص')}catch(e){const t=document.createElement('textarea');t.value=value;t.readOnly=true;document.getElementById('page').append(t);t.select();notice('حدد النص وانسخه يدويًا.')}}});window.Device=Device;
 const viewLocal=false,local=()=>bundledFeed.offers;
+
+/* R42: only public preference state, no native JavaScript bridge. */
+const SAFIR_LIVE42=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),SAFIR_PATH42='/umrah-catalogue/web-r1/';
+function safirLocalTools42(){return SAFIR_LIVE42?'<section class="card shopHubFoot110"><a class="full" href="'+SAFIR_PATH42+'native-tools">أدوات التطبيق المحلية ←</a></section>':''}
+if(SAFIR_LIVE42){(()=>{
+ const MAX=131072,LIMIT=512,id=/^[A-Za-z0-9_-]{1,120}$/;
+ const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+ const exact=(o,keys)=>!!o&&Object.getPrototypeOf(o)===Object.prototype&&Object.keys(o).length===keys.length&&keys.every(k=>has(o,k));
+ function ids(a){if(!Array.isArray(a)||a.length>LIMIT||a.some(x=>typeof x!=='string'||!id.test(x)))throw Error('IDs');return [...new Set(a)]}
+ function parsed(k,def){const val=webStore.getItem(k);return val===null?def:JSON.parse(val)}
+ function current(){const p=parsed('prefs09',{});return{fav:ids(parsed('fav',[])),liveCart:ids(parsed('liveCart',parsed('pair',[]))),prefs:{large:p.large===true,dark:p.dark===true}}}
+ window.safirPublicExport42=()=>{try{return current()}catch(_){return null}};
+ window.safirPublicImport42=(incoming,merge)=>{try{
+ if(typeof merge!=='boolean')return false;
+ if(typeof incoming==='string'){if(incoming.length>MAX)return false;incoming=JSON.parse(incoming)}
+ if(!exact(incoming,['fav','liveCart','prefs'])||!exact(incoming.prefs,['large','dark'])||typeof incoming.prefs.large!=='boolean'||typeof incoming.prefs.dark!=='boolean'||JSON.stringify(incoming).length>MAX)return false;
+ const next={fav:ids(incoming.fav),liveCart:ids(incoming.liveCart),prefs:incoming.prefs};
+ if(typeof active!=='string'||active!=='home'||viewLocal||document.querySelector('dialog[open], [aria-modal="true"]')||document.activeElement?.matches('input,textarea,select,[contenteditable="true"]'))return false;
+ const own=current();if(merge){next.fav=ids([...new Set([...own.fav,...next.fav])]);next.liveCart=ids([...new Set([...own.liveCart,...next.liveCart])]);next.prefs={large:own.prefs.large||next.prefs.large,dark:own.prefs.dark||next.prefs.dark}}
+ const vals={fav:next.fav,liveCart:next.liveCart,pair:next.liveCart,prefs09:{...parsed('prefs09',{}),...next.prefs}};
+ const prior=Object.fromEntries(Object.keys(vals).map(k=>[k,webStore.getItem(k)]));
+ try{for(const [k,v] of Object.entries(vals)){const raw=JSON.stringify(v);webStore.setItem(k,raw);if(localStorage.getItem(WEB_PREFIX+k)!==raw)throw Error('write')}}catch(_){for(const[k,v]of Object.entries(prior)){try{if(v===null){localStorage.removeItem(WEB_PREFIX+k);webMemory.delete(k)}else webStore.setItem(k,v)}catch(_){}}return false}
+ fav.splice(0,fav.length,...next.fav);pair.splice(0,pair.length,...next.liveCart);Object.assign(prefs,next.prefs);applyPrefs();render();return true;
+ }catch(_){return false}};
+})()}

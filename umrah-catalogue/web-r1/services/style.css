@@ -55,3 +55,8 @@ h2{font-size:29px;margin:32px 0 15px}h3{font-size:22px;margin:0 0 6px}p{margin:0
 @media(prefers-reduced-motion:reduce){.domesticCard37,.domPicture37 img,.domDate37{animation:none!important;transition:none!important;transform:none!important}}
 
 .serviceExplainer139{padding:18px;min-width:0}.serviceEmoji139{font-size:40px;line-height:1.2;font-family:"Noto Color Emoji","Segoe UI Emoji","Apple Color Emoji",sans-serif}.serviceExplainer139 h3{margin:8px 0 5px}.serviceExplainer139 p{line-height:1.9}
+
+/* R42 service families, same parent identity and original logo. */
+.serviceHeader37 .brand img{width:158px;height:74px;max-width:158px;border-radius:0;object-fit:contain}.serviceHeader37 .brand b{font-size:24px;line-height:1.35}.serviceHeader37 .brand small{font-size:13px;line-height:1.5}.serviceSectionKind42{display:block;font-size:clamp(16px,1.7vw,23px);font-weight:normal;line-height:1.5;margin-top:4px}.serviceKind42{display:block;color:#765e35;font-size:.83rem;line-height:1.45;margin:2px 0 6px}
+@media(max-width:950px){.serviceHeader37 .brand img{width:118px;height:64px}.serviceHeader37 .brand b{font-size:21px}}
+@media(max-width:650px){.serviceHeader37 .brand{max-width:100%;gap:8px}.serviceHeader37 .brand img{width:100px;height:58px;flex:0 0 auto}.serviceHeader37 .brand b{font-size:20px}.serviceHeader37 .brand small{font-size:11px;overflow-wrap:anywhere}.serviceSectionKind42{font-size:16px}}
