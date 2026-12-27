@@ -33,7 +33,7 @@ function companyLink(o){
 function firm(){
  const g=publicFirms105().find(x=>x.key===chosenFirm)
  if(!g)return head('الشركة غير متاحة')+navigate('companies','كل الشركات','primary')
- return head(esc(g.name))+btn(isFavoriteFirm100(g.key)?'♥ محفوظة في مفضلة الشركات':'♡ احفظ الشركة','companyFavToggle(chosenFirm)','full')+profileCard(g)+'<div class="row space"><b>عدد البرامج · '+g.offers.length+'</b>'+btn('كل الشركات','allCompanies()','minor')+'</div>'+roomSelect('render()')+(g.offers.length?btn('معاينة كتالوج الشركة','openFirmCatalog100()','full minor'):'')+'<div class="space">'+(g.offers.map(card).join('')||'<p>لم نتحقق من عرض منشور حديثًا لهذه الشركة؛ لا يعني ذلك عدم وجود رحلات.</p>')+'</div>'
+ return head(esc(g.name))+btn(isFavoriteFirm100(g.key)?'♥ محفوظة في مفضلة الشركات':'♡ احفظ الشركة','companyFavToggle(chosenFirm)','full')+profileCard(g)+'<div class="row space"><b>عدد البرامج · '+g.offers.length+'</b>'+btn('كل الشركات','allCompanies()','minor')+'</div>'+roomSelect('render()')+(g.offers.length?btn('معاينة كتالوج الشركة','openFirmCatalog100()','full minor'):'') +group66Summary(g)+group66Checkbox()+'<div class="space">'+(group66Rows(g.offers)||'<p>لم نتحقق من عرض منشور حديثًا لهذه الشركة؛ لا يعني ذلك عدم وجود رحلات.</p>')+'</div>'
 }
 const mainTabs=['home','companies','compare','fav','more']
 const labels=['البرامج','الشركات','المقارنة','المفضلة','خدماتك']

@@ -1,0 +1,106 @@
+/* R66 — public comparisons: real data only; ephemeral shared view, explicit draft review */
+(()=>{
+'use strict';
+const validId=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
+const validRoom=r=>Number.isInteger(r)&&r>=0&&r<3;
+function resolve(ids){
+ const seen=new Set(),rows=[];let unavailable=0;
+ for(const id of ids){if(!validId(id)){unavailable++;continue}if(seen.has(id))continue;seen.add(id);
+ const o=activeBooking112(id);if(!o||partialCost106(o)||!publicTripURL49(o)){unavailable++;continue}rows.push(o)}
+ return {rows,unavailable};
+}
+function known(x){return x!==null&&x!==undefined&&String(x).trim()&&!/غير (?:معلن|محدد|معروف|متوفر|متاح|مذكور)|يحتاج تأكيد|لم يُعلن|لم يعلن|^[-—؟]+$/.test(String(x))}
+function table(rows,r,diffs){
+ const cols=[['السعر للفرد',o=>o.prices?.[r]>0?priceDisplay106(o,r):null],['موعد السفر',o=>o.period],['مدة الرحلة',o=>{const d=DurationPrice119.duration(o);return d?d+' يومًا':null}],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments===true?'تقسيط معلن':'لم يُعلن تقسيط']];
+ return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+cols.map(([name,get])=>[name,rows.map(get)]).filter(([_,v])=>!diffs||!v.every(known)||new Set(v.map(x=>String(x).trim())).size!==1).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+}
+function tradeoffs(rows,r){
+ const eligible=DurationPrice119.groups(rows,priceOpts119(r)).groups.filter(g=>g.rows.length>=2);
+ const lines=eligible.slice(0,4).map(g=>g.days+' يومًا · '+rooms[r]+': '+(g.lowest===g.highest?'الأسعار المعلنة متساوية ('+fmt(g.lowest)+').':'أقل سعر معلن '+fmt(g.lowest)+' لـ '+g.winners.map(o=>companyName(o)+' – '+o.title).slice(0,3).join('، ') +(g.winners.length>3?' وغيرها بنفس السعر':'')+'؛ فرق أعلى سعر '+fmt(g.highest-g.lowest)+'.'));
+ if(!lines.length)lines.push('مش هينفع نحدد مين أوفر: المدد مختلفة أو الأسعار والمدة مش مكتملة لنفس التسكين.');
+ else if(eligible.length>4)lines.push('وفي مدد أخرى قابلة للمقارنة داخل الجدول.');
+ if(rows.length>1)for(const [label,key] of [['فنادق مكة','hotel'],['مطارات السفر','airport'],['مواعيد السفر','period']]){
+ const v=rows.map(o=>o[key]);if(v.every(known)&&new Set(v.map(x=>String(x).trim())).size>1)lines.push(label+' مختلفة بين العروض، راجع اللي يناسبك في الجدول.');
+ }
+ return '<section class="card compareTrade66"><h3>المقارنة في كلمات بسيطة</h3>'+lines.map(x=>'<p>'+esc(x)+'</p>').join('')+'<small>السعر المعلن مش تأكيد للتوفر أو تقييم لجودة الرحلة.</small></section>';
+}
+window.webCompareTableR2=rows=>table(rows,room,onlyDifferences102);
+function link(rows,r){
+ if(rows.length<2||rows.length>50||!validRoom(r))return '';
+ const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('compare',rows.map(o=>o.id).join(','));u.searchParams.set('room',String(r));return u.href
+}
+function sharePanel(rows,r,missing=0){
+ const url=link(rows,r);if(!url)return rows.length>50?'<p class="sub">اختار ٥٠ برنامج أو أقل لمشاركة المقارنة.</p>':'';
+ return '<section class="card compareShare66"><h3>شارك المقارنة برابط واحد</h3><p class="sub">نفس البرامج ونفس نوع التسكين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' تم استبعاد '+missing+' برنامج غير متاح.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><button class="primary" data-compare-share66>شارك الرابط</button></section>'
+}
+let shared=null;
+const initial=new URL(location.href),p=initial.searchParams;
+if(p.has('compare')&&p.getAll('compare').length===1&&p.getAll('room').length===1&&/^[012]$/.test(p.get('room'))&&!p.has('trip')&&p.get('compare').length<=6050){
+ const ids=p.get('compare').split(',');if(ids.length>=1&&ids.length<=50)shared={ids,r:Number(p.get('room')),diff:false};
+}
+function leaveShared(){shared=null;const u=new URL(location.href);u.searchParams.delete('compare');u.searchParams.delete('room');history.replaceState(history.state,'',u.href);}
+const originalSummary=window.summary;
+window.summary=function(a){
+ if(!shared)return originalSummary(a);
+ const {rows,unavailable}=resolve(shared.ids);
+ return head('مقارنة مشتركة')+'<section class="card compareShared66"><p>المقارنة دي جت لك من رابط مشاركة. سلة المقارنة بتاعتك لسه محفوظة زي ما هي.</p>'+(unavailable?'<p class="sub">تم استبعاد '+unavailable+' برنامج لم يعد متاحًا أو غير صالح.</p>':'')+'<button data-compare-return66>ارجع لسلتي</button></section>'+
+ (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+tradeoffs(rows,shared.r)+table(rows,shared.r,shared.diff)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+'</b><h3>'+esc(o.title)+'</h3><a href="'+esc(publicTripURL49(o))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
+};
+let starting=!!shared;
+const oldRender=window.render;
+window.render=function(...args){
+ const v=oldRender.apply(this,args);
+ if(!starting&&shared&&active!=='summary')leaveShared();
+ const page=document.getElementById('page');if(!page)return v;
+ if(active==='summary'&&shared){page.querySelector('.cp103')?.remove();}
+ else if(['summary','compare'].includes(active)){
+ page.querySelectorAll('.compareTrade66,.compareShare66').forEach(el=>el.remove());
+ const {rows,unavailable}=resolve(pair);
+ if(rows.length>=2&&active==='summary')page.querySelector('.webCompareScrollR2')?.insertAdjacentHTML('beforebegin',tradeoffs(rows,room));
+ if(rows.length>=2)page.insertAdjacentHTML('beforeend',sharePanel(rows,room,unavailable));
+ }
+ return v;
+};
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('[data-compare-share66],[data-compare-return66]');if(!btn)return;
+ if(btn.hasAttribute('data-compare-return66')){leaveShared();go('compare');return}
+ const url=btn.parentElement.querySelector('input')?.value;if(url)Device.share(url);
+});
+document.addEventListener('change',e=>{
+ if(!shared)return;
+ if(e.target.matches('[data-compare-room66]')&&validRoom(Number(e.target.value))){shared.r=Number(e.target.value);const u=new URL(location.href);u.searchParams.set('room',String(shared.r));history.replaceState(history.state,'',u.href);render()}
+ if(e.target.matches('[data-compare-diff66]')){shared.diff=e.target.checked;render()}
+});
+if(shared){setTimeout(()=>{starting=false;go('summary')},0)}
+/* WhatsApp: require traveler and payment choices before opening the reviewed draft. */
+function draft(b,o,x){
+ const details=bookingDetails114(o,x.r).filter(s=>!s.startsWith('تفاصيل الإعلان:'));
+ return ['السلام عليكم، عايز أستفسر عن حجز الرحلة دي','رابط الرحلة: '+publicTripURL49(o),'كود الرحلة: '+o.id,...details,'عدد البالغين: '+x.adults,'عدد الأطفال: '+x.children,'عدد الرضع: '+x.infants,'طريقة السداد المطلوبة: '+x.payment,'ممكن تأكيد السعر النهائي والتوفر وشروط الحجز؟'].join('\n')
+}
+const payments=['كاش','تقسيط حسب المتاح','محتاج أعرف طرق السداد'];
+const draw=window.drawBooking112,launch=window.launchBooking112;
+window.drawBooking112=function(){
+ draw();const b=booking112,o=b&&activeBooking112(b.id);
+ if(!b||!o||b.custom||b.channel!=='wa'||!publicTripURL49(o))return;
+ const x=b.review66||(b.review66={adults:'',children:'0',infants:'0',r:b.room,payment:'',reviewed:''});x.reviewed='';
+ const sheet=document.querySelector('.bookingSheet112');if(!sheet)return;sheet.querySelectorAll('.bookingReview66').forEach(el=>el.remove());const actions=sheet.querySelector('.bookingActions112');
+ const panel=document.createElement('section');panel.className='bookingReview66';
+ panel.innerHTML='<h3>جهّز رسالة استفسارك</h3><div class="bookingFields66"><label>عدد البالغين<input data-field66="adults" type="number" min="1" max="99" inputmode="numeric" required></label><label>الأطفال<input data-field66="children" type="number" min="0" max="99" inputmode="numeric"></label><label>الرضع<input data-field66="infants" type="number" min="0" max="99" inputmode="numeric"></label><label>التسكين<select data-field66="r">'+rooms.map((r,i)=>'<option value="'+i+'">'+esc(r)+'</option>').join('')+'</select></label><label>طريقة السداد المطلوبة<select data-field66="payment"><option value="">اختار طريقة السداد</option>'+payments.map(x=>'<option>'+x+'</option>').join('')+'</select></label></div><button data-review66 class="full">راجع الرسالة قبل واتساب</button><p class="sub" data-review-status66>راجع رسالتك قبل فتح واتساب. إرسالها بموافقتك أنت فقط.</p><textarea readonly aria-label="معاينة رسالة واتساب" hidden></textarea>';
+ sheet.insertBefore(panel,actions||sheet.lastElementChild);const proceed=actions?.querySelector('button.primary'),preview=panel.querySelector('textarea'),status=panel.querySelector('[data-review-status66]');
+ const controls=[...panel.querySelectorAll('[data-field66]')];for(const el of controls)el.value=x[el.dataset.field66];
+ if(proceed)proceed.disabled=true;
+ function invalidate(){for(const el of controls)x[el.dataset.field66]=el.dataset.field66==='r'?Number(el.value):el.value;x.reviewed='';preview.hidden=true;preview.value='';if(proceed)proceed.disabled=true;}
+ controls.forEach(el=>{el.addEventListener('input',invalidate);el.addEventListener('change',invalidate)});
+ panel.querySelector('[data-review66]').addEventListener('click',()=>{
+ invalidate();if(!b.number||!controls.every(el=>el.checkValidity())||!/^\d{1,2}$/.test(x.adults)||Number(x.adults)<1||!/^\d{1,2}$/.test(x.children)||!/^\d{1,2}$/.test(x.infants)||!validRoom(x.r)||!payments.includes(x.payment)){status.textContent='اختار الرقم وعدد المسافرين وطريقة السداد الأول.';return}
+ const now=activeBooking112(b.id);if(!now||b.snapshot!==snapshot115(now)){status.textContent='العرض اتغير. افتح تفاصيله من جديد.';return}
+ const content=draft(b,now,x);if(content.length>3500){status.textContent='الرسالة طويلة. تواصل مع المكتب بالاتصال.';return}
+ x.reviewed=content;preview.value=content;preview.hidden=false;status.textContent='دي الرسالة اللي هتفتح في واتساب. مش هتتبعت تلقائيًا.';if(proceed)proceed.disabled=false;
+ });
+};
+window.launchBooking112=function(){
+ const b=booking112,x=b?.review66;if(!x||b.channel!=='wa')return launch();
+ const o=activeBooking112(b.id);if(!o||!x.reviewed||draft(b,o,x)!==x.reviewed)return notice('راجع الرسالة الأول.');
+ const old=b.text;b.custom=true;b.text=x.reviewed;try{return launch()}finally{b.custom=false;b.text=old}
+};
+})();

@@ -99,6 +99,20 @@ async function logout(){
  if((!ok||Object.keys(pending).length)&&!confirm('في اختيارات لسه ما اتزامنتش. تخرج من الحساب من غير حفظها على الإنترنت؟')){loading=false;buttons();return}
  const u=user;try{await A.signOut(auth);local.set(key(u,'cache'),null);local.set(key(u,'queue'),null);local.set(FLAG,null);session.set(null)}catch{loading=false;buttons();status('تعذر تسجيل الخروج، حاول تاني.')}
 }
+/* R66: existing private request schema, one outstanding request per verified UID. */
+window.SafirAccountRequest66={
+ available:()=>!!(ready&&user&&ref&&validUser(auth?.currentUser)&&auth.currentUser.uid===user.uid),
+ async submit(r){
+  if(!this.available()||!r||!['رجب','شعبان','رمضان','شوال','الحج','أخرى'].includes(r.season)||!['غير محدد','ثنائي','ثلاثي','رباعي','خماسي أو أكثر'].includes(r.room)||!Number.isInteger(r.partySize)||r.partySize<1||r.partySize>20||!Number.isInteger(r.budget)||r.budget<0||r.budget>1e8||r.consentSafir!==true)return 'invalid';
+  const uid=user.uid,ticket=serial,doc=F.doc(db,'customerRequests',uid),snap=await F.getDocFromServer(doc);
+  if(ticket!==serial||!this.available()||auth.currentUser.uid!==uid)return 'invalid';
+  if(snap.exists()&&!['withdrawn','closed','declined'].includes(snap.data()?.status))return 'active';
+  await F.setDoc(doc,{season:r.season,partySize:r.partySize,room:r.room,budget:r.budget,consentSafir:true,status:'submitted',createdAt:F.serverTimestamp()});
+  if(ticket!==serial||auth.currentUser?.uid!==uid)return 'invalid';
+  return 'saved';
+ }
+};
+
 window.addEventListener('safir-account-choice65',e=>{
  if(!ready||!current)return;
  const k=e.detail?.key;try{
