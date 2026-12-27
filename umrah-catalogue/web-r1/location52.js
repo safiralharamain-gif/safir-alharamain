@@ -7,7 +7,7 @@
  const PROVINCES=['الإسكندرية','القاهرة','البحيرة','الجيزة','مطروح','الغربية','الدقهلية','الشرقية','القليوبية','المنوفية','كفر الشيخ','دمياط','بورسعيد','الإسماعيلية','السويس','الفيوم','بني سويف','المنيا','أسيوط','سوهاج','قنا','الأقصر','أسوان','البحر الأحمر','الوادي الجديد','شمال سيناء','جنوب سيناء'];
  const EN={
  'North Sinai Governorate':'شمال سيناء','South Sinai Governorate':'جنوب سيناء','Aswan Governorate':'أسوان','Red Sea Governorate':'البحر الأحمر','Matrouh Governorate':'مطروح','New Valley Governorate':'الوادي الجديد','Alexandria Governorate':'الإسكندرية','Ismailia Governorate':'الإسماعيلية','Suez Governorate':'السويس','Gharbiyya Governorate':'الغربية','Faiyum Governorate':'الفيوم','Beni Suef Governorate':'بني سويف','Minya Governate':'المنيا','Asyut Governorate':'أسيوط','Sohag Governorate':'سوهاج','Qena Governorate':'قنا','Luxor Governate':'الأقصر','Giza Governorate':'الجيزة','Monufia Governorate':'المنوفية','Beheira Governorate':'البحيرة','Cairo Governorate':'القاهرة','Qalyubia Governorate':'القليوبية','Dakahlia Governorate':'الدقهلية','Damietta Governorate':'دمياط','Kafr el-Sheikh Governorate':'كفر الشيخ','Port Said Governorate':'بورسعيد','Al Sharqia Governorate':'الشرقية'};
- const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),main=location.pathname===ROOT||location.pathname===ROOT+'index.html';
+ const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),nativeGeo=native&&(navigator.userAgent||'').split(/\s+/).includes('SafirGeo/1'),geoOK=()=>!!navigator.geolocation&&window.isSecureContext&&(!native||nativeGeo),main=location.pathname===ROOT||location.pathname===ROOT+'index.html';
  const E=(t,cls,txt)=>{let e=D.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
  const storage=(k)=>{try{return localStorage.getItem(k)}catch(_){return null}};
  const set=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch(_){return false}};
@@ -82,11 +82,11 @@
  function choose(prefill=''){
    if(panel){if(prefill&&PROVINCES.includes(prefill))confirmProvince(prefill);return}
    if(PROVINCES.includes(prefill))return confirmProvince(prefill);
-   if(province||native||!navigator.geolocation||!window.isSecureContext)return manual(province);
+   if(!geoOK())return manual(province);
    clearPanel('تحب نعرف أنت منين؟','هنلاقي لك الرحلة المناسبة بسرعة حسب محافظتك.');
    const actions=E('div','loc52Actions loc53Confirm');
-   geoBtn=button('📍 حدد محافظتي','loc52Primary',detect);
-   actions.append(geoBtn,button('اختار بنفسي','loc52Secondary',()=>manual()));panel.append(actions);
+   geoBtn=button('📍 حدد محافظتي','loc52Primary',()=>detect(false));
+   actions.append(geoBtn,button('اختار بنفسي','loc52Secondary',()=>manual(province)));panel.append(actions);
    status=E('p','loc52Status','بنستخدم موقعك على جهازك فقط لو سمحت بالتحديد.');status.setAttribute('role','status');panel.append(status);smallFooter(true)
  }
  function pointInRing(x,y,r){let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){let a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
@@ -105,14 +105,14 @@
    if(!r.ok||r.url!==u.href)throw Error('map');const d=await r.json();if(!check(d))throw Error('map');return d;
  }
  async function detect(auto=false){
-   if(native||!navigator.geolocation||loading||!panel||!geoBtn||!status)return;
+   if(!geoOK()||loading||!panel||!geoBtn||!status)return;
    loading=true;const ownPanel=panel,ticket=stageTicket;geoBtn.disabled=true;status.textContent='بنحدد مكانك بشكل تقريبي فقط…';
    const still=()=>panel===ownPanel&&ticket===stageTicket;
    try{
     // In automatic mode an existing, explicitly granted browser permission is required.
     // New visitors are asked only after their own button click; opt-out never queries location.
     if(auto){const perm=await navigator.permissions.query({name:'geolocation'});if(!still()||mode||perm.state!=='granted')return;}
-    const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:8500,maximumAge:300000}));
+    const pos=await new Promise((ok,no)=>navigator.geolocation.getCurrentPosition(ok,no,{enableHighAccuracy:false,timeout:nativeGeo?30000:8500,maximumAge:300000}));
     if(!still())return;
     // The position stays transient in this closure. It is never saved, logged, or sent in a URL/request.
     const c=pos.coords,lat=c.latitude,lon=c.longitude,acc=c.accuracy;
