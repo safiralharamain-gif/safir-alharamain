@@ -13,11 +13,7 @@ function bookingDetails114(o,index=room){
  add('فندق مكة',o.hotel);add('المنطقة',o.area);add('المسافة',o.distance);add('أيام مكة',o.mekkaDays);add('فندق المدينة',o.madina);add('أيام المدينة',o.madinaDays);add('الوجبات',o.meals);if(reviewedPublicNotes50.has(o.id)){add('ليالي مكة',o.makkahNights);add('ليالي المدينة',o.medinaNights)}
  parts.push('التسكين المطلوب: '+rooms[index]);parts.push('أسعار الفرد بالجنيه المصري: '+rooms.map((label,i)=>label+' '+(Number.isFinite(o.prices?.[i])&&o.prices[i]>0?priceDisplay106(o,i):'غير معلن')).join(' | '));
  if(o.kid>0)add('سعر الطفل بالجنيه',fmt(o.kid));if(o.baby>0)add('سعر الرضيع بالجنيه',fmt(o.baby));
- if(o.flightExcluded105)parts.push('تذكرة الطيران غير مشمولة في السعر المعلن.');
- else if(airfareUnclear106(o))parts.push('السعر المعلن للخدمات الموضحة فقط.');
- else if(o.estimateOnly106)parts.push('سعر يبدأ من؛ بعض التفاصيل والتكاليف غير مذكورة.');
- else if(/(?:يشمل|شامل|شاملة)\s+(?:السعر\s+)?(?:تذكرة\s+الطيران|الطيران|التذاكر)/.test(String(o.included||'')+' '+String(publicNotes)))parts.push('الطيران مشمول حسب الإعلان.');
- else parts.push('السعر منشور؛ التوفر ومكونات السعر النهائية حسب الإعلان.');
+ const caution=priceCaution95(o);if(caution)parts.push(caution);else parts.push('السعر منشور؛ التوفر ومكونات السعر النهائية حسب الإعلان.');
  if(o.installments===true){parts.push('التقسيط متاح حسب الإعلان');add('شروط التقسيط',o.plan);if(o.deposit>0)add('المقدم %',o.deposit);if(o.months>0)add('عدد الشهور',o.months)}
  add('يشمل',o.included);add('لا يشمل',o.excluded);
  // Only notes from the immutable bundled public snapshot may be forwarded.

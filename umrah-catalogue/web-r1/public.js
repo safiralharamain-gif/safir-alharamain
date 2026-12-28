@@ -25,8 +25,27 @@ function partialFlight105(o){return !!(o?.flightExcluded105||/تذكرة الط�
 function airfareUnclear106(o){return !!(o?.airfareUnknown108||(/الشركة والمطار غير مذكورين/.test(String(o?.flight||''))&&!/تذكرة الطيران|يشمل الطيران|شامل الطيران/.test(String(o?.included||''))))}
 // Customer copy only: never change stored source facts or incomplete-price eligibility.
 function fareCopy79(value){return String(value??'').replace(/السعر المنشور وشمول تذكرة الطيران يحتاجان تأكيد الشركة/g,'السعر النهائي حسب تأكيد الشركة').replace(/لم يحدد العرض شمول تذكرة الطيران صراحة/g,'بعض التكاليف لم تُذكر في الإعلان').replace(/شمول (?:تذكرة )?الطيران غير مؤكد(?: لهذا البرنامج)?(?:؛ لا يعتبر السعر كاملًا حتى التأكيد)?/g,'بعض التكاليف لم تُذكر في الإعلان').replace(/شمول (?:تذكرة )?الطيران يحتاج تأكيدًا/g,'بعض التكاليف لم تُذكر في الإعلان').replace(/شمول تذكرة الطيران غير مذكور بالإعلان/g,'بعض التكاليف لم تُذكر في الإعلان').replace(/وشمول الطيران غير محددة في الإعلان/g,'وبعض التكاليف غير محددة في الإعلان')}
-const flightLabel105=o=>partialFlight105(o)?'<div class="notice"><b>السعر لا يشمل تذكرة الطيران</b> · تكلفة الرحلة الكاملة تحتاج تسعير الطيران.</div>':o?.estimateOnly106?'<div class="notice"><b>السعر المعلن يبدأ من</b> · تاريخ السفر والفندق وبعض التكاليف غير معلنة؛ اطلب التفاصيل قبل الحجز.</div>':airfareUnclear106(o)?'<div class="notice"><b>السعر المعلن للخدمات الموضحة</b> · بعض التكاليف لم تُذكر في الإعلان.</div>':'';
+function fareRisk95(o){return globalThis.UmrahMarket117?.fareRisk95?.(o)||{air:!!o?.airfareBasisEGP,basis:Number(o?.airfareBasisEGP)||null,fx:false,fees:false,starting:!!o?.estimateOnly106}}
+function startPrice95(o){return fareRisk95(o).starting}
+function hotelStatus95(value){const s=String(value||'').trim();return !s||/غير (?:معلن|محدد)|بدون مبيت/.test(s)?'missing':/\s(?:أو|او)\s|\s*\/\s*|ما يماثل|ما يعادل|مثيل|راجع التسكين/.test(s)?'alternate':/مجموعة|المنطقة المركزية/.test(s)?'group':'named'}
+function hotelCaution95(o){const lines=[];if([o?.hotel,o?.madina].some(x=>hotelStatus95(x)==='alternate'))lines.push('فندق من البدائل المعلنة؛ الاسم النهائي والتسكين يحتاجان تأكيدًا.');if([o?.hotel,o?.madina].some(x=>hotelStatus95(x)==='group'))lines.push('اسم الفندق داخل المجموعة أو المنطقة يحتاج تحديدًا.');return lines.join(' ')}
 function partialCost106(o){return !!(airfareUnclear106(o)||o?.estimateOnly106||partialFlight105(o))}
-function priceDisplay106(o,r){return o?.prices?.[r]?(o.estimateOnly106?'يبدأ من ':'')+fmt(o.prices[r]):'السعر عند الطلب'}
-function incompletePriceLabel106(o){return partialFlight105(o)?'السعر لا يشمل تذكرة الطيران.':o?.estimateOnly106?'سعر يبدأ من؛ التاريخ والفندق وبعض التكاليف يحتاجون مراجعة.':airfareUnclear106(o)?'بعض التكاليف لم تُذكر في الإعلان؛ السعر المعلن ليس تكلفة كاملة مؤكدة.':''}
+function priceCaution95(o,{proof=true,hotel=true}={}){
+ if(!o)return '';const r=fareRisk95(o),out=[];
+ if(partialFlight105(o))out.push('السعر لا يشمل تذكرة الطيران.');
+ else if(r.air)out.push(r.basis?'تذكرة الطيران محسوبة تقديريًا على '+fmt(r.basis)+' وقابلة للتغيير.':'تكلفة تذكرة الطيران تقديرية وقابلة للتغيير.');
+ if(r.fx)out.push('السعر يتأثر بتغير سعر الصرف.');
+ if(r.fees)out.push('رسوم إضافية أو ضوابط جديدة محتملة.');
+ if(r.starting)out.push('سعر يبدأ من؛ التفاصيل والتسكين حسب التأكيد.');
+ if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف لم تُذكر في الإعلان؛ السعر المعلن ليس تكلفة كاملة مؤكدة.');
+ if(proof&&!fixedPublishedFare119(o)&&!out.length)out.push('أساس التكلفة الكاملة غير موثق؛ اعتمد السعر المعلن للخدمات الموضحة فقط.');
+ if(proof&&!DurationPrice119.duration(o))out.push('مدة الرحلة تحتاج تحديدًا؛ لا تدخل مقارنة السعر لنفس المدة.');
+ if(hotel){const h=hotelCaution95(o);if(h)out.push(h)}
+ return out.join(' ')
+}
+function cardCaution95(o){const r=fareRisk95(o),out=[];if(partialFlight105(o))out.push('الطيران غير مشمول');else if(r.air)out.push(r.basis?'التذكرة تقديرية '+fmt(r.basis)+' · قابلة للتغيير':'التذكرة تقديرية · قابلة للتغيير');if(r.fx)out.push('سعر الصرف متغير');if(r.starting)out.push('سعر يبدأ من');if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف غير مذكورة');if(r.fees)out.push('رسوم محتملة');if(!out.length&&!fixedPublishedFare119(o))out.push('الأساس الكامل للسعر يحتاج تأكيد');if(hotelCaution95(o))out.push('الفندق النهائي يحتاج تحديد');return out.join(' · ')}
+function materialWarning95(o){return priceCaution95(o,{proof:false})}
+function incompletePriceLabel106(o){return priceCaution95(o,{proof:false,hotel:false})}
+const flightLabel105=o=>{const warning=priceCaution95(o);return warning?'<div class="notice">'+esc(warning)+'</div>':''};
+function priceDisplay106(o,r){return Number.isFinite(o?.prices?.[r])&&o.prices[r]>0?(startPrice95(o)?'يبدأ من ':'')+fmt(o.prices[r]):'السعر عند الطلب'}
 function publicSource105(o){const base=bundledFeed.offers.find(r=>r.id===o.id);return !!base&&(referenceSignature113(base)===referenceSignature113(o)||window.SafirControl81?.isPublishedRow(o,base)===true)}

@@ -25,7 +25,23 @@ const isPrice=x=>typeof x==='number'&&Number.isFinite(x)&&x>0&&x<=100000000;
 const validID=x=>typeof x==='string'&&/^[-A-Za-z0-9_]{1,80}$/.test(x);
 // Confirm full fare only when the public row records affirmative inclusion; a flight name alone is not evidence.
 function airfareIncluded66(o){return !!o&&!o.airfareUnknown108&&!o.flightExcluded105&&(o.airfareUnknown108===false||o.flightIncluded===true||/(?:تذكرت[اي]|تذكر[ةه]|تذاكر)\s+(?:ال)?طيران|الطيران\s+(?:مشمول|شامل)/.test(String(o.included||'')))}
-function fixedFare66(o){return airfareIncluded66(o)&&!(Number(o.airfareBasisEGP)>0)&&!o.estimateOnly106&&!o.flightExcluded105&&!o.airfareUnknown108&&!/(?:الطيران|التذكرة).{0,25}(?:محسوب|فرق|يضاف|متغير|زيادة|غير مشمول)|(?:محسوب|فرق|يضاف|متغير|زيادة|غير مشمول).{0,25}(?:الطيران|التذكرة)/.test(String(o.included||''))}
+function fareRisk95(o){
+ if(!o)return {air:false,basis:null,fx:false,fees:false,starting:false};
+ const normalize=s=>String(s??'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[ـ\u064b-\u065f]/g,'');
+ const terms=normalize([o.included,o.excluded,o.notes].filter(Boolean).join('؛ ')),sentences=terms.split(/[؛\n]|\.\s|·/);
+ let basis=Number(o.airfareBasisEGP)>0?Number(o.airfareBasisEGP):null,air=!!basis;
+ for(const s of sentences){
+  if(!/(?:الطيران|تذكرة|تذاكر|التذكرة)/.test(s))continue;
+  if(/(?:فرق|فروق|متغير|تقديري|تقديرية|مقدر(?:ة)?|قابل(?:ة)? للتغيير|سعرها التقديري|يضاف|محسوب على|مبني على|أساس\s+(?:سعر\s+)?(?:التذكرة|تذكرة)|زيادة)/.test(s)&&!/غير مشمول|لا يشمل|بدون تذكرة|غير شامل/.test(s)){
+   air=true;const m=s.match(/(?:التقديري(?:ة)?|محسوب(?:ة)?(?: على)?|بقيمة|مقدر(?:ة)?(?: ب)?|أساس\s+(?:سعر\s+)?(?:التذكرة|تذكرة))\s*([\d,٬]+)\s*(?:جنيه|ج(?:\s|$))/);if(!basis&&m){const n=Number(m[1].replace(/[,٬]/g,''));if(n>0&&n<1000000)basis=n}
+  }
+ }
+ const fx=/(?:سعر (?:ال)?صرف|تغير سعر الريال|تقلب الصرف|السعر الصرفي)[^؛.·\n]{0,65}(?:قابل|تغيير|يتغير|تعديل|فرق|فروق|يتحمل)|(?:فروق|فرق|تغير|تقلب|تعديل)[^؛.·\n]{0,65}(?:الصرف|الريال)|السعر قابل للتعديل مع تغير سعر الريال/.test(terms)||(/سعر (?:ال)?صرف\s*\d/.test(terms)&&/أي زيادة قبل السفر|فروق محتملة/.test(terms));
+ const fees=/(?:رسوم|ضوابط)[^؛.·\n]{0,45}(?:جديدة محتملة|جديدة يتحمل|قد تتغير)|(?:فروق|فرق)[^؛.·\n]{0,65}الرسوم الجديدة/.test(terms);
+ const starting=!!o.estimateOnly106||/(?:الأسعار|السعر)[^؛.·\n]{0,55}(?:يبدأ|تبدأ) من/.test(terms);
+ return {air,basis,fx,fees,starting}
+}
+function fixedFare66(o){if(!airfareIncluded66(o)||o.estimateOnly106||o.flightExcluded105||o.airfareUnknown108)return false;const risk=fareRisk95(o);return !risk.air&&!risk.fx&&!risk.starting}
 function fareTerms66(o){return ['license','company','title','period','start','returnDate','end','days','airport','flight','hotel','madina','area','distance','first','makkahNights','medinaNights','mekkaDays','madinaDays','meals','included','excluded','installments','plan','deposit','months','airfareBasisEGP','airfareUnknown108','flightExcluded105','flightIncluded','estimateOnly106','priceState','notes'].map(k=>o[k]??'')}
 function fareIdentity66(o){return JSON.stringify([o.id,...fareTerms66(o),String(o.currency||'EGP').toUpperCase()])}
 function isComplete(o,opts){
@@ -153,8 +169,8 @@ function mount(root,opts){
   const current=gs.find(g=>g.key===selected),result=scan(opts);
   root.replaceChildren(elem('h2','مؤشر أسعار العمرة وصياد الفرص'),elem('p','مقارنة عينة من الأسعار المعلنة للخدمات الموضحة، التي ذكرت شمول الطيران من غير أساس تذكرة متغير، حسب نفس التسكين والعملة والموسم والمطار والمدة. السعر النهائي والتوفر حسب تأكيد الشركة؛ مش تقييم نهائي للجودة.',{class:'sub'}));
   const pick=elem('select',undefined,{id:'market117-group','aria-label':'فئة المقارنة'});for(const x of gs){const o=elem('option',label(x),{value:x.key});o.selected=x.key===selected;pick.append(o)}pick.onchange=()=>{selected=pick.value;calendarMonth=calendarDate='';quoteValue='';if(!editID)watchSpec=null;render()};
-  const board=section('لوحة الأسعار المعلنة');board.append(field('اختر فئة متجانسة',pick));
-  if(!current)board.append(elem('p','لا توجد عينة مكتملة بموسم ومطار ومدة معلومة في الكتالوج الحالي.'));
+  const board=section('لوحة الأسعار المعلنة');if(gs.length)board.append(field('اختر فئة متجانسة',pick));else board.append(elem('p','مفيش حاليًا عينة كافية بأساس تكلفة ثابت وموسم ومطار ومدة محددة. باقي العروض متاحة في الكتالوج بأسعارها المعلنة مع توضيح التكاليف المتغيرة أو الناقصة.'),makeBtn('استعرض كل البرامج',()=>{if(typeof g.go==='function')g.go('home')}));
+  if(!current)board.append(elem('small','عدم وجود عينة لا يعني عدم وجود برامج أو أن سعرها صفر.'));
   else{const t=current.stats;board.append(elem('p','عدد العروض: '+t.count+' · جهات معلنة: '+t.providers),elem('p','الأدنى '+fmt(t.min)+' · الأعلى '+fmt(t.max)+' '+current.currency+(t.count>=3&&t.providers>=2?' · الوسيط '+fmt(t.median)+' · المتوسط '+fmt(t.mean):' · عينة محدودة، لا تكفي لمؤشر سعري عام')),elem('small',t.freshnessKnown?'رصد المصدر بتاريخ بين '+t.oldest+' و'+t.newest+' · '+t.freshnessKnown+' من '+t.count+' عرض لها تاريخ مراجعة':'تواريخ المصادر غير مؤرخة؛ لا يُفترض أنها حديثة'));if(t.count>=3&&t.providers>=2){const hist=history(opts,current);board.append(elem('p',hist.label+(hist.date?' · '+hist.date+' · فرق '+fmt(hist.delta)+' '+current.currency:''),{class:'sub'}))}}
   if(g.SafirControl81&&g.SafirControl81.getFeed().offers.some(o=>g.SafirControl81.hasChanged(o)))board.append(elem('p','الأسعار التي عدلتها الإدارة تظهر في الكتالوج؛ لا تدخل مؤشر الأسعار الموثقة لحين مراجعة شروط السعر والطيران.',{class:'sub'}));
   root.append(board);
@@ -215,6 +231,6 @@ function mount(root,opts){
  if(g.SafirControl81)root.addEventListener('click',e=>{if(!g.SafirControl81.fresh()&&e.target?.closest?.('button')){e.preventDefault();e.stopImmediatePropagation();if(!root.querySelector('[data-market-control-stale]'))root.prepend(elem('p',g.SafirControl81.staleNote(),{class:'notice',role:'status','data-market-control-stale':''}))}},true);
  root.setAttribute('dir','rtl');root.classList.add('market117');render();return {refresh:render}
 }
-g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareIdentity66,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,scan,history,mount});
+g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,scan,history,mount});
 if(typeof module==='object'&&module.exports)module.exports=g.UmrahMarket117;
 })(typeof window==='object'?window:globalThis);

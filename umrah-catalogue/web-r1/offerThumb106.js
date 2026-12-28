@@ -24,7 +24,7 @@
   const logo=/^(?:firm\d{1,5}\.png|logowide\.png)$/.test(suppliedLogo)?suppliedLogo:'';
   const noFlight=!!(o.flightExcluded105||/تذكرة الطيران غير مشمول|غير شامل[ة]? (?:تذكرة )?الطيران|بدون (?:تذكرة )?طيران/.test(String(o.excluded||'')+' '+String(o.title||'')));
   const season=title+' '+period,theme=/العشر\s+الأواخر/.test(season)?'last':/شعبان.*رمضان|استقبال رمضان/.test(season)?'reception':/رمضان/.test(season)?'ramadan':/شعبان/.test(season)?'shaban':/رجب/.test(season)?'rajab':'neutral';
-  return {title,firm,logo,logoDark:/^firm(?:955|789|798|2059|2112|1454|1719)\.png$/.test(logo),period:period||date||'الموعد غير محدد',date,days,makkah:safeText(o.hotel)||'غير محدد',madina:safeText(o.madina)||'غير محدد',room:roomNames[i],price,priceText:price===null?'السعر عند الطلب':(o.estimateOnly106?'يبدأ من ':'')+safeText(fmt(price)),noFlight,airfareUnknown:!!o.airfareUnknown108,estimate:!!o.estimateOnly106,theme};
+  return {title,firm,logo,logoDark:/^firm(?:955|789|798|2059|2112|1454|1719)\.png$/.test(logo),period:period||date||'الموعد غير محدد',date,days,makkah:safeText(o.hotel)||'غير محدد',madina:safeText(o.madina)||'غير محدد',room:roomNames[i],price,priceText:price===null?'السعر عند الطلب':((typeof startPrice95==='function'?startPrice95(o):o.estimateOnly106)?'يبدأ من ':'')+safeText(fmt(price)),noFlight,airfareUnknown:!!o.airfareUnknown108,estimate:!!o.estimateOnly106,theme};
  }
  function markup(o,large,index,options){
   const m=model(o,index,options),size=large?'offerVisual':'offerMini';

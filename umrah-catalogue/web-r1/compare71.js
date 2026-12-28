@@ -10,10 +10,10 @@ function btn71(label,action,cls){const b=node('button',label,cls);b.type='button
 function caption(rows,r,url,diffs,fields){
  const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+rooms[r]+' · '+rows.length+' برنامج',''];
  rows.slice(0,8).forEach((o,i)=>{
-  if(diffs){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(o.title));for(const [label,values] of fields)lines.push(clean(label)+': '+(clean(values[i])||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
+  if(diffs){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(o.title));for(const [label,values] of fields)lines.push(clean(label)+': '+((label==='تنبيه السعر والفندق'?values[i]:clean(values[i]))||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
   const period=compare71Date(o),date=period+(o.days&&!/\d+\s*(?:يوم|أيام|ليال)/.test(period)?' | '+o.days+' يوم':'');
   lines.push((i+1)+') '+clean(companyName(o)), '📅 '+(date||'الموعد غير معلن'),'🏨 مكة: '+(clean(o.hotel)||'غير معلن')+' | المدينة: '+(clean(o.madina)||'غير معلن'),'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?priceDisplay106(o,r)+' للفرد':'السعر غير معلن'));
-  if(o.airfareBasisEGP)lines.push('الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد.');
+  if(priceCaution95(o))lines.push('⚠️ '+priceCaution95(o));
   if(o.installments===true)lines.push('💳 تقسيط معلن'+(o.plan?' · '+clean(o.plan):''));
   lines.push('');
  });
@@ -21,15 +21,15 @@ function caption(rows,r,url,diffs,fields){
  lines.push('الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات يؤثر على المقارنة.','','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':',url);
  return lines.join('\n')
 }
-function valid(){if(!state||window.safirRevisionPending50?.())return false;try{if(state.selection&&state.selection()!==state.selectionKey)return false;const current=new Map(data().map(o=>[o.id,o]));return state.rows.every(o=>{const now=current.get(o.id);return now&&!partialCost106(now)&&snapshot115(now)===state.snapshots.get(o.id)})}catch(_){return false}}
+function valid(){if(!state||window.safirRevisionPending50?.())return false;try{if(state.selection&&state.selection()!==state.selectionKey)return false;const current=new Map(data().map(o=>[o.id,o]));return state.rows.every(o=>{const now=current.get(o.id);return now&&snapshot115(now)===state.snapshots.get(o.id)})}catch(_){return false}}
 function stopWatcher(){watch?.disconnect();watch=null;clearInterval(timer);timer=0}
 function invalidatePreview(){if(!modal||!state)return;sequence++;stopWatcher();urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];state=null;modal.querySelector('.compare71Images')?.replaceChildren();const ta=modal.querySelector('textarea');if(ta){ta.value='';ta.closest('details')?.remove()}modal.querySelectorAll('.compare71Actions button').forEach(b=>b.disabled=true);modal.querySelector('.compare71Status').textContent='المقارنة اتغيرت أو برنامج لم يعد متاحًا. اقفلها وافتح المقارنة الحالية من جديد.';}
 function currentPreview(){if(valid())return true;invalidatePreview();return false}
 function watchPreview(){const page=document.getElementById('page');if(page){watch=new MutationObserver(()=>{if(state&&!valid())invalidatePreview()});watch.observe(page,{childList:true,subtree:false})}timer=setInterval(()=>{if(state&&!valid())invalidatePreview()},1000)}
 function close(){if(!modal)return false;sequence++;stopWatcher();urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];state=null;const d=modal;modal=null;try{if(d.open)d.close()}catch(_){}d.remove();focus?.focus?.({preventScroll:true});focus=null;return true}
 window.closeCompare71=close;
-function wrap(ctx,value,width,maxSize){
- const x=clean(value)||'غير معلن',words=x.split(/\s+/),out=[];let line='';
+function wrap(ctx,value,width,trusted=false){
+ const x=(trusted?String(value??''):clean(value))||'غير معلن',words=x.split(/\s+/),out=[];let line='';
  const put=w=>{const next=line?line+' '+w:w;if(ctx.measureText(next).width<=width){line=next;return}if(line){out.push(line);line=''}if(ctx.measureText(w).width<=width){line=w;return}let part='';for(const c of Array.from(w)){if(part&&ctx.measureText(part+c).width>width){out.push(part);part=''}part+=c}line=part};
  words.forEach(put);if(line)out.push(line);return out.length?out:['غير معلن']
 }
@@ -40,7 +40,7 @@ async function image(rows,table,r,i,total){
  const font=(size,b=false)=>(b?'700 ':'400 ')+size+'px Shamel, Arial, sans-serif';
  const blocks=[['التفاصيل',rows.map(o=>clean(companyName(o))+' | '+clean(o.title))],...table];
  const layouts=blocks.map(([label,values],k)=>{
-  g.font=font(k===0?30:27,k===0||label==='السعر للفرد');let lines=values.map(v=>wrap(g,v,cellW-pad*2));g.font=font(26,true);let labels=wrap(g,label,labelW-pad*2);
+  g.font=font(k===0?30:27,k===0||label==='السعر للفرد');let lines=values.map(v=>wrap(g,v,cellW-pad*2,label==='تنبيه السعر والفندق'));g.font=font(26,true);let labels=wrap(g,label,labelW-pad*2);
   let h=Math.max(k===0?104:74,Math.max(labels.length,...lines.map(a=>a.length))*40+pad*2);return {label,labels,lines,h}
  });
  const H=158+layouts.reduce((a,x)=>a+x.h,0)+108;if(H>4500||W*H>13e6)throw Error('large image');

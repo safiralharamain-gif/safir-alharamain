@@ -17,7 +17,7 @@ function extraFilter(o){
  if((durationMin||durationMax)&&(!o.days||(durationMin&&o.days<Number(durationMin))||(durationMax&&o.days>Number(durationMax))))return false;
  return true
 }
-function sortOffers(a){const price=o=>partialCost106(o)?Infinity:(o.prices[room]||Infinity);const start=o=>o.start?Date.parse(o.start):Infinity;const days=o=>o.days||Infinity;
+function sortOffers(a){const price=o=>eligiblePrice95(o,room)?o.prices[room]:Infinity;const start=o=>o.start?Date.parse(o.start):Infinity;const days=o=>o.days||Infinity;
  if(sortMode==='price')a.splice(0,a.length,...DurationPrice119.flatten(a,priceOpts119()));
  else if(sortMode==='latest60')a.sort((a,b)=>String(b.verified||'').localeCompare(String(a.verified||''))||start(a)-start(b));
  else if(sortMode==='date')a.sort((a,b)=>start(a)-start(b)||price(a)-price(b));
@@ -26,7 +26,7 @@ function sortOffers(a){const price=o=>partialCost106(o)?Infinity:(o.prices[room]
  else a.sort((a,b)=>priority(areaFor(a))-priority(areaFor(b)));
  return a
 }
-function dayCost(o){return !partialCost106(o)&&o.days&&o.prices[room]?'<small>حوالي '+localFmt(Math.round(o.prices[room]/o.days))+' / يوم للفرد</small>':''}
+function dayCost(o){return eligiblePrice95(o,room)?'<small>حوالي '+localFmt(Math.round(o.prices[room]/o.days))+' / يوم للفرد</small>':''}
 let matchSubmitted=false;let matchPrefs=read('match09',{count:2,budget:'',room:0,season:'الكل',gov:'الإسكندرية'});
 function matcher(){
  return head('اختار عمرتك')+'<form class="card" novalidate onsubmit="matchSearch(event)"><label>أقصى ميزانية إجمالية بالجنيه<input id="matchBudget" inputmode="numeric" type="number" min="1" required max="50000000" value="'+esc(matchPrefs.budget)+'"></label><label>عدد البالغين<input id="matchCount" type="number" min="1" max="50" required value="'+esc(matchPrefs.count)+'"></label><label>نوع التسكين<select id="matchRoom">'+rooms.map((s,i)=>'<option value="'+i+'" '+(i===matchPrefs.room?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><label>الموسم<select id="matchSeason">'+['الكل','رجب','شعبان','رمضان','العشر الأواخر'].map(s=>'<option '+(s===matchPrefs.season?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label><label>محافظة الشركة<select id="matchGov">'+govOptions(matchPrefs.gov,'كل المحافظات')+'</select></label><p class="sub">الحساب للبالغين فقط حسب السعر المعلن للفرد؛ الأطفال والتسكين النهائي وشروط الحجز تحتاج تأكيد الشركة.</p><button class="primary">رشح لي البرامج المناسبة</button></form><div id="matchResults"></div>'
@@ -36,8 +36,8 @@ function matchSearch(e){
  matchSubmitted=true;matchPrefs={count:num,budget,room:+$('matchRoom').value,season:$('matchSeason').value,gov:$('matchGov').value};save('match09',matchPrefs);room=matchPrefs.room;
  const candidates=visibleOffers102().filter(o=>(!matchPrefs.gov||areaFor(o)===matchPrefs.gov)&&(matchPrefs.season==='الكل'||norm([o.title,o.period,o.season].join(' ')).includes(norm(matchPrefs.season))));
  const a=candidates.filter(o=>budgetEligible121(o,room)&&o.prices[room]*num<=budget);
- const alternatives=candidates.filter(o=>partialCost106(o)&&DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[room])&&o.prices[room]>0&&o.prices[room]*num<=budget);
- $('matchResults').innerHTML='<h2>النتائج '+a.length+'</h2><p class="sub">برامج مطابقة للميزانية حسب سعر التسكين الكامل المعلن. التوفر والسعر النهائي حسب الحجز.</p>'+(a.length?rankedGroupsMarkup119(a,o=>'<div class="card"><b>إجمالي أسعار البالغين المعلنة: '+localFmt(o.prices[room]*num)+'</b>'+card(o)+'</div>'):'<p class="notice">مفيش عرض كامل مطابق حاليًا. جرّب ميزانية أو موسم مختلف.</p>'+'<button class="primary" onclick="window.SafirRequest66.startMatch()">اطلب برنامج يناسب ميزانيتك</button>')+(alternatives.length?'<section class="card" id="matchAlternatives77"><h3>بدائل أسعارها غير مكتملة ('+alternatives.length+')</h3><p class="sub">السعر المعلن لبعض البنود ممكن يناسبك، لكن تكلفة الطيران أو السعر النهائي مش مؤكدة. دي مش نتائج مطابقة للميزانية ولا مرتبة بالأرخص.</p>'+alternatives.slice(0,8).map(o=>card(o)).join('')+(alternatives.length>8?'<small>عرض أول 8 بدائل فقط.</small>':'')+'</section>':'');
+ const alternatives=candidates.filter(o=>!budgetEligible121(o,room)&&DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[room])&&o.prices[room]>0&&o.prices[room]*num<=budget);
+ $('matchResults').innerHTML='<h2>النتائج '+a.length+'</h2><p class="sub">برامج مطابقة للميزانية حسب سعر التسكين الكامل المعلن. التوفر والسعر النهائي حسب الحجز.</p>'+(a.length?rankedGroupsMarkup119(a,o=>'<div class="card"><b>إجمالي أسعار البالغين المعلنة: '+localFmt(o.prices[room]*num)+'</b>'+card(o)+'</div>'):'<p class="notice">مفيش عرض كامل مطابق حاليًا. جرّب ميزانية أو موسم مختلف.</p>'+'<button class="primary" onclick="window.SafirRequest66.startMatch()">اطلب برنامج يناسب ميزانيتك</button>')+(alternatives.length?'<section class="card" id="matchAlternatives77"><h3>بدائل أسعارها غير مكتملة ('+alternatives.length+')</h3><p class="sub">السعر المعلن لبعض البنود ممكن يناسبك، لكن أساس التكلفة أو المدة يحتاج تأكيدًا. دي مش نتائج مطابقة للميزانية ولا مرتبة بالأرخص.</p>'+alternatives.slice(0,8).map(o=>card(o)).join('')+(alternatives.length>8?'<small>عرض أول 8 بدائل فقط.</small>':'')+'</section>':'');
 }
 function trip09(){
  const t=read('myTrip09',{title:'',departure:'',returnDate:'',hotel:'',guide:'',notes:''});
@@ -59,7 +59,7 @@ function addSpend09(e){e.preventDefault();let b=read('money09',{rate:'',budget:'
 function removeSpend09(i){let b=read('money09',{rate:'',budget:'',spend:[]});if(confirm('حذف المصروف؟')){b.spend.splice(i,1);save('money09',b);render()}}
 let compareCount=read('compareCount09',2);
 function familyCompareRows(rows){let count=Math.max(1,Math.min(50,Math.trunc(Number(compareCount)||1)));
- return '<section class="card"><h3>إجمالي تكلفة البالغين</h3><label>عدد البالغين<input type="number" min="1" max="50" value="'+count+'" onchange="setCompareCount(this.value)"></label><div id="familyCompareTotals77">'+rows.map(o=>line(esc(companyName(o))+' · '+esc(o.title),o.prices[room]?localFmt(o.prices[room]*count):'غير متاح')).join('')+'</div><small>لا يشمل الأطفال أو رسومًا غير معلنة؛ التسكين النهائي يحتاج تأكيد الشركة.</small></section>'
+ return '<section class="card"><h3>إجمالي تكلفة البالغين</h3><label>عدد البالغين<input type="number" min="1" max="50" value="'+count+'" onchange="setCompareCount(this.value)"></label><div id="familyCompareTotals77">'+rows.map(o=>line(esc(companyName(o))+' · '+esc(o.title),o.prices[room]?localFmt(o.prices[room]*count)+(priceCaution95(o)?' · '+priceCaution95(o):''):'غير متاح')).join('')+'</div><small>لا يشمل الأطفال أو رسومًا غير معلنة؛ التسكين النهائي يحتاج تأكيد الشركة.</small></section>'
 }
 function setCompareCount(v){v=Number(v);if(!Number.isInteger(v)||v<1||v>50)return notice('اختار عددًا من 1 إلى 50');compareCount=v;save('compareCount09',v);render()}
 function recent09(){
@@ -96,7 +96,7 @@ function comfort79Resume(on){prefs.resumeHidden79=on!==true;save('prefs09',prefs
  function validRows(){return typeof visibleOffers102==='function'?visibleOffers102().filter(o=>!o.demo&&publicEligibleOffer105(o)):[]}
  function rows(){const current=validRows(),m=new Map(current.map(o=>[o.id,o])),ids=read('r27RecentPublicOfferIds',[]),recent=Array.isArray(ids)?ids.find(id=>typeof id==='string'&&m.has(id)):null,o=recent?m.get(recent):null;
  const hotel=o?window.HotelSearch135?.records(o)?.find(h=>h.city==='hotel'&&!h.conditional&&!h.group&&h.label):null;
- const compared=Array.isArray(pair)?[...new Set(pair)].filter(id=>m.has(id)&&!partialCost106(m.get(id))):[];
+ const compared=Array.isArray(pair)?[...new Set(pair)].filter(id=>m.has(id)):[];
  const saved=read('match09',null),hasBudget=!!saved&&Number.isFinite(+saved.budget)&&+saved.budget>0&&Number.isInteger(+saved.count)&&+saved.count>=1&&+saved.count<=50&&[0,1,2].includes(+saved.room);
  return {m,o,hotel,compared,hasBudget}
  }

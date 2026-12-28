@@ -1,6 +1,6 @@
 let sheet121=null,opener121=null,source121=null;
 const motionAllowed121=()=>!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-function budgetEligible121(o,r){return !partialCost106(o)&&DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[r])&&o.prices[r]>0}
+function budgetEligible121(o,r){return eligiblePrice95(o,r)}
 function filterDraft121(){let v=id=>$(id)?.value||'';return {region:v('governorate'),chip:v('season'),room:rooms.indexOf(v('kind')),limit:v('maxCost'),area:v('zone'),airport:v('port'),dateFrom:v('dateFrom'),dateTo:v('dateTo'),durationMin:v('durationMin'),durationMax:v('durationMax'),searchCompany:v('companyFilter')}}
 function countDraft121(x){
  if(x.room<0||x.limit!==''&&(!Number.isFinite(+x.limit)||+x.limit<0)||x.dateFrom&&x.dateTo&&x.dateFrom>x.dateTo||x.durationMin&&x.durationMax&&+x.durationMin>+x.durationMax)return null;
@@ -23,7 +23,7 @@ function openFilter121(){if(sheet121)return true;if(active!=='home'||!window.mat
  let grip=d.querySelector('.sheetGrip121'),start=null;grip.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];try{grip.setPointerCapture(e.pointerId)}catch(e){}});grip.addEventListener('pointerup',e=>{if(start&&e.clientY-start[1]>55&&Math.abs(e.clientX-start[0])<40)closeFilter121();start=null});grip.addEventListener('pointercancel',()=>start=null);budgetSlider121();$('close121').focus();return true
 }
 function toggleState121(id,heart){
- let a=heart?fav:pair,had=a.includes(id);if(!data().some(o=>o.id===id)&&!had)return;if(!heart&&!had&&partialCost106(data().find(o=>o.id===id)))return notice('عرض سعره غير مكتمل؛ لا يدخل مقارنة التكلفة الكاملة');
+ let a=heart?fav:pair,had=a.includes(id);if(!data().some(o=>o.id===id)&&!had)return;
  if((!heart||window.safirAccountStore65?.active())&&!had&&a.length>=(heart?500:50))return notice(heart?'المفضلة وصلت للحد الحالي، امسح اختيار قديم الأول.':'المقارنة وصلت لـ ٥٠ برنامج، شيل برنامج الأول.');
  let old=a.slice(),next=had?old.filter(x=>x!==id):old.concat(id),key=heart?'fav':cartKey(),saved=JSON.stringify(next);
  try{save(key,next);if(JSON.stringify(read(key,[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+key)!==saved))throw Error();if(!heart){save('pair',next);if(JSON.stringify(read('pair',[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+'pair')!==saved))throw Error()}}

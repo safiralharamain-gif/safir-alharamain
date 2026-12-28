@@ -3,7 +3,7 @@ const n=x=>String(x||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)
 function iso(s){if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return NaN;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:NaN}
 function duration(o){
  if(!o||!Number.isInteger(o.days)||o.days<1||o.days>99)return null;
- const end=o.returnDate||o.end;
+ const periodReturn=String(o.period||'').match(/(?:العودة|الرجوع)\s*(\d{4}-\d\d-\d\d)/)?.[1];const end=o.returnDate||o.end||periodReturn;if(periodReturn&&end!==periodReturn)return null;
  if(o.returnDate&&o.end&&o.returnDate!==o.end)return null;
  if(o.start&&!Number.isFinite(iso(o.start))||end&&!Number.isFinite(iso(end)))return null;
  if(o.start&&end&&(iso(end)-iso(o.start))/86400000+1!==o.days)return null;
@@ -22,11 +22,12 @@ g.DurationPrice119={duration,price,currency,groups,flatten,sameDuration};
 })(typeof window==='undefined'?globalThis:window);
 // Host adapters; invoked after app UI/global helpers loaded.
 let priceDuration119=15,priceChoices119=[],priceUnranked119=0,discoverDuration119=15,discoverChoices119=[];
-function fixedPublishedFare119(o){return !!o&&(!window.SafirControl81||window.SafirControl81.fresh()&&!window.SafirControl81.hasChanged(o))&&!partialCost106(o)&&typeof UmrahMarket117!=='undefined'&&UmrahMarket117.fixedFare66(o)}
+function fixedPublishedFare119(o){return !!o&&(!window.SafirControl81||window.SafirControl81.fresh()&&!window.SafirControl81.hasChanged(o))&&!partialCost106(o)&&!o.paused&&!o.demo&&!(o.central107&&!o.flightIncluded)&&typeof UmrahMarket117!=='undefined'&&UmrahMarket117.fixedFare66(o)}
 function priceOpts119(r=room){return {room:r,currency:'EGP',partial:o=>!fixedPublishedFare119(o)}}
+function eligiblePrice95(o,r=room){return DurationPrice119.price(o,priceOpts119(r))!==null}
 function chooseDuration119(groups,wanted){return groups.some(x=>x.days===wanted)?wanted:groups.some(x=>x.days===15)?15:groups[0]?.days||0}
-function durationRows119(a){const x=DurationPrice119.groups(a,priceOpts119());priceChoices119=x.groups.map(g=>g.days);priceUnranked119=x.unranked.length;priceDuration119=chooseDuration119(x.groups,priceDuration119);return x.groups.find(g=>g.days===priceDuration119)?.rows||[]}
-function durationSelector119(){return '<label>نفس مدة الرحلة<select aria-label="مدة مقارنة السعر" onchange="priceDuration119=Number(this.value);shopPage110=1;showResults()">'+priceChoices119.map(n=>'<option value="'+n+'" '+(n===priceDuration119?'selected':'')+'>'+n+' يوم</option>').join('')+'</select></label><small>نرتب السعر المعلن لنفس المدة والتسكين عند ذكر شمول الطيران من غير أساس تذكرة متغير. السعر النهائي حسب التأكيد. '+(priceUnranked119?priceUnranked119+' عرض خارج ترتيب السعر لعدم اكتمال المدة أو أساس التكلفة؛ موجود في كل البرامج.':'')+'</small>'}
+function durationRows119(a){const x=DurationPrice119.groups(a,priceOpts119());priceChoices119=[...new Set([...x.groups.map(g=>g.days),priceDuration119])].filter(n=>Number.isInteger(n)&&n>0&&n<=99).sort((a,b)=>a-b);priceUnranked119=x.unranked.length;return x.groups.find(g=>g.days===priceDuration119)?.rows||[]}
+function durationSelector119(){return '<label>نفس مدة الرحلة<select aria-label="مدة مقارنة السعر" onchange="priceDuration119=Number(this.value);shopPage110=1;showResults()">'+priceChoices119.map(n=>'<option value="'+n+'" '+(n===priceDuration119?'selected':'')+'>'+n+' يوم</option>').join('')+'</select></label><small>نرتب السعر المعلن لنفس المدة والتسكين حين يكون أساس التكلفة موثقًا ومن غير تذكرة أو تكلفة متغيرة، ونحتفظ بالمدة حتى لو لم توجد عروض. السعر النهائي حسب التأكيد. '+(priceUnranked119?priceUnranked119+' عرض خارج ترتيب السعر لعدم اكتمال المدة أو أساس التكلفة؛ موجود في كل البرامج.':'')+'</small>'}
 function discoverySelector119(){return '<select aria-label="مدة المختارات" onchange="pickDiscoverDuration119(this.value)">'+discoverChoices119.map(n=>'<option value="'+n+'" '+(n===discoverDuration119?'selected':'')+'>'+n+' يوم</option>').join('')+'</select>'}
 function pickDiscoverDuration119(v){if(!discoverChoices119.includes(Number(v)))return;discoverDuration119=Number(v);discoveryIndex101=0;holdDiscover101();render()}
 function rankedGroupsMarkup119(a,markup){const x=DurationPrice119.groups(a,priceOpts119());return x.groups.map(g=>'<h3>'+g.days+' يوم · ترتيب السعر المعلن</h3>'+g.rows.map(markup).join('')).join('')+(x.unranked.length?'<h3>خارج ترتيب السعر · مدة أو أساس تكلفة غير مكتمل</h3>'+x.unranked.map(markup).join(''):'')}

@@ -4,23 +4,21 @@ const share69Base='https://safiralharamain.com/umrah-catalogue/web-r1/';
 const share69Months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function share69Date(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return '';const a=s.split('-').map(Number);return a[2]+' '+(share69Months[a[1]-1]||'')+' '+a[0]}
 function share69URL(o){return trip72Share(o)}
-function share69Image(o){return share69IDS.has(o.id)&&(!window.SafirControl81||window.SafirControl81.allowImage(o))?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r79':''}
+function share69Image(o){return share69IDS.has(o.id)&&(!window.SafirControl81||window.SafirControl81.allowImage(o))?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r95':''}
 function share69PhotoAvailable(o){return !!o&&(!!share69Image(o)||!!(window.SafirControl81?.fresh()&&window.SafirControl81.hasChanged(o)&&!share69Native()&&share69Failed!==share69Key(o)))}
 function share69Caption(o){if(window.safirRevisionPending50?.())return '';
  if(!o||!activeBooking112(o.id)||!trip81CanAct(o.id))return '';
  const safe=s=>safePublicText100(String(s||'')),t=safe(o.title),hotel=safe(o.hotel),madina=safe(o.madina),title=isAslBrand105(o.company)&&o.installments===true?'عمرة بالتقسيط'+(hotel?' | '+hotel:''):/\d|[٠-٩]/.test(t)?'عمرة'+(hotel?' | '+hotel:''):t||'عمرة';
  const start=share69Date(o.start),end=share69Date(o.returnDate||o.end),period=start?start+(end?' إلى '+end:'')+(o.days?' | '+o.days+' يوم':''):safe(o.period);
- const selected=trip72State(o),n=trip72Price(o,selected.r),price=['• التسكين: '+rooms[selected.r]+' · '+trip81CountText(selected),n!==null?'• سعر الفرد '+fmt(n):'• سعر التسكين غير معلن',...trip81CostLines(o,selected).map(v=>'• '+v)].filter(Boolean);if(selected.c||selected.i)price.push('• '+trip81AgeText(selected));if(selected.pay!=='ask')price.push('• السداد المطلوب: '+trip72Pays[selected.pay]);
+ const selected=trip72State(o),n=trip72Price(o,selected.r),price=['• التسكين: '+rooms[selected.r]+' · '+trip81CountText(selected),n!==null?'• سعر الفرد '+priceDisplay106(o,selected.r):'• سعر التسكين غير معلن',...trip81CostLines(o,selected).map(v=>'• '+v)].filter(Boolean);if(selected.c||selected.i)price.push('• '+trip81AgeText(selected));if(selected.pay!=='ask')price.push('• السداد المطلوب: '+trip72Pays[selected.pay]);
  let result=['🕋 '+title,(isAslBrand105(o.company)?'✨ مع سفير الحرمين (التسويق والمتابعة)':'✨ مع '+safe(companyName(o))),''];
  if(period)result.push('📅 السفر: '+period);
  if(o.airport||o.flight)result.push('✈️ '+[o.airport==='غير مذكور بالإعلان'?'مطار السفر غير مذكور بالإعلان':o.airport?'من '+safe(o.airport):'',o.flight?safe(o.flight):''].filter(Boolean).join(' | '));
  result.push('');
  if(hotel)result.push('🏨 مكة: '+hotel);
  if(madina)result.push('🕌 المدينة: '+madina);
- result.push('','💰 '+(o.estimateOnly106?'سعر الفرد المعلن يبدأ من:':'أسعار الفرد المعلنة:'),...price);
- if(Number.isFinite(o.airfareBasisEGP)&&o.airfareBasisEGP>0)result.push('✈️ تذكرة الطيران محسوبة على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد.');
- else if(partialFlight105(o))result.push('⚠️ السعر لا يشمل تذكرة الطيران.');
- else if(airfareUnclear106(o)||o.estimateOnly106){}
+ result.push('','💰 '+(startPrice95(o)?'سعر الفرد المعلن يبدأ من:':'أسعار الفرد المعلنة:'),...price);
+ const caution=priceCaution95(o);if(caution)result.push('⚠️ '+caution);
  else if(/(?:تذاكر?\s+الطيران|تذكرة\s+الطيران)/.test(String(o.included||'')))result.push('✈️ الطيران مشمول حسب الإعلان.');
  if(o.installments===true)result.push('💳 التقسيط متاح حسب الإعلان'+(o.plan?' · '+safe(o.plan):''));
  result.push('',(isAslBrand105(o.company)?'الشركة المنفذة تُؤكد قبل الحجز. ':'')+'السعر والتوفر النهائي حسب وقت الحجز.','');
@@ -42,9 +40,9 @@ function share69Status(id,status){
 }
 function share69Fetch(src){return fetch(src,{credentials:'same-origin',redirect:'error'}).then(r=>{if(!r.ok||!/^image\/jpeg(?:;|$)/i.test(r.headers.get('content-type')||''))throw Error('image');return r.blob()}).then(b=>{if(b.size<=0||b.size>300000)throw Error('size');return b})}
 async function share69SelectedImage(o,selection){
- selection=trip81Norm(selection);const family=trip81Family(o,selection);const c=document.createElement('canvas');c.width=1200;c.height=630;const x=c.getContext('2d');if(!x||typeof c.toBlob!=='function')throw Error('canvas');
+ selection=trip81Norm(selection);const family=trip81Family(o,selection);const c=document.createElement('canvas');c.width=1200;const warnings=priceCaution95(o);const cautionLines=warnings?warnings.match(/[^.]+(?:\.|$)/g).map(x=>x.trim()).filter(Boolean):[];c.height=630+Math.max(0,cautionLines.length-1)*34;const x=c.getContext('2d');if(!x||typeof c.toBlob!=='function')throw Error('canvas');
  try{await Promise.all([document.fonts?.load('bold 34px Shamel'),document.fonts?.load('30px Shamel')])}catch(_){}
- x.fillStyle='#fcfaf5';x.fillRect(0,0,1200,630);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(25,25,1150,580);x.fillStyle='#292e33';x.fillRect(48,48,1104,116);
+ x.fillStyle='#fcfaf5';x.fillRect(0,0,1200,c.height);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(25,25,1150,c.height-50);x.fillStyle='#292e33';x.fillRect(48,48,1104,116);
  function line(t,y,size=30,bold=false,color='#292e33',max=1034){t=String(t||'');x.direction='rtl';x.textAlign='right';x.textBaseline='middle';x.fillStyle=color;let n=size;do{x.font=(bold?'bold ':'')+n+'px Shamel, Arial, sans-serif';if(x.measureText(t).width<=max||n<=18)break;n--}while(true);x.fillText(t,1110,y,max)}
  line('سفير الحرمين | برامج العمرة',87,36,true,'#f2e4cb',830);line('اختيار المسافرين حسب السعر المعلن',135,24,false,'#ffffff',830);
  try{if(!share69Logo){const img=new Image;img.src='logowide.png';await img.decode();share69Logo=img}const img=share69Logo,k=Math.min(190/img.naturalWidth,90/img.naturalHeight);x.fillStyle='#fff';x.fillRect(60,60,212,92);x.drawImage(img,71,60+(92-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k)}catch(_){}
@@ -53,13 +51,13 @@ async function share69SelectedImage(o,selection){
  line('مكة: '+(hotel||'الفندق غير معلن'),301,30);line('المدينة: '+(madina||'الفندق غير معلن'),344,28);
  x.fillStyle='#eadcc0';x.fillRect(62,379,1075,111);
  if(selection.c||selection.i){
- line(rooms[selection.r]+' · '+trip81CountText(selection)+' | '+(n!==null?'الفرد: '+fmt(n):'سعر الفرد غير معلن'),401,25,true);
+ line(rooms[selection.r]+' · '+trip81CountText(selection)+' | '+(n!==null?'الفرد: '+priceDisplay106(o,selection.r):'سعر الفرد غير معلن'),401,25,true);
  line(['البالغون: '+(family.adult===null?'غير معلن':fmt(family.adult)),family.ck?'الأطفال: '+fmt(family.childTotal):'',family.ik?'الرضّع: '+fmt(family.infantTotal):''].filter(Boolean).join(' · '),435,24,true);
  line(family.total!==null?'إجمالي الخدمات المعلنة للأسرة: '+fmt(family.total):'إجمالي البالغين فقط؛ تكاليف صغار لم تُحتسب',470,25,true);
- }else{line(rooms[selection.r]+' · '+trip77Adults(selection.a)+' | '+(n!==null?'الفرد: '+(o.estimateOnly106?'يبدأ من ':'')+fmt(n):'سعر الفرد غير معلن'),413,29,true);
- line(n!==null?(partialCost106(o)?'إجمالي الخدمات المعلنة: ':'إجمالي سعر البالغين المعلن: ')+fmt(n*selection.a):'اطلب سعر التسكين المطلوب',458,30,true)}
- let fare=partialFlight105(o)?'السعر لا يشمل تذكرة الطيران':airfareUnclear106(o)||o.estimateOnly106?'السعر المعلن للخدمات الموضحة فقط':o.airfareBasisEGP?'تذكرة الطيران محسوبة على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد':selection.pay==='installment'?'التقسيط مطلوب للاستفسار حسب المتاح':'السعر النهائي حسب تأكيد الشركة';
- line(fare,526,24,true,'#87492f');line('السعر والتوفر النهائي حسب وقت الحجز · سفير الحرمين',568,24);
+ }else{line(rooms[selection.r]+' · '+trip77Adults(selection.a)+' | '+(n!==null?'الفرد: '+priceDisplay106(o,selection.r):'سعر الفرد غير معلن'),413,29,true);
+ line(n!==null?(partialCost106(o)||family.variable?'إجمالي الخدمات المعلنة (قد يتغير): ':'إجمالي سعر البالغين المعلن: ')+fmt(n*selection.a):'اطلب سعر التسكين المطلوب',458,30,true)}
+ const caution=cautionLines.length?cautionLines:[selection.pay==='installment'?'التقسيط مطلوب للاستفسار حسب المتاح':'السعر النهائي حسب تأكيد الشركة'];
+ caution.forEach((t,j)=>line(t,518+j*34,23,true,'#87492f'));line('السعر والتوفر النهائي حسب وقت الحجز · سفير الحرمين',568+Math.max(0,caution.length-1)*34,24);
  return await new Promise((resolve,reject)=>c.toBlob(b=>b&&b.size>0&&b.size<=300000?resolve(b):reject(Error('encode')),'image/jpeg',0.90))
 }
 function share69Prepare(){

@@ -19,7 +19,7 @@ function requestSwipe122(id,heart){
  if(!swipeEnabled122)return;
  const o=data().find(x=>x.id===id);if(!o)return notice('العرض مش متاح حاليًا');
  const a=heart?fav:pair;if(a.includes(id))return notice(heart?'البرنامج موجود في المفضلة بالفعل':'البرنامج موجود في المقارنة بالفعل');
- if(!heart&&partialCost106(o))return notice('عرض سعره غير مكتمل؛ لا يدخل مقارنة التكلفة الكاملة');
+ 
  if(!confirm(heart?'تضيف البرنامج ده للمفضلة؟':'تضيف البرنامج ده للمقارنة؟'))return;
  if(!data().some(x=>x.id===id)||(heart?fav:pair).includes(id))return;
  toggleState121(id,heart)

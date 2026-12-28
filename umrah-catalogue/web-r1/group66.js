@@ -42,12 +42,12 @@ function renderGroup(g){
  if(g.rows.length===1)return card(g.rows[0]);
  const current=g.rows.find(o=>o.id===selected.get(g.key))||g.rows[0];
  const token=current.id;
- return '<div class="group66wrap" data-group66="'+esc(token)+'"><div class="group66head"><b>مواعيد / فنادق من نفس المصدر ('+g.rows.length+')</b><small>اختار العرض؛ الأسعار والتفاصيل لكل اختيار منفصلة.</small><select aria-label="اختار موعد وفندق البرنامج" onchange="group66Select(this)">'+g.rows.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===current.id?'selected':'')+'>'+esc(label(o))+'</option>').join('')+'</select></div><div class="group66card">'+card(current)+'</div></div>';
+ return '<div class="group66wrap" data-group66="'+esc(token)+'"><div class="group66head"><b>مواعيد / فنادق من نفس المصدر ('+g.rows.length+')</b><small>اختار الموعد والفندق؛ السعر لكل اختيار مستقل. الفنادق البديلة تحتاج تأكيدًا.</small><select aria-label="اختار موعد وفندق البرنامج" onchange="group66Select(this)">'+g.rows.map(o=>'<option value="'+esc(o.id)+'" '+(o.id===current.id?'selected':'')+'>'+esc(label(o))+'</option>').join('')+'</select></div><div class="group66card">'+card(current)+'</div></div>';
 }
 function groupRows(rows){return canGroup()?groups(rows).map(renderGroup).join(''):rows.map(o=>card(o)).join('')}
 function summary(g){
  const a=g.offers||[],hotels=new Set(a.map(o=>C(o.hotel)).filter(Boolean)),install=a.filter(o=>o.installments===true).length;
- const prices=new Map();for(const o of a){const d=DurationPrice119.duration(o),p=DurationPrice119.price(o,{room:0,currency:'EGP',defaultCurrency:'EGP',partial:partialCost106});if(d&&p!==null&&!o.estimateOnly106)prices.set(d,Math.min(prices.get(d)||Infinity,p));}
+ const prices=new Map();for(const o of a){const d=DurationPrice119.duration(o),p=DurationPrice119.price(o,priceOpts119(0));if(d&&p!==null&&!o.estimateOnly106)prices.set(d,Math.min(prices.get(d)||Infinity,p));}
  // Explicitly minimum published quad quote, never a cross-duration cheapest ranking.
  return '<section class="group66stats card" aria-label="ملخص برامج الشركة"><b>ملخص البرامج الحالية</b><div><span>'+a.length+' اختيار حالي</span><span>'+hotels.size+' فندق مكة مذكور</span><span>'+install+' بالتقسيط المعلن</span>'+([...prices].sort((a,b)=>a[0]-b[0]).map(([d,p])=>'<span>'+d+' يوم · رباعي من '+esc(fmt(p))+'</span>').join(''))+'</div><small>الأسعار والتوفر النهائي حسب وقت الحجز.</small>'+navigate('archive108','الأرشيف الموسمي · منفصل عن الحالي','minor')+'</section>';
 }

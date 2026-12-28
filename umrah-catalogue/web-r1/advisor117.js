@@ -24,7 +24,7 @@ function match(rows,x,opts={}){
  let a=[],alternatives=[];
  for(const o of rows||[]){
   if(!o||!eligible(o)||hidden(o)||!pos(o.prices?.[x.room])||DurationPrice119.currency(o)!=='EGP')continue;
-  const review=costReview(o,partial),why=[];if(review)why.push(typeof incompletePriceLabel106==='function'&&incompletePriceLabel106(o)||'بعض التكاليف لم تُذكر بالإعلان؛ السعر ليس تكلفة كاملة مؤكدة.');
+  const review=costReview(o,partial)||!eligiblePrice95(o,x.room),why=[];if(review)why.push(priceCaution95(o)||'لا تتوافر مدة وأساس تكلفة صالحان للمقارنة السعرية.');
   let per=o.prices[x.room],d=near(o),total=per*x.adults;
   if(x.kids&&!pos(o.kid)||x.babies&&!pos(o.baby))continue;
   total+=x.kids*(o.kid||0)+x.babies*(o.baby||0);
@@ -34,7 +34,7 @@ function match(rows,x,opts={}){
   if(x.install&&o.installments!==true)continue;
   if(x.airport&&airportOf(o)!==x.airport){if(airportOf(o)||o.airport&&!/غير (?:مذكور|محدد|معلن|معروف)/.test(String(o.airport)))continue;why.push('مطار السفر غير مؤكد؛ تأكد من المطار المناسب ليك.');}
   if(x.mobility&&o.accessibilityConfirmed!==true)continue;
-  if(x.duration&&DurationPrice119.duration(o)!==x.duration)continue;if(x.priority==='price'&&!why.length&&DurationPrice119.price(o,{room:x.room,currency:'EGP',partial})===null)continue;
+  if(x.duration&&DurationPrice119.duration(o)!==x.duration)continue;if(x.priority==='price'&&!why.length&&!eligiblePrice95(o,x.room))continue;
   if(x.priority==='near'&&d===null||x.priority==='short'&&!pos(o.days)||x.priority==='early'&&!date(o.start))continue;
   const row={o,per,total,d,why};if(why.length)alternatives.push(row);else a.push(row);
  }
