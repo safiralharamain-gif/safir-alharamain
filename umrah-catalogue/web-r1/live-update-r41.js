@@ -38,7 +38,7 @@
      if(typeof shopPage110==='number')shopPage110=number(s.shopPage,1,20);
      if(['national46','nationalCompany46'].includes(s.route)){national46Restore(s.national46);national46State.restoreY=s.y;go(s.route)}else if(s.route==='details'){
       if(data().some(o=>o.id===s.id))go('details',s.id);
-      else {go('home');notice('البرنامج اللي كنت بتشاهده لم يعد متاحًا. اختر من البرامج الحالية.')}
+      else {go('details','');notice('البرنامج اللي كنت بتشاهده لم يعد متاحًا. اختر من البرامج الحالية.')}
      }else if(s.route==='firm'){
       if(typeof chosenFirm==='string'&&publicFirms105().some(o=>o.key===s.firm)){chosenFirm=s.firm;go('firm')}else go('companies')
      }else go(s.route);

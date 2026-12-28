@@ -68,7 +68,7 @@ function showMore127(){
  else {button.textContent='تم عرض كل النتائج · '+count;button.disabled=true;button.setAttribute('aria-disabled','true')}
  button.setAttribute('aria-live','polite');
 }
-function shareOffers(ids){if(!ids.some(id=>data().some(o=>o.id===id)))return notice('لا توجد برامج متاحة للمشاركة')
+function shareOffers(ids){if(ids.length===1)return share69Trip(ids[0]);if(!ids.some(id=>data().some(o=>o.id===id)))return notice('لا توجد برامج متاحة للمشاركة')
  let msg=(isDemo()?'أمثلة للتجربة فقط، غير متاحة للحجز\n':viewLocal?'مسودة للمراجعة فقط\n':'')+'برامج العمرة · سفير الحرمين\n'+ids.map(id=>data().find(o=>o.id===id)).filter(Boolean).map(o=>companyName(o)+' · '+short(o)+'\n'+rooms.map((r,i)=>r+' '+priceDisplay106(o,i)).join(' | ')+'\n'+(partialCost106(o)?incompletePriceLabel106(o)+'\n':'')+(o.plan||'')+(publicTripURL49(o)?'\nرابط البرنامج: '+publicTripURL49(o):'')).join('\n\n')+'\nالأسعار تخضع لتأكيد التوفر.'
  if(window.Device)Device.share(msg)
 }
@@ -76,7 +76,7 @@ function details(o){
  if(!o)return back()+' العرض غير معروض حاليًا لعدم اكتمال شروط النشر أو انتهاء صلاحيته'
  const lines=keys=>keys.split(' ').map(k=>o[k]?line(fields[k],o[k]):'').join('')
  return head(esc(o.title))+`<section class="card">${thumbMarkup(o,true)}${compactArtwork119(o)}<p class="sourceLine">${o.sourceLabel?esc(o.sourceLabel)+(o.verified?' · '+esc(o.verified):''):(o.id.startsWith('asl1448_')?'عرض أصل المقام حسب الإعلان':'عرض مُسجل')}</p><span class="tag">${esc(o.period)}</span>${o.priceState==='needs_check'?'<div class="sourceLine">السعر يحتاج مراجعة</div>':''}<h2>الإقامة والانتقالات</h2>${lines('hotel area distance mekkaDays madina madinaDays days airport flight first meals company')}<h2>سعر الفرد</h2>${flightLabel105(o)}${rooms.map((r,i)=>line(r,priceDisplay106(o,i))).join('')}${ocr103Evidence(o)}${lines('kid baby plan deposit months included excluded notes')}${o.until?line(o.bundled?'موعد إخفاء العرض تلقائيًا':'صالح حتى',new Date(o.until).toLocaleString('ar-EG')):''}</section>
- <button class="primary full bookRed113" onclick="openBooking112('${o.id}')">احجز لي في الرحلة</button><br>${companyTrip112(o)}${priceHistory(o)}${partialCost106(o)?'':navigate('calc','احسب تكلفة الرحلة','primary')}<div class="actions">${btn('مشاركة','shareOffers([detail])')+(partialCost106(o)?'':btn(pair.includes(o.id)?'إزالة من السلة':'+ قارن','toggle(detail)'))}</div>${isHidden102(o)?btn('إظهار البرنامج','restoreHidden102(detail)','full'):btn('إخفاء من الاكتشاف','hideOffer102(detail)','full')}
+ <button class="primary full bookRed113" onclick="openBooking112('${o.id}')">احجز لي في الرحلة</button>${share69Actions(o)}<br>${companyTrip112(o)}${priceHistory(o)}${partialCost106(o)?'':navigate('calc','احسب تكلفة الرحلة','primary')}<div class="actions">${partialCost106(o)?'':btn(pair.includes(o.id)?'إزالة من السلة':'+ قارن','toggle(detail)')}</div>${isHidden102(o)?btn('إظهار البرنامج','restoreHidden102(detail)','full'):btn('إخفاء من الاكتشاف','hideOffer102(detail)','full')}
  `
 }
 function options(a){return a.map(o=>`<option value="${o.id}" ${detail===o.id?'selected':''}>${esc(o.title+' · '+o.hotel)}</option>`).join('')}
@@ -121,5 +121,6 @@ recordPriceSnapshots()
 applyPrefs()
 pair=getCart()
 active='home'
+{const p=new URLSearchParams(location.search);if(p.has('trip')){const id=p.get('trip');active='details';prev='home';detail=p.getAll('trip').length===1&&/^[A-Za-z0-9_-]{1,120}$/.test(id||'')&&activeBooking112(id)?id:''}}
 render()
 setInterval(()=>{if(['home','details','calc','compare','fav','summary','companies','firm'].includes(active)&&lastIDs!==data().map(o=>o.id).join('|'))render()},15000)

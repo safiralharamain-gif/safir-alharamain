@@ -2,7 +2,7 @@
 document.querySelectorAll('form[data-service]').forEach(form=>{
  const preview=form.querySelector('#preview'),send=form.querySelector('#send-wa');
  form.addEventListener('input',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
- form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;let entries=[...new FormData(form)].filter(([k,v])=>String(v).trim());let lines=['السلام عليكم، استفسار من موقع سفير الحرمين',form.dataset.service,...entries.map(([k,v])=>k+': '+String(v).trim())];let message=lines.join('\n');preview.textContent=message;preview.hidden=false;send.href='https://wa.me/201150337383?text='+encodeURIComponent(message);send.hidden=false;preview.scrollIntoView({block:'nearest',behavior:'auto'});});
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;let entries=[...new FormData(form)].filter(([k,v])=>String(v).trim());let lines=['📩 الرسالة دي جاية من '+((navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40')?'تطبيق':'موقع')+' سفير','','السلام عليكم، استفسار من سفير الحرمين',form.dataset.service,...entries.map(([k,v])=>k+': '+String(v).trim())];let message=lines.join('\n');preview.textContent=message;preview.hidden=false;send.href='https://wa.me/201150337383?text='+encodeURIComponent(message);send.hidden=false;preview.scrollIntoView({block:'nearest',behavior:'auto'});});
  form.addEventListener('reset',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
 });
 const search=document.getElementById('archive-search');
