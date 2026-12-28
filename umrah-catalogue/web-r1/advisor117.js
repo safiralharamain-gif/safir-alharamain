@@ -10,7 +10,7 @@ const costReview=(o,partial)=>partial(o)||(/الشركة والمطار غير �
 const seasons=['رجب','شعبان','رمضان','العشر الأواخر','شوال'];
 function validate(x){
  if(!['فرد','أسرة','أصدقاء','مجموعة'].includes(x.party)||![x.adults,x.kids,x.babies].every((n,i)=>Number.isInteger(n)&&n>=(i===0?1:0)&&n<=50)||x.adults+x.kids+x.babies>100||![0,1,2].includes(x.room))return 'راجع أعداد المسافرين والتسكين.';
- if(x.duration!==undefined&&(!Number.isInteger(x.duration)||x.duration<0||x.duration>365))return 'راجع مدة الرحلة.';if(!['person','total'].includes(x.basis)||x.budget!==''&&(!pos(+x.budget)||+x.budget>100000000))return 'اكتب ميزانية صحيحة بالجنيه.';
+ if(x.duration!==undefined&&(!Number.isInteger(x.duration)||x.duration<0||x.duration>365))return 'راجع مدة الرحلة.';if(!['person','total'].includes(x.basis)||x.budget!==''&&(!Number.isSafeInteger(+x.budget)||!pos(+x.budget)||+x.budget>100000000))return 'اكتب ميزانية صحيحة بالجنيه.';
  if(x.from&&!date(x.from)||x.to&&!date(x.to)||x.from&&x.to&&x.from>x.to)return 'راجع تاريخ بداية ونهاية السفر.';
  if(x.season&&!seasons.includes(x.season)||!['','borg','cairo'].includes(x.airport)||!['price','short','early','near'].includes(x.priority))return 'راجع اختياراتك.';
  return '';
@@ -46,7 +46,7 @@ function match(rows,x,opts={}){
 }
 const option=(v,n,cur)=>'<option value="'+esc(v)+'" '+(String(cur)===String(v)?'selected':'')+'>'+esc(n)+'</option>';
 const select=(label,k,items)=>'<label>'+label+'<select onchange="advisor117.set(&quot;'+k+'&quot;,this.value)">'+items.map(([v,n])=>option(v,n,p[k])).join('')+'</select></label>';
-const input=(label,k,type='number',extra='')=>'<label>'+label+'<input '+extra+' type="'+type+'" value="'+esc(p[k])+'" oninput="advisor117.set(&quot;'+k+'&quot;,this.value)"></label>';
+const input=(label,k,type='number',extra='')=>'<label>'+label+'<input id="adv82-'+k+'" '+extra+' type="'+type+'" value="'+esc(p[k])+'" oninput="advisor117.set(&quot;'+k+'&quot;,this.value)"></label>';
 const check=(label,k)=>'<label class="advCheck117"><input type="checkbox" '+(p[k]?'checked':'')+' onchange="advisor117.set(&quot;'+k+'&quot;,this.checked)">'+label+'</label>';
 const rules=()=>({partial:partialCost106,eligible:o=>!viewLocal&&publicEligibleOffer105(o),hidden:isHidden102});
 const result=()=>match(data(),p,rules());
@@ -55,14 +55,14 @@ function set(k,v){if(!(k in p))return;p[k]=['room','adults','kids','babies','dur
 const partyLine=()=>p.party+' · '+trip77Adults(p.adults)+(p.kids?' · '+p.kids+' طفل':'')+(p.babies?' · '+p.babies+' رضيع':'')+' · تسكين '+rooms[p.room];
 const needLine=()=>[partyLine(),p.budget!==''?'ميزانية '+fmt(+p.budget)+' '+(p.basis==='total'?'إجمالي المجموعة':'للبالغ'):null,p.season,p.from||p.to?'السفر '+(p.from||'أي بداية')+' حتى '+(p.to||'أي نهاية'):null,p.airport?'مطار '+(p.airport==='borg'?'برج العرب':'القاهرة'):null,p.install?'تقسيط معلن فقط':null,p.duration?p.duration+' يومًا':null,['السعر','أقصر مدة','أقرب موعد','القرب المعلن'][['price','short','early','near'].indexOf(p.priority)],p.mobility?'أحتاج تأكيد سهولة الوصول':null].filter(Boolean).join(' · ');
 const validateStep=()=>validate(p);
-function next(){if(validateStep())return notice(validateStep());if(step<3)step++;draft=null;render()}
+function next(){if(validateStep()){const bad=['adults','kids','babies'].find((k,i)=>!Number.isInteger(p[k])||p[k]<(i===0?1:0)||p[k]>50);const id=bad?'adv82-'+bad:p.budget!==''&&(!Number.isSafeInteger(+p.budget)||+p.budget<1||+p.budget>100000000)?'adv82-budget':p.from&&p.to&&p.from>p.to?'adv82-to':'';if(id&&document.getElementById(id))return window.SafirRequest66.invalid(id,validateStep());return notice(validateStep())}if(step<3)step++;draft=null;render()}
 function backStep(){if(step>0){step--;draft=null;render()}else goBack()}
 function findResult(id){const r=result();return [...r.matches,...(r.alternatives||[])].find(x=>x.o.id===id)}
 function setTrip(o){room=p.room;persons=p.adults;trip72States.set(o.id,{r:p.room,a:p.adults,pay:p.install?'installment':'ask',quote:trip72Price(o,p.room),fromLink:false})}
 function details(id){const r=findResult(id);if(!r)return notice('العرض اتغير؛ حدّث الاختيار.');setTrip(r.o);go('details',id)}
 function preview(id){let r=findResult(id);if(!r)return notice('العرض اتغير، حدّث الاختيار.');draft={id,signature:snapshot115(r.o),text:bookingText113(r.o,p.room,{r:p.room,a:p.adults,pay:p.install?'installment':'ask'})+'\nاحتياجي: '+needLine()+'\n'+(r.why.length?'إجمالي البنود المعلنة فقط (ليس التكلفة الكاملة): ':'المجموع حسب الأسعار المعلنة: ')+fmt(r.total)+' جنيه (قبل تأكيد التسكين والشروط).'+(r.why.length?'\n'+r.why.join(' '):'')};render();document.getElementById('advDraft117')?.scrollIntoView({block:'nearest'})}
 function open(){if(!draft)return;let r=findResult(draft.id);if(!r||snapshot115(r.o)!==draft.signature){draft=null;render();return notice('العرض اتغير؛ اختار من جديد.')}setTrip(r.o);openBooking112(draft.id,draft.text)}
-function ask(){draft={id:'',text:'السلام عليكم، محتاج مساعدة في اختيار عمرة.\nاحتياجي: '+needLine()};render()}
+function ask(){window.SafirRequest66.startAdvisor({...p})}
 function openAsk(){if(draft&&!draft.id)openBooking112('',draft.text)}
 function reasons(r,alternative=false){
  const o=r.o,days=DurationPrice119.duration(o),lines=['التسكين '+rooms[p.room]+': سعر الفرد معلن '+fmt(r.per)];

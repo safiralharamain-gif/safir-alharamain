@@ -40,30 +40,36 @@ function catalogPublicRow100(o){
  // No free-form notes, custom images, contact directories, credentials, or user data.
  return r
 }
-function openCatalog100(rows){
- catalogReturn100=active;catalogOriginal105=rows.slice();catalogRows100=rows.map(catalogPublicRow100).filter(Boolean);
+function openCatalog100(rows,filter=null){
+ catalogReturn100=active;catalogFilter82=filter&&validFilter82(filter);catalogOriginal105=rows.slice();catalogRows100=rows.map(catalogPublicRow100).filter(Boolean);
  go('catalog100');
 }
 function textCatalog100(a=catalogRows100){
- const out=['برامج العمرة · سفير الحرمين','كتالوج العروض المختارة ('+a.length+')','الأسعار للفرد حسب آخر عرض مسجل. تأكيد السعر والتوفر مع الشركة قبل الحجز.',''];
+ const liveByID=new Map(data().map(o=>[o.id,o]));const out=['برامج العمرة · سفير الحرمين','كتالوج العروض المختارة ('+a.length+')','الأسعار للفرد حسب آخر عرض مسجل. تأكيد السعر والتوفر مع الشركة قبل الحجز.',''];
  for(const o of a){
   out.push(o.title+' | '+o.company+(o.license?' · ترخيص '+o.license:''));
   out.push([o.period,o.hotel,o.madina,o.days?o.days+' يوم':'',o.airport].filter(Boolean).join(' · '));
   out.push(rooms.map((room,i)=>room+': '+priceDisplay106(o,i)).join(' | ')+(partialCost106(o)?' · '+incompletePriceLabel106(o):''));
   if(o.sourceLabel)out.push('المصدر: '+o.sourceLabel+(o.verified?' · '+o.verified:''));
+  const live=liveByID.get(o.id);const link=live&&publicTripURL49(live);if(link)out.push('رابط البرنامج: '+link);
   out.push('');
  }
  return out.join('\n')
 }
-function catalogRefresh105(){const ids=new Set(data().map(o=>o.id));catalogRows100=catalogOriginal105.filter(o=>ids.has(o.id)).map(catalogPublicRow100).filter(Boolean)}
+function catalogRefresh105(){const current=new Map(data().map(o=>[o.id,o]));const rows=catalogFilter82?filterRows82(catalogFilter82):catalogOriginal105.map(o=>current.get(o.id)).filter(Boolean);catalogRows100=rows.map(catalogPublicRow100).filter(Boolean)}
 function catalog100(){
- catalogRefresh105();const a=catalogRows100;
- return head('الكتالوج المفلتر')+'<div class="rate">عدد العروض · <b>'+a.length+'</b></div><section class="card"><p>المعاينة تشمل فقط الأعمدة العامة للعروض؛ لا تشمل عناوين الشركات أو أرقامها أو ملاحظات الإدارة. راجع النص قبل اختيار المشاركة.</p><textarea id="catalogPreview100" rows="12" readonly dir="rtl">'+esc(textCatalog100())+'</textarea>'+(a.length?btn('مشاركة الكتالوج كنص','shareCatalog100()','primary'):'')+(a.length&&a.length<=30?btn('إنشاء رابط كتالوج الترشيحات','openSelectedCatalog79(catalogRows100.map(o=>o.id))','full minor'):a.length>30?'<small>لاختيار رابط ترشيحات مختصر، صفّي النتائج إلى 30 برنامج أو أقل.</small>':'')+'</section>'+btn('رجوع','go(catalogReturn100)','full')
+ catalogRefresh105();const a=catalogRows100,url=catalogShareURL82(),text=captionCatalog82(url,a.length);
+ return head('كتالوج النتائج')+'<div class="rate">عدد البرامج المطابقة حاليًا · <b>'+a.length+'</b></div><section class="card"><p>شارك رابط واحد يفتح نفس اختيارات البحث بالأسعار الحالية. العدد والأسعار قابلين للتحديث، ومش تأكيد حجز.</p>'+(url?'<textarea id="catalogPreview100" rows="4" readonly dir="rtl">'+esc(text)+'</textarea><div class="actions">'+btn('مشاركة رابط النتائج','shareCatalog100()','primary')+btn('نسخ رابط النتائج','copyCatalog82()','minor')+'</div>':'<p class="notice">الرابط غير متاح لهذه الاختيارات؛ اختار بحثًا باسم برنامج أو شركة أو فندق منشور.</p>')+(a.length&&a.length<=30?btn('إنشاء رابط كتالوج الترشيحات','openSelectedCatalog79(catalogRows100.map(o=>o.id))','full minor'):'')+'</section><details class="card"><summary>التفاصيل النصية الكاملة (اختياري)</summary><p>ملف طويل للمراجعة الإدارية، لا يصلح كرسالة واتساب واحدة. لن يُرسل تلقائيًا. يشمل الأسعار وروابط الرحلات الفردية.</p>'+btn('عرض التفاصيل الكاملة','expandCatalog82()','minor')+btn('تحميل الكتالوج كملف نصي','downloadCatalog82()','minor')+'<div id="catalogFull82"></div></details>'+btn('رجوع','go(catalogReturn100)','full')
 }
-function shareCatalog100(){catalogRefresh105();if(!catalogRows100.length)return;if(window.Device&&Device.share)Device.share(textCatalog100());else notice('المشاركة متاحة من تطبيق أندرويد')}
+function catalogShareURL82(){return catalogFilter82?filterURL82(catalogFilter82):catalogRows100.length<=30?sharedCatalogURL79(catalogRows100.map(o=>o.id)):''}
+function captionCatalog82(url,count){return url?'برامج العمرة · سفير الحرمين\n'+count+' برنامج مطابق حاليًا. افتح الرابط للاختيارات والأسعار الحالية؛ العدد والتوفر قد يتغيران.\n'+url:''}
+function shareCatalog100(){catalogRefresh105();const url=catalogShareURL82();if(!url)return notice('الرابط غير متاح لهذه الاختيارات.');const msg=captionCatalog82(url,catalogRows100.length);if(window.Device?.share)Device.share(msg);else copyCatalog82()}
+async function copyCatalog82(){catalogRefresh105();const url=catalogShareURL82();if(!url)return notice('الرابط غير متاح.');try{await navigator.clipboard.writeText(url);notice('تم نسخ رابط النتائج')}catch(_){const t=$('catalogPreview100');if(t){t.focus();t.select();notice('حدد الرابط أو النص وانسخه يدويًا.')}}}
+function expandCatalog82(){catalogRefresh105();const box=$('catalogFull82');if(!box)return;const t=document.createElement('textarea');t.rows=12;t.readOnly=true;t.setAttribute('aria-label','التفاصيل النصية الكاملة');t.value=textCatalog100();box.replaceChildren(t)}
+function downloadCatalog82(){catalogRefresh105();if(!catalogRows100.length)return;try{const u=URL.createObjectURL(new Blob([textCatalog100()],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='safir-umrah-catalogue.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000)}catch(_){expandCatalog82()}}
 function logoCount100(){return directoryRecords102.filter(r=>r.logo).length}
 function isFavoriteFirm100(key){return companyFavorites.some(x=>groupKey(canonicalFirmName100(x))===groupKey(canonicalFirmName100(key)))}
-function openFirmCatalog100(){openCatalog100(data().filter(o=>groupKey(companyName(o))===chosenFirm))}
+function openFirmCatalog100(){openCatalog100(data().filter(o=>groupKey(companyName(o))===chosenFirm),{...emptyFilter82(),company:chosenFirm,room})}
 
 /* Curated read-only catalogue: exact public offer IDs only; prices always resolved from current eligible feed. */
 const CATALOG_CAP79=30;
@@ -105,3 +111,62 @@ function sharedCatalog79Screen(){
 }
 async function copySharedCatalog79(){const url=sharedCatalogURL79();if(!url)return notice('البرامج المختارة لم تعد متاحة.');try{await navigator.clipboard.writeText(url);notice('تم نسخ رابط الترشيحات')}catch(_){const t=$('sharedCatalogCopy79');if(t){t.hidden=false;t.style.removeProperty('display');t.value=url;t.focus();t.select();notice('حدد الرابط وانسخه يدويًا.')}}}
 function shareSharedCatalog79(){const url=sharedCatalogURL79();if(!url)return notice('البرامج المختارة لم تعد متاحة.');const text='ترشيحات سفير الحرمين لرحلات العمرة: '+url+'\nالأسعار والتوفر النهائي حسب وقت الحجز.';if(window.Device?.share)Device.share(text);else copySharedCatalog79()}
+
+/* Live-filter link: public filter values only, no personal hidden/favorite choices, no URL prices. */
+let resultCostFilter82='all',catalogFilter82=null,liveResultsState82=null,liveResultsPage82=1;
+const resultCostKeys82=['all','complete','verify','request'];
+function priceClass82(o,r){const p=o?.prices?.[r];if(!Number.isFinite(p)||p<=0)return 'request';return partialCost106(o)||Number(o.airfareBasisEGP)>0||o.priceState==='needs_check'?'verify':'complete'}
+function costFilter82(rows,r=room,key=resultCostFilter82){return key==='all'?rows:rows.filter(o=>priceClass82(o,r)===key)}
+function resultCostBase82(){const old=resultCostFilter82;try{resultCostFilter82='all';return filteredOffers100()}finally{resultCostFilter82=old}}
+function resultCostSet82(k){if(!resultCostKeys82.includes(k))return;resultCostFilter82=k;shopPage110=1;showResults()}
+function resultCostBar82(rows,r=room,key=resultCostFilter82,live=false){const names={all:'كل النتائج',complete:'بيانات التسعير مكتملة حسب المعلن',verify:'تكاليف تحتاج تأكيد',request:'سعر عند الطلب'};const counts=Object.fromEntries(resultCostKeys82.map(k=>[k,costFilter82(rows,r,k).length]));
+ return '<section class="card" aria-label="حالة الأسعار"><div class="actions">'+resultCostKeys82.map(k=>'<button type="button" aria-pressed="'+(k===key)+'" onclick="'+(live?'liveCostSet82':'resultCostSet82')+'(&quot;'+k+'&quot;)">'+names[k]+' ('+counts[k]+')</button>').join('')+'</div><small>التصنيف للتسكين المختار حسب بيانات السعر والتكاليف المسجلة، ولا يثبت توافر المقاعد أو السعر النهائي.</small></section>'
+}
+function emptyFilter82(){return {q:'',season:'الكل',room:0,budget:'',area:'',airport:'',region:'',from:'',to:'',min:'',max:'',company:'',sort:'default',priceDays:15,cost:'all'}}
+function captureFilter82(){return {q,season:chip,room,budget:String(limit||''),area,airport:airportChoice77(airport),region,from:dateFrom,to:dateTo,min:String(durationMin||''),max:String(durationMax||''),company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82}}
+function publicFilterQuery82(q){
+ const x=String(q||'').trim();if(!x)return '';if(x.length>80||!/^[-\p{L}\p{N}\p{M} .،()/]+$/u.test(x))return null;
+ const known=bundledFeed.offers||[],nd=digits(x);if(/^\d{1,8}$/.test(nd))return known.some(o=>String(o.license||companyLicense(o.company)||'')===nd)?x:null;
+ if(/\d{7,}/.test(nd)||/[\d]+[ -]+[\d]+[ -]+[\d]+/.test(nd))return null;
+ return known.some(o=>offerQueryMatch72(o,x)||window.HotelSearch135?.matches?.(o,x)?.length)?x:null
+}
+function validFilter82(raw){
+ if(!raw||typeof raw!=='object')return null;
+ const f={...emptyFilter82(),...raw},publicRows=bundledFeed.offers||[];
+ if(!['الكل','رجب','شعبان','رمضان','العشر الأواخر','تقسيط','شوال'].includes(f.season)||![0,1,2].includes(f.room)||!airportChoices77().includes(f.airport)||!['default','price','date','latest60','days','dayPrice'].includes(f.sort)||!resultCostKeys82.includes(f.cost))return null;
+ const query=publicFilterQuery82(f.q);if(query===null)return null;f.q=query;
+ if(f.area&&!publicRows.some(o=>o.area===f.area)||f.region&&!govs.includes(f.region)||f.company&&!publicRows.some(o=>groupKey(companyName(o))===f.company))return null;
+ if(f.budget!==''&&(!/^\d{1,8}(?:\.\d{1,2})?$/.test(f.budget)||+f.budget>10000000))return null;
+ for(const k of ['from','to'])if(f[k]&&(!isDate102(f[k])||f[k]<'2020-01-01'||f[k]>'2100-12-31'))return null;
+ for(const k of ['min','max'])if(f[k]&&(!/^\d{1,2}$/.test(f[k])||+f[k]<1||+f[k]>60))return null;
+ if(f.from&&f.to&&f.from>f.to||f.min&&f.max&&+f.min>+f.max||!Number.isInteger(f.priceDays)||f.priceDays<0||f.priceDays>100)return null;
+ return Object.fromEntries(Object.keys(emptyFilter82()).map(k=>[k,f[k]]))
+}
+const liveFilterKeys82=Object.keys(emptyFilter82());
+function filterURL82(raw){const f=validFilter82(raw);if(!f)return '';const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('results','1');const e=emptyFilter82();for(const k of liveFilterKeys82)if(f[k]!==e[k])u.searchParams.set(k,String(f[k]));return u.href}
+function readLiveFilter82(p){
+ if(p.getAll('results').length!==1||p.get('results')!=='1'||p.toString().length>2400){liveResultsState82=null;return}
+ const f=emptyFilter82();for(const k of liveFilterKeys82){const v=p.getAll(k);if(v.length>1){liveResultsState82=null;return}if(v.length===1)f[k]=['room','priceDays'].includes(k)?(/^\d{1,3}$/.test(v[0])?Number(v[0]):NaN):v[0]}
+ liveResultsState82=validFilter82(f);liveResultsPage82=1
+}
+function liveFilterSnapshot82(){return liveResultsState82?{...liveResultsState82}:null}
+function restoreLiveFilter82(s){liveResultsState82=validFilter82(s);liveResultsPage82=1}
+function filterWith82(f,callback){
+ const old={q,season:chip,room,budget:limit,area,airport,region,from:dateFrom,to:dateTo,min:durationMin,max:durationMax,company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82,hidden:hidden102,priceChoices:priceChoices119,priceUnranked:priceUnranked119,onlyCompanyFavorites};
+ const apply=x=>{q=x.q;chip=x.season;room=x.room;limit=x.budget;area=x.area;airport=x.airport;region=x.region;dateFrom=x.from;dateTo=x.to;durationMin=x.min;durationMax=x.max;searchCompany=x.company;sortMode=x.sort;priceDuration119=x.priceDays;resultCostFilter82=x.cost};
+ try{apply(f);hidden102=[];onlyCompanyFavorites=false;return callback()}finally{apply(old);hidden102=old.hidden;priceChoices119=old.priceChoices;priceUnranked119=old.priceUnranked;onlyCompanyFavorites=old.onlyCompanyFavorites}
+}
+function filterRows82(f){return filterWith82(f,()=>filteredOffers100())}
+function liveCostSet82(k){if(!liveResultsState82||!resultCostKeys82.includes(k))return;liveResultsState82.cost=k;liveResultsPage82=1;render();const u=filterURL82(liveResultsState82);if(u)history.replaceState(history.state,'',u)}
+function filteredOffer82(id){if(!liveResultsState82||!activeBooking112(id))return notice('البرنامج غير متاح حاليًا.');const r=liveResultsState82.room;const prior=trip72States.get(id);trip72States.set(id,trip81Norm({...prior,r,a:prior?.a??[4,3,2][r],pay:prior?.pay??'ask',quote:null,fromLink:false}));go('details',id)}
+function filteredCard82(o,r){
+ const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),c=priceClass82(o,r),price=priceDisplay106(o,r);
+ return '<section class="trip card liveResultCard82"><h3>'+h(o.title)+'</h3><p>'+h(companyName(o))+' · '+h(o.period)+'</p>'+thumbMarkup(o)+'<p>مكة: '+h(o.hotel)+' · المدينة: '+h(o.madina)+'</p><p>التسكين '+esc(rooms[r])+': <b>'+esc(price)+'</b></p>'+(c==='verify'?'<small>'+esc(incompletePriceLabel106(o)||'بعض التكاليف والسعر النهائي حسب المراجعة مع الشركة.')+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
+}
+function liveResults82Screen(){
+ const f=liveResultsState82;if(!f)return head('نتائج برامج العمرة')+'<section class="card empty">الرابط غير صالح أو يحتوي على اختيارات لم تعد متاحة.</section>'+btn('كل برامج العمرة','go(&quot;home&quot;)','full');
+ const base=filterRows82({...f,cost:'all'}),rows=costFilter82(base,f.room,f.cost),labels=[f.season!=='الكل'?f.season:'كل المواسم',rooms[f.room],f.q,f.airport,f.company,f.area,f.region,f.from||f.to?[f.from,f.to].filter(Boolean).join(' إلى '):'',f.budget?'حتى '+fmt(+f.budget):'',f.min||f.max?[f.min,f.max].filter(Boolean).join('–')+' يوم':''].filter(Boolean).map(esc);
+ return head('كتالوج نتائج البحث')+'<section class="card"><h3>'+rows.length+' برنامج مطابق حاليًا</h3><p>'+labels.join(' · ')+'</p><small>نفس اختيارات البحث على البيانات الحالية؛ العدد والأسعار والتوفر قابلين للتحديث.</small><div class="actions">'+btn('مشاركة الرابط','shareLiveResults82()','primary')+btn('نسخ الرابط','copyLiveResults82()','minor')+'</div><textarea id="liveCopy82" readonly hidden style="display:none!important" aria-label="رابط النتائج"></textarea></section>'+resultCostBar82(base,f.room,f.cost,true)+(rows.length?'<div class="shopGrid110">'+filterWith82(f,()=>rows.slice(0,liveResultsPage82*12).map(o=>filteredCard82(o,f.room)).join(''))+'</div>'+(rows.length>liveResultsPage82*12?btn('عرض المزيد · '+Math.min(rows.length,liveResultsPage82*12)+' من '+rows.length,'liveResultsPage82++;render()','full'):''):'<section class="card empty">مفيش برامج مطابقة حاليًا. راجع اختياراتك أو تصفح كل البرامج.</section>')+btn('كل برامج العمرة','go(&quot;home&quot;)','full')
+}
+async function copyLiveResults82(){const url=filterURL82(liveResultsState82);if(!url)return;try{await navigator.clipboard.writeText(url);notice('تم نسخ الرابط')}catch(_){const t=$('liveCopy82');if(t){t.hidden=false;t.style.removeProperty('display');t.value=url;t.focus();t.select()}}}
+function shareLiveResults82(){const url=filterURL82(liveResultsState82);if(url&&window.Device?.share)Device.share(captionCatalog82(url,filterRows82(liveResultsState82).length));else copyLiveResults82()}

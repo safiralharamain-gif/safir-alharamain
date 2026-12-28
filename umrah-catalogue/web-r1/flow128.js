@@ -306,7 +306,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',install,{once:
  const src=share69Image(offer);if(src){const dl=r(share69Native()?'a':'button',share69Native()?'فتح صورة كل الغرف':'حفظ صورة الرحلة');dl.className='minor';if(share69Native())dl.href=src;else{dl.type='button';dl.onclick=()=>share69Save(t,e)}g.append(m,status,dl)}else{m.disabled=true;status.textContent="مفيش صورة جاهزة للبرنامج ده، شارك النص والرابط لو حابب.";g.append(status)}
  g.append(copy,txt,b);e.append(g);
  function h(){const n=q(t,S[o]);if(l.textContent!==(n||"العرض مش متاح للمشاركة حاليًا"))l.textContent=n||"العرض مش متاح للمشاركة حاليًا";copy.disabled=txt.disabled=!n;if(!n||!src)m.disabled=true;else share69Prepare()}
- function reviewed(){const n=q(t,S[o]);if(!n){h();return""}if(l.textContent!==n){h();c.open=true;status.textContent="تفاصيل الرحلة اتحدثت، راجعها وشارك تاني";return""}return n}
+ function reviewed(){if(window.safirRevisionPending50?.()){status.textContent="فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.";return ""}const n=q(t,S[o]);if(!n){h();return""}if(l.textContent!==n){h();c.open=true;status.textContent="تفاصيل الرحلة اتحدثت، راجعها وشارك تاني";return""}return n}
  m.onclick=async()=>{const n=reviewed();if(!n)return;const ok=await share69Photo(t,n,e);if(ok&&x===e)w()};
  txt.onclick=()=>{const n=reviewed();if(!n)return;w();try{Device.share(n)}catch{notice("تعذر فتح المشاركة، جرّب تاني")}};
  copy.onclick=async()=>{const n=reviewed();if(n)await share69Copy(t,n,e)};

@@ -21,7 +21,7 @@ function caption(rows,r,url,diffs,fields){
  lines.push('الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات يؤثر على المقارنة.','','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':',url);
  return lines.join('\n')
 }
-function valid(){if(!state)return false;return state.rows.every(o=>{const now=activeBooking112(o.id);return now&&!partialCost106(now)&&snapshot115(now)===state.snapshots.get(o.id)})}
+function valid(){if(!state||window.safirRevisionPending50?.())return false;return state.rows.every(o=>{const now=activeBooking112(o.id);return now&&!partialCost106(now)&&snapshot115(now)===state.snapshots.get(o.id)})}
 function close(){if(!modal)return false;sequence++;urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];state=null;const d=modal;modal=null;try{if(d.open)d.close()}catch(_){}d.remove();focus?.focus?.({preventScroll:true});focus=null;return true}
 window.closeCompare71=close;
 function wrap(ctx,value,width,maxSize){
@@ -76,6 +76,7 @@ async function prepare(rows,fields,r){
  }catch(e){if(token===sequence&&modal)status.textContent='تعذر تجهيز الصورة هنا؛ مشاركة النص والرابط ما زالت متاحة.'}
 }
 window.compare71Open=function(rows,r,url,diffs,fields){
+ if(window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  if(rows.length<2||rows.length>50||!url)return notice('اختار برنامجين على الأقل للمقارنة');
  close();focus=document.activeElement;state={rows,r,url,diffs,text:caption(rows,r,url,diffs,fields),snapshots:new Map(rows.map(o=>[o.id,snapshot115(o)]))};
  const d=node('dialog',null,'compare71Dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','مشاركة وصورة المقارنة');modal=d;

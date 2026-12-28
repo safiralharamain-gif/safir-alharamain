@@ -65,7 +65,7 @@ function bookingText113(o,index=room,selection=null){
 function bookingPrefix69(text){const value=String(text||'').trim().replace(/^📩 الرسالة دي جاية من (?:موقع|تطبيق) سفير\s*/,'');return '📩 الرسالة دي جاية من '+(typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42?'تطبيق':'موقع')+' سفير\n\n'+value;}
 function bookingLink112(number,text){const c=businessContacts112.find(x=>x.international===number);return c?'https://wa.me/'+c.international.slice(1)+'?text='+encodeURIComponent(bookingPrefix69(text)):''}
 // Ready custom inquiry gets a real same-tab HTTPS link; reviewed text and current snapshot must match.
-function bookingReadyWA112(b,text){
+function bookingReadyWA112(b,text){if(b?.id&&window.safirRevisionPending50?.())return false;
  if(!b||b.channel!=='wa'||!businessContacts112.some(c=>c.international===b.number))return '';
  if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id))))return '';
  const msg=bookingPrefix69(text);return msg.length<=3500?bookingLink112(b.number,msg):'';
@@ -76,6 +76,7 @@ function bookingCustomWA112(a){
  return true
 }
 function openBooking112(id='',custom=''){
+ if(id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const o=activeBooking112(id);
  if(id&&(!o||!trip81CanAct(id)))return notice('راجع بيانات المسافرين وتوفر العرض.');
  closeBooking112(false);bookingFocus112=document.activeElement;
@@ -96,6 +97,7 @@ function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;b
 function selectBooking112(i){if(!booking112||!businessContacts112[i])return;booking112.number=businessContacts112[i].international;drawBooking112()}
 function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))return false;const el=$('bookingOverlay112');if(el)el.remove();booking112=null;if(restore&&bookingFocus112?.isConnected)bookingFocus112.focus();bookingFocus112=null;return true}
 function launchBooking112(){
+ if(booking112?.id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const b=booking112;if(!b||!businessContacts112.some(c=>c.international===b.number))return;
  if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id)))){closeBooking112();return notice('العرض اتغير أو انتهى، افتح تفاصيله من جديد.')}
  if(b.channel==='wa'){const current=b.id?activeBooking112(b.id):null;const text=bookingPrefix69(b.custom?b.text:current&&b.selection?trip77InquiryText(current,b.selection):bookingText113(current,b.room));if(text.length>3500)return notice('الرسالة أطول من الحد المسموح، تواصل مع المكتب.');const url=bookingLink112(b.number,text);if(url)location.href=url;return}
@@ -103,6 +105,7 @@ function launchBooking112(){
  copyBooking112();
 }
 async function copyBooking112(){
+ if(booking112?.id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const b=booking112,c=businessContacts112.find(x=>x.international===b?.number);if(!c)return;
  if(typeof window.Device?.copyPublicNumber==='function'){try{Device.copyPublicNumber(c.international);return}catch(e){}}
  try{if(navigator.clipboard){await navigator.clipboard.writeText(c.phone);notice('تم نسخ الرقم');return}}catch(e){}

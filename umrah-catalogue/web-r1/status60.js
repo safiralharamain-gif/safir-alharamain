@@ -15,15 +15,17 @@
   return [...map.values()].sort((a,b)=>String(b.start).localeCompare(String(a.start)));
  }
  const E=(tag,cl,txt)=>{let e=document.createElement(tag);if(cl)e.className=cl;if(txt!=null)e.textContent=txt;return e};
- function button(label,cl,pressed,fn,count){let b=E('button',cl);b.type='button';b.setAttribute('aria-pressed',String(pressed));b.append(E('b','',label));if(count!=null)b.append(E('small','',String(count)+' برنامج'));b.addEventListener('click',fn);return b}
+ function button(label,cl,pressed,fn,count){let b=E('button',cl);b.type='button';b.setAttribute('aria-pressed',String(pressed));if(count===0){b.style.opacity='.62';b.setAttribute('title','لا توجد برامج مطابقة للاختيارات الحالية؛ تقدر تغيّر الموعد.')}b.append(E('b','',label));if(count!=null)b.append(E('small','',String(count)+' برنامج'));b.addEventListener('click',fn);return b}
  function dateBounds(m){const [y,v]=m.split('-').map(Number);return [m+'-01',m+'-'+String(new Date(Date.UTC(y,v,0)).getUTCDate()).padStart(2,'0')]}
  function selectedMonth(){if(!dateFrom&&!dateTo)return '';if(validDate(dateFrom)){let m=dateFrom.slice(0,7),x=dateBounds(m);if(x[0]===dateFrom&&x[1]===dateTo)return m}return null}
  function setMonth(m){const x=m?dateBounds(m):['',''];dateFrom=x[0];dateTo=x[1];shopPage110=1;showResults()}
  function changeMode(m){if(m===showing)return;showing=m;dateFrom=dateTo='';shopPage110=1;showResults()}
  function bar(){
-  const a=current(),z=closed(),rows=showing==='current'?a:z,counts=new Map();
+  const a=current(),z=closed(),all=showing==='current'?a:z,counts=new Map();let rows;
+  if(showing==='current'){const old=[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119];try{dateFrom=dateTo='';rows=filteredOffers100()}finally{[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119]=old}}else rows=z.filter(x=>!q||norm([x.company,x.hotel,x.start].join(' ')).includes(norm(q)));
+  for(const x of all)if(validDate(x.start))counts.set(x.start.slice(0,7),0);
   for(const x of rows)if(validDate(x.start)){const m=x.start.slice(0,7);counts.set(m,(counts.get(m)||0)+1)}
-  const section=E('section','status60');section.setAttribute('aria-label','حالة البرامج ومواعيد السفر');
+  if(showing==='current'&&(sortMode==='price'||sortMode==='dayPrice')){for(const m of counts.keys()){const old=[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119];try{[dateFrom,dateTo]=dateBounds(m);counts.set(m,filteredOffers100().length)}finally{[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119]=old}}}const section=E('section','status60');section.setAttribute('aria-label','حالة البرامج ومواعيد السفر');
   const sw=E('div','status60Switch');sw.setAttribute('role','group');sw.setAttribute('aria-label','حالة البرامج');
   sw.append(button('برامج حالية','status60Tab',showing==='current',()=>changeMode('current'),a.length),button('مواعيد منتهية أو مقفولة','status60Tab',showing==='closed',()=>changeMode('closed'),z.length));section.append(sw);
   const rail=E('div','status60Months');rail.setAttribute('role','group');rail.setAttribute('aria-label','شهر السفر');const selected=selectedMonth();
@@ -31,7 +33,7 @@
   for(const [m,n] of [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
    const [y,v]=m.split('-').map(Number);rail.append(button(months[v-1]+' '+y,'status60Month',selected===m,()=>setMonth(m),n));
   }section.append(rail);
-  if(showing==='current'){const missing=a.filter(x=>!validDate(x.start)).length;if(missing)section.append(E('small','status60Note',missing+' برنامج من غير تاريخ سفر معلن؛ موجودين في كل المواعيد.'))}
+  if(showing==='current'){const missing=rows.filter(x=>!validDate(x.start)).length;if(missing)section.append(E('small','status60Note',missing+' برنامج من غير تاريخ سفر معلن؛ موجودين في كل المواعيد.'))}
   return section;
  }
  function archivedResults(r){
