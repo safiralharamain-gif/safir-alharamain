@@ -159,8 +159,8 @@ function filterRows82(f){return filterWith82(f,()=>filteredOffers100())}
 function liveCostSet82(k){if(!liveResultsState82||!resultCostKeys82.includes(k))return;liveResultsState82.cost=k;liveResultsPage82=1;render();const u=filterURL82(liveResultsState82);if(u)history.replaceState(history.state,'',u)}
 function filteredOffer82(id){if(!liveResultsState82||!activeBooking112(id))return notice('البرنامج غير متاح حاليًا.');const r=liveResultsState82.room;const prior=trip72States.get(id);trip72States.set(id,trip81Norm({...prior,r,a:prior?.a??1,pay:prior?.pay??'ask',quote:null,fromLink:false}));go('details',id)}
 function filteredCard82(o,r){
- const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),c=priceClass82(o,r),price=priceDisplay106(o,r);
- return '<section class="trip card liveResultCard82"><h3>'+h(o.title)+'</h3><p>'+h(companyName(o))+tripBadge115(o)+' · '+h(o.period)+'</p>'+thumbMarkup(o,false,r)+'<p>مكة: '+h(o.hotel)+' · المدينة: '+h(o.madina)+'</p><p>'+esc(roomPriceLabel114(r))+': <b>'+esc(price)+'</b></p>'+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
+ const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),c=priceClass82(o,r),price=priceDisplay106(o,r),artwork=thumbMarkup(o,false,r);
+ return '<section class="trip card liveResultCard82"><h3>'+h(o.title)+'</h3><p>'+h(companyName(o))+tripBadge115(o)+' · '+h(o.period)+'</p>'+artwork+(artwork.includes(' hotelLodgingTiles120"')?'':'<p>مكة: '+h(o.hotel)+' · المدينة: '+h(o.madina)+'</p>')+'<p>'+esc(roomPriceLabel114(r))+': <b>'+esc(price)+'</b></p>'+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
 }
 function liveResults82Screen(){
  const f=liveResultsState82;if(!f)return head('نتائج برامج العمرة')+'<section class="card empty">الرابط غير صالح أو يحتوي على اختيارات لم تعد متاحة.</section>'+btn('كل برامج العمرة','go(&quot;home&quot;)','full');

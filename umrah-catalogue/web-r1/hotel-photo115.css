@@ -54,3 +54,20 @@ body.darkType .hotelPhoto115,body.darkType .hotelMedia115{border-color:#62686c}
 .hotelLocation116 small{display:block;margin-bottom:8px;overflow-wrap:anywhere}
 .hotelMapFrame116 iframe{width:100%;height:260px;border:0;border-radius:8px}
 .hotelSource116{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+
+/* R120: a compact two-city lodging strip, not an oversized duplicate photo.
+   Use identical media viewports for portrait/landscape/square; photo aspect ratio stays intact. */
+.programCard106 .hotelLodgingTiles120{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-inline:2px;align-items:start}
+.programCard106 .hotelLodgingTiles120 .hotelTile120{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
+.programCard106 .hotelLodgingTiles120 .hotelTileCity120{font-weight:700;line-height:1.3}
+#page .programCard106 .hotelTileMedia120,.programCard106 .hotelTileMedia120{position:relative!important;display:flex!important;align-items:center;justify-content:center;width:100%!important;height:clamp(60px,15vw,79px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;border:1px solid #dfd4c2!important;border-radius:8px!important;background:#f4efe5!important;box-shadow:none!important;text-decoration:none!important}
+.programCard106 .hotelTileMedia120 .hotelTileImage120{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent}
+.programCard106 .hotelTileMedia120 .hotelTileImage120[hidden],.hotelTileAttribution120[hidden],.hotelTileMissing120[hidden]{display:none!important}
+.programCard106 .hotelTileMissing120{display:block;max-width:100%;padding:4px;font-size:11px;line-height:1.4;color:#665c49;text-align:center}
+.programCard106 .hotelLodgingTiles120 .hotelTileName120{display:block;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.programCard106 .hotelLodgingTiles120 .hotelTileAttribution120{display:grid;gap:2px;text-align:center}
+#page .programCard106 .hotelLodgingTiles120 .hotelTileRole120,#page .programCard106 .hotelLodgingTiles120 .hotelPhotoCredit115,#page .programCard106 .hotelLodgingTiles120 .hotelTileConditional120{font-size:10px;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+.programCard106 .hotelTileConditional120{font-weight:700;color:#896326}
+body.darkType .programCard106 .hotelTileMedia120{background:#303b46!important;border-color:#62686c!important}
+body.darkType .programCard106 .hotelTileMissing120{color:#f7e3b6}
+body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelTileRole120,body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelPhotoCredit115,body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelTileConditional120{font-size:13px}
