@@ -64,6 +64,17 @@ function bookingText113(o,index=room,selection=null){
 }
 function bookingPrefix69(text){const value=String(text||'').trim().replace(/^📩 الرسالة دي جاية من (?:موقع|تطبيق) سفير\s*/,'');return '📩 الرسالة دي جاية من '+(typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42?'تطبيق':'موقع')+' سفير\n\n'+value;}
 function bookingLink112(number,text){const c=businessContacts112.find(x=>x.international===number);return c?'https://wa.me/'+c.international.slice(1)+'?text='+encodeURIComponent(bookingPrefix69(text)):''}
+// Ready custom inquiry gets a real same-tab HTTPS link; reviewed text and current snapshot must match.
+function bookingReadyWA112(b,text){
+ if(!b||b.channel!=='wa'||!businessContacts112.some(c=>c.international===b.number))return '';
+ if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id))))return '';
+ const msg=bookingPrefix69(text);return msg.length<=3500?bookingLink112(b.number,msg):'';
+}
+function bookingCustomWA112(a){
+ const href=bookingReadyWA112(booking112,booking112?.text||'');
+ if(!href||a.getAttribute('href')!==href){notice('الرحلة أو الرسالة اتغيرت، افتح الاستفسار من جديد.');return false}
+ return true
+}
 function openBooking112(id='',custom=''){
  const o=activeBooking112(id);
  if(id&&!o)return notice('العرض غير متاح حاليًا؛ راجع البدائل.');
@@ -78,7 +89,7 @@ function drawBooking112(){
  const b=booking112,o=activeBooking112(b.id);
  if(b.id&&!o){closeBooking112();return notice('العرض لم يعد متاحًا.')}
  const contacts=businessContacts112.map((c,i)=>'<label class="bookingNumber112"><input type="radio" name="contact112" value="'+i+'" '+(b.number===c.international?'checked':'')+' onchange="selectBooking112('+i+')"><span><b>'+esc(c.label)+'</b><bdi dir="ltr">'+c.phone+'</bdi></span></label>').join('');
- panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+(o?'احجز لي في الرحلة':'تواصل مع سفير الحرمين')+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div>'+(o?'<p class="bookingProgram112">'+esc(o.title)+'<br><small>'+esc(o.period||'الموعد يحتاج تأكيدًا')+'</small></p>':'')+'<small>اختار طريقة التواصل والرقم من فريقنا. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+ (b.channel?'<fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+(b.number?'<div class="actions bookingActions112">'+(b.channel==='wa'?'<button class="primary" onclick="launchBooking112()">افتح واتساب</button>':typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42&&typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">افتح شاشة الاتصال</button>':'<a class="primary bookingTel112" href="tel:'+esc(b.number)+'">اتصال</a>')+'<button onclick="copyBooking112()">نسخ الرقم</button></div>':'')+'<button class="full minor" onclick="closeBooking112()">رجوع</button></section>';
+ panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+(o?'احجز لي في الرحلة':'تواصل مع سفير الحرمين')+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div>'+(o?'<p class="bookingProgram112">'+esc(o.title)+'<br><small>'+esc(o.period||'الموعد يحتاج تأكيدًا')+'</small></p>':'')+'<small>اختار طريقة التواصل والرقم من فريقنا. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+ (b.channel?'<fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+(b.number?'<div class="actions bookingActions112">'+(b.channel==='wa'?(b.custom&&bookingReadyWA112(b,b.text)?'<a class="primary bookingWaReady112" href="'+esc(bookingReadyWA112(b,b.text))+'" onclick="return bookingCustomWA112(this)">افتح واتساب</a>':'<button class="primary" onclick="launchBooking112()">افتح واتساب</button>'):typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42&&typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">افتح شاشة الاتصال</button>':'<a class="primary bookingTel112" href="tel:'+esc(b.number)+'">اتصال</a>')+'<button onclick="copyBooking112()">نسخ الرقم</button></div>':'')+'<button class="full minor" onclick="closeBooking112()">رجوع</button></section>';
  trip72Review();panel.querySelector('section').focus({preventScroll:true});
 }
 function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;booking112.channel=c;booking112.number='';drawBooking112()}

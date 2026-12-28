@@ -31,7 +31,7 @@ function share69Native(){return typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42}
 function share69Capable(){return !share69Native()&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&typeof File==='function'}
 function share69Status(id,status){
  document.querySelectorAll('[data-share-photo69]').forEach(b=>{if(b.dataset.sharePhoto69!==id)return;b.disabled=status==='loading';const label=status==='loading'?'بنجهز الصورة…':status==='ready'?'شارك الصورة والكابشن':'الصورة والكابشن (حفظ ونسخ)';if(b.textContent!==label)b.textContent=label;});
- const n=document.querySelector('[data-share-status69]');if(n&&n.dataset.shareStatus69===id){const label=status==='loading'?'استنى لحظة لحد ما الصورة تجهز.':status==='ready'?'هيفتح اختيار التطبيقات بالصورة والكابشن.':status==='native'?'التطبيق الحالي يشارك النص فقط. احفظ الصورة وافتح واتساب وألصق الكابشن.':'لو مشاركة الصور مش مدعومة، احفظ الصورة وانسخ الكابشن.';if(n.textContent!==label)n.textContent=label;}
+ document.querySelectorAll('[data-share-status69]').forEach(n=>{if(n.dataset.shareStatus69!==id)return;const label=status==='loading'?'استنى لحظة لحد ما الصورة تجهز.':status==='ready'?'هيفتح اختيار التطبيقات بالصورة والكابشن.':status==='native'?'التطبيق الحالي يشارك النص فقط. احفظ الصورة وافتح واتساب وألصق الكابشن.':'لو مشاركة الصور مش مدعومة، احفظ الصورة وانسخ الكابشن.';if(n.textContent!==label)n.textContent=label;});
 }
 function share69Prepare(){
  if(typeof active==='undefined'||active!=='details')return;
@@ -48,11 +48,11 @@ function share69Prepare(){
  }).catch(()=>{if(share69Pending===o.id){share69Failed=o.id;share69Status(o.id,'unsupported')}}).finally(()=>{if(share69Pending===o.id)share69Pending=''});
 }
 function share69PhotoFallback(id){share69Status(id,share69Native()?'native':'unsupported');notice('مشاركة الصورة مباشرة مش متاحة دلوقتي. احفظ الصورة وانسخ الكابشن، وبعدها اختار الصورة في واتساب وألصق الكابشن.')}
-async function share69Photo(id){
+async function share69Photo(id,reviewedCaption=null){
  const o=activeBooking112(id);if(!o)return notice('العرض غير متاح حاليًا للمشاركة');
- const msg=share69Caption(o);if(!msg)return;
- if(!share69Capable()||share69FileID!==id||!share69File||!navigator.canShare({files:[share69File]}))return share69PhotoFallback(id);
- try{await navigator.share({text:msg,files:[share69File]})}catch(e){if(e.name!=='AbortError')share69PhotoFallback(id)}
+ const base=share69Caption(o),msg=reviewedCaption===null?base:String(reviewedCaption);if(!base||!msg||!msg.endsWith(base)||msg.length>base.length+250)return false;
+ if(!share69Capable()||share69FileID!==id||!share69File||!navigator.canShare({files:[share69File]})){share69PhotoFallback(id);return false}
+ try{await navigator.share({text:msg,files:[share69File]});return true}catch(e){if(e.name!=='AbortError')share69PhotoFallback(id);return false}
 }
 async function share69Copy(id){
  const o=activeBooking112(id);if(!o)return notice('العرض غير متاح حاليًا للمشاركة');const msg=share69Caption(o);if(!msg)return;
@@ -63,6 +63,6 @@ function share69Open(id){if(!activeBooking112(id))return notice('العرض غي
 function share69Actions(o){
  const src=share69Image(o),id=esc(o.id),native=share69Native(),ready=share69FileID===o.id&&share69File,capable=share69Capable(),photoLabel=ready?'شارك الصورة والكابشن':capable&&share69Failed!==o.id?'بنجهز الصورة…':'الصورة والكابشن (حفظ ونسخ)';
  const picture=src?'<button class="full primary share69Btn" type="button" data-share-photo69="'+id+'" onclick="share69Photo(&quot;'+id+'&quot;)" '+(capable&&!ready&&share69Failed!==o.id?'disabled':'')+'>'+photoLabel+'</button><small data-share-status69="'+id+'" role="status" aria-live="polite">'+(native?'التطبيق الحالي يشارك النص فقط. احفظ الصورة وانسخ الكابشن.':ready?'هيفتح اختيار التطبيقات بالصورة والكابشن.':capable?'بنجهز الصورة…':'احفظ الصورة وانسخ الكابشن لو المشاركة المباشرة مش متاحة.')+'</small>':'';
- return '<div class="share69Actions">'+picture+'<button class="minor" type="button" onclick="share69Trip(&quot;'+id+'&quot;)">مشاركة النص والرابط فقط</button><button class="minor" type="button" onclick="share69Copy(&quot;'+id+'&quot;)">نسخ الكابشن والرابط</button><button class="minor" type="button" onclick="shareOffers([&quot;'+id+'&quot;])">شاركها مع حد بتحبه</button>'+(src?'<a class="share69Download" href="'+esc(src)+'" '+(native?'':'download="برنامج-العمرة.jpg"')+'>'+(native?'فتح صورة الرحلة':'حفظ صورة الرحلة')+'</a>':'')+'</div>';
+ return '<div class="share69Actions">'+picture+'<button class="minor" type="button" onclick="share69Trip(&quot;'+id+'&quot;)">مشاركة النص والرابط فقط</button><button class="minor" type="button" onclick="share69Copy(&quot;'+id+'&quot;)">نسخ الكابشن والرابط</button><button class="minor" type="button" onclick="shareOffers([&quot;'+id+'&quot;])">شاركها مع حد بتحبه بالصورة</button>'+(src?'<a class="share69Download" href="'+esc(src)+'" '+(native?'':'download="برنامج-العمرة.jpg"')+'>'+(native?'فتح صورة الرحلة':'حفظ صورة الرحلة')+'</a>':'')+'</div>';
 }
 document.addEventListener('DOMContentLoaded',()=>{let p=document.getElementById('page');if(p){let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;share69Prepare()})}).observe(p,{childList:true});share69Prepare()}},{once:true});

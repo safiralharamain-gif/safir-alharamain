@@ -91,15 +91,19 @@ window.drawBooking112=function(){
  const panel=document.createElement('section');panel.className='bookingReview66';
  panel.innerHTML='<h3>جهّز رسالة استفسارك</h3><div class="bookingFields66"><label>عدد البالغين<input data-field66="adults" type="number" min="1" max="99" inputmode="numeric" required></label><label>الأطفال<input data-field66="children" type="number" min="0" max="99" inputmode="numeric"></label><label>الرضع<input data-field66="infants" type="number" min="0" max="99" inputmode="numeric"></label><label>التسكين<select data-field66="r">'+rooms.map((r,i)=>'<option value="'+i+'">'+esc(r)+'</option>').join('')+'</select></label><label>طريقة السداد المطلوبة<select data-field66="payment"><option value="">اختار طريقة السداد</option>'+payments.map(x=>'<option>'+x+'</option>').join('')+'</select></label></div><button data-review66 class="full">راجع الرسالة قبل واتساب</button><p class="sub" data-review-status66>راجع رسالتك قبل فتح واتساب. إرسالها بموافقتك أنت فقط.</p><textarea readonly aria-label="معاينة رسالة واتساب" hidden></textarea>';
  sheet.insertBefore(panel,actions||sheet.lastElementChild);const proceed=actions?.querySelector('button.primary'),preview=panel.querySelector('textarea'),status=panel.querySelector('[data-review-status66]');
+ const ready=document.createElement('a');ready.className='primary bookingWaReady112';ready.textContent='افتح واتساب';ready.hidden=true;ready.style.setProperty('display','none','important');if(proceed)proceed.replaceWith(ready);
+ const copy=document.createElement('button');copy.type='button';copy.textContent='نسخ تفاصيل الرسالة';copy.hidden=true;copy.style.setProperty('display','none','important');panel.append(copy);
+ copy.addEventListener('click',async()=>{if(!x.reviewed)return;try{await navigator.clipboard.writeText(x.reviewed);notice('تم نسخ الرسالة')}catch(_){preview.focus();preview.select();notice('حدد النص وانسخه يدويًا.')}});
+ ready.addEventListener('click',e=>{const now=activeBooking112(b.id),href=bookingReadyWA112(b,x.reviewed||'');if(!now||!x.reviewed||draft(b,now,x)!==x.reviewed||!href||ready.getAttribute('href')!==href){e.preventDefault();notice('راجع الرسالة الأول.')}});
  const controls=[...panel.querySelectorAll('[data-field66]')];for(const el of controls)el.value=x[el.dataset.field66];
- if(proceed)proceed.disabled=true;
- function invalidate(){for(const el of controls)x[el.dataset.field66]=el.dataset.field66==='r'?Number(el.value):el.value;x.reviewed='';preview.hidden=true;preview.value='';if(proceed)proceed.disabled=true;}
+ ready.hidden=true;ready.style.setProperty('display','none','important');copy.hidden=true;copy.style.setProperty('display','none','important');
+ function invalidate(){for(const el of controls)x[el.dataset.field66]=el.dataset.field66==='r'?Number(el.value):el.value;x.reviewed='';preview.hidden=true;preview.value='';ready.hidden=true;ready.style.setProperty('display','none','important');ready.removeAttribute('href');copy.hidden=true;copy.style.setProperty('display','none','important');}
  controls.forEach(el=>{el.addEventListener('input',invalidate);el.addEventListener('change',invalidate)});
  panel.querySelector('[data-review66]').addEventListener('click',()=>{
  invalidate();if(!b.number||!controls.every(el=>el.checkValidity())||!/^\d{1,2}$/.test(x.adults)||Number(x.adults)<1||!/^\d{1,2}$/.test(x.children)||!/^\d{1,2}$/.test(x.infants)||!validRoom(x.r)||!payments.includes(x.payment)){status.textContent='اختار الرقم وعدد المسافرين وطريقة السداد الأول.';return}
  const now=activeBooking112(b.id);if(!now||b.snapshot!==snapshot115(now)){status.textContent='العرض اتغير. افتح تفاصيله من جديد.';return}
  const content=draft(b,now,x);if(content.length>3500){status.textContent='الرسالة طويلة. تواصل مع المكتب بالاتصال.';return}
- x.reviewed=content;preview.value=content;preview.hidden=false;status.textContent='دي الرسالة اللي هتفتح في واتساب. مش هتتبعت تلقائيًا.';if(proceed)proceed.disabled=false;
+ x.reviewed=content;preview.value=content;preview.hidden=false;copy.hidden=false;copy.style.removeProperty('display');status.textContent='دي الرسالة اللي هتفتح في واتساب. مش هتتبعت تلقائيًا.';const href=bookingReadyWA112(b,content);if(!href){status.textContent='راجع العرض وانسخ الرسالة للتواصل.';return}ready.setAttribute('href',href);ready.hidden=false;ready.style.removeProperty('display');copy.hidden=false;requestAnimationFrame(()=>ready.scrollIntoView({block:'nearest',behavior:'auto'}));
  });
 };
 window.launchBooking112=function(){
