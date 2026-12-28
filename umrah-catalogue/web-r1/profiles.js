@@ -1,11 +1,11 @@
 const govs='الإسكندرية|القاهرة|البحيرة|الجيزة|مطروح|الغربية|الدقهلية|الشرقية|القليوبية|المنوفية|كفر الشيخ|دمياط|بورسعيد|الإسماعيلية|السويس|الفيوم|بني سويف|المنيا|أسيوط|سوهاج|قنا|الأقصر|أسوان|البحر الأحمر|الوادي الجديد|شمال سيناء|جنوب سيناء'.split('|');
-let region='',firmRegion='الإسكندرية';function profile(name){return alexProfile(name)||{gov:'',reg:''}}
+let region='',firmRegion='';function profile(name){return alexProfile(name)||{gov:'',reg:''}}
 function govOptions(selected,empty){
  return '<option value="">'+empty+'</option>'+govs.map(g=>'<option '+(selected===g?'selected':'')+'>'+g+'</option>').join('')
 }
 function profileCard(g){
- let p=profile(g.name);
- return '<section class="card identity">'+companyLogo(g.name,true)+((p.logo||isAslBrand105(g.name))?'<small class="sourceLine">شعار من المصدر الرسمي أو الملف الموثق للشركة</small>':'<small class="sourceLine">الشعار قيد التحقق</small>')+'<div class="idTop">ملف الشركة</div>'+branchProfile102(p)+(firmDistrictName45(g.name)?line('منطقة المقر المسجل',firmDistrictName45(g.name)):'')+(p.license?line('رقم الترخيص السياحي',p.license)+line('الفئة',p.category||'غير محددة')+'<small>'+(alexProfile(g.name)?'بيانات دليل غرفة شركات السياحة · '+esc(p.verifiedDate||'26 ديسمبر 2026')+'. التحقق من الترخيص الساري والنشاط قبل الحجز ضروري.':'رقم مدخل من الإدارة يحتاج تحققًا من السجل الرسمي.')+'</small>':'')+'<div class="row line"><span>السجل التجاري</span><bdi dir="ltr">'+esc(p.reg||'غير مُضاف')+'</bdi></div><details><summary>إظهار العنوان وأرقام التواصل 🔒</summary><p class="sub">هذه البيانات للمشتركين فقط. خدمة العضوية الآمنة لم تُفعّل بعد، ولا توجد أرقام مخزنة داخل التطبيق العام.</p>'+btn('عن العضوية','go(\'membership\')','locked full')+'</details></section>'
+ const p=profile(g.name);
+ return '<section class="card identity">'+companyLogo(g.name,true)+'<div class="idTop">ملف الشركة</div>'+(p.license?line('رقم الترخيص السياحي',p.license)+line('الفئة',p.category||'غير محددة')+'<small>بيانات الترخيص من الدليل المسجل. التحقق من الترخيص الساري والنشاط قبل الحجز ضروري.</small>':'<small>هوية الجهة المعروضة حسب البرنامج المنشور.</small>')+navigate('contact','للحجز والاستفسار تواصل مع سفير الحرمين','primary full')+'</section>';
 }
 function areaFor(o){return profile(companyName(o)).gov}
 function priority(g){return g===govs[0]?0:g?1:2}

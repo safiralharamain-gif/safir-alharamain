@@ -11,7 +11,7 @@ function publicEligibleOffer105(o){
  return Array.isArray(o.prices)&&o.prices.some(x=>Number.isFinite(x)&&x>0)&&publicSource105(o)
 }
 function publicIdentity107(name,license){return !!(isAslBrand105(name)&&!license||firmResolution100(name,license).record)}
-function publicFirms105(){return directory(data(),directoryRecords102.map(r=>r.name).concat(aslBrand105))}
+function publicFirms105(){return directory(data()).filter(g=>g.offers.length)}
 let firmStatus107='all';
 function firmStatusMatch107(g){return firmStatus107==='offers'?g.offers.length>0:firmStatus107==='incomplete'?(!g.offers.length||!verifiedLogo105(g.name,companyLicense(g.name))):true}
 function firmStatus107Set(v){if(!['all','offers','incomplete'].includes(v))return;firmStatus107=v;onlyOffers=false;firmPage=1;showFirms()}

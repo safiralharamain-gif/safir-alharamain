@@ -1,5 +1,5 @@
 const alexProfile=name=>firmResolution100(name).record;
-const publicCompanyNames=()=>[...new Set([...publicBank(effectiveFeed()),...directoryRecords102.map(x=>x.name)])];
+const publicCompanyNames=()=>publicFirms105().map(g=>g.name);
 let onlyOffers=false;
 let firmPage=1;
 function companyLogo(name,large=false){
