@@ -3,7 +3,7 @@
 (()=>{
  const ROOT='/umrah-catalogue/web-r1/',KEY='safir-public-reload-r41',PERIOD=30000;
  if(location.pathname.indexOf(ROOT)!==0||window.safirRevisionWatch50)return;window.safirRevisionWatch50=true;
- let current='',pending='',pendingBuild=0,running=false,changing=false,preparing=false,lastAttempt=0,lastInteraction=Date.now(),formDirty=false;const dirtyNodes=new Set();const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
+ let probeController=null;let current='',pending='',pendingBuild=0,running=false,changing=false,preparing=false,lastAttempt=0,lastInteraction=Date.now(),formDirty=false;const dirtyNodes=new Set();const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
  const isMain=()=>typeof active==='string'&&typeof go==='function'&&typeof data==='function';
  const routes=new Set(['home','companies','fav','compare','details','firm','national46','nationalCompany46','sharedCatalog79','liveResults82']);
  const bounded=(s,n=120)=>typeof s==='string'?s.slice(0,n):'';
@@ -80,11 +80,11 @@
    }catch(_){}finally{clearTimeout(timeout);preparing=false}
  }
  async function probe(){
-   if(running||changing||document.hidden)return;
-   running=true;
+   if(running||changing||document.hidden||navigator.onLine===false)return;
+   running=true;const ctrl=new AbortController();probeController=ctrl;const timeout=setTimeout(()=>ctrl.abort(),10000);
    try{
     const u=new URL(ROOT+'site-live.json',location.origin);u.searchParams.set('check',String(Date.now()));
-    const response=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error'});
+    const response=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
     if(!response.ok||response.url!==u.href)return;
     const text=await response.text();if(text.length>1024)return;
     const data=JSON.parse(text);if(data.schema!==1||typeof data.revision!=='string'||!/^[a-f0-9]{64}$/.test(data.revision))return;
@@ -98,10 +98,10 @@
      current=data.revision;pending='';return
     }
     if(data.revision!==current){if(pending!==data.revision)lastAttempt=0;pending=data.revision;pendingBuild=Number.isSafeInteger(data.build)?data.build:0;apply()}
-   }catch(_){}finally{running=false}
+   }catch(_){}finally{clearTimeout(timeout);if(probeController===ctrl)probeController=null;running=false}
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){probe();apply()}});
- window.addEventListener('focus',()=>{probe();apply()});window.addEventListener('pageshow',()=>{probe();apply()});window.addEventListener('online',()=>{probe();apply()});
+ window.addEventListener('focus',()=>{probe();apply()});window.addEventListener('pageshow',()=>{probe();apply()});window.addEventListener('offline',()=>probeController?.abort());window.addEventListener('online',()=>{setTimeout(probe,0);apply()});
  probe();setInterval(probe,PERIOD);setInterval(apply,2000);
 })();
