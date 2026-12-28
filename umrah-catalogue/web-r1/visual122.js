@@ -1,7 +1,7 @@
 // Progressive enhancement; no catalogue mutations or third party requests.
 function services122(o){
  const clean=v=>safePublicText100(v),included=clean(o.included),excluded=clean(o.excluded);
- const flight=o.flightExcluded105===true?'تذكرة الطيران غير مشمولة':o.airfareUnknown108===true?'شمول تذكرة الطيران غير مؤكد':'';
+ const flight=o.flightExcluded105===true?'تذكرة الطيران غير مشمولة':o.airfareUnknown108===true?'السعر للخدمات المعلنة':'';
  if(!included&&!excluded&&!flight)return '';
  return '<details class="services122"><summary>ملخص الخدمات حسب الإعلان</summary><div>'+ (included?'<p><b>يشمل:</b> '+esc(included)+'</p>':'')+(excluded?'<p><b>لا يشمل:</b> '+esc(excluded)+'</p>':'')+(flight?'<p>'+esc(flight)+'</p>':'')+'<small>المعلومات غير المذكورة مش مؤكدة.</small></div></details>'
 }

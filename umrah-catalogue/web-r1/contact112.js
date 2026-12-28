@@ -14,15 +14,15 @@ function bookingDetails114(o,index=room){
  parts.push('التسكين المطلوب: '+rooms[index]);parts.push('أسعار الفرد بالجنيه المصري: '+rooms.map((label,i)=>label+' '+(Number.isFinite(o.prices?.[i])&&o.prices[i]>0?priceDisplay106(o,i):'غير معلن')).join(' | '));
  if(o.kid>0)add('سعر الطفل بالجنيه',fmt(o.kid));if(o.baby>0)add('سعر الرضيع بالجنيه',fmt(o.baby));
  if(o.flightExcluded105)parts.push('تذكرة الطيران غير مشمولة في السعر المعلن.');
- else if(o.airfareUnknown108)parts.push('شمول تذكرة الطيران غير مؤكد في السعر المعلن.');
- else if(o.estimateOnly106)parts.push('سعر يبدأ من؛ شمول الطيران والتفاصيل غير مكتملة.');
+ else if(airfareUnclear106(o))parts.push('السعر المعلن للخدمات الموضحة فقط.');
+ else if(o.estimateOnly106)parts.push('سعر يبدأ من؛ بعض التفاصيل والتكاليف غير مذكورة.');
  else if(/(?:يشمل|شامل|شاملة)\s+(?:السعر\s+)?(?:تذكرة\s+الطيران|الطيران|التذاكر)/.test(String(o.included||'')+' '+String(publicNotes)))parts.push('الطيران مشمول حسب الإعلان.');
  else parts.push('السعر منشور؛ التوفر ومكونات السعر النهائية حسب الإعلان.');
  if(o.installments===true){parts.push('التقسيط متاح حسب الإعلان');add('شروط التقسيط',o.plan);if(o.deposit>0)add('المقدم %',o.deposit);if(o.months>0)add('عدد الشهور',o.months)}
  add('يشمل',o.included);add('لا يشمل',o.excluded);
  // Only notes from the immutable bundled public snapshot may be forwarded.
  // Local edits and other sources may contain private notes, so no arbitrary free-text notes are sent.
- if(publicNotes){const raw=publicNotes;const clean=digits(String(raw)).replace(/(?:https?:\/\/|www\.)\S+/gi,'').replace(/\b[\w.+-]+@[\w.-]+\.\w+\b/g,'').replace(/(?:\+?20[\s-]*)?0?1[0125](?:[\s().-]*\d){8}(?!\d)/g,'').replace(/\b0?3(?:[\s-]*\d){7}(?!\d)/g,'').replace(/السعر والتوفر يحتاجان تأكيد الشركة\.?/g,'').replace(/التوفر والسعر النهائي واعتماد البرنامج للموسم يحتاج تأكيد[ًا]*\.?/g,'').replace(/السعر للفرد بالجنيه كما نُشر؛\s*/g,'').trim();if(clean)parts.push('تفاصيل الإعلان: '+clean.slice(0,1000))}
+ if(publicNotes){const raw=publicNotes;const clean=digits(String(raw)).replace(/(?:https?:\/\/|www\.)\S+/gi,'').replace(/\b[\w.+-]+@[\w.-]+\.\w+\b/g,'').replace(/(?:\+?20[\s-]*)?0?1[0125](?:[\s().-]*\d){8}(?!\d)/g,'').replace(/\b0?3(?:[\s-]*\d){7}(?!\d)/g,'').replace(/السعر والتوفر يحتاجان تأكيد الشركة\.?/g,'').replace(/التوفر والسعر النهائي واعتماد البرنامج للموسم يحتاج تأكيد[ًا]*\.?/g,'').replace(/السعر للفرد بالجنيه كما نُشر؛\s*/g,'').trim();if(clean)parts.push('تفاصيل الإعلان: '+fareCopy79(clean).slice(0,1000))}
  return parts;
 }
 function bookingMessage112(o,index=room){

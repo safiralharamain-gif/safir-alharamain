@@ -75,7 +75,7 @@ function summary(a){
  const rows=compareOrder102(pair.map(id=>a.find(o=>o.id===id)).filter(o=>o&&!partialCost106(o)))
  if(rows.length<2)return compare(a)
  
- const breakdown=(title,keys)=>{const kept=keys.filter(k=>rows.some(o=>o[k])&&differenceField102(rows,k));return kept.length?'<details><summary>'+title+'</summary>'+kept.map(k=>'<div class="wide">'+esc(fields[k])+'</div>'+rows.map((o,i)=>line((i+1)+' · '+o.title+' / '+companyName(o),o[k]||'غير معلن')).join('')).join('')+'</details>':''};
+ const breakdown=(title,keys)=>{const kept=keys.filter(k=>rows.some(o=>o[k])&&differenceField102(rows,k));return kept.length?'<details><summary>'+title+'</summary>'+kept.map(k=>'<div class="wide">'+esc(fields[k])+'</div>'+rows.map((o,i)=>line((i+1)+' · '+o.title+' / '+companyName(o),fareCopy79(o[k]||'غير معلن'))).join('')).join('')+'</details>':''};
  const roomRows=rooms.map((r,i)=>[r,i]).filter(([r,i])=>!onlyDifferences102||new Set(rows.map(o=>compareValue102(o.prices?.[i]))).size>1);
 
  return head('مقارنة البرامج')+roomSelect('render()')+'<label><input type="checkbox" '+(onlyDifferences102?'checked':'')+' onchange="toggleDiff102(this.checked)"> اعرض اختلافات التفاصيل فقط</label>'+compareNotice119(rows)+

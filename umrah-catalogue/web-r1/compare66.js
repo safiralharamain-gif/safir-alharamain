@@ -11,21 +11,25 @@ function resolve(ids){
 }
 function known(x){return x!==null&&x!==undefined&&String(x).trim()&&!/غير (?:معلن|محدد|معروف|متوفر|متاح|مذكور)|يحتاج تأكيد|لم يُعلن|لم يعلن|^[-—؟]+$/.test(String(x))}
 function tableModel71(rows,r,diffs){
- const cols=[['السعر للفرد',o=>o.prices?.[r]>0?priceDisplay106(o,r):null],['موعد السفر',o=>compare71Date(o)],['مدة الرحلة',o=>{const d=DurationPrice119.duration(o);return d?d+' يومًا':null}],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments===true?'تقسيط معلن':'لم يُعلن تقسيط'],['شروط الطيران',o=>o.airfareBasisEGP?'الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد':partialFlight105(o)?'تذكرة الطيران غير مشمولة':o.airfareUnknown108?'شمول الطيران غير مؤكد':'راجع السعر النهائي حسب الإعلان']];
+ const cols=[['السعر للفرد',o=>o.prices?.[r]>0?priceDisplay106(o,r):null],['موعد السفر',o=>compare71Date(o)],['مدة الرحلة',o=>{const d=DurationPrice119.duration(o);return d?d+' يومًا':null}],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments===true?'تقسيط معلن':'لم يُعلن تقسيط'],['شروط الطيران',o=>o.airfareBasisEGP?'الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد':partialFlight105(o)?'تذكرة الطيران غير مشمولة':/تذاكر?\s+الطيران|تذكرة\s+الطيران/.test(String(o.included||''))?'الطيران مشمول حسب الإعلان':null]];
  return cols.map(([name,get])=>[name,rows.map(get)]).filter(([_,v])=>!diffs||new Set(v.map(compareValue102)).size>1)
 }
 function table(rows,r,diffs){
  return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+tableModel71(rows,r,diffs).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(diffs?'<p class="sub">أخفينا التفاصيل المتطابقة والمعلومات غير المعلنة في كل البرامج؛ المعلومة الناقصة ليست تأكيدًا للتساوي.</p>':'')
 }
 function tradeoffs(rows,r){
- const eligible=DurationPrice119.groups(rows,priceOpts119(r)).groups.filter(g=>g.rows.length>=2);
- const lines=eligible.slice(0,4).map(g=>g.days+' يومًا · '+rooms[r]+': '+(g.lowest===g.highest?'الأسعار المعلنة متساوية ('+fmt(g.lowest)+').':'أقل سعر معلن '+fmt(g.lowest)+' لـ '+g.winners.map(o=>companyName(o)+' – '+o.title).slice(0,3).join('، ') +(g.winners.length>3?' وغيرها بنفس السعر':'')+'؛ فرق أعلى سعر '+fmt(g.highest-g.lowest)+'.'));
- if(!lines.length)lines.push('مش هينفع نحدد مين أوفر: المدد مختلفة أو الأسعار والمدة مش مكتملة لنفس التسكين.');
- else if(eligible.length>4)lines.push('وفي مدد أخرى قابلة للمقارنة داخل الجدول.');
- if(rows.length>1)for(const [label,key] of [['فنادق مكة','hotel'],['مطارات السفر','airport'],['مواعيد السفر','period']]){
- const v=rows.map(o=>o[key]);if(v.every(known)&&new Set(v.map(x=>String(x).trim())).size>1)lines.push(label+' مختلفة بين العروض، راجع اللي يناسبك في الجدول.');
+ const groups=UmrahComparison103.groups79(rows,r).filter(g=>g.rows.length>=2),lines=[];
+ for(const g of groups.slice(0,4)){const low=g.rows[0],high=g.rows.at(-1),diff=high.prices[r]-low.prices[r],basis=g.key.split('|').at(-1);
+  lines.push(DurationPrice119.duration(low)+' يومًا · '+rooms[r]+': '+(diff===0?'السعر المعلن متساوٍ ('+fmt(low.prices[r])+').':'فرق سعر الفرد المعلن '+fmt(diff)+' بين '+companyName(low)+' · '+low.title+' و'+companyName(high)+' · '+high.title+'.')+(basis.startsWith('basis:')?' نفس أساس حساب التذكرة المعلن؛ قد يتغير السعر النهائي.':' الطيران مشمول في الإعلانين.'));
  }
- return '<section class="card compareTrade66"><h3>المقارنة في كلمات بسيطة</h3>'+lines.map(x=>'<p>'+esc(x)+'</p>').join('')+'<small>السعر المعلن مش تأكيد للتوفر أو تقييم لجودة الرحلة.</small></section>';
+ if(!groups.length||new Set(groups.flatMap(g=>g.rows.map(o=>o.id))).size<rows.length)lines.push('لو المدة أو مكونات السعر مش متوافقة، أو بعض التكاليف لم تُذكر بالإعلان، قارن التفاصيل من غير ترتيب سعري مباشر.');
+ if(groups.length>4)lines.push('فيه مجموعات تانية من نفس المدة؛ راجع التفاصيل في الجدول.');
+ if(rows.length>1)for(const [label,key] of [['فنادق مكة','hotel'],['فنادق المدينة','madina'],['مطارات السفر','airport'],['مواعيد السفر','period']]){
+  const vals=[...new Set(rows.map(o=>o[key]).filter(known).map(x=>String(x).trim()))];if(vals.length>1)lines.push(label+' مختلفة حسب الإعلان: '+vals.slice(0,3).join('، ')+(vals.length>3?' وغيرها.':'.'));
+ }
+ const nights=rows.map(o=>{const m=o.makkahNights,d=o.medinaNights;return Number.isInteger(m)&&Number.isInteger(d)&&m>0&&d>0&&m+d+1===DurationPrice119.duration(o)?{m,d}:null});
+ if(nights.every(Boolean)&&new Set(nights.map(x=>x.m+'|'+x.d)).size>1)lines.push('توزيع الليالي المعلن مختلف: '+nights.slice(0,3).map((x,i)=>'البرنامج '+(i+1)+': '+x.m+' مكة و'+x.d+' المدينة').join('؛ ')+'.');
+ return '<section class="card compareTrade66"><h3>الفرق يستاهل؟</h3>'+lines.map(x=>'<p>'+esc(x)+'</p>').join('')+'<small>الفرق في السعر وحده مش معناه إن خدمة معينة هي سبب الزيادة. الأسعار المعلنة والتوفر حسب وقت الحجز.</small></section>';
 }
 window.webCompareTableR2=rows=>table(rows,room,onlyDifferences102);
 function link(rows,r,diffs=false){

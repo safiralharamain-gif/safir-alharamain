@@ -47,8 +47,8 @@ function trip72Change(id,key,value){
 }
 function trip77InquiryText(o,s,children=0,infants=0){
  const n=trip72Price(o,s.r),url=trip72Direct(o,s),date=share69Date(o.start)||safePublicText100(o.period||''),hotel=safePublicText100(o.hotel||''),madina=safePublicText100(o.madina||'');
- const fare=partialFlight105(o)?'الطيران غير شامل.':airfareUnclear106(o)||o.estimateOnly106?'شمول الطيران غير مؤكد.':Number.isFinite(o.airfareBasisEGP)&&o.airfareBasisEGP>0?'الطيران بسعر تقديري قابل للتغيير.':'';
- return ['السلام عليكم، عايز أستفسر عن العمرة دي.',[date,o.days?o.days+' يوم':''].filter(Boolean).join(' · '),[hotel?'مكة: '+hotel:'',madina?'المدينة: '+madina:''].filter(Boolean).join(' | '),rooms[s.r]+' · '+trip77Adults(s.a)+(children?' · '+children+' طفل':'')+(infants?' · '+infants+' رضيع':''),n!==null?'الفرد: '+fmt(n)+' · '+(partialCost106(o)?'البنود المعروفة: ':'الإجمالي للبالغين: ')+fmt(n*s.a):'السعر حسب التسكين يحتاج مراجعة.',s.pay!=='ask'?'السداد المطلوب: '+trip72Pays[s.pay]:'السداد: محتاج أعرف المتاح.',fare,'ممكن تأكيد السعر والتوفر؟',url].filter(Boolean).join('\n')
+ const fare=partialFlight105(o)?'الطيران غير شامل.':airfareUnclear106(o)||o.estimateOnly106?'':Number.isFinite(o.airfareBasisEGP)&&o.airfareBasisEGP>0?'الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد.':'';
+ return ['السلام عليكم، عايز أستفسر عن العمرة دي.',[date,o.days?o.days+' يوم':''].filter(Boolean).join(' · '),[hotel?'مكة: '+hotel:'',madina?'المدينة: '+madina:''].filter(Boolean).join(' | '),rooms[s.r]+' · '+trip77Adults(s.a)+(children?' · '+children+' طفل':'')+(infants?' · '+infants+' رضيع':''),n!==null?'الفرد: '+fmt(n)+' · '+(partialCost106(o)?'إجمالي الخدمات المعلنة: ':'الإجمالي للبالغين: ')+fmt(n*s.a):'السعر حسب التسكين يحتاج مراجعة.',s.pay!=='ask'?'السداد المطلوب: '+trip72Pays[s.pay]:'السداد: محتاج أعرف المتاح.',fare,'ممكن تأكيد السعر والتوفر؟',url].filter(Boolean).join('\n')
 }
 function trip72Inquiry(id){
  const o=activeBooking112(id);if(!o)return notice('العرض غير متاح حاليًا');
