@@ -19,6 +19,54 @@ const el=(tag,cls,t)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(t!
 const session={get(){try{return sessionStorage.getItem(FLAG)}catch{return null}},set(v){try{v?sessionStorage.setItem(FLAG,v):sessionStorage.removeItem(FLAG)}catch{}}};
 let persistLogin=local.get(FLAG)==='1'||!session.get();
 const key=(u,s)=>PRE+u.uid+':'+s,validUser=u=>!!u&&u.emailVerified===true&&u.providerData?.some(x=>x.providerId==='google.com');
+// Optional owner control: capability grant must be an exact, server-read minimal document.
+// Never use public email/UID comparisons, private manifests, cache, or a URL flag as authorization.
+// The dedicated rule and doc are staged separately; absent/denied/offline remains hidden.
+const OWNER_INLINE_ENABLED81=true;
+let ownerGranted81=false,ownerMode81=false,ownerToggle81=null,ownerScanQueued81=false,ownerProbe81=0;
+const ownerValidId81=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
+function ownerSession81(){return OWNER_INLINE_ENABLED81&&!NATIVE&&ready&&!!user&&validUser(auth?.currentUser)&&auth.currentUser.uid===user.uid}
+function ownerCurrentOffer81(id){return ownerValidId81(id)&&typeof activeBooking112==='function'&&!!activeBooking112(id)}
+function ownerClearGear81(){D.querySelectorAll('[data-owner-gear81]').forEach(n=>n.remove())}
+function ownerRevoke81(){ownerProbe81++;ownerGranted81=false;ownerMode81=false;ownerToggle81?.remove();ownerToggle81=null;ownerClearGear81()}
+function ownerGate81(){return ownerGranted81&&ownerSession81()&&navigator.onLine!==false}
+async function ownerCheck81(){
+ const check=++ownerProbe81,ticket=serial;
+ if(!ownerSession81()||navigator.onLine===false){ownerRevoke81();return false}
+ let allowed=false;
+ try{const snap=await F.getDocFromServer(F.doc(db,'controlCapabilities','owner'));const value=snap.exists()?snap.data():null;allowed=!!value&&snap.metadata?.fromCache===false&&Object.keys(value).length===1&&value.enabled===true}catch(_){}
+ if(check!==ownerProbe81||ticket!==serial||!ownerSession81())return false;
+ if(!allowed){ownerRevoke81();return false}
+ ownerGranted81=true;ownerScan81();return true
+}
+function ownerEditURL81(id){return ownerCurrentOffer81(id)?'https://safir-accounts.web.app/admin-directory/?edit='+encodeURIComponent(id):''}
+async function ownerEdit81(id,button){
+ if(!ownerGate81()||!ownerMode81||!ownerCurrentOffer81(id))return;
+ const label=button.textContent;button.disabled=true;button.textContent='جاري التحقق…';
+ try{if(!await ownerCheck81()||!ownerGate81()||!ownerMode81)return;const url=ownerEditURL81(id);if(url)location.assign(url)}
+ finally{if(button.isConnected){button.disabled=false;button.textContent=label}}
+}
+function ownerGear81(target,id){
+ if(!ownerCurrentOffer81(id)||target.querySelector('[data-owner-gear81]'))return;
+ const button=el('button','minor accountOwnerGear81','⚙ تعديل البرنامج');button.type='button';button.dataset.ownerGear81='true';
+ button.setAttribute('aria-label','تعديل البرنامج في لوحة الإدارة الآمنة');button.addEventListener('click',()=>ownerEdit81(id,button));target.append(button)
+}
+function ownerScan81(){
+ ownerScanQueued81=false;if(!ownerGate81()){ownerClearGear81();return}
+ const actions=D.querySelector('.personal63-top-actions');
+ if(actions&&!ownerToggle81?.isConnected){ownerToggle81=el('button','account65-login','وضع الإدارة');ownerToggle81.type='button';ownerToggle81.setAttribute('aria-pressed','false');ownerToggle81.addEventListener('click',async()=>{
+  if(!ownerGate81()){ownerRevoke81();return}if(ownerMode81){ownerMode81=false;ownerToggle81.setAttribute('aria-pressed','false');ownerToggle81.textContent='وضع الإدارة';ownerClearGear81();return}
+  const toggle=ownerToggle81;toggle.disabled=true;try{if(!await ownerCheck81()||!ownerGate81()||toggle!==ownerToggle81)return;ownerMode81=true;toggle.setAttribute('aria-pressed','true');toggle.textContent='إنهاء وضع الإدارة';ownerScan81()}finally{if(toggle.isConnected)toggle.disabled=false}
+ });actions.append(ownerToggle81)}
+ if(!ownerMode81){ownerClearGear81();return}
+ const page=D.getElementById('page');if(!page)return;
+ if(typeof active==='string'&&active==='details'&&typeof detail==='string')ownerGear81(page.querySelector('.top')||page,detail);
+ for(const card of page.querySelectorAll('.shopTrip110,.sharedCatalogCard79')){
+  let id='';for(const control of card.querySelectorAll('button[onclick]')){const m=/^go\((['"])details\1,(['"])([A-Za-z0-9_-]{1,120})\2\)$/.exec(control.getAttribute('onclick')||'');if(m){id=m[3];break}}
+  if(id)ownerGear81(card,id)
+ }
+}
+function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAnimationFrame(ownerScan81)}}
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
 function buttons(){
  if(!btn)return;
@@ -62,7 +110,7 @@ async function flush(){
  return inflight;
 }
 async function accept(u){
- const ticket=++serial;loading=true;ready=false;buttons();
+ const ticket=++serial;ownerRevoke81();loading=true;ready=false;buttons();
  if(!validUser(u)){guest();user=null;ref=null;current=null;pending={};loading=false;local.set(FLAG,null);session.set(null);status('');buttons();return}
  user=u;ref=F.doc(db,'customerState',u.uid);
  let next,online=true;
@@ -73,7 +121,7 @@ async function accept(u){
  if(ticket!==serial)return;
  pending=patch(local.json(key(u,'queue'))||{});current=state({...next,...pending});ready=true;loading=false;if(persistLogin){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}persist();display(current);buttons();
  status(online?'اختياراتك محفوظة في حسابك ✓':'اختياراتك من آخر نسخة محفوظة على الجهاز؛ المزامنة عند الاتصال.');
- if(Object.keys(pending).length&&online)flush().catch(()=>{});
+ if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>ownerRevoke81());
 }
 async function init(){
  if(initPromise)return initPromise;
@@ -97,7 +145,7 @@ async function login(){
 async function logout(){
  if(!user||!auth)return;loading=true;buttons();const ok=await flush();
  if((!ok||Object.keys(pending).length)&&!confirm('في اختيارات لسه ما اتزامنتش. تخرج من الحساب من غير حفظها على الإنترنت؟')){loading=false;buttons();return}
- const u=user;try{await A.signOut(auth);local.set(key(u,'cache'),null);local.set(key(u,'queue'),null);local.set(FLAG,null);session.set(null)}catch{loading=false;buttons();status('تعذر تسجيل الخروج، حاول تاني.')}
+ const u=user;ownerRevoke81();try{await A.signOut(auth);local.set(key(u,'cache'),null);local.set(key(u,'queue'),null);local.set(FLAG,null);session.set(null)}catch{loading=false;buttons();status('تعذر تسجيل الخروج، حاول تاني.')}
 }
 /* R66: existing private request schema, one outstanding request per verified UID. */
 window.SafirAccountRequest66={
@@ -128,7 +176,7 @@ D.addEventListener('change',e=>{if(!ready||!current)return;const v=e.target;
  else if(v.matches('select')&&v.closest('#page')&&rooms.includes(v.value))setField('prefs',{...current.prefs,room:v.value});
  else if(v.type==='number'&&v.closest('#page')&&D.body.dataset.view==='calc'&&Number.isInteger(persons)&&persons>=1&&persons<=20)setField('prefs',{...current.prefs,partySize:persons});
 });
-addEventListener('online',()=>flush().catch(()=>{}));D.addEventListener('visibilitychange',()=>{if(D.hidden&&ready)flush().catch(()=>{})});
+addEventListener('online',()=>{flush().catch(()=>{});if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())});addEventListener('offline',ownerRevoke81);addEventListener('pageshow',e=>{if(e.persisted){ownerRevoke81();if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())}});D.addEventListener('visibilitychange',()=>{if(D.hidden){ownerRevoke81();if(ready)flush().catch(()=>{})}else if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())});
 function mount(){
  const bar=D.querySelector('.personal63'),actions=bar?.querySelector('.personal63-top-actions');if(!actions)return;
  const prev=actions.querySelector('a.personal63-link');if(prev)prev.remove();
@@ -142,7 +190,7 @@ function mount(){
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,signout);settings.hidden=true;box.append(lab,out,portalLink,settings);bar.append(box);
+ settings.append(account,retry,signout);settings.hidden=true;box.append(lab,out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
  if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

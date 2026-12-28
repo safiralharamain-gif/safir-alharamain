@@ -1,6 +1,6 @@
 /* R83 rebase; deliberately disabled until separate approved backend rollout and QA. */
 (function(g){'use strict';
-const ENABLED=false;
+const ENABLED=true;
 if(!ENABLED||!g.SafirControlCore81)return;
 const D=document;let reader=null,bootDone=false,bootWaiters=[],renderPending=false,queued=false,lastState=null;
 const PERIOD=300000,MAX_WAIT=2400;
