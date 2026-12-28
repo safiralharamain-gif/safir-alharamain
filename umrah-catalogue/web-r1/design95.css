@@ -157,3 +157,143 @@ body[data-view=home]:has(#location52Consent:not([hidden])) #page #r25AirportChoo
 @media(max-width:820px){.webCatalogueR2 .discoverCard101:has(.featuredCautionRecovery99){min-height:118px}}
 /* Keep the five existing desktop shortcuts readable and distinct without moving the early search. */
 @media(min-width:1050px){body[data-view=home]:not(.largeType) #page .quickR4>button{min-height:88px;font-size:21px;padding:10px 8px}}
+
+/* R100 visual-polish candidate: palette, contrast, typography and surfaces only.
+   No visibility, ordering, motion, data, routes, storage, or control changes. */
+:root{
+ --safir-polish-gold:#C6A15B;--safir-polish-deep:#896326;
+ --safir-polish-ink:#22272B;--safir-polish-ivory:#FAF8F3;
+ --safir-polish-white:#FFFFFF;--safir-polish-line:#E0D7C7;
+ --safir-polish-muted:#625A4D;--safir-polish-red:#AB2430;
+ --safir-polish-green:#176B52;
+}
+body:not(.darkType) #page,body:not(.darkType) .webHeaderR2{color:var(--safir-polish-ink)}
+body:not(.darkType){background-color:var(--safir-polish-ivory)}
+body:not(.darkType) .webHeaderR2{
+ background-color:var(--safir-polish-white);border-bottom-color:var(--safir-polish-line);
+ box-shadow:0 3px 12px #22272B0A;
+}
+body:not(.darkType) .webHeaderR2 .webPrimary37>*[aria-current="page"]{
+ background:#F1E8D5;color:#69491C;box-shadow:inset 0 -2px var(--safir-polish-gold)
+}
+body:not(.darkType) .webHeaderR2 .webContactR2{
+ background:var(--safir-polish-gold);color:var(--safir-polish-ink);border-color:var(--safir-polish-gold)
+}
+body:not(.darkType) .personal63,body:not(.darkType) #page .webSearchWrapR2{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:14px;
+ box-shadow:0 2px 12px #22272B08;
+}
+body:not(.darkType) #page #r25AirportChooser{
+ background:var(--safir-polish-ivory);border-color:var(--safir-polish-line);border-radius:12px
+}
+body:not(.darkType) #page #r25AirportChooser .loc52Spot{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line)
+}
+body:not(.darkType) #page .quickR4>button{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:12px;
+ color:var(--safir-polish-ink);box-shadow:0 2px 6px #22272B08;
+}
+body:not(.darkType) #page .quickR4>button:last-child{border-color:var(--safir-polish-gold)}
+body:not(.darkType) #page .statsR4{background:var(--safir-polish-ink);border-radius:12px}
+body:not(.darkType) #page .statsR4 b{color:#F0D7A5}
+body:not(.darkType) #page .statsR4 span{color:#FFF}
+body:not(.darkType) #page #heroR4{border-color:var(--safir-polish-line)}
+body:not(.darkType) #page .shopCurated110{
+ background:#F1EBDD;border:1px solid var(--safir-polish-line);border-radius:16px;
+ box-shadow:0 2px 10px #22272B0A
+}
+body:not(.darkType) #page .discoverCard101.shopMini110{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:12px;
+ color:var(--safir-polish-ink)
+}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredInfoR3 strong{color:var(--safir-polish-ink)}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredInfoR3>small{color:var(--safir-polish-muted)}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredBottomR3 b{color:#69491C}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredDateR3{
+ background:#F1E8D5;color:#69491C
+}
+body:not(.darkType) #page .featuredNoticeRecovery99{color:var(--safir-polish-muted)}
+body:not(.darkType) #page .featuredCautionRecovery99{color:#69491C}
+body:not(.darkType) #page #results .status60Switch{background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:14px}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month):not([aria-pressed=true]){
+ background:var(--safir-polish-white);color:var(--safir-polish-ink);border-color:var(--safir-polish-line)
+}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month)[aria-pressed=true]{
+ background:var(--safir-polish-deep);color:#FFF;border-color:var(--safir-polish-deep);
+}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month)[aria-pressed=true] small{
+ color:#FFF!important;opacity:1
+}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month):not([aria-pressed=true]) small{
+ color:var(--safir-polish-muted);opacity:1
+}
+body:not(.darkType) #page #results .status60Note{color:var(--safir-polish-muted)}
+body:not(.darkType) #page .shopGrid110>.shopTrip110{
+ border-radius:16px;border-color:var(--safir-polish-line);box-shadow:0 3px 12px #22272B0B
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{
+ background:hsl(var(--tone29),24%,96%);color:#69491C;border-radius:10px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .programCard106{
+ background:var(--safir-polish-ivory);border-color:var(--safir-polish-line);
+ color:var(--safir-polish-ink);border-radius:12px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106title{color:var(--safir-polish-ink)}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106meta span{
+ color:var(--safir-polish-muted);border-color:var(--safir-polish-line);background:var(--safir-polish-white)
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106lodging small{color:#69491C}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106lodging b{color:var(--safir-polish-ink)}
+#page .shopGrid110>.shopTrip110 .program106price{
+ background:var(--safir-polish-deep);border-radius:10px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .shopBook112{
+ background:var(--safir-polish-red);border-color:var(--safir-polish-red);box-shadow:0 2px 6px #AB243021;
+ color:#FFF;border-radius:10px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .cardActions73 button{border-radius:10px}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .shopMeta110{color:var(--safir-polish-muted)}
+/* Explicit selected-state contrast and neutral card interiors in dark mode; keep
+   supplier's subtle side accent and original logo image plate. */
+body.darkType #page #results :is(.status60Tab,.status60Month)[aria-pressed=true]{
+ background:var(--safir-polish-gold)!important;color:var(--safir-polish-ink)!important;border-color:var(--safir-polish-gold)!important
+}
+body.darkType #page #results :is(.status60Tab,.status60Month)[aria-pressed=true] :is(b,small){
+ color:var(--safir-polish-ink)!important;opacity:1
+}
+body.darkType #page .shopCurated110{background:#242B33!important;border-color:#4F5863}
+body.darkType #page .discoverCard101.shopMini110{background:#2C3540!important;border-color:#59636F}
+body.darkType #page .discoverCard101.shopMini110 .featuredDateR3{
+ background:#EBD5A9!important;color:#3A2D19!important
+}
+body.darkType #page .discoverCard101.shopMini110 .featuredInfoR3 strong{color:#F8F2E9}
+body.darkType #page .featuredNoticeRecovery99,body.darkType #page .featuredCautionRecovery99{color:#E7C98E}
+body.darkType #page .shopGrid110>.shopTrip110 .programCard106{
+ background:#2A333D!important;border-color:#56616D!important;color:#FAF8F3!important;border-radius:12px
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106title{color:#FAF8F3!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106meta span{
+ color:#F1E6D1!important;background:#35414C!important;border-color:#66717C!important
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106lodging{
+ background:#303B46!important;border-color:#56616D!important
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106lodging small{color:#E7C98E!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106lodging b{color:#FAF8F3!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106price{
+ background:#896326!important;color:#FFF!important
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106logo{background:#FAF8F3}
+body.darkType #page .shopGrid110>.shopTrip110 .program106flight{color:#FFF!important}
+body.darkType .r24-nav>button.on{color:#22272B!important}
+@media(min-width:1050px){
+ body:not(.largeType) #page #results :is(.status60Tab,.status60Month) b{font-size:15px}
+ body:not(.largeType) #page #results :is(.status60Tab,.status60Month) small{font-size:13px}
+ body:not(.largeType) #page .featuredNoticeRecovery99{font-size:14px}
+}
+/* Preserve the animated bottom marker and selected button hitbox; only repair
+   low-contrast selected text against the existing pale dark-mode marker. */
+html body.darkType #nav.r24-nav button.sel{color:#22272B!important}
+html body.darkType #nav.r24-nav .r24-nav-marker{
+ background:#C6A15B!important;border-color:#D7BC84!important
+}
