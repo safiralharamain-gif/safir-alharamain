@@ -12,10 +12,10 @@ function resolve(ids){
 function known(x){return x!==null&&x!==undefined&&String(x).trim()&&!/غير (?:معلن|محدد|معروف|متوفر|متاح|مذكور)|يحتاج تأكيد|لم يُعلن|لم يعلن|^[-—؟]+$/.test(String(x))}
 function tableModel71(rows,r,diffs){
  const cols=[['السعر للفرد',o=>o.prices?.[r]>0?priceDisplay106(o,r):null],['موعد السفر',o=>compare71Date(o)],['مدة الرحلة',o=>{const d=DurationPrice119.duration(o);return d?d+' يومًا':null}],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments===true?'تقسيط معلن':'لم يُعلن تقسيط'],['شروط الطيران',o=>o.airfareBasisEGP?'الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد':partialFlight105(o)?'تذكرة الطيران غير مشمولة':o.airfareUnknown108?'شمول الطيران غير مؤكد':'راجع السعر النهائي حسب الإعلان']];
- return cols.map(([name,get])=>[name,rows.map(get)]).filter(([_,v])=>!diffs||(!v.every(x=>!known(x))&&(!v.every(known)||new Set(v.map(x=>String(x).trim())).size!==1)))
+ return cols.map(([name,get])=>[name,rows.map(get)]).filter(([_,v])=>!diffs||new Set(v.map(compareValue102)).size>1)
 }
 function table(rows,r,diffs){
- return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+tableModel71(rows,r,diffs).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+tableModel71(rows,r,diffs).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(diffs?'<p class="sub">أخفينا التفاصيل المتطابقة والمعلومات غير المعلنة في كل البرامج؛ المعلومة الناقصة ليست تأكيدًا للتساوي.</p>':'')
 }
 function tradeoffs(rows,r){
  const eligible=DurationPrice119.groups(rows,priceOpts119(r)).groups.filter(g=>g.rows.length>=2);

@@ -106,7 +106,7 @@ function style(){if(D.getElementById('r25AirportStyle'))return;const s=E('style'
 function groupForm(){const form=D.getElementById("filterForm");if(!form||form.dataset.r25Grouped)return;const card=form.querySelector("section.card");if(!card)return;const ids=["season","kind","maxCost","zone","governorate","port","companyFilter","dateFrom","dateTo","durationMin","durationMax"];if(ids.some(id=>!form.querySelector("#"+id)))return;form.dataset.r25Grouped="1";const label=id=>form.querySelector("#"+id).closest("label"),pair=id=>form.querySelector("#"+id).closest(".pair");const groups=[["١","السفر والموسم",[label("port"),label("season"),pair("dateFrom"),pair("durationMin")]],["٢","التسكين والميزانية",[label("kind"),label("maxCost"),form.querySelector(".budget121")]],["٣","الفندق والشركة",[label("zone"),label("governorate"),label("companyFilter")]]];groups[0][2].push(card.querySelector("small"));const deck=E("div","r25-filterDeck");for(const[i,title,nodes]of groups){const group=E("section","r25-filterGroup"),h=E("h3","r25-filterTitle");h.append(E("span","r25-filterIndex",i),E("span","",title));const fields=E("div","r25-filterFields");for(const node of nodes.filter(Boolean)){if(node.classList.contains("budget121")||node.matches("small")||node.querySelector("#companyFilter"))node.classList.add("r25-wide");fields.append(node)}group.append(h,fields);deck.append(group)}card.replaceWith(deck);const buttons=[...form.children].filter(x=>x!==deck&&x.matches("button"));if(buttons.length){const actions=E("div","r25-filterActions");buttons.forEach(b=>actions.append(b));form.append(actions)}}
 function home(){
  const search=D.querySelector('.shopSearch110');if(!search)return;let wrap=search.closest('.webSearchWrapR2');if(!wrap){wrap=E('div','webSearchWrapR2');search.before(wrap);wrap.append(search)}
- let chooser=wrap.querySelector('#'+Z);if(!chooser){chooser=createChooser();search.before(chooser)}else if(chooser.nextElementSibling!==search)search.before(chooser);drawChoice();
+ let chooser=wrap.querySelector('#'+Z);if(!chooser){chooser=createChooser();search.after(chooser)}else if(search.nextElementSibling!==chooser)search.after(chooser);drawChoice();
  // Keep برج العرب shortcut linked directly to verified airport results; airport selector remains independently available.
 }
 let scheduled=false;function scan(){scheduled=false;style();if(typeof active!=='string')return;if(active==='home')home();groupForm()}
@@ -122,8 +122,8 @@ let pref=null,criteria=advisor117.blank(),last='';
 const set=advisor117.set,start=advisor117.start,next=advisor117.next,page=advisor117.page;
 advisor117.start=function(){criteria=advisor117.blank();pref=null;return start()};
 advisor117.set=function(k,v){if(k in criteria)criteria[k]=['room','adults','kids','babies','duration'].includes(k)?Number(v):v;if(k==='party'&&v==='فرد')criteria.adults=1;if(k==='duration'&&Number(v))D.querySelector('.adv117 select[onchange*="duration"]')?.removeAttribute('aria-invalid');return set(k,v)};
-advisor117.next=function(){const dur=D.querySelector('.adv117 select[onchange*="duration"]');if(dur&&criteria.priority==='price'&&!Number(dur.value)){dur.setAttribute('aria-invalid','true');const n=dur.closest('label').nextElementSibling;if(n){n.setAttribute('role','alert');n.textContent='اختار مدة الرحلة علشان نقارن نفس الأيام، أو غيّر الأولوية لو المدة مفتوحة.'}dur.focus();return}return next()};
-advisor117.page=function(){return page().replace('خلينا نساعدك','مستشار العمرة').replace('الأوفر لنفس المدة (15 يوم لو موجود)','الأوفر لنفس المدة (اختار المدة)').replace('أي مدة · كل مدة لوحدها','أي مدة · لغير أولوية السعر')};
+advisor117.next=function(){return next()};
+advisor117.page=function(){return page().replace('خلينا نساعدك','مستشار العمرة')};
 const entry=advisor117Button;advisor117Button=function(){return entry().replace('مش عارف تختار؟ خلينا نساعدك','مستشار العمرة · خلينا نساعدك').replace('جاوب ٣ خطوات واختار من عروض حقيقية مناسبة ليك','اختيارات حسب الميزانية والمطار والمدة والتسكين')};
 const marketEntry=market117Button;market117Button=function(){
  const sig=JSON.stringify(data().map(o=>[o.id,o.prices,o.start,o.until,o.airport,o.days,o.verified,o.priceReviewDate,o.paused]));
@@ -132,12 +132,12 @@ const marketEntry=market117Button;market117Button=function(){
 const draw=market117Draw;market117Draw=function(){draw();marketAlert117=0;queue()};
 function advisor(){
  const panel=D.querySelector('.adv117');if(!panel||panel.dataset.r26Refined)return;panel.dataset.r26Refined='1';
- const dur=panel.querySelector('select[onchange*="duration"]');if(dur){const hint=E('small','r26hint','لو هدفك أقل سعر، اختار نفس عدد الأيام للمقارنة. لو المدة مفتوحة اختار أولوية أخرى.');dur.closest('label').after(hint)}
+ const dur=panel.querySelector('select[onchange*="duration"]');if(dur){const hint=E('small','r26hint','لو حددت المدة نقارن نفس الأيام فقط. لو تركتها مفتوحة، نبدأ بـ15 يوم لو متاحة.');dur.closest('label').after(hint)}
  const cards=[...panel.querySelectorAll('.advResult117')];if(!cards.length)return;
  const ready=UmrahMarket117.rows(marketOpts117());
  cards.forEach((card,i)=>{
  const title=card.querySelector('strong');if(title)title.before(E('small','r26hint','ترشيح '+(i+1)+' · حسب أولويتك'));
- const details=card.querySelector('button[onclick^="go("]'),id=details?.getAttribute('onclick')?.match(/go\("details","([-A-Za-z0-9_]+)"\)/)?.[1],r=ready.find(x=>x.id===id&&x.room===criteria.room);if(!r)return;
+ const details=card.querySelector('button[onclick^="advisor117.details("]'),id=details?.getAttribute('onclick')?.match(/advisor117\.details\("([-A-Za-z0-9_]+)"\)/)?.[1],r=ready.find(x=>x.id===id&&x.room===criteria.room);if(!r)return;
  const b=E('button','full minor','احفظ بحث مشابه للعرض');b.type='button';card.append(b);
  b.onclick=()=>{pref={room:r.room,currency:r.currency,season:r.season,airport:r.airport,days:r.days,budget:criteria.basis==='person'?criteria.budget:'',from:criteria.from,to:criteria.to};go('market117Page')};
  });

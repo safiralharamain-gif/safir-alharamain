@@ -4,7 +4,7 @@ const share69Base='https://safiralharamain.com/umrah-catalogue/web-r1/';
 const share69Months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function share69Date(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return '';const a=s.split('-').map(Number);return a[2]+' '+(share69Months[a[1]-1]||'')+' '+a[0]}
 function share69URL(o){return trip72Share(o)}
-function share69Image(o){return share69IDS.has(o.id)?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r73':''}
+function share69Image(o){return share69IDS.has(o.id)?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v='+(o.id==='asl1448_13_jan21'?'r74':'r73'):''}
 function share69Caption(o){
  if(!o||!activeBooking112(o.id))return '';
  const safe=s=>safePublicText100(String(s||'')),t=safe(o.title),hotel=safe(o.hotel),madina=safe(o.madina),title=isAslBrand105(o.company)&&o.installments===true?'عمرة بالتقسيط'+(hotel?' | '+hotel:''):/\d|[٠-٩]/.test(t)?'عمرة'+(hotel?' | '+hotel:''):t||'عمرة';
@@ -19,7 +19,7 @@ function share69Caption(o){
  result.push('','💰 '+(o.estimateOnly106?'سعر الفرد المعلن يبدأ من:':'أسعار الفرد المعلنة:'),...price);
  if(Number.isFinite(o.airfareBasisEGP)&&o.airfareBasisEGP>0)result.push('✈️ تذكرة الطيران محسوبة على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد.');
  else if(partialFlight105(o))result.push('⚠️ السعر لا يشمل تذكرة الطيران.');
- else if(o.airfareUnknown108||o.estimateOnly106)result.push('⚠️ شمول تذكرة الطيران غير مؤكد.');
+ else if(airfareUnclear106(o)||o.estimateOnly106)result.push('⚠️ شمول تذكرة الطيران غير مؤكد.');
  else if(/(?:تذاكر?\s+الطيران|تذكرة\s+الطيران)/.test(String(o.included||'')))result.push('✈️ الطيران مشمول حسب الإعلان.');
  if(o.installments===true)result.push('💳 التقسيط متاح حسب الإعلان'+(o.plan?' · '+safe(o.plan):''));
  result.push('',(isAslBrand105(o.company)?'الشركة المنفذة تُؤكد قبل الحجز. ':'')+'السعر والتوفر النهائي حسب وقت الحجز.','');
@@ -59,6 +59,7 @@ async function share69Copy(id){
  try{await navigator.clipboard.writeText(msg);notice('تم نسخ الكابشن والرابط')}catch(e){const c=document.querySelector('.share69Actions');if(!c)return;let t=c.querySelector('textarea');if(!t){t=document.createElement('textarea');t.readOnly=true;t.setAttribute('aria-label','الكابشن والرابط');c.append(t)}t.value=msg;t.focus();t.select();notice('حدد الكابشن وانسخه يدويًا.')}
 }
 function share69Trip(id){const o=activeBooking112(id);if(!o)return notice('العرض غير متاح حاليًا للمشاركة');const msg=share69Caption(o);if(msg)return Device.share(msg)}
+function share69Open(id){if(!activeBooking112(id))return notice('العرض غير متاح حاليًا للمشاركة');go('details',id);requestAnimationFrame(()=>{const area=document.querySelector('.share69Actions');if(active==='details'&&detail===id&&area){area.scrollIntoView({block:'center',behavior:'auto'});share69Prepare()}})}
 function share69Actions(o){
  const src=share69Image(o),id=esc(o.id),native=share69Native(),ready=share69FileID===o.id&&share69File,capable=share69Capable(),photoLabel=ready?'شارك الصورة والكابشن':capable&&share69Failed!==o.id?'بنجهز الصورة…':'الصورة والكابشن (حفظ ونسخ)';
  const picture=src?'<button class="full primary share69Btn" type="button" data-share-photo69="'+id+'" onclick="share69Photo(&quot;'+id+'&quot;)" '+(capable&&!ready&&share69Failed!==o.id?'disabled':'')+'>'+photoLabel+'</button><small data-share-status69="'+id+'" role="status" aria-live="polite">'+(native?'التطبيق الحالي يشارك النص فقط. احفظ الصورة وانسخ الكابشن.':ready?'هيفتح اختيار التطبيقات بالصورة والكابشن.':capable?'بنجهز الصورة…':'احفظ الصورة وانسخ الكابشن لو المشاركة المباشرة مش متاحة.')+'</small>':'';

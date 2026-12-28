@@ -25,7 +25,7 @@ function phrase(){
  case 'companies':case 'national46':return 'اختيارات من شركات سياحة مختلفة'+voc()+'، شوف البرامج وقارن براحتك.';
  case 'firm':case 'nationalCompany46':return 'دي برامج الشركة'+voc()+'، خلّينا نشوف اللي يناسبك.';
  case 'custom':case 'contact':return 'إحنا معاك'+voc()+'، احكي لنا عن الرحلة اللي بتتمناها.';
- default:return p.name?'ربنا يكتبلك العمرة قريب'+voc()+' ❤️ إحنا معاك خطوة بخطوة.':'ربنا يرزقك زيارة بيته الحرام. إحنا معاك خطوة بخطوة.';
+ default:return p.name?'ربنا يكتبلك العمرة قريب'+voc()+' ❤️ إحنا معاك خطوة بخطوة.':'ربنا يرزقك زيارة بيته الحرام.';
  }
 }
 const mappings={
@@ -62,7 +62,7 @@ function mount(){
  greeting=el('strong','personal63-title');context=el('p','personal63-context');words.append(greeting,context);
  toggle=button('',()=>edit.hidden?open():close());toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','personal63-edit');
  const actions=el('div','personal63-top-actions');actions.append(toggle);if(!location.pathname.endsWith('/services/account.html')){const a=el('a','personal63-link','حسابي');a.href=BASE+'services/account.html';actions.append(a)}row.append(words,actions);bar.append(row);
- const trust=el('p','personal63-trust','مساعدتنا ليك مجانية ❤️ بنساعدك تختار وتحجز بسعر شركة السياحة، من غير أي رسوم إضافية لسفير على المعتمر. الحجز حسب سعر وشروط الشركة وقت التأكيد.');
+ const trust=el('p','personal63-trust','خدمتنا مجانية، والحجز بسعر شركة السياحة وشروطها وقت التأكيد.');
  bar.append(trust);
  edit=el('form','personal63-edit');edit.id='personal63-edit';edit.hidden=true;
  const desc=el('p','','اختياري تمامًا. الاسم بيتحفظ في حسابك لو سجلت دخول، أو على الجهاز لو بتتصفح كضيف. تقدر تعدله أو تمسحه.');

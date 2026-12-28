@@ -7,9 +7,10 @@ window.compare71Date=function(o){const period=clean(o.period);if(period&&/محر
 const native=()=>typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42;
 function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn71(label,action,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',action);return b}
-function caption(rows,r,url,diffs){
+function caption(rows,r,url,diffs,fields){
  const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+rooms[r]+' · '+rows.length+' برنامج',''];
  rows.slice(0,8).forEach((o,i)=>{
+  if(diffs){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(o.title));for(const [label,values] of fields)lines.push(clean(label)+': '+(clean(values[i])||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
   const period=compare71Date(o),date=period+(o.days&&!/\d+\s*(?:يوم|أيام|ليال)/.test(period)?' | '+o.days+' يوم':'');
   lines.push((i+1)+') '+clean(companyName(o)), '📅 '+(date||'الموعد غير معلن'),'🏨 مكة: '+(clean(o.hotel)||'غير معلن')+' | المدينة: '+(clean(o.madina)||'غير معلن'),'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?priceDisplay106(o,r)+' للفرد':'السعر غير معلن'));
   if(o.airfareBasisEGP)lines.push('الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد.');
@@ -76,7 +77,7 @@ async function prepare(rows,fields,r){
 }
 window.compare71Open=function(rows,r,url,diffs,fields){
  if(rows.length<2||rows.length>50||!url)return notice('اختار برنامجين على الأقل للمقارنة');
- close();focus=document.activeElement;state={rows,r,url,diffs,text:caption(rows,r,url,diffs),snapshots:new Map(rows.map(o=>[o.id,snapshot115(o)]))};
+ close();focus=document.activeElement;state={rows,r,url,diffs,text:caption(rows,r,url,diffs,fields),snapshots:new Map(rows.map(o=>[o.id,snapshot115(o)]))};
  const d=node('dialog',null,'compare71Dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','مشاركة وصورة المقارنة');modal=d;
  const top=node('div',null,'compare71Top');top.append(node('h2','شارك المقارنة'),btn71('إغلاق ×',close,'minor'));d.append(top);
  d.append(node('p','نفس البرامج ونفس نوع التسكين. راجع الصورة والنص قبل المشاركة.','sub'));

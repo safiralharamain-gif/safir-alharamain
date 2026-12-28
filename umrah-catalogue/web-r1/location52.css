@@ -29,3 +29,8 @@ html.safirNative43 .loc52Consent{bottom:calc(88px + env(safe-area-inset-bottom))
 .loc53Foot a,.loc53Foot .loc53TextBtn{border:0!important;border-radius:0!important;padding:1px 0!important;min-height:0!important;height:auto!important;width:auto!important;background:transparent!important;box-shadow:none!important;display:inline!important;color:#745b32!important;text-decoration:underline;font-size:10px!important;font-weight:400!important;line-height:1.5!important}
 .loc52Spot .loc52Link{color:#634618!important;background:#f4e6c8!important}
 @media(max-width:360px){.loc53Compact{padding:13px 12px}.loc53Compact .loc53Heading{font-size:18px}.loc53Compact .loc53Description{font-size:12px}}
+
+/* Keep optional location consent in normal flow, never on top of programme controls. */
+#location52Consent{position:relative!important;inset:auto!important;z-index:auto!important;width:calc(100% - 16px);max-width:580px;margin:8px auto 12px;box-shadow:none}
+#location52Consent .loc53Foot .loc53TextBtn,#location52Consent .loc53Foot a{display:inline-flex!important;padding:6px 8px!important;min-height:34px!important;align-items:center}
+@media(max-width:440px){#location52Consent{padding:8px 10px}#location52Consent .loc53Heading{font-size:16px}#location52Consent .loc53Description{font-size:12px;margin:0 0 5px}#location52Consent .loc52Entry{margin:0 0 3px}}

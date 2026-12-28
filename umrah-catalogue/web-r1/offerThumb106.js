@@ -24,19 +24,19 @@
   const logo=/^(?:firm\d{1,5}\.png|logowide\.png)$/.test(suppliedLogo)?suppliedLogo:'';
   const noFlight=!!(o.flightExcluded105||/تذكرة الطيران غير مشمول|غير شامل[ة]? (?:تذكرة )?الطيران|بدون (?:تذكرة )?طيران/.test(String(o.excluded||'')+' '+String(o.title||'')));
   const season=title+' '+period,theme=/العشر\s+الأواخر/.test(season)?'last':/شعبان.*رمضان|استقبال رمضان/.test(season)?'reception':/رمضان/.test(season)?'ramadan':/شعبان/.test(season)?'shaban':/رجب/.test(season)?'rajab':'neutral';
-  return {title,firm,logo,logoDark:/^firm(?:955|789|798|2059|2112|1454|1719)\.png$/.test(logo),period:period||date||'الموعد غير محدد',days,makkah:safeText(o.hotel)||'غير محدد',madina:safeText(o.madina)||'غير محدد',room:roomNames[i],price,priceText:price===null?'السعر عند الطلب':(o.estimateOnly106?'يبدأ من ':'')+safeText(fmt(price)),noFlight,airfareUnknown:!!o.airfareUnknown108,estimate:!!o.estimateOnly106,theme};
+  return {title,firm,logo,logoDark:/^firm(?:955|789|798|2059|2112|1454|1719)\.png$/.test(logo),period:period||date||'الموعد غير محدد',date,days,makkah:safeText(o.hotel)||'غير محدد',madina:safeText(o.madina)||'غير محدد',room:roomNames[i],price,priceText:price===null?'السعر عند الطلب':(o.estimateOnly106?'يبدأ من ':'')+safeText(fmt(price)),noFlight,airfareUnknown:!!o.airfareUnknown108,estimate:!!o.estimateOnly106,theme};
  }
  function markup(o,large,index,options){
   const m=model(o,index,options),size=large?'offerVisual':'offerMini';
   // Never inject o.thumb, sourceUrl, notes, public contacts, branch addresses, or a raw flyer into public markup.
   return '<div class="'+size+' programCard106 programCard106--'+m.theme+'" dir="rtl" aria-label="تصميم ملخص البرنامج">'
    +'<div class="program106top"><div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>'
-   +'<div class="program106head"><small class="program106firm">'+html(m.firm)+'</small><b class="program106title">'+html(m.title)+'</b>'
-   +'<div class="program106meta"><span>'+html(m.period)+'</span><span>'+html(m.days)+'</span></div></div></div>'
+   +'<div class="program106head">'+(large?'<small class="program106firm">'+html(m.firm)+'</small>':'')+'<b class="program106title">'+html(m.title)+'</b>'
+   +'<div class="program106meta"><span>'+html(large?m.period:(m.date||m.period))+'</span><span>'+html(m.days)+'</span></div></div></div>'
    +'<div class="program106lodging"><div><small>مكة</small><b>'+html(m.makkah)+'</b></div><div><small>المدينة</small><b>'+html(m.madina)+'</b></div></div>'
    +'<div class="program106price"><div><small>للفرد · غرفة '+html(m.room)+'</small><b class="program106amount">'+html(m.priceText)+'</b></div>'
    +(m.airfareUnknown?'<span class="program106flight">شمول الطيران غير مؤكد</span>':m.noFlight?'<span class="program106flight">بدون تذكرة طيران</span>':m.estimate?'<span class="program106flight">سعر ابتدائي · التفاصيل غير مكتملة</span>':'')+'</div>'
-   +(String(o.id||'').startsWith('royalty651_117_')?'<small class="program106caption">ملخص من الجدول الرسمي</small>':'')+(m.noFlight||m.estimate||m.airfareUnknown?'<small class="program106caption">لا يمثل التكلفة الكاملة</small>':'')+'</div>';
+   +(large&&String(o.id||'').startsWith('royalty651_117_')?'<small class="program106caption">ملخص البرنامج</small>':'')+(large&&(m.noFlight||m.estimate||m.airfareUnknown)?'<small class="program106caption">لا يمثل التكلفة الكاملة</small>':'')+'</div>';
  }
  const api={model,markup};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;

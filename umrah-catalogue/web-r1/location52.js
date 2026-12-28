@@ -59,7 +59,7 @@
  function close(){stageTicket++;if(panel){panel.remove();panel=null;select=status=geoBtn=null}}
  function button(txt,cls,cb){let x=E('button',cls,txt);x.type='button';x.addEventListener('click',cb);return x}
  function clearPanel(title,desc){stageTicket++;
-   if(!panel){panel=E('aside','loc52Consent loc53Compact');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');D.body.append(panel)}
+   if(!panel){panel=E('aside','loc52Consent loc53Compact');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');const content=D.getElementById('page'),header=D.querySelector('header');if(content)content.before(panel);else if(header)header.after(panel);else D.body.prepend(panel)}
    panel.replaceChildren();select=status=geoBtn=null;
    panel.append(E('h2','loc53Heading',title),E('p','loc53Description',desc));
  }
@@ -175,7 +175,7 @@
    const orig=window.priority;window.priority=function(g){return province?g===province?0:g?1:2:orig.call(this,g)}
  }
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r54';D.head.append(link)}
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r74';D.head.append(link)}
    refresh();if(!mode||mode==='personal'&&!province&&!country)setTimeout(async()=>{
     if(accountLocation65||panel||mode==='essential'||province||country)return;
     if(!native&&!mode&&navigator.geolocation&&navigator.permissions&&window.isSecureContext){
