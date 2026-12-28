@@ -1,5 +1,5 @@
 // Local visual polish only: no network, no new data or persistent storage.
-function motionReduced119(){return webMotionOS32()}
+function motionReduced119(){return webMotionNative108()?webMotionOS32():webMotionReduced32()}
 function motionVisible119(el){if(!el||!el.isConnected||!el.getClientRects().length)return false;const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth}
 function motionAuto119(el){return !webMotionReduced32()&&!document.hidden&&motionVisible119(el)&&!el.classList.contains('motionTouch119')&&!webMotionContentFocused32(el)&&!webMotionModal32()}
 function artworkAllowed119(o){return !!(o&&o.id==='asl1448_13_jan21'&&fullMatch115(o))}

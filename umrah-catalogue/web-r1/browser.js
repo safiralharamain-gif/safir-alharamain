@@ -8,8 +8,22 @@ window.safirAccountStore65={active:()=>accountStore65!==null,enter(values){accou
 /* R32 web only: retire legacy invisible motion pauses once, preserve all other preferences. */
 const webMotionKeys32=['heroPausedR4','discoveryPaused101',...['stories121Rail','logoRailR4','home134Lowest','home134Newest','home134Install','home134Makkah','home134Madina','home134Features','home134Majlis'].map(id=>'glide130Paused_'+id)];
 for(const k of webMotionKeys32)webStore.setItem(k,'false');
-function webMotionOS32(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
-function webMotionReduced32(){return webMotionOS32()||document.documentElement.classList.contains('simple79')}
+const webMotionMedia108=matchMedia('(prefers-reduced-motion: reduce)'),webMotionEvents108=new EventTarget(),webMotionKey108='motionPreference108';
+const webMotionModes108=['auto','on','off'];let webMotionChoice108=webStore.getItem(webMotionKey108);if(!webMotionModes108.includes(webMotionChoice108))webMotionChoice108='auto';
+function webMotionOS32(){return webMotionMedia108.matches}
+function webMotionNative108(){return document.documentElement.classList.contains('safirNative43')}
+function webMotionReduced32(){const simple=document.documentElement.classList.contains('simple79');return simple||(webMotionNative108()||webMotionChoice108==='auto'?webMotionOS32():webMotionChoice108==='off')}
+function webMotionQuery108(){if(webMotionNative108())return webMotionMedia108;return {get matches(){return webMotionReduced32()},media:webMotionMedia108.media,addEventListener:(...a)=>webMotionEvents108.addEventListener(...a),removeEventListener:(...a)=>webMotionEvents108.removeEventListener(...a)}}
+function webMotionPref108(){return webMotionChoice108}
+const webMotionCSS108=new WeakMap();let webMotionLast108=null,webMotionCSSForced108=false;
+function webMotionRefreshCSS108(){if(webMotionNative108())return;const effective=webMotionReduced32(),raw=webMotionOS32(),forced=effective!==raw;if(!forced&&!webMotionCSSForced108)return;webMotionCSSForced108=forced;
+ const walk=rules=>{for(const r of rules||[]){if(r.media&&r.type===CSSRule.MEDIA_RULE){let original=webMotionCSS108.get(r);if(!original&&/\(prefers-reduced-motion\s*:\s*(?:reduce|no-preference)\)/i.test(r.media.mediaText)){original=r.media.mediaText;webMotionCSS108.set(r,original)}if(original){const next=forced?original.replace(/\(prefers-reduced-motion\s*:\s*(reduce|no-preference)\)/gi,(_,v)=>(v.toLowerCase()==='reduce')===effective?'(min-width: 0px)':'(max-width: 0px)'):original;if(r.media.mediaText!==next)try{r.media.mediaText=next}catch(_){}}}if(r.cssRules)walk(r.cssRules)}};
+ // Only same-origin, document-owned CSS. Other media/accessibility conditions are untouched.
+ for(const sheet of document.styleSheets){if(sheet.href){try{const u=new URL(sheet.href,location.href);if(u.origin!==location.origin||!u.pathname.startsWith('/umrah-catalogue/web-r1/'))continue}catch(_){continue}}try{walk(sheet.cssRules)}catch(_){}}
+}
+function webMotionNotify108(){const current=webMotionReduced32();webMotionRefreshCSS108();if(current!==webMotionLast108){webMotionLast108=current;webMotionEvents108.dispatchEvent(new Event('change'))}window.dispatchEvent(new CustomEvent('safir-motion-pref108'))}
+function webMotionSet108(value){if(webMotionNative108()||!webMotionModes108.includes(value))return;webMotionChoice108=value;webStore.setItem(webMotionKey108,value);webMotionNotify108()}
+function webMotionInstall108(){webMotionLast108=webMotionReduced32();if(webMotionNative108()){webMotionMedia108.addEventListener?.('change',webMotionNotify108);return}webMotionNotify108();webMotionMedia108.addEventListener?.('change',webMotionNotify108);window.addEventListener('safir-comfort79',webMotionNotify108);window.addEventListener('storage',e=>{if(e.key===WEB_PREFIX+webMotionKey108){const v=webStore.getItem(webMotionKey108);webMotionChoice108=webMotionModes108.includes(v)?v:'auto';webMotionNotify108()}});let queued=false;const queue=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;webMotionRefreshCSS108()})};new MutationObserver(queue).observe(document.head,{childList:true,subtree:true,characterData:true});new MutationObserver(()=>{if(webMotionReduced32()!==webMotionLast108)webMotionNotify108()}).observe(document.documentElement,{attributes:true,attributeFilter:['class']});document.addEventListener('load',e=>{if(e.target?.tagName==='LINK')queue()},true)}
 function webMotionModal32(){return [...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden')}
 function webMotionContentFocused32(el){const f=document.activeElement;return !!(f&&f!==el&&el.contains(f)&&!f.matches('[data-web-motion32]'))}
 
@@ -20,6 +34,7 @@ const viewLocal=false,local=()=>bundledFeed.offers;
 /* R42: only public preference state, no native JavaScript bridge. */
 const SAFIR_LIVE42=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'),SAFIR_PATH42='/umrah-catalogue/web-r1/';
 if(SAFIR_LIVE42)document.documentElement.classList.add('safirNative43');
+webMotionInstall108();
 
 function safirLocalTools42(){return SAFIR_LIVE42?'<section class="card shopHubFoot110"><a class="full" href="'+SAFIR_PATH42+'native-tools">أدوات التطبيق المحلية ←</a></section>':''}
 if(SAFIR_LIVE42){(()=>{

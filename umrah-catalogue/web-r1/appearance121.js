@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const key='appearance121Decoration', allowed=['plain','crescent','geometry'], fonts=['ابحث عن برنامج أو فندق أو شركة','مثال: عمرة شعبان','مثال: فندق صفوة البيت','مثال: اسم شركة سياحة'];
- const reduce=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):null;
+ const reduce=typeof matchMedia==='function'?webMotionQuery108():null;
  let decor='plain',hintIndex=0,searchRef=null,scheduled=false;
  try{const saved=localStorage.getItem(key);if(allowed.includes(saved))decor=saved}catch(_){}
  const svg=(kind)=>{

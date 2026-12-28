@@ -39,7 +39,7 @@ function logoRailR4(){
  const firms=publicFirms105().map(g=>({g,logo:verifiedLogo105(g.name,companyLicense(g.name))})).filter(x=>x.logo).sort((a,b)=>Number(!!b.g.offers.length)-Number(!!a.g.offers.length)||a.g.name.localeCompare(b.g.name,'ar'));
  return '<section class="logoBandR4" aria-label="جهات في دليل برامج العمرة"><div class="logoHeadR4"><h2>شركات السياحة</h2><button onclick="go(\'companies\')">كل الشركات ←</button></div><div class="logoSwipeR4"><button aria-label="الشعارات السابقة" onclick="scrollLogosR4(-1)">‹</button><div class="logoRailR4" id="logoRailR4" tabindex="0">'+firms.map(({g,logo})=>'<button class="logoTileR4" aria-label="'+esc(g.name)+'" data-key="'+esc(g.key)+'" onclick="openFirm(this)"><img src="'+esc(logo)+'" alt="" loading="lazy"><small>'+esc(g.name)+'</small></button>').join('')+'</div><button aria-label="الشعارات التالية" onclick="scrollLogosR4(1)">›</button></div></section>'
 }
-function scrollLogosR4(d){const el=$('logoRailR4');if(typeof calmRail129==='function'&&el)calmRail129(el,-d*Math.max(150,el.clientWidth*.75));else el?.scrollBy?.({left:-d*Math.max(160,el.clientWidth*.75),behavior:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function scrollLogosR4(d){const el=$('logoRailR4');if(typeof calmRail129==='function'&&el)calmRail129(el,-d*Math.max(150,el.clientWidth*.75));else el?.scrollBy?.({left:-d*Math.max(160,el.clientWidth*.75),behavior:typeof matchMedia==='function'&&webMotionQuery108().matches?'auto':'smooth'})}
 function home(){
  const controls=[['all','الكل'],['price','الأقل سعرًا'],['borg','برج العرب'],['installments','تقسيط'],['ramadan','رمضان'],['date','أقرب سفر']];
  const selected=()=>airport==='برج العرب'||airport==='مطار برج العرب'?'borg':chip==='تقسيط'?'installments':chip==='رمضان'?'ramadan':sortMode==='price'?'price':sortMode==='date'?'date':'all';
@@ -50,7 +50,7 @@ function home(){
 let shopPage110=1;
 function shopChip110(k){q=limit=area=airport=region="";chip="الكل";clearExtraFilters();shopPage110=1;if(k==="price"||k==="date")sortMode=k;if(k==="borg")airport="برج العرب";if(k==="installments")chip="تقسيط";if(k==="ramadan")chip="رمضان";go("home")}
 ;(()=>{'use strict';
-const mq=matchMedia('(prefers-reduced-motion: reduce)'),paused=()=>webMotionReduced32()||mq.matches||document.hidden||typeof heroPausedR4!=='undefined'&&heroPausedR4;
+const mq=webMotionQuery108(),paused=()=>webMotionReduced32()||mq.matches||document.hidden||typeof heroPausedR4!=='undefined'&&heroPausedR4;
 let queued=false,homeBlock=null,lastKey='',hint=0,lastHeader=0,scrollRAF=0,gesture=null;
 const E=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const clean=x=>String(x||'').trim(),price=o=>Number(o.prices?.[0]),actual=()=>data().filter(o=>o&&o.id&&!String(o.id).startsWith('demo'));
@@ -97,7 +97,7 @@ document.addEventListener('keydown',e=>{if(e.target?.id!=='heroR4'||e.altKey||e.
 window.addEventListener('resize',queue,{passive:true});document.addEventListener('scroll',onScroll,{passive:true,capture:true});window.addEventListener('scroll',onScroll,{passive:true});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue();setInterval(()=>{syncPause();searchHint()},4200)},{once:true});else{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue();setInterval(()=>{syncPause();searchHint()},4200)}
 })();
-;(()=>{'use strict';let scheduled=false;const watched=new WeakSet,mq=matchMedia("(prefers-reduced-motion: reduce)");
+;(()=>{'use strict';let scheduled=false;const watched=new WeakSet,mq=webMotionQuery108();
  const statsIO=new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting||e.intersectionRatio<.2)continue;statsIO.unobserve(e.target);if(SAFIR_LIVE42||mq.matches||document.hidden||typeof heroPausedR4!=='undefined'&&heroPausedR4)return;const nodes=[...e.target.querySelectorAll('b')];nodes.forEach(b=>{b.setAttribute('aria-label',b.textContent);if(!webMotionReduced32())b.animate?.([{opacity:.6,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:350,easing:'ease-out'})})}},{threshold:.2});
  function moveAfter(node,anchor){if(node&&anchor&&node!==anchor&&anchor.nextElementSibling!==node)anchor.after(node)}
  function arrange(){scheduled=false;if(typeof active==="undefined"||active!=="home"||homeQuery135())return;const hero=document.getElementById("heroR4"),input=document.querySelector(".shopSearch110"),search=input?.closest(".webSearchWrapR2")||input,company=document.querySelector("#stories121Rail,#logoRailR4")?.closest("section"),quick=document.querySelector(".quickR4"),shelf=document.getElementById("home134Shelf"),results=document.getElementById("results"),stats=document.querySelector(".statsR4");if(hero&&stats&&hero.parentElement===stats.parentElement)moveAfter(stats,hero);const service=SAFIR_LIVE42?document.getElementById('serviceStrip139'):null;if(service&&stats&&service.parentElement===stats.parentElement)moveAfter(service,stats);if(hero&&search&&hero.parentElement===search.parentElement&&search.nextElementSibling!==hero)hero.before(search);if(search&&company&&search.parentElement===company.parentElement)moveAfter(company,search);if(company&&quick&&company.parentElement===quick.parentElement)moveAfter(quick,company);if(hero&&stats&&hero.parentElement!==stats.parentElement)hero.after(stats);if(stats&&!watched.has(stats)){watched.add(stats);statsIO.observe(stats)}}
@@ -106,7 +106,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 
-matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change',hero132SyncMotion);
+webMotionQuery108().addEventListener?.('change',hero132SyncMotion);
 
 ;(()=>{const s=document.createElement('style');s.textContent=`
 #homeSecondary73{display:grid;gap:16px;min-width:0;margin-block:14px 24px}

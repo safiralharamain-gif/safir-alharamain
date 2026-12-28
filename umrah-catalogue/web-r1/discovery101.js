@@ -20,9 +20,9 @@ function pickDiscover101(m){if(!discoverModes101.some(x=>x[0]===m))return;discov
 function holdDiscover101(){discoveryInteracted101=Date.now()+25e3}
 function toggleDiscover101(){discoveryPaused101=false}
 function stepDiscover101(delta,manual=false){const rail=$("discoverRail101");if(!rail||!manual&&(discoveryPaused101||Date.now()<discoveryInteracted101||!motionAuto119(rail)))return;const cards=[...rail.querySelectorAll(".discoverCard101")];if(!cards.length)return;if(manual)holdDiscover101();discoveryIndex101=(discoveryIndex101+delta+cards.length)%cards.length;const card=cards[discoveryIndex101],offset=card.getBoundingClientRect().right-rail.getBoundingClientRect().right;if(typeof calmRail129==="function")calmRail129(rail,offset);else if(typeof rail.scrollBy==="function")rail.scrollBy({left:offset,behavior:motionReduced101()?"auto":"smooth"})}
-function motionReduced101(){return typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches}
+function motionReduced101(){return typeof matchMedia==='function'&&webMotionQuery108().matches}
 setInterval(()=>{if(active==="home"&&!discoveryPaused101&&Date.now()>=discoveryInteracted101&&typeof motionAuto119==="function"&&motionAuto119($("discoverRail101")))stepDiscover101(1)},1e4);
-;(function(){"use strict";const mq=matchMedia("(prefers-reduced-motion: reduce)"),desk=matchMedia("(hover:hover) and (pointer:fine) and (min-width:768px)");let queued=false,sidebarClosed=false,ctaSeen=null,themeBusy=false,bookJump=null,halo=null,cursorRAF=0,cursorPoint=null;const css=`
+;(function(){"use strict";const mq=webMotionQuery108(),desk=matchMedia("(hover:hover) and (pointer:fine) and (min-width:768px)");let queued=false,sidebarClosed=false,ctaSeen=null,themeBusy=false,bookJump=null,halo=null,cursorRAF=0,cursorPoint=null;const css=`
 @keyframes r24BookGlow{0%,76%,100%{box-shadow:0 3px 8px #7a182e30}85%{box-shadow:0 5px 15px #9b234966,0 0 0 2px #b7506629}}
 @keyframes r24FanIn{from{opacity:0;transform:translate(-9px,12px) rotate(-3deg) scale(.96)}to{opacity:1;transform:none}}
 @keyframes r24FanInB{from{opacity:0;transform:translate(9px,12px) rotate(3deg) scale(.96)}to{opacity:1;transform:none}}

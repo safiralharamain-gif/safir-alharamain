@@ -1,5 +1,5 @@
 let sheet121=null,opener121=null,source121=null;
-const motionAllowed121=()=>!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+const motionAllowed121=()=>!webMotionQuery108().matches;
 function budgetEligible121(o,r){return eligiblePrice95(o,r)}
 function filterDraft121(){let v=id=>$(id)?.value||'';return {region:v('governorate'),chip:v('season'),room:rooms.indexOf(v('kind')),limit:v('maxCost'),area:v('zone'),airport:v('port'),dateFrom:v('dateFrom'),dateTo:v('dateTo'),durationMin:v('durationMin'),durationMax:v('durationMax'),searchCompany:v('companyFilter')}}
 function countDraft121(x){
