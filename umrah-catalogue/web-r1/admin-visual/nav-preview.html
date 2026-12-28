@@ -1,0 +1,147 @@
+<!doctype html>
+  <html lang="ar" dir="rtl">
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تجربة ترتيب القائمة - سفير الحرمين</title>
+  <style>
+  body{margin:0;font:16px system-ui,sans-serif;background:#f6f2e9;color:#292929}
+header{padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #c9b78e}
+button,select{font:inherit;padding:6px 10px} iframe{display:block;width:100%;height:calc(100vh - 120px);border:0}
+#status{width:100%}
+  </style>
+  </head>
+  <body>
+  <header>
+  <strong>تجربة ترتيب القائمة فقط</strong>
+  <button id="edit" type="button" disabled>بدء الترتيب</button>
+  <label>العنصر <select id="item" disabled></select></label>
+  <button id="before" type="button" disabled>تقديم</button>
+  <button id="after" type="button" disabled>تأخير</button>
+  <button id="reset" type="button" disabled>استعادة الترتيب</button>
+  <div id="status" role="status" aria-live="polite">معاينة تجريبية فقط: لا تحفظ ولا تنشر أي تغيير. انتظر تحميل الموقع.</div>
+  </header>
+  <iframe id="site" title="معاينة الموقع"></iframe>
+  <script>
+  'use strict';
+const frame = document.getElementById('site');
+const status = document.getElementById('status');
+const edit = document.getElementById('edit');
+const item = document.getElementById('item');
+const before = document.getElementById('before');
+const after = document.getElementById('after');
+const reset = document.getElementById('reset');
+let doc, observer, nav, original = [], order = [], editing = false, ready = false, dragged = null, scheduled = false;
+function idOf(el) {
+  const section = el.getAttribute('data-section37');
+  const href = el.getAttribute('href');
+  return section ? 'section:' + section : href ? 'href:' + href : '';
+}
+function controls() {
+  edit.disabled = !ready;
+  item.disabled = before.disabled = after.disabled = !ready || !editing;
+  reset.disabled = !ready;
+  edit.textContent = editing ? 'إنهاء الترتيب' : 'بدء الترتيب';
+}
+function sync() {
+  if (!doc) return;
+  const next = doc.querySelector('nav.webPrimary37');
+  if (!next) { nav = null; ready = false; controls(); return; }
+  const entries = Array.from(next.children).map(el => ({el, id:idOf(el)}));
+const ids = entries.map(x => x.id);
+  if (!ids.length || ids.some(id => !id) || new Set(ids).size !== ids.length) {
+ready = false; editing = false; controls();
+    status.textContent = 'تعذر تحديد عناصر القائمة بأمان. لم يُغيّر شيء.';
+    return;
+  }
+  if (!original.length) { original = ids.slice(); order = ids.slice(); }
+  if (ids.length !== order.length || ids.some(id => !order.includes(id))) {
+ready = false; editing = false; controls();
+    status.textContent = 'تغيرت عناصر القائمة. أعد تحميل المعاينة؛ لا يوجد حفظ.';
+    return;
+  }
+  nav = next;
+  if (ids.some((id, i) => id !== order[i])) {
+order.forEach(id => nav.appendChild(entries.find(x => x.id === id).el));
+  }
+  Array.from(nav.children).forEach(el => editing ? el.setAttribute('draggable','true') : el.removeAttribute('draggable'));
+  const selected = item.value;
+  item.replaceChildren(...order.map(id => {
+const option = document.createElement('option');
+  option.value = id;
+  option.textContent = entries.find(x => x.id === id).el.textContent.trim() || id;
+  return option;
+}));
+if (order.includes(selected)) item.value = selected;
+ready = true; controls();
+status.textContent = editing ? 'اسحب عنصراً قبل آخر، أو استخدم تقديم وتأخير. المعاينة لا تحفظ ولا تنشر.' : 'معاينة مؤقتة فقط. لا تحفظ ولا تنشر أي تغيير.';
+}
+function schedule() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(() => { scheduled = false; sync(); });
+}
+function navItem(event) {
+  const target = event.target;
+  const el = target && target.closest ? target.closest('nav.webPrimary37 > *') : null;
+  return el && el.parentElement === nav ? el : null;
+}
+function moveSelected(delta) {
+  if (!ready || !editing) return;
+  const i = order.indexOf(item.value), j = i + delta;
+  if (i < 0 || j < 0 || j >= order.length) return;
+  [order[i], order[j]] = [order[j], order[i]];
+  sync();
+  }
+  edit.addEventListener('click', () => { if (ready) { editing = !editing; sync(); } });
+before.addEventListener('click', () => moveSelected(-1));
+after.addEventListener('click', () => moveSelected(1));
+reset.addEventListener('click', () => { if (ready) { order = original.slice(); sync(); } });
+frame.addEventListener('load', () => {
+if (observer) observer.disconnect();
+doc = null; nav = null; original = []; order = []; editing = false; ready = false; dragged = null; controls();
+status.textContent = 'انتظر ظهور القائمة. هذه معاينة لا تحفظ ولا تنشر.';
+try {
+doc = frame.contentDocument;
+  if (!doc || !doc.body) throw new Error('No same-origin document');
+} catch (error) {
+status.textContent = 'تعذر فتح الموقع في المعاينة من نفس المصدر.';
+  return;
+}
+doc.addEventListener('click', event => {
+if (ready && editing && navItem(event)) { event.preventDefault(); event.stopPropagation(); }
+}, true);
+doc.addEventListener('dragstart', event => {
+const el = navItem(event);
+if (!ready || !editing || !el) return;
+dragged = idOf(el);
+if (event.dataTransfer) { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', dragged); }
+}, true);
+doc.addEventListener('dragover', event => {
+if (ready && editing && dragged && navItem(event)) event.preventDefault();
+}, true);
+doc.addEventListener('drop', event => {
+const el = navItem(event), target = el && idOf(el);
+if (!ready || !editing || !dragged || !target) return;
+event.preventDefault(); event.stopPropagation();
+if (dragged !== target && order.includes(dragged) && order.includes(target)) {
+const moved = dragged;
+  order.splice(order.indexOf(moved), 1);
+  order.splice(order.indexOf(target), 0, moved);
+  sync(); item.value = moved;
+}
+dragged = null;
+}, true);
+doc.addEventListener('dragend', () => { dragged = null; }, true);
+observer = new MutationObserver(schedule);
+observer.observe(doc.body, {childList:true, subtree:true});
+sync();
+});
+if (new URLSearchParams(location.search).has('fixture')) {
+frame.srcdoc = '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>body{font:18px sans-serif;background:#faf8f3} nav{display:flex;gap:12px} button,a{font:inherit;padding:10px}</style><body><h1>عينة اختبار فقط</h1><nav class="webPrimary37"><button data-section37="home">الرئيسية</button><button data-section37="programs">برامج العمرة</button><button data-section37="companies">الشركات</button><a href="#services">الخدمات</a></nav></body></html>';
+} else {
+frame.src = '../';
+}
+</script>
+</body>
+  </html>
