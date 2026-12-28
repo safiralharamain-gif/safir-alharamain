@@ -80,14 +80,35 @@
       "lastHttpStatus": 200
     },
     "madinah/wafadah-al-zahra": {
-      "url": "https://alzuhdigrouphotels.com/storage/profile-ar.pdf#page=15",
-      "label": "صور وفادة الزهراء في كتيّب الزهدي (صفحة 15)",
+      "url": "https://www.alzuhdigrouphotels.com/ar/hotels/5",
+      "label": "معرض وفادة الزهراء الرسمي",
       "rights": "link-only; commercial reproduction permission not verified",
-      "lastHttpStatus": 200
+      "lastHttpStatus": 200,
+      "archivedBrochure": "https://alzuhdigrouphotels.com/storage/profile-ar.pdf#page=15",
+      "verifiedExactProperty": "وفادة الزهراء",
+      "sourceImageCount": 24
     },
     "makkah/saja-makkah": {
       "url": "https://www.warwickhotels.com/ar/saja-by-warwick-makkah/photo-gallery",
       "label": "معرض صور سجى ورويك مكة الرسمي",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "madinah/al-muna-kareem": {
+      "url": "https://www.almunakareem.com/rooms",
+      "label": "صور الغرف في موقع المنى كريم",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "madinah/grand-millennium-al-haram": {
+      "url": "https://www.millenniumhotels.com/ar/madinah/grand-millennium-al-haram/",
+      "label": "صور الغرف لدى ميلينيوم (قد يتعذر فتحها في بعض الشبكات)",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 403
+    },
+    "madinah/maysan-rehab-al-mysk": {
+      "url": "https://maysangroup.com/ar/hotels/maysan-rehab-al-mysk-hotel/",
+      "label": "معرض ميسان رحاب المسك الرسمي",
       "rights": "link-only; commercial reproduction permission not verified",
       "lastHttpStatus": 200
     }
@@ -95,7 +116,16 @@
   "coverage": {
     "propertiesWithLocalRelatedImages": 2,
     "propertiesWithVerifiedExactRoomOrFacadePhotos": 0,
-    "otherProfilesOfficialLinkOnly": 8
+    "otherProfilesOfficialLinkOnly": 11
   },
-  "notes": "Photos are historical view/building context, not room or facade-only; licensed resized WebP, no crop. Exact hotel identity from provider. Openverse commercial exact-name searches 10 zero. Commons English and Arabic searched; no other licensed property image confirmed. No watermark removal, no booking portal images."
+  "notes": "Photos are historical view/building context, not room or facade-only; licensed resized WebP, no crop. Exact hotel identity from provider. Openverse commercial exact-name searches 10 zero. Commons English and Arabic searched; no other licensed property image confirmed. No watermark removal, no booking portal images.",
+  "officialVideos": {
+    "madinah/maysan-rehab-al-mysk": {
+      "url": "https://www.youtube.com/watch?v=jbtFtbgkueM",
+      "publisher": "Maysan International Group",
+      "published": "2026-12-01",
+      "rights": "official video link only; no copy or embedded player",
+      "directHttpStatus": "timeout; search metadata verifies exact source and publisher"
+    }
+  }
 }
