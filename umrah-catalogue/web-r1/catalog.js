@@ -17,9 +17,10 @@ function companies(){
  return '<h2>الشركات اللي عندها برامج حالية</h2><p class="sub">'+firmCount105()+' جهة لديها برامج منشورة حاليًا في سفير الحرمين، من دليل غرفة السياحة البالغ '+directoryRegisteredTotal68+' شركة مسجلة (27 ديسمبر 2026). الدليل لا يعني توافر برامج لكل الشركات.</p>'+firmGeo45()+'<div class="webCompanyFiltersR2"><select id="firmGovSelect45" class="byGov" aria-label="محافظة الشركة" onchange="firmGov45(this.value)">'+govOptions(firmRegion,'كل المحافظات')+'</select><input id="findFirm" type="search" aria-label="بحث عن شركة أو ترخيص" placeholder="اسم الشركة أو رقم الترخيص" value="'+esc(firmQuery)+'" oninput="firmQuery=this.value;firmPage=1;showFirms()"><label><input type="checkbox" '+(onlyCompanyFavorites?'checked':'')+' onchange="onlyCompanyFavorites=this.checked;firmPage=1;showFirms()"> الشركات المفضلة</label><div id="firmExtra45">'+firmExtraControls45()+'</div></div><div id="firms"></div>'+partner45()+firmNext45();
 }
 function openFirm(el){companyTripBack112=null;chosenFirm=el.dataset.key;lastFirmTab=['companies','national46'].includes(active)?active:'home';go('firm')}
+function firmSearchMatches72(g,query){const normalized=normalize091(query),license=normalize091(companyLicense(g.name));return /^\d+$/.test(normalized)?license===normalized:normalize091(g.name+' '+license).includes(normalized)}
 function showFirms(){
  let a=publicFirms105();
- let rows=a.filter(g=>(!firmRegion||profile(g.name).gov===firmRegion)&&(!onlyCompanyFavorites||isFavoriteFirm100(g.key))&&(normalize091(g.name+' '+companyLicense(g.name)).includes(normalize091(firmQuery)))&&firmExtraMatch45(g)).sort(firmCompare45);
+ let rows=a.filter(g=>(!firmRegion||profile(g.name).gov===firmRegion)&&(!onlyCompanyFavorites||isFavoriteFirm100(g.key))&&(firmSearchMatches72(g,firmQuery))&&firmExtraMatch45(g)).sort(firmCompare45);
  const size=20,max=Math.max(1,Math.ceil(rows.length/size));firmPage=Math.min(max,Math.max(1,firmPage));
  $('firms').innerHTML=firmStatusChips45()+'<p class="sub space">عدد النتائج · '+rows.length+'</p>'+(onlyCompanyFavorites?savedUnavailableNotice105(companyFavorites.filter(k=>!a.some(g=>groupKey(canonicalFirmName100(k))===g.key)).length):'')+ (rows.slice((firmPage-1)*size,firmPage*size).map(g=>{
  let prices=g.offers.filter(o=>!partialCost106(o)).reduce((a,o)=>a.concat(o.prices),[]).filter(Boolean),r=alexProfile(g.name);

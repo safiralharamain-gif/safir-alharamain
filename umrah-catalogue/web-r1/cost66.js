@@ -7,13 +7,13 @@ function amount(o,n){const cc=currency(o);try{return new Intl.NumberFormat('ar-E
 const row=(o,k,v)=>line(k,typeof v==='number'?amount(o,v):v);
 function plan(o,r,n){
  const verified=paymentTerms102(o,r,n);
- if(verified)return{...verified,label:'شروط سداد مؤكدة مسجلة'};
+ if(verified)return{...verified,label:installmentStatus72(o,r,n)};
  // Written, explicit programme terms are enough for a labelled estimate,
  // never presented as a currently confirmed booking.
  if(o.installments!==true||!positive(o.prices?.[r])||!Number.isFinite(o.deposit)||o.deposit<=0||o.deposit>=100||!Number.isInteger(o.months)||o.months<1||o.months>120||typeof o.plan!=='string'||!o.plan.trim())return null;
  const pct=String(o.deposit),months=String(o.months),text=digits(o.plan);
  if(!new RegExp('(^|[^0-9])'+pct+'\\s*[%٪]').test(text)||!new RegExp('(^|[^0-9])'+months+'\\s*(?:شهر|أشهر|شهور)').test(text))return null;
- const t=paymentSchedule127(o.prices[r]*n,o.deposit,o.months);return t?{...t,label:'حساب تقريبي حسب شروط السداد المكتوبة في البرنامج، راجعها مع سفير قبل الحجز'}:null
+ const t=paymentSchedule127(o.prices[r]*n,o.deposit,o.months);return t?{...t,label:'تقسيط معلن يحتاج مراجعة · حساب تقريبي حسب الشروط المكتوبة في البرنامج، راجعها مع سفير قبل الحجز'}:null
 }
 window.total=function(){
  const t=D.getElementById('total');if(!t)return;const o=data().find(x=>x.id===detail);if(!o){t.textContent='البرنامج مش متاح حاليًا.';return}
@@ -29,8 +29,9 @@ window.total=function(){
  else{html+='<div class="rate">إجمالي أسعار الأسرة المعلنة<br><b class="price">'+esc(amount(o,known))+'</b></div>';
  const payment=!kids&&!babies?plan(o,room,persons):null;
  if(payment){html+='<details class="cost66-plan" open><summary>المقدم والأقساط</summary>'+row(o,'المقدم',payment.down)+row(o,'المتبقي',payment.left)+row(o,'عدد الأقساط',String(payment.months))+row(o,'القسط المنتظم',payment.regular)+(payment.last!==payment.regular?row(o,'القسط الأخير',payment.last):'')+'<small>'+esc(payment.label)+'</small></details>'}
- else if(o.installments===true)html+='<p class="sub">التقسيط ظاهر حسب الإعلان. تفاصيل المقدم والأقساط '+(kids||babies?'للأطفال والرضّع غير مؤكدة.':'غير كافية للحساب.')+' هنراجعها معاك قبل الحجز.</p>';
+ else if(o.installments===true)html+='<p class="sub">تقسيط معلن يحتاج مراجعة. تفاصيل المقدم والأقساط '+(kids||babies?'للأطفال والرضّع غير مؤكدة.':'غير كافية للحساب.')+' هنراجعها معاك قبل الحجز.</p>';
  }
+ if(o.installments!==true)html+='<p class="sub">تقسيط غير معلن</p>';
  if(typeof o.plan==='string'&&o.plan.trim())html+='<p class="sub">'+esc(safePublicText100(o.plan))+'</p>';
  if(!kids&&!babies&&persons>=2&&typeof roomAlternatives127==='function'){
   const choices=roomAlternatives127(o.prices,persons);if(choices.length)html+='<details class="cost66-plan"><summary>بدائل توزيع الغرف (حسابيًا)</summary><small>دي بدائل حسابية فقط؛ توفر الغرف يحتاج مراجعة مع الشركة.</small>'+choices.map(x=>row(o,[x.quad&&x.quad+' رباعي',x.triple&&x.triple+' ثلاثي',x.double&&x.double+' ثنائي'].filter(Boolean).join(' + '),x.total)).join('')+'</details>';

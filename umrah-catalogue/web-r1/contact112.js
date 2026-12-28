@@ -56,9 +56,9 @@ function publicTripURL49(o){
  if(!o||viewLocal||isDemo()||!/^[A-Za-z0-9_-]{1,120}$/.test(String(o.id||''))||!activeBooking112(o.id))return '';
  return 'https://safiralharamain.com/umrah-catalogue/web-r1/?trip='+encodeURIComponent(o.id);
 }
-function bookingText113(o,index=room){
+function bookingText113(o,index=room,selection=null){
  if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';
- const url=publicTripURL49(o);
+ const url=o?trip72Direct(o,selection||{...trip72State(o),r:index}):'';
  if(url)return ['السلام عليكم، عايز أحجز الرحلة دي',url,'كود الرحلة: '+o.id,...bookingDetails114(o,index)].join(String.fromCharCode(10));
  return bookingMessage112(o,index);
 }
@@ -79,7 +79,7 @@ function drawBooking112(){
  if(b.id&&!o){closeBooking112();return notice('العرض لم يعد متاحًا.')}
  const contacts=businessContacts112.map((c,i)=>'<label class="bookingNumber112"><input type="radio" name="contact112" value="'+i+'" '+(b.number===c.international?'checked':'')+' onchange="selectBooking112('+i+')"><span><b>'+esc(c.label)+'</b><bdi dir="ltr">'+c.phone+'</bdi></span></label>').join('');
  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+(o?'احجز لي في الرحلة':'تواصل مع سفير الحرمين')+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div>'+(o?'<p class="bookingProgram112">'+esc(o.title)+'<br><small>'+esc(o.period||'الموعد يحتاج تأكيدًا')+'</small></p>':'')+'<small>اختار طريقة التواصل والرقم من فريقنا. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+ (b.channel?'<fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+(b.number?'<div class="actions bookingActions112">'+(b.channel==='wa'?'<button class="primary" onclick="launchBooking112()">افتح واتساب</button>':typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">افتح شاشة الاتصال</button>':'<button class="primary" onclick="copyBooking112()">انسخ الرقم للاتصال</button>')+'<button onclick="copyBooking112()">نسخ الرقم</button></div>':'')+'<button class="full minor" onclick="closeBooking112()">رجوع</button></section>';
- panel.querySelector('section').focus({preventScroll:true});
+ trip72Review();panel.querySelector('section').focus({preventScroll:true});
 }
 function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;booking112.channel=c;booking112.number='';drawBooking112()}
 function selectBooking112(i){if(!booking112||!businessContacts112[i])return;booking112.number=businessContacts112[i].international;drawBooking112()}
@@ -101,6 +101,6 @@ document.addEventListener('keydown',e=>{if(!booking112)return;if(e.key==='Escape
 function companyTrip112(o){
  const p=profile(companyName(o)),r=firmResolution100(o.company,o.license).record,owned=isAslBrand105(o.company)&&!o.license;
  const logo=verifiedLogo105(o.company,o.license),branches=r?(branchInfo102[r.license]?.branches||[]):[];
- return '<section class="card companyTrip112"><h3>بيانات الجهة المعلنة</h3><div class="companyTripHead112">'+(logo?'<img src="'+esc(logo)+'" alt="شعار الجهة المعلنة">':'<span>الشعار قيد التحقق</span>')+'<div><b>'+esc(companyName(o))+'</b><small>'+(owned?'علامة التسويق · الشركة المنفذة تحتاج تأكيدًا':r?'جهة سياحية · تحقق من اعتماد البرنامج قبل الحجز':'الشركة المنفذة تحتاج تأكيدًا')+'</small></div></div>'+(r?line('رقم الترخيص السياحي',r.license)+line('محافظة المقر المسجل',r.gov||'غير محدد')+(branches.length?line('محافظات الفروع المرصودة',branches.map(z=>z.gov+(z.sourceTypes?.includes('secondary_unconfirmed')?' (يحتاج تأكيدًا)':'')).join(' · ')):'')+'<small>مرجع السجل: '+esc(r.verifiedDate||'يحتاج تحديثًا')+' · لا يثبت اعتماد الرحلة أو توفرها.</small>':'')+line('مطار مغادرة البرنامج',o.airport||'غير معلن')+'<button class="full minor" data-id="'+esc(o.id)+'" onclick="openCompanyTrip112(this.dataset.id)">كل برامج الجهة المعلنة ‹</button></section>'
+ return '<section class="card companyTrip112"><h3>بيانات الجهة المعلنة</h3><div class="companyTripHead112">'+(logo?'<img src="'+esc(logo)+'" alt="شعار الجهة المعلنة">':'<span>الشعار قيد التحقق</span>')+'<div><b>'+esc(companyName(o))+'</b><small>'+(owned?'التسويق والمتابعة: أصل المقام – سفير الحرمين · الشركة السياحية المنفذة: لم يُذكر اسمها':r?'جهة سياحية · تحقق من اعتماد البرنامج قبل الحجز':'الشركة المنفذة تحتاج تأكيدًا')+'</small></div></div>'+(r?line('رقم الترخيص السياحي',r.license)+line('محافظة المقر المسجل',r.gov||'غير محدد')+'<small>مرجع السجل: '+esc(r.verifiedDate||'يحتاج تحديثًا')+' · لا يثبت اعتماد الرحلة أو توفرها.</small>':'')+line('مطار مغادرة البرنامج',o.airport||'غير معلن')+'<button class="full minor" data-id="'+esc(o.id)+'" onclick="openCompanyTrip112(this.dataset.id)">كل برامج الجهة المعلنة ‹</button></section>'
 }
 function openCompanyTrip112(id){const o=activeBooking112(id);if(!o)return;companyTripBack112={id,previous:prev};chosenFirm=groupKey(companyName(o));lastFirmTab='details';go('firm')}

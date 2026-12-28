@@ -13,7 +13,7 @@ const seasonDefs=[
  ['أواخر رمضان',/اواخر\s+رمضان|اخر\s+رمضان|ختام\s+رمضان/g],
  ['شعبان',/شعبان/g],['رمضان',/رمضان/g],['رجب',/رجب/g],['شوال',/شوال/g]
 ];
-const airports=[['برج العرب',/برج\s+العرب/g],['القاهرة',/القاهره/g],['الأقصر',/الاقصر/g],['أسوان',/اسوان/g],['الغردقة',/الغردقه/g],['شرم الشيخ',/شرم\s+الشيخ/g],['سوهاج',/سوهاج/g],['أسيوط',/اسيوط/g],['سفنكس',/سفنكس/g]];
+const airports=[['برج العرب',/(?:مطار\s+)?برج\s+العرب|من\s+(?:ال)?اسكندريه(?![\p{L}\p{N}])/gu],['القاهرة',/القاهره/g],['الأقصر',/الاقصر/g],['أسوان',/اسوان/g],['الغردقة',/الغردقه/g],['شرم الشيخ',/شرم\s+الشيخ/g],['سوهاج',/سوهاج/g],['أسيوط',/اسيوط/g],['سفنكس',/سفنكس/g]];
 const currencies=[['EGP',/(?:جنيه|جنيهات)(?:\s+مصري)?|egp/g],['SAR',/ريال(?:\s+سعودي)?|sar/g],['USD',/دولار(?:\s+امريكي)?|usd/g]];
 function parse(input,opts={}){
  const raw=String(input||'');if(raw.length>400)return {criteria:{},issues:['اختصر النص لأقل من 400 حرف.'],complete:false,missing:[]};
@@ -24,15 +24,26 @@ function parse(input,opts={}){
  const dr=[...work.matchAll(/(?:من|بعد)\s+(\d{4}-\d{2}-\d{2})\s+(?:ال[ىي]|حتى|لحد)\s+(\d{4}-\d{2}-\d{2})/g)];
  const date=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  if(dr.length===1){const a=dr[0][1],b=dr[0][2];if(date(a)&&date(b)&&a<=b){criteria.from=a;criteria.to=b;found.push('date');work=work.replace(dr[0][0],' ')}else note('نطاق السفر الميلادي غير صحيح.')}else if(dr.length>1)note('حدد نطاق سفر واحدًا.');
- const days=[...work.matchAll(/\b(\d{1,2})\s*(?:ايام|يوم(?:ا)?)(?![\u0600-\u06ff])/g)].map(x=>Number(x[1]));if(days.length===1&&days[0]>0&&days[0]<=99){criteria.days=days[0];found.push('days');work=work.replace(/\b\d{1,2}\s*(?:ايام|يوم(?:ا)?)(?![\u0600-\u06ff])/g,' ')}else if(days.length)note('حدد مدة واحدة بالأيام.');
- // Budget means maximum; exact price request is separate from budget search.
- const amounts=[...work.matchAll(/(?:ميزانيت(?:ي|نا|ك|ه)|ميزانيه|حد\s+اقصي|حد\s+اقصى|حتى|لحد|لا\s+يزيد\s+عن|اقل\s+من|اقصي\s+سعر|اقصى\s+سعر)\s*(?:الفرد|للفرد|سعر)?\s*(\d[\d,.]*)\s*(الف|الاف)?/g)];
- if(amounts.length===1){let price=n(amounts[0][1])*(amounts[0][2]?1000:1);if(Number.isFinite(price)&&price>0&&price<=100000000){criteria.budget=price;found.push('budget');work=work.replace(amounts[0][0],' ')}else note('راجع مبلغ الميزانية.')}else if(amounts.length>1)note('وجدت أكثر من ميزانية؛ حدّد واحدة.');
- const exact=[...work.matchAll(/(?:سعر|بـ|بقيمه)\s*(\d[\d,.]*)\s*(الف|الاف)?/g)];
- if(exact.length===1&&!criteria.budget){const price=n(exact[0][1])*(exact[0][2]?1000:1);if(Number.isFinite(price)&&price>0&&price<=100000000){criteria.quote=price;found.push('quote');work=work.replace(exact[0][0],' ');note('ذكرت سعرًا محددًا وليس ميزانية قصوى؛ استخدم تقييم السعر أو اكتب حدًا أقصى للبحث.')}}else if(exact.length)note('سعر إضافي غير واضح؛ راجعه.');
+ // Punctuation (including Arabic comma and question mark) is a boundary, not a suffix.
+ const durationForms=/(?<![\p{L}\p{N}])(?:(\d{1,2})\s*(?:ايام|يوم(?:ا)?)|(?:اسبوعين|اسبوعان|نص\s+شهر|نصف\s+شهر)|(?:شهر\s+كامل))(?![\p{L}\p{N}])/gu;
+ const dm=[...work.matchAll(durationForms)];const days=dm.map(x=>x[1]!==undefined?Number(x[1]):/^اسبوع/.test(x[0])?14:/^(?:نص|نصف)/.test(x[0])?15:30);
+ if(days.length===1&&days[0]>0&&days[0]<=99){criteria.days=days[0];found.push('days');work=work.replace(durationForms,' ')}else if(days.length)note('حدد مدة واحدة بالأيام.');
+ // Read Egyptian Arabic tens, optional written units, or digits. Never round a malformed number.
+ const tens={عشرين:20,عشرون:20,ثلاثين:30,تلاتين:30,ثلاثون:30,اربعين:40,اربعون:40,خمسين:50,خمسون:50,ستين:60,ستون:60,سبعين:70,سبعون:70,ثمانين:80,تمانين:80,ثمانون:80,تسعين:90,تسعون:90};
+ const ones={واحد:1,اتنين:2,اثنين:2,تلاته:3,ثلاثه:3,اربعه:4,خمسه:5,سته:6,سبعه:7,تمانيه:8,ثمانيه:8,تسعه:9};
+ const written='(?:(?:'+Object.keys(ones).join('|')+')\\s*و\\s*)?(?:'+Object.keys(tens).join('|')+')';
+ const amount='(\\d[\\d,.]*|'+written+')\\s*(الف|الاف)?(?![\\p{L}\\p{N}])';
+ function readAmount(v,suffix){let value=n(v);if(!Number.isFinite(value)){const split=v.match(new RegExp('^(?:('+Object.keys(ones).join('|')+')\\s*و\\s*)?('+Object.keys(tens).join('|')+')$'));if(!split||!suffix)return NaN;value=(ones[split[1]]||0)+tens[split[2]]}return value*(suffix?1000:1)}
+ const amounts=[...work.matchAll(new RegExp('(?:ميزانيت(?:ي|نا|ك|ه)|(?:ب)?ميزانيه|حد\\s+اقصي|حد\\s+اقصى|حتى|لحد|لا\\s+يزيد\\s+عن|اقل\\s+من|اقصي\\s+سعر|اقصى\\s+سعر)\\s*(?:الفرد|للفرد|سعر)?\\s*'+amount,'gu'))];
+ function budget(m){const price=readAmount(m[1],m[2]);if(Number.isFinite(price)&&price>0&&price<=100000000){criteria.budget=price;found.push('budget');work=work.replace(m[0],' ')}else note('راجع مبلغ الميزانية.')}
+ if(amounts.length===1)budget(amounts[0]);else if(amounts.length>1)note('وجدت أكثر من ميزانية؛ حدّد واحدة.');
+ const exact=[...work.matchAll(new RegExp('(?:سعر|بـ|بقيمه)\\s*'+amount,'gu'))];
+ if(exact.length===1&&!criteria.budget){const price=readAmount(exact[0][1],exact[0][2]);if(Number.isFinite(price)&&price>0&&price<=100000000){criteria.quote=price;found.push('quote');work=work.replace(exact[0][0],' ');note('ذكرت سعرًا محددًا وليس ميزانية قصوى؛ استخدم تقييم السعر أو اكتب حدًا أقصى للبحث.')}}else if(exact.length)note('سعر إضافي غير واضح؛ راجعه.');
+ // A lone explicit "ألف" amount in a search is shown as a maximum in the review.
+ if(!amounts.length&&!exact.length){const bare=[...work.matchAll(new RegExp('(?<![\\p{L}\\p{N}])('+ '\\d[\\d,.]*|'+written+')\\s*(الف|الاف)(?![\\p{L}\\p{N}])','gu'))];if(bare.length===1)budget(bare[0]);else if(bare.length>1)note('وجدت أكثر من مبلغ؛ حدّد ميزانية واحدة.')}
  collect('currency',currencies);if(!criteria.currency&&!issues.some(x=>x.includes('العملة'))&&/^[A-Z]{3}$/.test(opts.defaultCurrency||'')){criteria.currency=opts.defaultCurrency;found.push('currencyDefault')}
  // Remove common intent words only. Remaining qualifiers are NOT supported or matched automatically.
- const rem=work.replace(/(?:عمرة|عمره|عاوز|عايز|عاوزه|عايزه|محتاج|محتاجه|ابحث|دور|ادور|عن|في|من|على|مطار|بميزانيه|للفرد|الفرد|برنامج|رحله|رحلات|غرفه|مناسب|مناسبه|لي|لو|ممكن|هل|ده|دي|بسعر|سعر|بحد|حد|يكون|السفر|ذهاب|رجوع|العوده|و|ب|ل|ال|مصر)(?=\s|$)/g,' ').replace(/[؟?،,.;:!\-]/g,' ').replace(/\s+/g,' ').trim();
+ const rem=work.replace(/[؟?،,.;:!\-]/g,' ').replace(/(?:عمرة|عمره|عاوز|عايز|عاوزه|عايزه|محتاج|محتاجه|ابحث|دور|ادور|عن|في|من|على|مطار|بميزانيه|للفرد|الفرد|برنامج|رحله|رحلات|غرفه|مناسب|مناسبه|لي|لو|ممكن|هل|ده|دي|بسعر|سعر|بحد|حد|يكون|السفر|ذهاب|رجوع|العوده|و|ب|ل|ال|مصر)(?=\s|$)/g,' ').replace(/[؟?،,.;:!\-]/g,' ').replace(/\s+/g,' ').trim();
  if(rem)note('لم أفهم كل الشروط: '+rem.slice(0,180)+'. لا يتم تطبيقها تلقائيًا.');
  const missing=['room','season','airport','days','currency','budget'].filter(k=>criteria[k]===undefined);
  return {criteria,found,missing,issues,complete:missing.length===0&&issues.length===0,defaultCurrency:found.includes('currencyDefault')};

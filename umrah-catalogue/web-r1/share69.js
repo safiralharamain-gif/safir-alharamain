@@ -3,15 +3,14 @@
 const share69Base='https://safiralharamain.com/umrah-catalogue/web-r1/';
 const share69Months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function share69Date(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return '';const a=s.split('-').map(Number);return a[2]+' '+(share69Months[a[1]-1]||'')+' '+a[0]}
-function share69URL(o){return share69IDS.has(o.id)?share69Base+'trip/'+encodeURIComponent(o.id)+'/':publicTripURL49(o)}
+function share69URL(o){return trip72Share(o)}
 function share69Image(o){return share69IDS.has(o.id)?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r71':''}
 function share69Caption(o){
  if(!o||!activeBooking112(o.id))return '';
  const safe=s=>safePublicText100(String(s||'')),t=safe(o.title),hotel=safe(o.hotel),madina=safe(o.madina),title=/\d|[٠-٩]/.test(t)?'عمرة'+(hotel?' | '+hotel:''):t||'عمرة';
  const start=share69Date(o.start),end=share69Date(o.returnDate||o.end),period=start?start+(end?' إلى '+end:'')+(o.days?' | '+o.days+' يوم':''):safe(o.period);
- const price=(o.prices||[]).slice(0,3).map((p,i)=>Number.isFinite(p)&&p>0?'• '+rooms[i]+' '+fmt(p):'').filter(Boolean);
- if(Number.isFinite(o.single)&&o.single>0)price.push('• فردي '+fmt(o.single));
- let result=['🕋 '+title,'✨ مع '+safe(companyName(o)),''];
+ const selected=trip72State(o),n=trip72Price(o,selected.r),price=['• التسكين: '+rooms[selected.r]+' · '+selected.a+' بالغ',n!==null?'• سعر الفرد '+fmt(n):'• سعر التسكين غير معلن',n!==null?'• '+(partialCost106(o)?'إجمالي البنود المعلنة فقط: ':'إجمالي البالغين المعلن: ')+fmt(n*selected.a):''].filter(Boolean);if(selected.pay!=='ask')price.push('• السداد المطلوب: '+trip72Pays[selected.pay]);
+ let result=['🕋 '+title,(isAslBrand105(o.company)?'✨ التسويق والمتابعة: أصل المقام – سفير الحرمين · الشركة السياحية المنفذة لم يُذكر اسمها':'✨ مع '+safe(companyName(o))),''];
  if(period)result.push('📅 السفر: '+period);
  if(o.airport||o.flight)result.push('✈️ '+[o.airport==='غير مذكور بالإعلان'?'مطار السفر غير مذكور بالإعلان':o.airport?'من '+safe(o.airport):'',o.flight?safe(o.flight):''].filter(Boolean).join(' | '));
  result.push('');
@@ -45,6 +44,6 @@ async function share69Trip(id){
 }
 function share69Actions(o){
  const src=share69Image(o);
- return '<div class="share69Actions"><button class="full minor share69Btn" type="button" onclick="share69Trip(&quot;'+esc(o.id)+'&quot;)">↗ مشاركة الرحلة</button>'+(src?'<a class="share69Download" href="'+esc(src)+'" download="برنامج-العمرة.jpg">حفظ صورة الرحلة</a>':'')+'</div>';
+ return '<div class="share69Actions"><button class="full minor share69Btn" type="button" onclick="share69Trip(&quot;'+esc(o.id)+'&quot;)">↗ مشاركة الرحلة</button><button class="minor" type="button" onclick="shareOffers([&quot;'+esc(o.id)+'&quot;])">شاركها مع حد بتحبه</button>'+(src?'<a class="share69Download" href="'+esc(src)+'" download="برنامج-العمرة.jpg">حفظ صورة الرحلة</a>':'')+'</div>';
 }
 document.addEventListener('DOMContentLoaded',()=>{let p=document.getElementById('page');if(p){let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;share69Prepare()})}).observe(p,{childList:true});share69Prepare()}},{once:true});
