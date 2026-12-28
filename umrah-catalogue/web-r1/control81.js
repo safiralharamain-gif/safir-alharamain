@@ -76,6 +76,18 @@ function create(base,{transport,storage,cacheKey='safir-control83-LKG',onChange=
  function disconnect(){if(unsub){try{unsub()}catch(_){}unsub=null}stale()}
  return Object.freeze({restore,pull,connect,disconnect,state,getFeed:()=>current,isPublishedRow:(o,b)=>baseRows.get(b?.id)===b&&approved.get(o?.id)===o,hasChanged:o=>changed.has(o?.id),staleNote:()=>fresh?'':'الأسعار من آخر بيانات محفوظة؛ راجع السعر والتوفر مع الشركة قبل الحجز.'});
 }
-g.SafirControlCore81=Object.freeze({canonical,fingerprint,manifest,row,sameManifest,create});
+
+function nativeTransport(){
+ if(g.location?.origin!=='https://safiralharamain.com'||!String(g.navigator?.userAgent||'').split(/\s+/).includes('SafirControlRead/1'))return null;
+ const ROOT='https://safiralharamain.com/umrah-catalogue/web-r1/native-public-control/';let retained=null;
+ async function get(name){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const u=ROOT+name,r=await fetch(u,{method:'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:c.signal});if(!r.ok||r.url!==u||!String(r.headers.get('content-type')).includes('application/json'))throw Error('native public read');const text=await r.text();if(text.length>524288)throw Error('size');return JSON.parse(text)}finally{clearTimeout(t)}}
+ async function readManifest(){retained=null;const v=manifest(await get('manifest'));if(!v)throw Error('manifest');return v}
+ return {manifest:readManifest,
+ listen(ok,err){let closed=false,active=false,timer,delay=300000;const poll=async()=>{if(closed||active||g.document.hidden)return;active=true;try{const m=await readManifest();if(!closed){ok(m);delay=300000}}catch(_){if(!closed)err();delay=Math.min(3600000,delay*2)}finally{active=false;if(!closed)timer=setTimeout(poll,delay+Math.round(Math.random()*15000))}};void poll();return()=>{closed=true;clearTimeout(timer)}},
+ async list(r,c,n,since=null){if(n!==100||!Number.isInteger(r)||r<0)throw Error('request');if(!retained){const snap=await get('snapshot');if(!exact(snap,['manifest','docs'])||!manifest(snap.manifest)||snap.manifest.revision!==r||!Array.isArray(snap.docs)||snap.docs.length>1000)throw Error('snapshot');let prior=0;const ids=new Set();for(const doc of snap.docs){if(!exact(doc,['id','data'])||!idOK(doc.id)||ids.has(doc.id)||!row(doc.data,snap.manifest)||doc.data.revision<=prior)throw Error('snapshot row');prior=doc.data.revision;ids.add(doc.id)}retained=snap}
+ if(retained.manifest.revision!==r)throw Error('revision');const docs=retained.docs.filter(d=>(since===null||d.data.revision>since)&&(!c||d.data.revision>c.revision)).slice(0,n),last=docs.at(-1);return {docs,next:docs.length===n?{revision:last.data.revision,name:'projects/safir-accounts/databases/(default)/documents/controlOverrides/'+last.id}:null}}
+ }
+}
+g.SafirControlCore81=Object.freeze({canonical,fingerprint,manifest,row,sameManifest,create,nativeTransport});
 if(typeof module==='object'&&module.exports)module.exports=g.SafirControlCore81;
 })(typeof window==='undefined'?globalThis:window);

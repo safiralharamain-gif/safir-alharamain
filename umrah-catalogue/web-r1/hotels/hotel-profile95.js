@@ -35,6 +35,7 @@ function activeRows(feed){const day=cairo(),utc=new Date().toISOString().slice(0
  const firm=identity(o,idx),matches=hotelRecords(o).filter(h=>!h.group);return firm&&matches.length?[{o,firm,matches}]:[]}).sort((a,b)=>String(a.o.start||'9999').localeCompare(String(b.o.start||'9999'))||a.firm.label.localeCompare(b.firm.label,'ar')||a.o.id.localeCompare(b.o.id))}
 function parseData(t){if(typeof t!=='string'||t.length>16000000)throw Error('feed size');const first=t.replace(/^\uFEFF/,'').split(/\r?\n/,1)[0],prefix='const bundledFeed=';if(!first.startsWith(prefix)||!first.endsWith(';'))throw Error('format');const f=JSON.parse(first.slice(prefix.length,-1));if(!f||f.schema!==1||f.preview!==false||!Array.isArray(f.offers)||!Array.isArray(f.profiles)||f.offers.length>12000||f.profiles.length>10000)throw Error('feed schema');return f}
 function restTransport(){
+ const native=g.SafirControlCore81?.nativeTransport?.();if(native)return native;
  const BASE='https://firestore.googleapis.com/v1/projects/safir-accounts/databases/(default)/documents';
  async function get(url,body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);

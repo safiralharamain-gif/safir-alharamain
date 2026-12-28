@@ -25,6 +25,7 @@ function refresh(s){
  if(s.fresh)release();status();
 }
 function restTransport(){
+ const native=g.SafirControlCore81?.nativeTransport?.();if(native)return native;
  const BASE='https://firestore.googleapis.com/v1/projects/safir-accounts/databases/(default)/documents';
  async function get(url,body){
   const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);
