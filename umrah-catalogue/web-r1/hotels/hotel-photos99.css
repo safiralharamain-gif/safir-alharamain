@@ -1,0 +1,13 @@
+
+.hotel-media-section{margin-top:20px;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2vw,26px);background:white}
+.hotel-media-section h2{margin:0 0 12px;font-size:clamp(19px,2.2vw,30px)}
+.hotel-media-figure,.hotel-media-thumb{margin:0;width:100%;min-width:0}
+.hotel-media-figure{max-width:760px}
+.hotel-media-figure img,.hotel-media-thumb img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:12px;background:#f2e8d0}
+.hotel-media-figure figcaption,.hotel-media-thumb figcaption{padding:8px 2px;color:var(--muted);overflow-wrap:anywhere}
+.hotel-media-figure figcaption p{margin:6px 0}
+.hotel-media-thumb{margin-top:8px}
+.hotel-media-thumb figcaption,.photo-credit{font-size:12px}
+.hotel-photo-card,.gallery-external{margin:6px 0}
+.hotel-photo-card{min-height:46px;width:100%;font-size:13px}
+@media(prefers-reduced-motion:reduce){.hotel-media-section *{transition:none!important}}

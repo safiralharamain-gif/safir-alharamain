@@ -1,0 +1,101 @@
+{
+  "verifiedDate": "2026-12-28",
+  "localImages": {
+    "madinah/anwar-al-madinah-movenpick": {
+      "prefix": "anwar-view",
+      "type": "historical_view_from_property",
+      "title": "إطلالة تاريخية من الفندق",
+      "caption": "إطلالة المسجد النبوي من الدور الرابع عشر في فندق أنوار المدينة موفنبيك، 19 سبتمبر 2014. ليست صورة غرفة، ولا تضمن إطلالة الغرفة المحجوزة.",
+      "short": "إطلالة من الفندق · 2014",
+      "author": "Imam Khairul Annas",
+      "source": "https://commons.wikimedia.org/wiki/File:المسجد_النبوي_الشريف_والصورة_مأخوذة_من_الدور_الرابع_عشر_فندق_أنوار_المدينة_موفينبيك.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "date": "2014-09-19",
+      "sha1": "9524711894e53cf15906bb34e20d7cea00b1645e",
+      "identityEvidence": "https://all.accor.com/hotel/B4M6/index.en.shtml"
+    },
+    "makkah/movenpick-hajar": {
+      "prefix": "hajar-context",
+      "type": "historical_building_complex",
+      "title": "موقع الفندق داخل أبراج البيت",
+      "caption": "صورة تاريخية لمجمع أبراج البيت الذي يضم برج هاجر، منشورة في 2012. ليست صورة للغرفة أو لمدخل الفندق وحده؛ شكل المحيط قد يكون تغيّر.",
+      "short": "مجمع أبراج البيت · منشورة 2012",
+      "author": "Nomi887",
+      "source": "https://commons.wikimedia.org/wiki/File:Abraaj_Albait_Towers,_Makkah.jpg",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "date": "2012-05-10 (upload date)",
+      "sha1": "df36b2862453fcee5749972f9dc0c8d07d65408e",
+      "identityEvidence": "https://all.accor.com/hotel/B4L3/index.en.shtml"
+    }
+  },
+  "officialLinks": {
+    "madinah/anwar-al-madinah-movenpick": {
+      "url": "https://all.accor.com/hotel/B4M6/index.en.shtml",
+      "label": "معرض أكور الرسمي",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "makkah/al-shohada": {
+      "url": "https://palmrich.com/",
+      "label": "موقع بالم ريتش (قد يتعذر فتحه مؤقتًا)",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 503
+    },
+    "madinah/arkan-al-manar": {
+      "url": "https://maysangroup.com/ar/hotels/arkan-al-manar/",
+      "label": "صفحة أركان المنار لدى ميسان",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "makkah/movenpick-hajar": {
+      "url": "https://all.accor.com/hotel/B4L3/index.en.shtml",
+      "label": "معرض أكور الرسمي",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "makkah/al-massa-grand": {
+      "url": "https://maysangroup.com/hotels/al-massa-grand-hotel/",
+      "label": "صفحة الماسة جراند لدى ميسان",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "makkah/emaar-grand": {
+      "url": "https://emaaraldiyafa.com/hotels",
+      "label": "دليل المشغّل: اختار إعمار جراند",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "madinah/emaar-royal": {
+      "url": "https://emaaraldiyafa.com/HotelDetail.aspx?Adult=2&CheckInDate=17%2F04%2F2023&CheckOutDate=20%2F04%2F2023&Child=0&ChildAge=0-0-0&CityCode=Madinah&CityFullName=Madinah%2CSaudi+Arabia&CityId=618&CityShortName=Madinah&CountryCode=0&CountryName=Saudi+Arabia&HID=2489&Nationality=1&Nights=3&Ptype=&Star=&TotalNoRoom=1&extra=&hs=ContractedHotel~2489&rs=1",
+      "label": "صور إعمار رويال الرسمية (أرشيفية، لا تعتمد التواريخ)",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "madinah/gewar-al-andalus": {
+      "url": "https://www.andalusphg.com/hotel/38",
+      "label": "غرف وصور جوار الأندلس لدى المشغّل",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "madinah/wafadah-al-zahra": {
+      "url": "https://alzuhdigrouphotels.com/storage/profile-ar.pdf#page=15",
+      "label": "صور وفادة الزهراء في كتيّب الزهدي (صفحة 15)",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    },
+    "makkah/saja-makkah": {
+      "url": "https://www.warwickhotels.com/ar/saja-by-warwick-makkah/photo-gallery",
+      "label": "معرض صور سجى ورويك مكة الرسمي",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200
+    }
+  },
+  "coverage": {
+    "propertiesWithLocalRelatedImages": 2,
+    "propertiesWithVerifiedExactRoomOrFacadePhotos": 0,
+    "otherProfilesOfficialLinkOnly": 8
+  },
+  "notes": "Photos are historical view/building context, not room or facade-only; licensed resized WebP, no crop. Exact hotel identity from provider. Openverse commercial exact-name searches 10 zero. Commons English and Arabic searched; no other licensed property image confirmed. No watermark removal, no booking portal images."
+}
