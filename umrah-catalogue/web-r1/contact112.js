@@ -77,7 +77,7 @@ function bookingCustomWA112(a){
 }
 function openBooking112(id='',custom=''){
  const o=activeBooking112(id);
- if(id&&!o)return notice('العرض غير متاح حاليًا؛ راجع البدائل.');
+ if(id&&(!o||!trip81CanAct(id)))return notice('راجع بيانات المسافرين وتوفر العرض.');
  closeBooking112(false);bookingFocus112=document.activeElement;
  const selection=o?{...trip72State(o)}:null;booking112={id,channel:'',number:'',text:bookingPrefix69(custom||(o?trip77InquiryText(o,selection):bookingText113(o))),room:selection?.r??room,selection,custom:!!custom,snapshot:snapshot115(o)};
  drawBooking112();

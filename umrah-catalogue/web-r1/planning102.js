@@ -76,17 +76,7 @@ function draft(form){
  }
 }
 let tripBlocked77=new WeakMap();
-function tripInput(e){const t=e.target;if(t.id!=='trip72Adults'||typeof active==='undefined'||active!=='details')return false;
- const a=trip72Int(t.value,1,100),valid=a!==null;
- d.querySelectorAll('#page .share69Actions textarea').forEach(x=>x.remove());
- if(!valid){t.setAttribute('aria-invalid','true');const box=by('trip72Price');if(box){box.replaceChildren();const p=d.createElement('p');p.className='notice';p.textContent='اكتب عدد بالغين صحيح من 1 إلى 100 لحساب السعر.';box.append(p)}
-  d.querySelectorAll('#page .bookRed113,#page .trip72Inquiry,#page .share69Actions button,#page .share69Actions a,#page [data-share-photo]').forEach(b=>{if(!tripBlocked77.has(b)){tripBlocked77.set(b,{disabled:!!b.disabled,aria:b.getAttribute('aria-disabled'),tab:b.getAttribute('tabindex')});if('disabled' in b)b.disabled=true;b.setAttribute('aria-disabled','true');b.setAttribute('tabindex','-1')}});
-  // Existing onchange reverts invalid input to old count; do not restore an outdated quote silently.
-  if(e.type==='change'){e.stopImmediatePropagation();e.preventDefault()}return true;
- }
- t.removeAttribute('aria-invalid');d.querySelectorAll('#page [aria-disabled=true]').forEach(b=>{if(!tripBlocked77.has(b))return;const old=tripBlocked77.get(b);if('disabled' in b)b.disabled=old.disabled;if(old.aria===null)b.removeAttribute('aria-disabled');else b.setAttribute('aria-disabled',old.aria);if(old.tab===null)b.removeAttribute('tabindex');else b.setAttribute('tabindex',old.tab);tripBlocked77.delete(b)});
- if(e.type==='input'){trip72Change(detail,'adults',t.value)}return true;
-}
+function tripInput(e){const t=e.target;if(t.id!=='trip72Adults'||!['details','calc'].includes(active))return false;trip81ApplyField(t,'a');return true}
 function handle(e){const t=e.target;if(!(t instanceof HTMLElement)||!t.matches('input,select,textarea'))return;
  if(tripInput(e))return;
  draft(t.closest('form'));
@@ -96,7 +86,7 @@ function handle(e){const t=e.target;if(!(t instanceof HTMLElement)||!t.matches('
 // Capture input for immediate invalidation; regular change after built-in handlers to track the selected room.
 // Invalid trip count requires capture-level guard before legacy onchange can restore the old value.
 d.addEventListener('input',handle,true);
-d.addEventListener('change',e=>{if(e.target?.id==='trip72Adults')tripInput(e);else if(['trip72Room','trip72Pay'].includes(e.target?.id)&&by('trip72Adults')?.getAttribute('aria-invalid')==='true'){e.stopImmediatePropagation();e.preventDefault();const state=trip72State(data().find(o=>o.id===detail));e.target.value=e.target.id==='trip72Room'?state.r:state.pay;notice('اكتب عدد البالغين الصحيح أولًا')}},true);
+d.addEventListener('change',e=>{if(e.target?.id==='trip72Adults')tripInput(e);},true);
 d.addEventListener('change',e=>{if(e.target?.id!=='trip72Adults')handle(e)});
 d.addEventListener('click',e=>{const a=e.target.closest?.('#page [aria-disabled=true]');if(a&&tripBlocked77.has(a)){e.preventDefault();e.stopImmediatePropagation()}},true);
 })();

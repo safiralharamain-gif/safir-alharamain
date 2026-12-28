@@ -81,35 +81,32 @@ document.addEventListener('change',e=>{
 });
 if(shared){setTimeout(()=>{starting=false;go('summary')},0)}
 /* WhatsApp: require traveler and payment choices before opening the reviewed draft. */
-function draft(b,o,x){return trip77InquiryText(o,{r:x.r,a:Number(x.adults),pay:x.payment==='كاش'?'cash':x.payment==='تقسيط حسب المتاح'?'installment':'ask'},Number(x.children),Number(x.infants))}
-const payments=['كاش','تقسيط حسب المتاح','محتاج أعرف طرق السداد'];
+function draft(b,o,x){return bookingPrefix69(trip77InquiryText(o,x.s))}
 const draw=window.drawBooking112,launch=window.launchBooking112;
 window.drawBooking112=function(){
- draw();const b=booking112,o=b&&activeBooking112(b.id);
- if(!b||!o||b.custom||b.channel!=='wa'||!publicTripURL49(o))return;
- const x=b.review66||(b.review66={adults:String(b.selection?.a??persons),children:'0',infants:'0',r:b.selection?.r??b.room,payment:b.selection?.pay==='cash'?'كاش':b.selection?.pay==='installment'?'تقسيط حسب المتاح':'محتاج أعرف طرق السداد',reviewed:''});x.reviewed='';
- const sheet=document.querySelector('.bookingSheet112');if(!sheet)return;sheet.querySelectorAll('.bookingReview66').forEach(el=>el.remove());const actions=sheet.querySelector('.bookingActions112');
- const panel=document.createElement('section');panel.className='bookingReview66';
- panel.innerHTML='<h3>جهّز رسالة استفسارك</h3><div class="bookingFields66"><label>عدد البالغين<input data-field66="adults" type="number" min="1" max="99" inputmode="numeric" required></label><label>الأطفال<input data-field66="children" type="number" min="0" max="99" inputmode="numeric"></label><label>الرضع<input data-field66="infants" type="number" min="0" max="99" inputmode="numeric"></label><label>التسكين<select data-field66="r">'+rooms.map((r,i)=>'<option value="'+i+'">'+esc(r)+'</option>').join('')+'</select></label><label>طريقة السداد المطلوبة<select data-field66="payment"><option value="">اختار طريقة السداد</option>'+payments.map(x=>'<option>'+x+'</option>').join('')+'</select></label></div><button data-review66 class="full">راجع الرسالة قبل واتساب</button><p class="sub" data-review-status66>راجع رسالتك قبل فتح واتساب. إرسالها بموافقتك أنت فقط.</p><textarea readonly aria-label="معاينة رسالة واتساب" hidden></textarea>';
- sheet.insertBefore(panel,actions||sheet.lastElementChild);const proceed=actions?.querySelector('button.primary'),preview=panel.querySelector('textarea'),status=panel.querySelector('[data-review-status66]');
- const ready=document.createElement('a');ready.className='primary bookingWaReady112';ready.textContent='افتح واتساب';ready.hidden=true;ready.style.setProperty('display','none','important');if(proceed)proceed.replaceWith(ready);
- const copy=document.createElement('button');copy.type='button';copy.textContent='نسخ تفاصيل الرسالة';copy.hidden=true;copy.style.setProperty('display','none','important');panel.append(copy);
+ draw();const b=booking112,o=b&&activeBooking112(b.id);if(!b||!o||b.custom||b.channel!=='wa'||!publicTripURL49(o))return;
+ const x=b.review66||(b.review66={s:trip81Norm(b.selection||trip72State(o)),reviewed:'',bad:{}});x.reviewed='';
+ const sheet=document.querySelector('.bookingSheet112');if(!sheet)return;const actions=sheet.querySelector('.bookingActions112'),panel=document.createElement('section');panel.className='bookingReview66';
+ panel.innerHTML='<h3>جهّز رسالة استفسارك</h3><div class="bookingFields66"><label>عدد البالغين<input data-field66="a" type="number" min="1" max="100" step="1" inputmode="numeric" value="'+x.s.a+'"></label><label>التسكين<select data-field66="r">'+rooms.map((r,i)=>'<option value="'+i+'" '+(x.s.r===i?'selected':'')+'>'+esc(r)+'</option>').join('')+'</select></label><label>طريقة السداد<select data-field66="pay">'+Object.entries(trip72Pays).map(([k,v])=>'<option value="'+k+'" '+(x.s.pay===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div>'+trip81Fields(x.s)+'<p class="sub" data-review-status66>راجع بيانات الأسرة؛ أي تغيير يحتاج مراجعة جديدة قبل واتساب.</p><button data-review66 class="full">راجع الرسالة قبل واتساب</button><textarea readonly aria-label="معاينة رسالة واتساب" hidden style="display:none!important"></textarea>';
+ sheet.insertBefore(panel,actions||sheet.lastElementChild);const proceed=actions?.querySelector('button.primary'),preview=panel.querySelector('textarea'),status=panel.querySelector('[data-review-status66]'),ready=document.createElement('a'),copy=document.createElement('button');
+ ready.className='primary bookingWaReady112';ready.textContent='افتح واتساب';if(proceed)proceed.replaceWith(ready);copy.type='button';copy.textContent='نسخ تفاصيل الرسالة';panel.append(copy);
+ function hide(el){el.hidden=true;el.style.setProperty('display','none','important')}
+ function show(el){el.hidden=false;el.style.removeProperty('display')}
+ function invalidate(){x.reviewed='';preview.value='';hide(preview);hide(ready);ready.removeAttribute('href');hide(copy)}
+ function fieldId(el){return (el.dataset.field66||el.dataset.family81)+':'+(el.dataset.index81||'')}
+ function errors(){return Object.values(x.bad)}
+ function syncBackground(){b.selection=trip81Commit(o,x.s);b.room=x.s.r;if(active==='details'&&detail===o.id){const block=document.querySelector('#page .trip72Panel');if(block)block.outerHTML=trip72Panel(o);if(typeof share69Prepare==='function')share69Prepare()}}
+ function edit(e){const el=e.target,key=el.dataset.field66||el.dataset.family81;if(!key)return;invalidate();const before=x.s,fid=fieldId(el),res=trip81Field(x.s,key,el.value,Number(el.dataset.index81));
+ if(res.msg){x.bad[fid]={msg:res.msg,val:el.value};el.setAttribute('aria-invalid','true');status.textContent=res.msg;return}
+ delete x.bad[fid];el.removeAttribute('aria-invalid');x.s=res.s;
+ if((key==='c'||key==='i')&&before[key]!==x.s[key]){panel.querySelector('[data-minors81]').innerHTML=trip81MinorMarkup(x.s);for(const k of Object.keys(x.bad))if(k.startsWith('ca:')||k.startsWith('cb:')||k.startsWith('ia:'))delete x.bad[k]}
+ if(key==='r'){const adult=panel.querySelector('[data-field66=a]');if(!x.bad['a:'])adult.value=x.s.a}
+ syncBackground();status.textContent=errors().length?errors()[0].msg:'الاختيار اتحدث. راجع الرسالة قبل فتح واتساب.'}
+ for(const el of panel.querySelectorAll('[data-field66],[data-family81]')){const bad=x.bad[fieldId(el)];if(bad){el.value=bad.val;el.setAttribute('aria-invalid','true')}}
+ panel.addEventListener('input',edit);panel.addEventListener('change',edit);invalidate();
  copy.addEventListener('click',async()=>{if(!x.reviewed)return;try{await navigator.clipboard.writeText(x.reviewed);notice('تم نسخ الرسالة')}catch(_){preview.focus();preview.select();notice('حدد النص وانسخه يدويًا.')}});
- ready.addEventListener('click',e=>{const now=activeBooking112(b.id),href=bookingReadyWA112(b,x.reviewed||'');if(!now||!x.reviewed||draft(b,now,x)!==x.reviewed||!href||ready.getAttribute('href')!==href){e.preventDefault();notice('راجع الرسالة الأول.')}});
- const controls=[...panel.querySelectorAll('[data-field66]')];for(const el of controls)el.value=x[el.dataset.field66];
- ready.hidden=true;ready.style.setProperty('display','none','important');copy.hidden=true;copy.style.setProperty('display','none','important');
- function invalidate(){for(const el of controls)x[el.dataset.field66]=el.dataset.field66==='r'?Number(el.value):el.value;x.reviewed='';preview.hidden=true;preview.value='';ready.hidden=true;ready.style.setProperty('display','none','important');ready.removeAttribute('href');copy.hidden=true;copy.style.setProperty('display','none','important');}
- controls.forEach(el=>{el.addEventListener('input',invalidate);el.addEventListener('change',invalidate)});
- panel.querySelector('[data-review66]').addEventListener('click',()=>{
- invalidate();if(!b.number||!controls.every(el=>el.checkValidity())||!/^\d{1,2}$/.test(x.adults)||Number(x.adults)<1||!/^\d{1,2}$/.test(x.children)||!/^\d{1,2}$/.test(x.infants)||!validRoom(x.r)||!payments.includes(x.payment)){status.textContent='اختار الرقم وعدد المسافرين وطريقة السداد الأول.';return}
- const now=activeBooking112(b.id);if(!now||b.snapshot!==snapshot115(now)){status.textContent='العرض اتغير. افتح تفاصيله من جديد.';return}
- const content=draft(b,now,x);if(content.length>3500){status.textContent='الرسالة طويلة. تواصل مع المكتب بالاتصال.';return}
- x.reviewed=content;preview.value=content;preview.hidden=false;copy.hidden=false;copy.style.removeProperty('display');status.textContent='دي الرسالة اللي هتفتح في واتساب. مش هتتبعت تلقائيًا.';const href=bookingReadyWA112(b,content);if(!href){status.textContent='راجع العرض وانسخ الرسالة للتواصل.';return}ready.setAttribute('href',href);ready.hidden=false;ready.style.removeProperty('display');copy.hidden=false;requestAnimationFrame(()=>ready.scrollIntoView({block:'nearest',behavior:'auto'}));
- });
+ ready.addEventListener('click',e=>{const now=activeBooking112(b.id),href=bookingReadyWA112(b,x.reviewed||'');if(!now||errors().length||!x.reviewed||draft(b,now,x)!==x.reviewed||!href||ready.getAttribute('href')!==href){e.preventDefault();notice('راجع الرسالة الأول.')}});
+ panel.querySelector('[data-review66]').addEventListener('click',()=>{invalidate();if(errors().length){status.textContent=errors()[0].msg;return}if(!b.number){status.textContent='اختار رقم واتساب من فريقنا.';return}const now=activeBooking112(b.id);if(!now||b.snapshot!==snapshot115(now)){status.textContent='العرض اتغير؛ افتح تفاصيله من جديد.';return}const content=draft(b,now,x);if(content.length>3500){status.textContent='الرسالة طويلة؛ تواصل مع المكتب بالاتصال.';return}syncBackground();x.reviewed=content;preview.value=content;show(preview);show(copy);status.textContent='دي الرسالة اللي هتفتح في واتساب. مش هتتبعت تلقائيًا.';const href=bookingReadyWA112(b,content);if(!href){status.textContent='راجع العرض وانسخ الرسالة للتواصل.';return}ready.href=href;show(ready);requestAnimationFrame(()=>ready.scrollIntoView({block:'nearest',behavior:'auto'}))});
 };
-window.launchBooking112=function(){
- const b=booking112,x=b?.review66;if(!x||b.channel!=='wa')return launch();
- const o=activeBooking112(b.id);if(!o||!x.reviewed||draft(b,o,x)!==x.reviewed)return notice('راجع الرسالة الأول.');
- const old=b.text;b.custom=true;b.text=x.reviewed;try{return launch()}finally{b.custom=false;b.text=old}
-};
+window.launchBooking112=function(){const b=booking112,x=b?.review66;if(!x||b.channel!=='wa')return launch();const o=activeBooking112(b.id);if(!o||!x.reviewed||Object.keys(x.bad).length||draft(b,o,x)!==x.reviewed)return notice('راجع الرسالة الأول.');const old=b.text;b.custom=true;b.text=x.reviewed;try{return launch()}finally{b.custom=false;b.text=old}};
 })();

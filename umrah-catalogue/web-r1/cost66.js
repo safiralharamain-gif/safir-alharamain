@@ -16,28 +16,13 @@ function plan(o,r,n){
  const t=paymentSchedule127(o.prices[r]*n,o.deposit,o.months);return t?{...t,label:'تقسيط معلن يحتاج مراجعة · حساب تقريبي حسب الشروط المكتوبة في البرنامج، راجعها مع سفير قبل الحجز'}:null
 }
 window.total=function(){
- const t=D.getElementById('total');if(!t)return;const o=data().find(x=>x.id===detail);if(!o){t.textContent='البرنامج مش متاح حاليًا.';return}
- if(partialCost106(o)){t.textContent='السعر غير مكتمل، مش هنحسب تكلفة كاملة من غير سعر نهائي.';return}
- if(!integer(persons,100)||persons<1||!integer(kids,100)||!integer(babies,100)){t.textContent='راجع عدد المسافرين من فضلك.';return}
- const p=o.prices?.[room];if(!positive(p)){t.textContent='سعر التسكين ده مش معلن. اسألنا عن السعر قبل ما تحسب التكلفة.';return}
- const adult=p*persons,knownChildren=!kids||positive(o.kid),knownBabies=!babies||positive(o.baby),child=kids&&knownChildren?o.kid*kids:0,baby=babies&&knownBabies?o.baby*babies:0;
- const known=adult+child+baby;
- let html='<section class="cost66-box"><h3>تفاصيل الحساب</h3>'+row(o,'سعر الفرد البالغ · '+rooms[room],p)+row(o,'البالغين × '+persons,adult);
- if(kids)html+=row(o,'الأطفال × '+kids,knownChildren?child:'سعر الطفل غير معلن');
- if(babies)html+=row(o,'الرضّع × '+babies,knownBabies?baby:'سعر الرضيع غير معلن');
- if(!knownChildren||!knownBabies){html+='<div class="rate">إجمالي البنود المعروفة فقط<br><b class="price">'+esc(amount(o,known))+'</b></div><p class="notice">إجمالي تكلفة الأسرة الكامل غير متاح، عشان في سعر طفل أو رضيع محتاج نعرفه من الشركة. مش بنعتبره مجانًا.</p>'}
- else{html+='<div class="rate">إجمالي أسعار الأسرة المعلنة<br><b class="price">'+esc(amount(o,known))+'</b></div>';
- const payment=!kids&&!babies?plan(o,room,persons):null;
- if(payment){html+='<details class="cost66-plan" open><summary>المقدم والأقساط</summary>'+row(o,'المقدم',payment.down)+row(o,'المتبقي',payment.left)+row(o,'عدد الأقساط',String(payment.months))+row(o,'القسط المنتظم',payment.regular)+(payment.last!==payment.regular?row(o,'القسط الأخير',payment.last):'')+'<small>'+esc(payment.label)+'</small></details>'}
- else if(o.installments===true)html+='<p class="sub">تقسيط معلن يحتاج مراجعة. تفاصيل المقدم والأقساط '+(kids||babies?'للأطفال والرضّع غير مؤكدة.':'غير كافية للحساب.')+' هنراجعها معاك قبل الحجز.</p>';
- }
- if(o.installments!==true)html+='<p class="sub">تقسيط غير معلن</p>';
- if(typeof o.plan==='string'&&o.plan.trim())html+='<p class="sub">'+esc(safePublicText100(o.plan))+'</p>';
- if(!kids&&!babies&&persons>=2&&typeof roomAlternatives127==='function'){
-  const choices=roomAlternatives127(o.prices,persons);if(choices.length)html+='<details class="cost66-plan"><summary>بدائل توزيع الغرف (حسابيًا)</summary><small>دي بدائل حسابية فقط؛ توفر الغرف يحتاج مراجعة مع الشركة.</small>'+choices.map(x=>row(o,[x.quad&&x.quad+' رباعي',x.triple&&x.triple+' ثلاثي',x.double&&x.double+' ثنائي'].filter(Boolean).join(' + '),x.total)).join('')+'</details>';
- }
- html+=services122(o)+'<p class="sub">الأرقام من الأسعار المسجلة، وأي خدمات أو تكاليف غير معلنة مش محسوبة. سفير لا يضيف رسومًا على المعتمر.</p><button type="button" class="full minor" onclick="go(\'doorPage102\')">احسب المواصلات والمصاريف من باب البيت</button></section>';
- t.innerHTML=html
+ const t=D.getElementById('total');if(!t)return;const o=activeBooking112(detail);if(!o){t.textContent='البرنامج مش متاح حاليًا.';return}if(!trip81CanAct(detail))return;
+ const s=trip72State(o),f=trip81Family(o,s);let html='<section class="cost66-box"><h3>تفاصيل الحساب</h3>'+trip72PriceMarkup(o,s);
+ const payment=!f.partial&&!s.c&&!s.i?plan(o,s.r,s.a):null;
+ if(payment)html+='<details class="cost66-plan" open><summary>المقدم والأقساط</summary>'+row(o,'المقدم',payment.down)+row(o,'المتبقي',payment.left)+row(o,'عدد الأقساط',String(payment.months))+row(o,'القسط المنتظم',payment.regular)+(payment.last!==payment.regular?row(o,'القسط الأخير',payment.last):'')+'<small>'+esc(payment.label)+'</small></details>';
+ else if(o.installments===true)html+='<p class="sub">تقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.</p>';
+ if(!f.partial&&!s.c&&!s.i&&s.a>=2&&typeof roomAlternatives127==='function'){const choices=roomAlternatives127(o.prices,s.a);if(choices.length)html+='<details class="cost66-plan"><summary>بدائل توزيع الغرف (حسابيًا)</summary><small>دي بدائل حسابية فقط؛ توفر الغرف يحتاج مراجعة مع الشركة.</small>'+choices.map(x=>row(o,[x.quad&&x.quad+' رباعي',x.triple&&x.triple+' ثلاثي',x.double&&x.double+' ثنائي'].filter(Boolean).join(' + '),x.total)).join('')+'</details>'}
+ html+=services122(o)+'<p class="sub">الأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.</p>'+(!f.partial?'<button type="button" class="full minor" onclick="go(&quot;doorPage102&quot;)">احسب المواصلات والمصاريف من باب البيت</button>':'')+'</section>';t.innerHTML=html
 };
 const old=window.publishedLabel122;
 if(typeof old==='function')window.publishedLabel122=function(o,now=Date.now()){
