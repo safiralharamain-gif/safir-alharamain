@@ -261,7 +261,7 @@ function panel(a){
  if(!firms.length)return '';
  const rows=firms.map(g=>{
  const offers=a.filter(o=>groupKey(companyName(o))===g.key),preview=offers.slice(0,2).map(o=>esc(o.title)).join(' · ');
- return '<button type="button" class="firmRow" data-r27-followed-company="'+esc(g.key)+'" aria-label="عرض '+esc(g.name)+'">'+companyLogo(g.name)+'<span><strong>'+esc(g.name)+'</strong><small>'+(offers.length?'عروض منشورة حاليًا · '+offers.length:'لم نتحقق من عرض منشور حديثًا')+'</small>'+(preview?'<small>'+preview+'</small>':'')+'</span><span class="chev" aria-hidden="true">‹</span></button>';
+ return '<button type="button" class="firmRow" data-r27-followed-company="'+esc(g.key)+'" aria-label="عرض '+esc(g.name)+'">'+companyLogo(g.name)+'<span><strong>'+esc(g.name)+firmBadge115(g.name)+'</strong><small>'+(offers.length?'عروض منشورة حاليًا · '+offers.length:'لم نتحقق من عرض منشور حديثًا')+'</small>'+(preview?'<small>'+preview+'</small>':'')+'</span><span class="chev" aria-hidden="true">‹</span></button>';
  }).join('');
  return '<section id="r27FollowedCompanies" class="card space" aria-label="الشركات التي أتابعها"><h3>الشركات التي أتابعها</h3><p class="sub">'+(window.safirAccountStore65?.active()?'متابعتك ضمن اختيارات حسابك؛ يمكن مزامنتها عند الاتصال.':'متابعتك محفوظة على جهازك فقط.')+' شوف أحدث البرامج المنشورة عند فتح الشركة.</p>'+rows+'</section>';
 }

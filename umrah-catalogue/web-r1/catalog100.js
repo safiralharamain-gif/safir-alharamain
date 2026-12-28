@@ -103,7 +103,7 @@ function openSelectedCatalog79(ids){
 function sharedCatalogCard79(o){
  const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن'));
  const caution=priceCaution95(o)||'الأسعار والتوفر النهائي عند التواصل.';
- return '<section class="trip card sharedCatalogCard79"><h3>'+h(o.title)+'</h3><p><b>'+h(companyName(o))+'</b></p>'+thumbMarkup(o)+'<p>'+h([o.period,o.days?o.days+' يوم':null,o.airport].filter(Boolean).join(' · '))+'</p><p>مكة: '+h(o.hotel)+'<br>المدينة: '+h(o.madina)+'</p><p>'+rooms.map((label,i)=>esc(label)+': <b>'+esc(priceDisplay106(o,i))+'</b>').join(' · ')+'</p><small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="go(&quot;details&quot;,&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="openBooking112(&quot;'+id+'&quot;)">احجز لي في الرحلة</button></div></section>'
+ return '<section class="trip card sharedCatalogCard79"><h3>'+h(o.title)+'</h3><p><b>'+h(companyName(o))+tripBadge115(o)+'</b></p>'+thumbMarkup(o)+'<p>'+h([o.period,o.days?o.days+' يوم':null,o.airport].filter(Boolean).join(' · '))+'</p><p>مكة: '+h(o.hotel)+'<br>المدينة: '+h(o.madina)+'</p><p>'+rooms.map((label,i)=>esc(label)+': <b>'+esc(priceDisplay106(o,i))+'</b>').join(' · ')+'</p><small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="go(&quot;details&quot;,&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="openBooking112(&quot;'+id+'&quot;)">احجز لي في الرحلة</button></div></section>'
 }
 function sharedCatalog79Screen(){
  const rows=sharedCatalogResolve79(),unavailable=sharedCatalogState79.skipped+sharedCatalogState79.ids.length-rows.length;
@@ -161,7 +161,7 @@ function liveCostSet82(k){if(!liveResultsState82||!resultCostKeys82.includes(k))
 function filteredOffer82(id){if(!liveResultsState82||!activeBooking112(id))return notice('البرنامج غير متاح حاليًا.');const r=liveResultsState82.room;const prior=trip72States.get(id);trip72States.set(id,trip81Norm({...prior,r,a:prior?.a??1,pay:prior?.pay??'ask',quote:null,fromLink:false}));go('details',id)}
 function filteredCard82(o,r){
  const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),c=priceClass82(o,r),price=priceDisplay106(o,r);
- return '<section class="trip card liveResultCard82"><h3>'+h(o.title)+'</h3><p>'+h(companyName(o))+' · '+h(o.period)+'</p>'+thumbMarkup(o,false,r)+'<p>مكة: '+h(o.hotel)+' · المدينة: '+h(o.madina)+'</p><p>'+esc(roomPriceLabel114(r))+': <b>'+esc(price)+'</b></p>'+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
+ return '<section class="trip card liveResultCard82"><h3>'+h(o.title)+'</h3><p>'+h(companyName(o))+tripBadge115(o)+' · '+h(o.period)+'</p>'+thumbMarkup(o,false,r)+'<p>مكة: '+h(o.hotel)+' · المدينة: '+h(o.madina)+'</p><p>'+esc(roomPriceLabel114(r))+': <b>'+esc(price)+'</b></p>'+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
 }
 function liveResults82Screen(){
  const f=liveResultsState82;if(!f)return head('نتائج برامج العمرة')+'<section class="card empty">الرابط غير صالح أو يحتوي على اختيارات لم تعد متاحة.</section>'+btn('كل برامج العمرة','go(&quot;home&quot;)','full');

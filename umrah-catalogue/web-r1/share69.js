@@ -12,6 +12,7 @@ function share69Caption(o){if(window.safirRevisionPending50?.())return '';
  const start=share69Date(o.start),end=share69Date(o.returnDate||o.end),period=start?start+(end?' إلى '+end:'')+(o.days?' | '+o.days+' يوم':''):safe(o.period);
  const selected=trip72State(o),n=trip72Price(o,selected.r),price=['• التسكين: '+rooms[selected.r]+' · '+trip81CountText(selected),n!==null?'• '+roomPriceLabel114(selected.r)+': '+priceDisplay106(o,selected.r):'• سعر التسكين غير معلن',...trip81CostLines(o,selected).map(v=>'• '+v)].filter(Boolean);if(selected.c||selected.i)price.push('• '+trip81AgeText(selected));if(selected.pay!=='ask')price.push('• السداد المطلوب: '+trip72Pays[selected.pay]);
  let result=['🕋 '+title,(isAslBrand105(o.company)?'✨ مع سفير الحرمين (التسويق والمتابعة)':'✨ مع '+safe(companyName(o))),''];
+ if(companyVerified115(o.company,o.license))result.push('• تم التحقق من بيانات الترخيص رقم '+String(o.license)+'؛ لا يعني اعتماد الرحلة.','');
  if(period)result.push('📅 السفر: '+period);
  if(o.airport||o.flight)result.push('✈️ '+[o.airport==='غير مذكور بالإعلان'?'مطار السفر غير مذكور بالإعلان':o.airport?'من '+safe(o.airport):'',o.flight?safe(o.flight):''].filter(Boolean).join(' | '));
  result.push('');

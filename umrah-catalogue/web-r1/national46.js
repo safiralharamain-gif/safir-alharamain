@@ -18,7 +18,7 @@ function national46DetailScreen(){
  const r=national46State.rows.find(x=>x.license===national46State.selected);
  const g=r&&publicFirms105().find(x=>x.name===r.name&&companyLicense(x.name)===r.license);
  if(!g)return head('لا توجد عروض حالية لهذه الشركة')+navigate('national46','شركات لديها برامج حالية','primary');
- return head('شركة لديها برامج حالية')+'<section class="card"><b>'+esc(g.name)+'</b>'+line('رقم الترخيص المسجل',r.license)+'<button class="primary full" type="button" onclick="national46Open(&quot;'+esc(r.license)+'&quot;)">عرض برامج الشركة</button></section>'
+ return head('شركة لديها برامج حالية')+'<section class="card"><b>'+esc(g.name)+firmBadge115(g.name)+'</b>'+line('رقم الترخيص المسجل',r.license)+'<button class="primary full" type="button" onclick="national46Open(&quot;'+esc(r.license)+'&quot;)">عرض برامج الشركة</button></section>'
 }
 function national46DetailDraw(){}
 function national46Back(){go('national46')}

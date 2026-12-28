@@ -5,7 +5,7 @@ function govOptions(selected,empty){
 }
 function profileCard(g){
  const p=profile(g.name);
- return '<section class="card identity">'+companyLogo(g.name,true)+'<div class="idTop">ملف الشركة</div>'+(p.license?line('رقم الترخيص السياحي',p.license)+line('الفئة',p.category||'غير محددة')+'<small>بيانات الترخيص من الدليل المسجل. التحقق من الترخيص الساري والنشاط قبل الحجز ضروري.</small>':'<small>هوية الجهة المعروضة حسب البرنامج المنشور.</small>')+navigate('contact','للحجز والاستفسار تواصل مع سفير الحرمين','primary full')+'</section>';
+ return '<section class="card identity">'+companyLogo(g.name,true)+'<div class="idTop">'+esc(g.name)+firmBadge115(g.name)+'</div>'+(companyVerified115(g.name,p.license)?line('رقم الترخيص السياحي',p.license)+line('الفئة','أ')+companyBadgeScope115():isAslBrand105(g.name)?'<small>التسويق والمتابعة: أصل المقام – سفير الحرمين. الشركة السياحية المنفذة حسب كل برنامج.</small>':'<small>الجهة المعلنة؛ لم يتم التحقق من بيانات الترخيص.</small>')+navigate('contact','للحجز والاستفسار تواصل مع سفير الحرمين','primary full')+'</section>';
 }
 function areaFor(o){return profile(companyName(o)).gov}
 function priority(g){return g===govs[0]?0:g?1:2}
