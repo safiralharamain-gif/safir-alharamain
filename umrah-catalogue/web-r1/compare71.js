@@ -1,7 +1,7 @@
 /* R71: explicit, local-only comparison share preview. No network uploads or private UI capture. */
 (()=>{
 'use strict';
-let modal=null,urls=[],files=[],state=null,sequence=0,focus=null;
+let modal=null,urls=[],files=[],state=null,sequence=0,focus=null,watch=null,timer=0;
 const clean=x=>safePublicText100(String(x??''));
 window.compare71Date=function(o){const period=clean(o.period);if(period&&/محرم|صفر|ربيع|جمادى|رجب|شعبان|رمضان|شوال|القعدة|الحجة/.test(period))return period;const start=share69Date(o.start),end=share69Date(o.returnDate||o.end);return start?start+(end?' إلى '+end:''):period};
 const native=()=>typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42;
@@ -21,8 +21,12 @@ function caption(rows,r,url,diffs,fields){
  lines.push('الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات يؤثر على المقارنة.','','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':',url);
  return lines.join('\n')
 }
-function valid(){if(!state||window.safirRevisionPending50?.())return false;return state.rows.every(o=>{const now=activeBooking112(o.id);return now&&!partialCost106(now)&&snapshot115(now)===state.snapshots.get(o.id)})}
-function close(){if(!modal)return false;sequence++;urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];state=null;const d=modal;modal=null;try{if(d.open)d.close()}catch(_){}d.remove();focus?.focus?.({preventScroll:true});focus=null;return true}
+function valid(){if(!state||window.safirRevisionPending50?.())return false;try{if(state.selection&&state.selection()!==state.selectionKey)return false;const current=new Map(data().map(o=>[o.id,o]));return state.rows.every(o=>{const now=current.get(o.id);return now&&!partialCost106(now)&&snapshot115(now)===state.snapshots.get(o.id)})}catch(_){return false}}
+function stopWatcher(){watch?.disconnect();watch=null;clearInterval(timer);timer=0}
+function invalidatePreview(){if(!modal||!state)return;sequence++;stopWatcher();urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];state=null;modal.querySelector('.compare71Images')?.replaceChildren();const ta=modal.querySelector('textarea');if(ta){ta.value='';ta.closest('details')?.remove()}modal.querySelectorAll('.compare71Actions button').forEach(b=>b.disabled=true);modal.querySelector('.compare71Status').textContent='المقارنة اتغيرت أو برنامج لم يعد متاحًا. اقفلها وافتح المقارنة الحالية من جديد.';}
+function currentPreview(){if(valid())return true;invalidatePreview();return false}
+function watchPreview(){const page=document.getElementById('page');if(page){watch=new MutationObserver(()=>{if(state&&!valid())invalidatePreview()});watch.observe(page,{childList:true,subtree:false})}timer=setInterval(()=>{if(state&&!valid())invalidatePreview()},1000)}
+function close(){if(!modal)return false;sequence++;stopWatcher();urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];state=null;const d=modal;modal=null;try{if(d.open)d.close()}catch(_){}d.remove();focus?.focus?.({preventScroll:true});focus=null;return true}
 window.closeCompare71=close;
 function wrap(ctx,value,width,maxSize){
  const x=clean(value)||'غير معلن',words=x.split(/\s+/),out=[];let line='';
@@ -62,31 +66,31 @@ async function prepare(rows,fields,r){
   const batches=[];for(let i=0;i<rows.length;i+=3)batches.push(rows.slice(i,i+3));
   for(let k=0;k<batches.length;k++){
    const part=batches[k],offset=k*3,cols=fields.map(([label,v])=>[label,v.slice(offset,offset+part.length)]);
-   const blob=await image(part,cols,r,k,batches.length);if(token!==sequence||!modal)return;
+   const blob=await image(part,cols,r,k,batches.length);if(token!==sequence||!modal||!currentPreview())return;
    const u=URL.createObjectURL(blob);urls.push(u);if(!native()&&typeof File==='function')files.push(new File([blob],'مقارنة-العمرة-'+(k+1)+'.jpg',{type:'image/jpeg'}));
    const fig=node('figure'),pan=node('div',null,'compare71Pan');const img=node('img');img.src=u;img.alt='صورة جدول المقارنة '+(k+1)+' من '+batches.length;pan.append(img);fig.append(pan,btn71('تكبير الصورة',e=>{const big=pan.classList.toggle('compare71Zoom');e.currentTarget.textContent=big?'تصغير الصورة':'تكبير الصورة';},'minor'));
    const cap=node('figcaption','الصورة '+(k+1)+' من '+batches.length);fig.append(cap);
-   if(!native()){const a=node('a','حفظ الصورة','compare71Save');a.href=u;a.download='مقارنة-العمرة-'+(k+1)+'.jpg';fig.append(a)}
+   if(!native()){const a=node('a','حفظ الصورة','compare71Save');a.href=u;a.download='مقارنة-العمرة-'+(k+1)+'.jpg';a.addEventListener('click',e=>{if(!currentPreview())e.preventDefault()});fig.append(a)}
    display.append(fig);
   }
-  if(token!==sequence||!modal)return;
+  if(token!==sequence||!modal||!currentPreview())return;
   const can=!native()&&files.length===batches.length&&navigator.share&&typeof navigator.canShare==='function'&&navigator.canShare({files});
   if(can){share.hidden=false;share.disabled=false;status.textContent='الصورة جاهزة. اختار المشاركة أو حفظ الصورة.'}
   else status.textContent=native()?'الصورة جاهزة للعرض. التطبيق الحالي يشارك النص والرابط فقط. افتح الرابط في Chrome أو خذ لقطة للصورة.':'الصورة جاهزة للحفظ؛ مشاركة الملفات غير متاحة على هذا المتصفح. احفظ الصورة ثم شارك النص والرابط.'
  }catch(e){if(token===sequence&&modal)status.textContent='تعذر تجهيز الصورة هنا؛ مشاركة النص والرابط ما زالت متاحة.'}
 }
-window.compare71Open=function(rows,r,url,diffs,fields){
+window.compare71Open=function(rows,r,url,diffs,fields,selection=null){
  if(window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  if(rows.length<2||rows.length>50||!url)return notice('اختار برنامجين على الأقل للمقارنة');
- close();focus=document.activeElement;state={rows,r,url,diffs,text:caption(rows,r,url,diffs,fields),snapshots:new Map(rows.map(o=>[o.id,snapshot115(o)]))};
+ close();focus=document.activeElement;state={rows,r,url,diffs,selection,selectionKey:selection?selection():null,text:caption(rows,r,url,diffs,fields),snapshots:new Map(rows.map(o=>[o.id,snapshot115(o)]))};
  const d=node('dialog',null,'compare71Dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','مشاركة وصورة المقارنة');modal=d;
  const top=node('div',null,'compare71Top');top.append(node('h2','شارك المقارنة'),btn71('إغلاق ×',close,'minor'));d.append(top);
  d.append(node('p','نفس البرامج ونفس نوع التسكين. راجع الصورة والنص قبل المشاركة.','sub'));
  const status=node('p','جاري تجهيز صورة الجدول…','compare71Status');status.setAttribute('aria-live','polite');
  const actions=node('div',null,'compare71Actions');
- const share=btn71('شارك الصورة والنص والرابط',async()=>{if(!valid())return notice('المقارنة اتغيرت. اقفل وافتحها من جديد.');try{if(!navigator.canShare?.({files}))return notice('الجهاز لا يدعم مشاركة الصورة. احفظها وشارك النص.');await navigator.share({title:'مقارنة برامج العمرة',text:state.text,files:[...files]})}catch(e){if(e.name!=='AbortError')notice('مشاركة الصورة لم تكتمل؛ احفظ الصورة أو شارك النص.')}},'primary');share.dataset.compareFile71='1';share.hidden=true;share.disabled=true;
- actions.append(share,btn71('شارك النص والرابط',()=>{if(!valid())return notice('المقارنة اتغيرت. افتحها من جديد.');Device.share(state.text)},'primary'),btn71('نسخ النص',async()=>{if(!valid())return notice('المقارنة اتغيرت. افتحها من جديد.');try{await navigator.clipboard.writeText(state.text);notice('تم نسخ النص')}catch(_){d.querySelector('textarea').focus();d.querySelector('textarea').select();notice('حدد النص وانسخه يدويًا.')}},'minor'));
+ const share=btn71('شارك الصورة والنص والرابط',async()=>{if(!currentPreview())return notice('المقارنة اتغيرت. اقفل وافتحها من جديد.');try{if(!navigator.canShare?.({files}))return notice('الجهاز لا يدعم مشاركة الصورة. احفظها وشارك النص.');await navigator.share({title:'مقارنة برامج العمرة',text:state.text,files:[...files]})}catch(e){if(e.name!=='AbortError')notice('مشاركة الصورة لم تكتمل؛ احفظ الصورة أو شارك النص.')}},'primary');share.dataset.compareFile71='1';share.hidden=true;share.disabled=true;
+ actions.append(share,btn71('شارك النص والرابط',()=>{if(!currentPreview())return notice('المقارنة اتغيرت. افتحها من جديد.');Device.share(state.text)},'primary'),btn71('نسخ النص',async()=>{if(!currentPreview())return notice('المقارنة اتغيرت. افتحها من جديد.');const review=state,ticket=sequence;const still=()=>modal===d&&state===review&&sequence===ticket&&currentPreview();try{await navigator.clipboard.writeText(review.text);if(still())notice('تم نسخ النص')}catch(_){if(!still())return;const ta=d.querySelector('textarea');if(!ta||!ta.isConnected)return;const preview=ta.closest('details');if(preview)preview.open=true;ta.focus();ta.select();notice('حدد النص وانسخه يدويًا.')}},'minor'));
  d.append(actions,status,node('div',null,'compare71Images'));const preview=node('details');preview.open=false;preview.append(node('summary','معاينة النص والرابط'));const ta=node('textarea');ta.readOnly=true;ta.value=state.text;ta.rows=12;ta.setAttribute('aria-label','نص المشاركة');preview.append(ta);d.append(preview);
- d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('close',close,{once:true});d.addEventListener('click',e=>{if(e.target===d)close()});document.body.append(d);d.showModal();prepare(rows,fields,r)
+ d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('close',close,{once:true});d.addEventListener('click',e=>{if(e.target===d)close()});document.body.append(d);d.showModal();watchPreview();prepare(rows,fields,r)
 };
 })();

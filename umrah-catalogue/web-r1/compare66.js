@@ -36,6 +36,7 @@ function link(rows,r,diffs=false){
  if(rows.length<2||rows.length>50||!validRoom(r))return '';
  const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('compare',rows.map(o=>o.id).join(','));u.searchParams.set('room',String(r));if(diffs)u.searchParams.set('diff','1');return u.href
 }
+function sharedTripLink66(o,r){const raw=publicTripURL49(o);if(!raw||!validRoom(r))return '';const u=new URL(raw);u.searchParams.set('room',String(r));return u.href}
 function sharePanel(rows,r,missing=0,diffs=false){
  const url=link(rows,r,diffs);if(!url)return rows.length>50?'<p class="sub">اختار ٥٠ برنامج أو أقل لمشاركة المقارنة.</p>':'';
  return '<section class="card compareShare66"><h3>شارك المقارنة بالصورة والرابط</h3><p class="sub">نفس البرامج ونفس نوع التسكين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' تم استبعاد '+missing+' برنامج غير متاح.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><div class="actions"><button class="primary" data-compare-share66>شارك المقارنة</button><button class="minor" data-compare-image71>صورة المقارنة</button></div></section>'
@@ -51,7 +52,7 @@ window.summary=function(a){
  if(!shared)return originalSummary(a);
  const {rows,unavailable}=resolve(shared.ids);
  return head('مقارنة مشتركة')+'<section class="card compareShared66"><p>المقارنة دي جت لك من رابط مشاركة. سلة المقارنة بتاعتك لسه محفوظة زي ما هي.</p>'+(unavailable?'<p class="sub">تم استبعاد '+unavailable+' برنامج لم يعد متاحًا أو غير صالح.</p>':'')+'<button data-compare-return66>ارجع لسلتي</button></section>'+
- (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+tradeoffs(rows,shared.r)+table(rows,shared.r,shared.diff)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+'</b><h3>'+esc(o.title)+'</h3><a href="'+esc(publicTripURL49(o))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
+ (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+tradeoffs(rows,shared.r)+table(rows,shared.r,shared.diff)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+'</b><h3>'+esc(o.title)+'</h3><a href="'+esc(sharedTripLink66(o,shared.r))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
 };
 let starting=!!shared;
 const oldRender=window.render;
@@ -68,11 +69,12 @@ window.render=function(...args){
  }
  return v;
 };
-window.compare71OpenLocal=function(){const rows=compareOrder102(resolve(pair).rows),diffs=active==='summary'&&onlyDifferences102;if(rows.length<2)return notice('اختار برنامجين على الأقل للمقارنة');compare71Open(rows,room,link(rows,room,diffs),diffs,tableModel71(rows,room,diffs))};
+function comparePreviewKey66(){return JSON.stringify(shared&&active==='summary'?['shared',shared.ids,shared.r,shared.diff]:[active,pair,room,active==='summary'&&onlyDifferences102,pin102])}
+window.compare71OpenLocal=function(){const rows=compareOrder102(resolve(pair).rows),diffs=active==='summary'&&onlyDifferences102;if(rows.length<2)return notice('اختار برنامجين على الأقل للمقارنة');compare71Open(rows,room,link(rows,room,diffs),diffs,tableModel71(rows,room,diffs),comparePreviewKey66)};
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-compare-share66],[data-compare-return66],[data-compare-image71]');if(!btn)return;
  if(btn.hasAttribute('data-compare-return66')){leaveShared();go('compare');return}
- const url=btn.closest('.compareShare66')?.querySelector('input')?.value;if(url){const p=new URL(url).searchParams;const {rows}=resolve(p.get('compare').split(','));const r=Number(p.get('room')),diffs=p.get('diff')==='1';if(rows.length>=2&&validRoom(r))compare71Open(rows,r,link(rows,r,diffs),diffs,tableModel71(rows,r,diffs));else notice('المقارنة لم تعد متاحة.')}
+ const url=btn.closest('.compareShare66')?.querySelector('input')?.value;if(url){const p=new URL(url).searchParams;const {rows}=resolve(p.get('compare').split(','));const r=Number(p.get('room')),diffs=p.get('diff')==='1';if(rows.length>=2&&validRoom(r))compare71Open(rows,r,link(rows,r,diffs),diffs,tableModel71(rows,r,diffs),comparePreviewKey66);else notice('المقارنة لم تعد متاحة.')}
 });
 document.addEventListener('change',e=>{
  if(!shared)return;

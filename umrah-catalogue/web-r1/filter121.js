@@ -24,7 +24,7 @@ function openFilter121(){if(sheet121)return true;if(active!=='home'||!window.mat
 }
 function toggleState121(id,heart){
  let a=heart?fav:pair,had=a.includes(id);if(!data().some(o=>o.id===id)&&!had)return;if(!heart&&!had&&partialCost106(data().find(o=>o.id===id)))return notice('عرض سعره غير مكتمل؛ لا يدخل مقارنة التكلفة الكاملة');
- if(window.safirAccountStore65?.active()&&!had&&a.length>=(heart?500:50))return notice(heart?'المفضلة وصلت للحد الحالي، امسح اختيار قديم الأول.':'المقارنة وصلت لـ ٥٠ برنامج، شيل برنامج الأول.');
+ if((!heart||window.safirAccountStore65?.active())&&!had&&a.length>=(heart?500:50))return notice(heart?'المفضلة وصلت للحد الحالي، امسح اختيار قديم الأول.':'المقارنة وصلت لـ ٥٠ برنامج، شيل برنامج الأول.');
  let old=a.slice(),next=had?old.filter(x=>x!==id):old.concat(id),key=heart?'fav':cartKey(),saved=JSON.stringify(next);
  try{save(key,next);if(JSON.stringify(read(key,[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+key)!==saved))throw Error();if(!heart){save('pair',next);if(JSON.stringify(read('pair',[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+'pair')!==saved))throw Error()}}
  catch(e){try{save(key,old);if(!heart)save('pair',old)}catch(_){}notice('تعذر حفظ التغيير؛ جرّب تاني');return}
