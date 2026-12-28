@@ -2,7 +2,7 @@
 (()=>{
  const page=location.pathname.split('/').pop(),allowed=new Set(['hotels.html','flights.html','transport.html','visa.html','barcode.html','travel.html','umrah-enquiry.html']);if(!allowed.has(page))return;
  const form=document.querySelector('#hotel-request72,form[data-service]');if(!form)return;
- const get=n=>form.elements.namedItem(n),dates=[...form.querySelectorAll('input[type=date]')],hotel=page==='hotels.html',flight=page==='flights.html',transport=page==='transport.html',departure=get(hotel?'تاريخ الوصول':'تاريخ الذهاب'),returnDate=get(hotel?'تاريخ المغادرة':'تاريخ العودة (إن وجد)'),returnTime=transport?get('وقت العودة'):null,departTime=transport?get('وقت الذهاب'):null,kind=flight?get('نوع التذكرة'):transport?get('نوع الرحلة'):null,nights=hotel?get('عدد الليالي'):null,from=flight?get('من مطار'):null,to=flight?get('إلى مطار'):null;
+ const get=n=>form.elements.namedItem(n),dates=[...form.querySelectorAll('input[type=date]')],hotel=page==='hotels.html',flight=page==='flights.html',transport=page==='transport.html',departure=get(hotel?'تاريخ الوصول':'تاريخ الذهاب'),returnDate=get(hotel?'تاريخ المغادرة':'تاريخ العودة (إن وجد)'),returnTime=transport?get('وقت العودة'):null,departTime=transport?get('وقت الذهاب'):null,kind=flight?get('نوع التذكرة'):transport?get('نوع الرحلة'):null,nights=hotel?get('عدد الليالي'):null,from=flight?get('من مطار'):null,to=flight?get('إلى مطار'):null,phone=get('رقم الموبايل');
  const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});
  const cairoToday=()=>{const values=Object.fromEntries(formatter.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return `${values.year}-${values.month}-${values.day}`};
  const nextDay=iso=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)};
@@ -16,6 +16,7 @@
   if(kind&&returnDate){const one=kind.value==='ذهاب فقط';toggle(returnDate,!one);toggle(returnTime,!one)}
   for(const el of dates){if(el.disabled)continue;el.min=today;el.setCustomValidity(el.value&&el.value<today?'اختار تاريخ النهارده أو بعده.':'')}
   if(nights)nights.setCustomValidity('');if(to)to.setCustomValidity('');if(returnTime)returnTime.setCustomValidity('');
+  if(phone){const raw=phone.value.normalize('NFKC').trim().replace(/[٠-٩۰-۹]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.includes(c)?'٠١٢٣٤٥٦٧٨٩'.indexOf(c):'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));let digits=raw.replace(/[\s().-]/g,'');if(digits.startsWith('00'))digits='+'+digits.slice(2);phone.setCustomValidity((phone.required&&!raw||raw&&!/^\+?\d{7,15}$/.test(digits))?'اكتب رقم موبايل صحيح بالأرقام من 7 إلى 15 رقمًا.':'')}
   if(returnDate&&!returnDate.disabled&&departure){
    if(departure.value&&departure.value>=today){returnDate.min=hotel?nextDay(departure.value):departure.value;}
    if(returnDate.value){if(!departure.value){returnDate.setCustomValidity(hotel?'حدد تاريخ الوصول الأول.':'حدد تاريخ الذهاب الأول.');}
