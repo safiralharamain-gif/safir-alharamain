@@ -22,7 +22,7 @@ g.DurationPrice119={duration,price,currency,groups,flatten,sameDuration};
 })(typeof window==='undefined'?globalThis:window);
 // Host adapters; invoked after app UI/global helpers loaded.
 let priceDuration119=15,priceChoices119=[],priceUnranked119=0,discoverDuration119=15,discoverChoices119=[];
-function fixedPublishedFare119(o){return !!o&&!partialCost106(o)&&typeof UmrahMarket117!=='undefined'&&UmrahMarket117.fixedFare66(o)}
+function fixedPublishedFare119(o){return !!o&&(!window.SafirControl81||window.SafirControl81.fresh()&&!window.SafirControl81.hasChanged(o))&&!partialCost106(o)&&typeof UmrahMarket117!=='undefined'&&UmrahMarket117.fixedFare66(o)}
 function priceOpts119(r=room){return {room:r,currency:'EGP',partial:o=>!fixedPublishedFare119(o)}}
 function chooseDuration119(groups,wanted){return groups.some(x=>x.days===wanted)?wanted:groups.some(x=>x.days===15)?15:groups[0]?.days||0}
 function durationRows119(a){const x=DurationPrice119.groups(a,priceOpts119());priceChoices119=x.groups.map(g=>g.days);priceUnranked119=x.unranked.length;priceDuration119=chooseDuration119(x.groups,priceDuration119);return x.groups.find(g=>g.days===priceDuration119)?.rows||[]}

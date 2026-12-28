@@ -29,4 +29,4 @@ const flightLabel105=o=>partialFlight105(o)?'<div class="notice"><b>السعر �
 function partialCost106(o){return !!(airfareUnclear106(o)||o?.estimateOnly106||partialFlight105(o))}
 function priceDisplay106(o,r){return o?.prices?.[r]?(o.estimateOnly106?'يبدأ من ':'')+fmt(o.prices[r]):'السعر عند الطلب'}
 function incompletePriceLabel106(o){return partialFlight105(o)?'السعر لا يشمل تذكرة الطيران.':o?.estimateOnly106?'سعر يبدأ من؛ التاريخ والفندق وبعض التكاليف يحتاجون مراجعة.':airfareUnclear106(o)?'بعض التكاليف لم تُذكر في الإعلان؛ السعر المعلن ليس تكلفة كاملة مؤكدة.':''}
-function publicSource105(o){const base=bundledFeed.offers.find(r=>r.id===o.id);return !!base&&referenceSignature113(base)===referenceSignature113(o)}
+function publicSource105(o){const base=bundledFeed.offers.find(r=>r.id===o.id);return !!base&&(referenceSignature113(base)===referenceSignature113(o)||window.SafirControl81?.isPublishedRow(o,base)===true)}

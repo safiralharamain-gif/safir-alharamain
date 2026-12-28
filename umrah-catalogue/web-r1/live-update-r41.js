@@ -21,7 +21,7 @@
  }
  function dirty(){for(const t of dirtyNodes)if(!t.isConnected||preserved(t))dirtyNodes.delete(t);return dirtyNodes.size>0}
  function editBusy(){return edit()||modal()||formDirty||dirty()||!!(typeof booking112!=='undefined'&&booking112)||!!document.querySelector('#v48Screen iframe')||[...document.querySelectorAll('video,audio')].some(x=>!x.paused&&!x.ended)}
- window.safirEditBusy50=editBusy;window.safirRevisionPending50=()=>!!pending&&pending!==current;
+ window.safirEditBusy50=editBusy;window.safirRevisionPending50=()=>!!pending&&pending!==current||!!window.SafirControl81&&!window.SafirControl81.fresh();
  function safe(manual=false){return !document.hidden&&!editBusy()&&(manual||Date.now()-lastInteraction>=2500)&&(!isMain()||routes.has(active))}
  function banner(){let b=document.getElementById('safirUpdatePending50');if(!pending||pending===current){b?.remove();return}
   if(!b){b=document.createElement('aside');b.id='safirUpdatePending50';b.className='notice';b.setAttribute('role','status');b.setAttribute('aria-live','polite');const msg=document.createElement('span'),btn=document.createElement('button');btn.type='button';btn.textContent='عرض التحديث الآن';btn.onclick=()=>apply(true);b.append(msg,btn);const target=document.getElementById('viewport')||document.querySelector('main')||document.body.firstElementChild;target?.before(b)}

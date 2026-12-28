@@ -68,7 +68,7 @@ function recent09(){
  return head('عروض راجعناها مؤخرًا')+'<p class="notice">آخر 7 أيام حسب تاريخ قراءة المصدر؛ لا تعني ضمان توفر العرض.</p>'+(a.length?a.map(card).join(''):'<p class="sub">لا توجد عروض مؤرخة خلال آخر 7 أيام.</p>')
 }
 function recordPriceSnapshots(){
- if(viewLocal)return;
+ if(viewLocal||window.SafirControl81&&!window.SafirControl81.fresh())return;
  let h=Object.assign(Object.create(null),read('priceHistory09',{})),ts=Date.now();
  for(let o of data().slice(0,300)){
   if(!fixedPublishedFare119(o))continue;const identity=UmrahMarket117.fareIdentity66(o);let a=Array.isArray(h[o.id])?h[o.id].filter(p=>p?.identity===identity):[];
@@ -79,6 +79,7 @@ function recordPriceSnapshots(){
  try{save('priceHistory09',safe)}catch(e){}
 }
 function priceHistory(o){
+ if(window.SafirControl81&&(!window.SafirControl81.fresh()||window.SafirControl81.hasChanged(o)))return '';
  if(!fixedPublishedFare119(o))return '';const identity=UmrahMarket117.fareIdentity66(o);let h=(read('priceHistory09',{})[o.id]||[]).filter(p=>p?.identity===identity);
  if(!h.length)return '';
  return '<details><summary>سجل الأسعار التي شاهدها جهازك</summary><small>هذا سجل الأسعار المعلنة لنفس شروط البرنامج على جهازك، ليس أرشيفًا شاملاً ولا ضمانًا للسعر.</small>'+h.slice().reverse().map(p=>line(new Date(p.seen).toLocaleDateString('ar-EG'),rooms.map((r,i)=>r+' '+fmt(p.prices[i])).join(' | '))).join('')+'</details>'
