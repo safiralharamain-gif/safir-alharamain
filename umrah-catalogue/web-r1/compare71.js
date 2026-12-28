@@ -8,11 +8,12 @@ const native=()=>typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42;const nativePho
 function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn71(label,action,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',action);return b}
 function caption(rows,r,url,diffs,fields){
- const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+rooms[r]+' · '+rows.length+' برنامج',''];
+ const n=Number(new URL(url).searchParams.get('adults')),adults=Number.isInteger(n)&&n>=1&&n<=50?n:[4,3,2][r];const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+rooms[r]+' · '+rows.length+' برنامج · '+adults+' بالغين',...(adults%[4,3,2][r]?['⚠️ عدد البالغين لا يُكمل غرف التسكين المختار؛ راجع توزيع الغرف والسعر.']:[]),''];
  rows.slice(0,8).forEach((o,i)=>{
   if(diffs){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(o.title));for(const [label,values] of fields)lines.push(clean(label)+': '+((label==='تنبيه السعر والفندق'?values[i]:clean(values[i]))||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
   const period=compare71Date(o),date=period+(o.days&&!/\d+\s*(?:يوم|أيام|ليال)/.test(period)?' | '+o.days+' يوم':'');
   lines.push((i+1)+') '+clean(companyName(o)), '📅 '+(date||'الموعد غير معلن'),'🏨 مكة: '+(clean(o.hotel)||'غير معلن')+' | المدينة: '+(clean(o.madina)||'غير معلن'),'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?priceDisplay106(o,r)+' للفرد':'السعر غير معلن'));
+  if(DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[r])&&o.prices[r]>0)lines.push('إجمالي أسعار البالغين المعلنة: '+fmt(o.prices[r]*adults));
   if(priceCaution95(o))lines.push('⚠️ '+priceCaution95(o));
   if(o.installments===true)lines.push('💳 تقسيط معلن'+(o.plan?' · '+clean(o.plan):''));
   lines.push('');

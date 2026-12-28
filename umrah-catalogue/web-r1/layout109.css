@@ -1,0 +1,54 @@
+/* Scoped catalogue layout repair: no palette, typography, hero or motion redesign. */
+#page section[aria-label="حالة الأسعار"]{min-width:0;max-width:100%;padding-block:7px!important;overflow:visible!important}
+#page section[aria-label="حالة الأسعار"]>.actions{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;
+ width:100%!important;max-width:100%;min-width:0;overflow:visible!important;margin:0!important;align-items:stretch
+}
+#page section[aria-label="حالة الأسعار"]>.actions>button{
+ width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;
+ flex:initial!important;white-space:normal!important;overflow-wrap:anywhere;text-align:center;line-height:1.45;padding:7px 9px!important
+}
+#page section[aria-label="حالة الأسعار"]>.actions>button:focus-visible{outline:2px solid currentColor;outline-offset:2px;position:relative;z-index:1}
+#page section[aria-label="حالة الأسعار"]>small{display:block;margin-top:4px;line-height:1.5}
+@media(max-width:767px){
+ #page section[aria-label="حالة الأسعار"]>.actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page section[aria-label="حالة الأسعار"]>.actions>button:first-child{grid-column:1/-1}
+}
+@media(min-width:768px) and (max-width:1049px){
+ #page section[aria-label="حالة الأسعار"]>.actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* Center small result sets without stretching their cards or affecting normal three-column rows. */
+@media(min-width:900px){
+ #page #results .shopGrid110:has(>.shopTrip110:only-child),#page[data-view="liveResults82"] .shopGrid110:has(>.shopTrip110:only-child),body[data-view="liveResults82"] #page .shopGrid110:has(>.shopTrip110:only-child){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center}
+ #page #results .shopGrid110:has(>.shopTrip110:nth-child(2):last-child),body[data-view="liveResults82"] #page .shopGrid110:has(>.shopTrip110:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto;justify-content:center}
+}
+#results .layout109Shown{display:block;line-height:1.45;font-size:.65em;font-weight:normal;white-space:normal}
+#results .shopResultsHead110{margin-block:6px}
+/* Desktop-only modest whitespace; preserve existing full hero height, large actions and shortcuts. */
+@media(min-width:1050px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSidebarR2{padding-block:10px!important;margin-bottom:6px!important}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .shopSearch110{margin-bottom:9px!important}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSearchWrapR2{padding-block:12px!important}
+}
+/* Put return-to-top in existing desktop header's unused middle space, never over booking card. */
+@media(min-width:1200px){
+ html:not(.safirNative43) body:has(.webHeaderR2) #r24BackTop:not([hidden]){inset:8px auto auto calc(50% - 23px)!important;z-index:57}
+ html:not(.safirNative43) body:has(.webHeaderR2) #appearanceTop121:not([hidden]){inset:8px auto auto calc(50% - 23px)!important;z-index:57}
+}
+/* Mobile: reserve one 44px slot within existing bottom navigation only while back-to-top is visible. */
+@media(max-width:767px){
+ body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) .webHeaderR2 #nav.r24-nav{padding-inline-end:54px!important}
+ body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) #r24BackTop{inset:auto auto calc(max(6px,env(safe-area-inset-bottom)) + 7px) 15px!important;z-index:56;width:44px;height:44px}
+}
+/* Specific existing mobile rule previously forced the filter strip to a clipped flex row. */
+body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]>.actions{display:grid!important}
+#page section[aria-label="حالة الأسعار"]>.actions>button[aria-pressed="true"]{font-weight:bold;box-shadow:inset 0 0 0 1px currentColor}
+@media(min-width:900px){#results .layout109Shown{display:inline-block;margin-inline-start:9px}}
+@media(min-width:900px){
+ #page .shopGrid110:has(>.liveResultCard82:only-child){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center}
+ #page .shopGrid110:has(>.liveResultCard82:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto;justify-content:center}
+}
+/* Large-text mode keeps the verse strip visible; dock below it, in the actual header row. */
+@media(min-width:1200px){
+ html:not(.safirNative43) body.largeType:has(.webHeaderR2) #r24BackTop:not([hidden]),html:not(.safirNative43) body.largeType:has(.webHeaderR2) #appearanceTop121:not([hidden]){top:64px!important}
+}

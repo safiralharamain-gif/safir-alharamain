@@ -48,7 +48,7 @@
  window.showResults=function(){const r=document.getElementById('results');if(!r)return original.apply(this,arguments);if(showing==='closed'){archivedResults(r);return}const out=original.apply(this,arguments);r.prepend(bar());return out};
  if(typeof chipOrig==='function')window.shopChip110=function(){showing='current';return chipOrig.apply(this,arguments)};
  if(typeof resetOrig==='function')window.resetSearch=function(){showing='current';return resetOrig.apply(this,arguments)};
- window.safirStatus60=()=>({mode:showing,current:current().length,closed:closed().length});
+ window.safirStatusReset109=()=>{showing='current'};window.safirStatus60=()=>({mode:showing,current:current().length,closed:closed().length});
  function init(){if(typeof active==='string'&&active==='home'&&document.getElementById('results'))window.showResults()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
