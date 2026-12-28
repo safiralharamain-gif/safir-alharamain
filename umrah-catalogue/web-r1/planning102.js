@@ -70,7 +70,7 @@ function draft(form){
   case 'confirmedPayment102(event)': payment102={...payment102,people:value('payPeople'),maxDown:value('payDown'),maxMonth:value('payMonth')};invalidate('payResults102');break;
   case 'doorSearch102(event)': door102={...door102,people:value('doorPeople'),individual:value('doorIndividual'),shared:value('doorShared'),other:value('doorOther'),budget:value('doorBudget')};invalidate('doorResults102');break;
   case 'leaveSearch102(event)': leave102={...leave102,from:value('leaveFrom'),to:value('leaveTo'),off:[...d.querySelectorAll('.leaveDay102:checked')].map(el=>+el.value)};invalidate('leaveResults102');break;
-  case 'matchSearch(event)': matchSubmitted=false;matchPrefs={count:value('matchCount'),budget:value('matchBudget'),room:+value('matchRoom'),season:value('matchSeason'),gov:value('matchGov')};invalidate('matchResults');break;
+  case 'matchSearch(event)': matchSubmitted=false;matchPrefs=matchDraft121();matchResultIds121.clear();invalidate('matchResults');break;
   case 'cashCompare127(event)': cashDraft77=Object.fromEntries(['cash','down','monthly','months','last','fees'].map(k=>[k,value('cc127'+k)]));invalidate('cashResult127');break;
   case 'saveBudget09(event)': moneyDraft77={rate:value('sarRate'),budget:value('sarBudget')};invalidate('moneySummary77');break;
  }

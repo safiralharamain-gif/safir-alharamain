@@ -12,7 +12,7 @@ function trip72Price(o,r){const n=o?.prices?.[r];return typeof n==='number'&&Num
 function trip81Norm(s){const c=trip72Int(s?.c??0,0,20)??0,i=trip72Int(s?.i??0,0,20)??0;const arr=(v,n,check)=>Array.from({length:n},(_,k)=>check(Array.isArray(v)?v[k]:null));return {...s,c,i,ca:arr(s?.ca,c,v=>trip72Int(v,0,17)),cb:arr(s?.cb,c,v=>['no','yes'].includes(v)?v:''),ia:arr(s?.ia,i,v=>trip72Int(v,0,23))}}
 function trip72State(o){const old=trip72States.get(o.id);if(old)return trip81Norm(old);const r=trip72Int(room,0,2)??0,a=1;return trip81Norm({r,a,pay:'ask',quote:null,fromLink:false})}
 function trip81ParseList(raw,n,parse){if(!raw||raw.length>200)return [];const vals=raw.split(',');return vals.length===n?vals.map(parse):[]}
-function trip72Read(id,p){const o=activeBooking112(id);if(!o)return;const val=k=>p.getAll(k).length===1?p.get(k):null;
+function trip72Read(id,p){if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(id))return;const val=k=>p.getAll(k).length===1?p.get(k):null;
  const r=trip72Int(val('room'),0,2)??0,a=trip72Int(val('adults'),1,100)??1,pay=Object.hasOwn(trip72Pays,val('pay'))?val('pay'):'ask';
  let c=trip72Int(val('children'),0,20)??0,i=trip72Int(val('infants'),0,20)??0;if(a+c+i>100){c=0;i=0}
  if(trip72Keys.some(k=>p.has(k))){const st=trip81Norm({r,a,pay,quote:trip72Quote(val('quote')),fromLink:true,c,i,ca:trip81ParseList(val('ca'),c,v=>trip72Int(v,0,17)),cb:trip81ParseList(val('cb'),c,v=>['no','yes'].includes(v)?v:''),ia:trip81ParseList(val('ia'),i,v=>trip72Int(v,0,23))});trip72States.set(id,st);room=r;persons=a;kids=c;babies=i;}

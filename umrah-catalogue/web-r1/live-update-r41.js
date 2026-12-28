@@ -32,6 +32,7 @@
  function checkpoint(v){
    const s={v,path:location.pathname,y:number(scrollY,0,1000000),z:number(document.getElementById('viewport')?.scrollTop||0,0,1000000),at:Date.now()};
    if(isMain()){
+    const nav=window.safirCaptureReload121?.();if(nav)s.nav121=nav;
     Object.assign(s,{route:active,id:bounded(detail,128),firm:typeof chosenFirm==='string'?bounded(chosenFirm,160):'',q:bounded(q),chip:bounded(chip,40),room:number(room,0,2),limit:bounded(String(limit||''),12),area:bounded(area),airport:bounded(airport),region:bounded(region),sortMode:typeof sortMode==='string'?bounded(sortMode,40):'',shopPage:typeof shopPage110==='number'?number(shopPage110,1,20):1});
     if(typeof resultCostFilter82==='string')s.resultCost=resultCostFilter82;if(typeof priceDuration119==='number')s.priceDays=priceDuration119;if(active==='sharedCatalog79'&&typeof sharedCatalogSnapshot79==='function')s.shared=sharedCatalogSnapshot79();if(active==='liveResults82'&&typeof liveFilterSnapshot82==='function')s.live=liveFilterSnapshot82();if(typeof dateFrom==='string')s.dateFrom=bounded(dateFrom,20);if(typeof dateTo==='string')s.dateTo=bounded(dateTo,20);
     if(typeof durationMin!=='undefined')s.durationMin=bounded(String(durationMin||''),5);if(typeof durationMax!=='undefined')s.durationMax=bounded(String(durationMax||''),5);
@@ -44,6 +45,7 @@
    let s;try{const raw=sessionStorage.getItem(KEY);if(!raw)return;sessionStorage.removeItem(KEY);s=JSON.parse(raw)}catch(_){return}
    if(!s||s.path!==location.pathname||Date.now()-s.at>120000||s.v!==new URL(location.href).searchParams.get('live'))return;
    if(isMain()&&routes.has(s.route)){
+     window.safirPrepareReload121?.(s.nav121);
      q=bounded(s.q);chip=bounded(s.chip,40)||'الكل';room=number(s.room,0,2);limit=bounded(s.limit,12);area=bounded(s.area);airport=bounded(s.airport);region=bounded(s.region);
      if(typeof sortMode==='string')sortMode=['default','price','date','duration','dayPrice','days','latest60'].includes(s.sortMode)?s.sortMode:'default';
      if(typeof resultCostFilter82==='string'&&resultCostKeys82.includes(s.resultCost))resultCostFilter82=s.resultCost;if(typeof priceDuration119==='number')priceDuration119=number(s.priceDays,0,365);if(typeof dateFrom==='string')dateFrom=bounded(s.dateFrom,20);if(typeof dateTo==='string')dateTo=bounded(s.dateTo,20);
@@ -51,11 +53,12 @@
      if(typeof searchCompany==='string')searchCompany=bounded(s.searchCompany,160);
      if(typeof shopPage110==='number')shopPage110=number(s.shopPage,1,20);
      if(s.route==='sharedCatalog79'){restoreSharedCatalog79(s.shared);go(s.route)}else if(s.route==='liveResults82'){restoreLiveFilter82(s.live);go(s.route)}else if(['national46','nationalCompany46'].includes(s.route)){national46Restore(s.national46);national46State.restoreY=s.y;go(s.route)}else if(s.route==='details'){
-      if(data().some(o=>o.id===s.id)){if(s.trip72&&typeof trip72States!=='undefined'){const r=trip72Int(s.trip72.r,0,2),a=trip72Int(s.trip72.a,1,100);if(r!==null&&a!==null){const x=trip81Norm({r,a,pay:Object.hasOwn(trip72Pays,s.trip72.pay)?s.trip72.pay:'ask',quote:trip72Quote(s.trip72.quote),fromLink:true,c:s.trip72.c,i:s.trip72.i,ca:s.trip72.ca,cb:s.trip72.cb,ia:s.trip72.ia});if(a+x.c+x.i<=100){room=r;persons=a;kids=x.c;babies=x.i;trip72States.set(s.id,x)}}}else if(typeof persons==='number'&&Number.isInteger(s.adults))persons=number(s.adults,1,100);go('details',s.id)}
-      else {go('details','');notice('البرنامج اللي كنت بتشاهده لم يعد متاحًا. اختر من البرامج الحالية.')}
+      if(typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(s.id)){if(s.trip72&&typeof trip72States!=='undefined'){const r=trip72Int(s.trip72.r,0,2),a=trip72Int(s.trip72.a,1,100);if(r!==null&&a!==null){const x=trip81Norm({r,a,pay:Object.hasOwn(trip72Pays,s.trip72.pay)?s.trip72.pay:'ask',quote:trip72Quote(s.trip72.quote),fromLink:true,c:s.trip72.c,i:s.trip72.i,ca:s.trip72.ca,cb:s.trip72.cb,ia:s.trip72.ia});if(a+x.c+x.i<=100){room=r;persons=a;kids=x.c;babies=x.i;trip72States.set(s.id,x)}}}else if(typeof persons==='number'&&Number.isInteger(s.adults))persons=number(s.adults,1,100);go('details',s.id)}
+      else go('details','');
      }else if(s.route==='firm'){
       if(typeof chosenFirm==='string'&&publicFirms105().some(o=>o.key===s.firm)){chosenFirm=s.firm;go('firm')}else go('companies')
      }else go(s.route);
+     if(s.nav121&&typeof s.nav121.prev==='string'&&PUBLIC_ROUTES.has(s.nav121.prev)){prev=s.nav121.prev;drawTabs() }
    }else if(s.archive){const input=document.getElementById('archive-search');if(input){input.value=bounded(s.archive);input.dispatchEvent(new Event('input',{bubbles:true}))}}
    requestAnimationFrame(()=>requestAnimationFrame(()=>{const v=document.getElementById('viewport');if(v)v.scrollTop=number(s.z,0,1000000);scrollTo(0,number(s.y,0,1000000))}));
  }
@@ -126,7 +129,7 @@
     if(data.revision!==current){if(pending!==data.revision)lastAttempt=0;pending=data.revision;pendingBuild=Number.isSafeInteger(data.build)?data.build:0;apply()}
    }catch(_){}finally{clearTimeout(timeout);if(probeController===ctrl)probeController=null;running=false}
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore();
+ if(isService){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore()}else window.safirRestoreReload121=restore;
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){probe();apply()}});
  window.addEventListener('focus',()=>{probe();apply()});window.addEventListener('pageshow',()=>{probe();apply()});window.addEventListener('offline',()=>probeController?.abort());window.addEventListener('online',()=>{setTimeout(probe,0);apply()});
  probe();setInterval(probe,PERIOD);setInterval(apply,2000);
