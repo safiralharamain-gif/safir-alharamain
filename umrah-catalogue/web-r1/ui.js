@@ -27,7 +27,7 @@ const directoryRegisteredTotal68=2239; // ETAA factual registry snapshot, 27 Dec
 function homeMetrics135(){const rows=data().filter(o=>o?.id&&!String(o.id).startsWith("demo")),firms=new Set(rows.map(o=>firmResolution100(o.company,o.license).record?.license).filter(Boolean)),names=new Set();for(const o of rows){for(const h of (window.HotelSearch135?.records?.(o)||[])){if(!h.group&&h.identity)names.add(h.identity)}}return[rows.length,firms.size,names.size]}
 function homeMetricsMarkup135(){const v=homeMetrics135();return'<div class="statsR4"><span><b>'+v[0]+"</b> برنامج عمرة</span><span><b>"+v[1]+"</b> شركة سياحة بعروض معلنة</span><span><b>"+v[2]+"</b> اسم فندق معلن</span></div>"}
 function homeQuery135(){return typeof q==='string'&&q.trim().length>0||!!document.querySelector('.r25SearchActive')}
-function hero132SyncMotion(){let e=$('heroR4');if(e)e.dataset.paused='false'}
+function hero132SyncMotion(){let e=$('heroR4');if(e)e.dataset.paused=String(webMotionReduced32())}
 function pauseHeroR4(){heroPausedR4=false;hero132SyncMotion()}
 function hero132ResumeAll(){heroPausedR4=false;hero132SyncMotion()}
 function pickHeroR4(i,manual=true){let el=$("heroR4");const n=heroSlidesR4.length;heroIndexR4=(i%n+n)%n;if(manual)heroHoldR4=Date.now()+4500;hero132Last=performance.now();if(!el)return;el.dataset.slide=String(heroIndexR4);el.querySelector(".heroTextR4").innerHTML=hero132Content(heroIndexR4);el.querySelector(".hero131-pictures").innerHTML=hero132Pictures(heroIndexR4);hero132SyncMotion()}
@@ -48,7 +48,7 @@ function home(){
 let shopPage110=1;
 function shopChip110(k){q=limit=area=airport=region="";chip="الكل";clearExtraFilters();shopPage110=1;if(k==="price"||k==="date")sortMode=k;if(k==="borg")airport="برج العرب";if(k==="installments")chip="تقسيط";if(k==="ramadan")chip="رمضان";go("home")}
 ;(()=>{'use strict';
-const mq=matchMedia('(prefers-reduced-motion: reduce)'),paused=()=>mq.matches||document.hidden||typeof heroPausedR4!=='undefined'&&heroPausedR4;
+const mq=matchMedia('(prefers-reduced-motion: reduce)'),paused=()=>webMotionReduced32()||mq.matches||document.hidden||typeof heroPausedR4!=='undefined'&&heroPausedR4;
 let queued=false,homeBlock=null,lastKey='',hint=0,lastHeader=0,scrollRAF=0,gesture=null;
 const E=(tag,cls,text)=>{let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const clean=x=>String(x||'').trim(),price=o=>Number(o.prices?.[0]),actual=()=>data().filter(o=>o&&o.id&&!String(o.id).startsWith('demo'));

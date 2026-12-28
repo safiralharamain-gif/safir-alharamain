@@ -37,7 +37,7 @@
  function restore(){const s=searchRef;if(s&&s.dataset.appearanceOriginal121){s.placeholder=s.dataset.appearanceOriginal121;s.classList.remove('appearanceHint121')}}
  function cycle(){
   const s=searchRef;
-  if(!s||!s.isConnected||document.hidden||reduce?.matches||document.activeElement===s||s.value!==''||s.composing121){restore();return}
+  if(!s||!s.isConnected||document.hidden||webMotionReduced32()||reduce?.matches||document.activeElement===s||s.value!==''||s.composing121){restore();return}
   const r=s.getBoundingClientRect();if(!r.width||r.bottom<=0||r.top>=innerHeight)return;
   hintIndex=(hintIndex+1)%fonts.length;s.placeholder=fonts[hintIndex];s.classList.remove('appearanceHint121');s.classList.add('appearanceHint121')
  }

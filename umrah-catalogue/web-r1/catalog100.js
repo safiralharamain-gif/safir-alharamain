@@ -58,9 +58,50 @@ function textCatalog100(a=catalogRows100){
 function catalogRefresh105(){const ids=new Set(data().map(o=>o.id));catalogRows100=catalogOriginal105.filter(o=>ids.has(o.id)).map(catalogPublicRow100).filter(Boolean)}
 function catalog100(){
  catalogRefresh105();const a=catalogRows100;
- return head('الكتالوج المفلتر')+'<div class="rate">عدد العروض · <b>'+a.length+'</b></div><section class="card"><p>المعاينة تشمل فقط الأعمدة العامة للعروض؛ لا تشمل عناوين الشركات أو أرقامها أو ملاحظات الإدارة. راجع النص قبل اختيار المشاركة.</p><textarea id="catalogPreview100" rows="12" readonly dir="rtl">'+esc(textCatalog100())+'</textarea>'+(a.length?btn('مشاركة الكتالوج كنص','shareCatalog100()','primary'):'')+'</section>'+btn('رجوع','go(catalogReturn100)','full')
+ return head('الكتالوج المفلتر')+'<div class="rate">عدد العروض · <b>'+a.length+'</b></div><section class="card"><p>المعاينة تشمل فقط الأعمدة العامة للعروض؛ لا تشمل عناوين الشركات أو أرقامها أو ملاحظات الإدارة. راجع النص قبل اختيار المشاركة.</p><textarea id="catalogPreview100" rows="12" readonly dir="rtl">'+esc(textCatalog100())+'</textarea>'+(a.length?btn('مشاركة الكتالوج كنص','shareCatalog100()','primary'):'')+(a.length&&a.length<=30?btn('إنشاء رابط كتالوج الترشيحات','openSelectedCatalog79(catalogRows100.map(o=>o.id))','full minor'):a.length>30?'<small>لاختيار رابط ترشيحات مختصر، صفّي النتائج إلى 30 برنامج أو أقل.</small>':'')+'</section>'+btn('رجوع','go(catalogReturn100)','full')
 }
 function shareCatalog100(){catalogRefresh105();if(!catalogRows100.length)return;if(window.Device&&Device.share)Device.share(textCatalog100());else notice('المشاركة متاحة من تطبيق أندرويد')}
 function logoCount100(){return directoryRecords102.filter(r=>r.logo).length}
 function isFavoriteFirm100(key){return companyFavorites.some(x=>groupKey(canonicalFirmName100(x))===groupKey(canonicalFirmName100(key)))}
 function openFirmCatalog100(){openCatalog100(data().filter(o=>groupKey(companyName(o))===chosenFirm))}
+
+/* Curated read-only catalogue: exact public offer IDs only; prices always resolved from current eligible feed. */
+const CATALOG_CAP79=30;
+let sharedCatalogState79={ids:[],skipped:0};
+const validCatalogId79=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
+function readCatalog79(p){
+ const v=p.getAll('catalog');let ids=[],skipped=0;
+ if(v.length!==1||typeof v[0]!=='string'||v[0].length>4000){sharedCatalogState79={ids,skipped:1};return}
+ const pieces=v[0].split(',');const seen=new Set();
+ for(const raw of pieces.slice(0,CATALOG_CAP79)){if(!validCatalogId79(raw)){skipped++;continue}if(seen.has(raw)){skipped++;continue}seen.add(raw);ids.push(raw)}
+ skipped+=Math.max(0,pieces.length-CATALOG_CAP79);sharedCatalogState79={ids,skipped};
+}
+function sharedCatalogSnapshot79(){return {ids:sharedCatalogState79.ids.slice(),skipped:sharedCatalogState79.skipped}}
+function restoreSharedCatalog79(s){
+ const ids=Array.isArray(s?.ids)?[...new Set(s.ids.slice(0,CATALOG_CAP79).filter(validCatalogId79))]:[];
+ sharedCatalogState79={ids,skipped:Number.isInteger(s?.skipped)?Math.max(0,Math.min(4000,s.skipped)):0};
+}
+function sharedCatalogResolve79(ids=sharedCatalogState79.ids){
+ const current=new Map(data().map(o=>[o.id,o])),rows=[];
+ for(const id of [...new Set(ids.slice(0,CATALOG_CAP79))]){const o=validCatalogId79(id)&&current.get(id);if(o&&publicEligibleOffer105(o)&&publicTripURL49(o))rows.push(o)}
+ return rows
+}
+function sharedCatalogURL79(ids=sharedCatalogState79.ids){
+ const rows=sharedCatalogResolve79(ids);if(!rows.length)return '';
+ const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('catalog',rows.map(o=>o.id).join(','));return u.href
+}
+function openSelectedCatalog79(ids){
+ const rows=sharedCatalogResolve79(Array.isArray(ids)?ids:[]);if(!rows.length)return notice('اختار برامج متاحة لإنشاء الكتالوج.');
+ sharedCatalogState79={ids:rows.map(o=>o.id),skipped:0};go('sharedCatalog79')
+}
+function sharedCatalogCard79(o){
+ const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن'));
+ const caution=partialCost106(o)?incompletePriceLabel106(o):o.airfareBasisEGP?'الطيران محسوب على '+fmt(o.airfareBasisEGP)+'؛ النهائي حسب الشركة':'الأسعار والتوفر النهائي عند التواصل.';
+ return '<section class="trip card sharedCatalogCard79"><h3>'+h(o.title)+'</h3><p><b>'+h(companyName(o))+'</b></p>'+thumbMarkup(o)+'<p>'+h([o.period,o.days?o.days+' يوم':null,o.airport].filter(Boolean).join(' · '))+'</p><p>مكة: '+h(o.hotel)+'<br>المدينة: '+h(o.madina)+'</p><p>'+rooms.map((label,i)=>esc(label)+': <b>'+esc(priceDisplay106(o,i))+'</b>').join(' · ')+'</p><small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="go(&quot;details&quot;,&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="openBooking112(&quot;'+id+'&quot;)">احجز لي في الرحلة</button></div></section>'
+}
+function sharedCatalog79Screen(){
+ const rows=sharedCatalogResolve79(),unavailable=sharedCatalogState79.skipped+sharedCatalogState79.ids.length-rows.length;
+ return head('ترشيحات سفير الحرمين')+'<section class="card"><h3>كتالوج الرحلات المختارة</h3><p>'+rows.length+' برنامج منشور حاليًا · الأسعار الحالية للفرد حسب الإعلان.</p><small>دي ترشيحات، مش تأكيد حجز أو ضمان توافر المقاعد.</small>'+(unavailable?'<p class="notice">بعض الاختيارات غير متاحة حاليًا أو تكررت في الرابط؛ لم نعرضها.</p>':'')+(rows.length?'<div class="actions"><button class="primary" onclick="copySharedCatalog79()">نسخ رابط الكتالوج</button><button onclick="shareSharedCatalog79()">مشاركة الترشيحات</button></div><textarea id="sharedCatalogCopy79" readonly hidden style="display:none!important" aria-label="رابط كتالوج الترشيحات"></textarea>':'')+'</section>'+(rows.length?'<div class="shopGrid110">'+rows.map(sharedCatalogCard79).join('')+'</div>':'<section class="card empty">لا توجد ترشيحات متاحة حاليًا. تصفّح البرامج الحالية.</section>')+btn('كل برامج العمرة','go(&quot;home&quot;)','full')
+}
+async function copySharedCatalog79(){const url=sharedCatalogURL79();if(!url)return notice('البرامج المختارة لم تعد متاحة.');try{await navigator.clipboard.writeText(url);notice('تم نسخ رابط الترشيحات')}catch(_){const t=$('sharedCatalogCopy79');if(t){t.hidden=false;t.style.removeProperty('display');t.value=url;t.focus();t.select();notice('حدد الرابط وانسخه يدويًا.')}}}
+function shareSharedCatalog79(){const url=sharedCatalogURL79();if(!url)return notice('البرامج المختارة لم تعد متاحة.');const text='ترشيحات سفير الحرمين لرحلات العمرة: '+url+'\nالأسعار والتوفر النهائي حسب وقت الحجز.';if(window.Device?.share)Device.share(text);else copySharedCatalog79()}

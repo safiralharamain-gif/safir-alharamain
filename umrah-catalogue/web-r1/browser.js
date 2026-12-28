@@ -9,7 +9,7 @@ window.safirAccountStore65={active:()=>accountStore65!==null,enter(values){accou
 const webMotionKeys32=['heroPausedR4','discoveryPaused101',...['stories121Rail','logoRailR4','home134Lowest','home134Newest','home134Install','home134Makkah','home134Madina','home134Features','home134Majlis'].map(id=>'glide130Paused_'+id)];
 for(const k of webMotionKeys32)webStore.setItem(k,'false');
 function webMotionOS32(){return matchMedia('(prefers-reduced-motion: reduce)').matches}
-function webMotionReduced32(){return SAFIR_LIVE42&&webMotionOS32()}
+function webMotionReduced32(){return webMotionOS32()||document.documentElement.classList.contains('simple79')}
 function webMotionModal32(){return [...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden')}
 function webMotionContentFocused32(el){const f=document.activeElement;return !!(f&&f!==el&&el.contains(f)&&!f.matches('[data-web-motion32]'))}
 
