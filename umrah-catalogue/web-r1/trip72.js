@@ -1,6 +1,7 @@
 /* Public trip share selection; URL is untrusted input, prices always resolved from current programme. */
 'use strict';
 const trip72States=new Map(),trip72Keys=['room','adults','quote','pay'];
+function trip77Adults(n){return n===1?'بالغ واحد':n===2?'بالغان':n>=3&&n<=10?n+' بالغين':n+' بالغًا'}
 const trip72Pays={ask:'استفسار عن السداد',cash:'كاش',installment:'تقسيط حسب المتاح'};
 function trip72Int(v,min,max){return /^\d{1,3}$/.test(String(v??''))&&Number.isInteger(+v)&&+v>=min&&+v<=max?+v:null}
 function trip72Quote(v){return /^\d{1,9}(?:\.\d{1,2})?$/.test(String(v??''))&&Number.isFinite(+v)&&+v>0?+v:null}
@@ -26,7 +27,7 @@ function trip72Direct(o,s=trip72State(o)){const raw=publicTripURL49(o);return ra
 function trip72Share(o,s=trip72State(o)){const raw=share69IDS.has(o.id)?share69Base+'trip/'+encodeURIComponent(o.id)+'/':publicTripURL49(o);return raw?trip72Params(o,s,new URL(raw)):''}
 function trip72PriceMarkup(o,s){
  const n=trip72Price(o,s.r),changed=s.fromLink&&s.quote!==null&&s.quote!==n,partial=partialCost106(o);
- return '<div id="trip72Price" class="trip72Price" aria-live="polite"><b>سعر الفرد الحالي · '+esc(rooms[s.r])+'</b><strong>'+esc(n!==null?(o.estimateOnly106?'يبدأ من ':'')+fmt(n):'غير معلن للتسكين ده')+'</strong>'+(n!==null?'<span>'+esc(partial?'إجمالي سعري للبنود المعلنة فقط (مش تكلفة كاملة)':'إجمالي أسعار البالغين المعلنة')+' · '+s.a+' بالغ: <b>'+esc(fmt(n*s.a))+'</b></span>':'')+(changed?'<p class="notice">السعر المذكور في الرابط لا يطابق السعر المعلن حاليًا. نعتمد السعر الحالي أعلاه، والسعر النهائي حسب وقت الحجز.</p>':'')+(partial?'<small>'+esc(incompletePriceLabel106(o))+'</small>':'')+'</div>'
+ return '<div id="trip72Price" class="trip72Price" aria-live="polite"><b>سعر الفرد الحالي · '+esc(rooms[s.r])+'</b><strong>'+esc(n!==null?(o.estimateOnly106?'يبدأ من ':'')+fmt(n):'غير معلن للتسكين ده')+'</strong>'+(n!==null?'<span>'+esc(partial?'إجمالي سعري للبنود المعلنة فقط (مش تكلفة كاملة)':'إجمالي أسعار البالغين المعلنة')+' · '+trip77Adults(s.a)+': <b>'+esc(fmt(n*s.a))+'</b></span>':'')+(changed?'<p class="notice">السعر المذكور في الرابط لا يطابق السعر المعلن حاليًا. نعتمد السعر الحالي أعلاه، والسعر النهائي حسب وقت الحجز.</p>':'')+(partial?'<small>'+esc(incompletePriceLabel106(o))+'</small>':'')+'</div>'
 }
 function trip72Panel(o){
  const s=trip72State(o);
@@ -42,11 +43,16 @@ function trip72Change(id,key,value){
  const u=new URL(location.href);if(u.searchParams.get('trip')===id){trip72Canonical(u,o);history.replaceState(history.state,'',u.href)}
  if(key==='room'){render();$('trip72Room')?.focus({preventScroll:true})}
  else {const target=$('trip72Price');if(target)target.outerHTML=trip72PriceMarkup(o,s)}
+ if(typeof share69Prepare==='function')share69Prepare();
+}
+function trip77InquiryText(o,s,children=0,infants=0){
+ const n=trip72Price(o,s.r),url=trip72Direct(o,s),date=share69Date(o.start)||safePublicText100(o.period||''),hotel=safePublicText100(o.hotel||''),madina=safePublicText100(o.madina||'');
+ const fare=partialFlight105(o)?'الطيران غير شامل.':airfareUnclear106(o)||o.estimateOnly106?'شمول الطيران غير مؤكد.':Number.isFinite(o.airfareBasisEGP)&&o.airfareBasisEGP>0?'الطيران بسعر تقديري قابل للتغيير.':'';
+ return ['السلام عليكم، عايز أستفسر عن العمرة دي.',[date,o.days?o.days+' يوم':''].filter(Boolean).join(' · '),[hotel?'مكة: '+hotel:'',madina?'المدينة: '+madina:''].filter(Boolean).join(' | '),rooms[s.r]+' · '+trip77Adults(s.a)+(children?' · '+children+' طفل':'')+(infants?' · '+infants+' رضيع':''),n!==null?'الفرد: '+fmt(n)+' · '+(partialCost106(o)?'البنود المعروفة: ':'الإجمالي للبالغين: ')+fmt(n*s.a):'السعر حسب التسكين يحتاج مراجعة.',s.pay!=='ask'?'السداد المطلوب: '+trip72Pays[s.pay]:'السداد: محتاج أعرف المتاح.',fare,'ممكن تأكيد السعر والتوفر؟',url].filter(Boolean).join('\n')
 }
 function trip72Inquiry(id){
  const o=activeBooking112(id);if(!o)return notice('العرض غير متاح حاليًا');
- const s=trip72State(o),n=trip72Price(o,s.r),url=trip72Direct(o,s);
- const msg=['السلام عليكم، عايز أستفسر عن الرحلة دي','رابط الرحلة: '+url,'التسكين: '+rooms[s.r]+' · عدد البالغين: '+s.a,'طريقة السداد المطلوبة: '+trip72Pays[s.pay],n!==null?'سعر الفرد المعلن: '+fmt(n):'سعر التسكين غير معلن',n!==null?(partialCost106(o)?'إجمالي السعر المعروف فقط: ':'إجمالي أسعار البالغين المعلنة: ')+fmt(n*s.a):'',...bookingDetails114(o,s.r).filter(x=>!/^التسكين المطلوب:|^أسعار الفرد بالجنيه المصري:/.test(x)),'ممكن تأكيد التوفر والسعر النهائي؟'].filter(Boolean).join('\n');
+ const s=trip72State(o),msg=trip77InquiryText(o,s);
  openBooking112(id,msg);const office=businessContacts112.find(x=>x.international==='+201155011636');if(!booking112||!office)return;booking112.channel='wa';booking112.number=office.international;booking112.trip72=true;booking112.room=s.r;drawBooking112()
 }
 function trip72Review(){

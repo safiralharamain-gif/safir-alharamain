@@ -77,16 +77,13 @@ document.addEventListener('change',e=>{
 });
 if(shared){setTimeout(()=>{starting=false;go('summary')},0)}
 /* WhatsApp: require traveler and payment choices before opening the reviewed draft. */
-function draft(b,o,x){
- const details=bookingDetails114(o,x.r).filter(s=>!s.startsWith('تفاصيل الإعلان:'));
- return ['السلام عليكم، عايز أستفسر عن حجز الرحلة دي','رابط الرحلة: '+trip72Direct(o,{r:x.r,a:Number(x.adults),pay:x.payment==='كاش'?'cash':x.payment==='تقسيط حسب المتاح'?'installment':'ask'}),'كود الرحلة: '+o.id,...details,'عدد البالغين: '+x.adults,'عدد الأطفال: '+x.children,'عدد الرضع: '+x.infants,'طريقة السداد المطلوبة: '+x.payment,'ممكن تأكيد السعر النهائي والتوفر وشروط الحجز؟'].join('\n')
-}
+function draft(b,o,x){return trip77InquiryText(o,{r:x.r,a:Number(x.adults),pay:x.payment==='كاش'?'cash':x.payment==='تقسيط حسب المتاح'?'installment':'ask'},Number(x.children),Number(x.infants))}
 const payments=['كاش','تقسيط حسب المتاح','محتاج أعرف طرق السداد'];
 const draw=window.drawBooking112,launch=window.launchBooking112;
 window.drawBooking112=function(){
  draw();const b=booking112,o=b&&activeBooking112(b.id);
  if(!b||!o||b.custom||b.channel!=='wa'||!publicTripURL49(o))return;
- const x=b.review66||(b.review66={adults:'',children:'0',infants:'0',r:b.room,payment:'',reviewed:''});x.reviewed='';
+ const x=b.review66||(b.review66={adults:String(b.selection?.a??persons),children:'0',infants:'0',r:b.selection?.r??b.room,payment:b.selection?.pay==='cash'?'كاش':b.selection?.pay==='installment'?'تقسيط حسب المتاح':'محتاج أعرف طرق السداد',reviewed:''});x.reviewed='';
  const sheet=document.querySelector('.bookingSheet112');if(!sheet)return;sheet.querySelectorAll('.bookingReview66').forEach(el=>el.remove());const actions=sheet.querySelector('.bookingActions112');
  const panel=document.createElement('section');panel.className='bookingReview66';
  panel.innerHTML='<h3>جهّز رسالة استفسارك</h3><div class="bookingFields66"><label>عدد البالغين<input data-field66="adults" type="number" min="1" max="99" inputmode="numeric" required></label><label>الأطفال<input data-field66="children" type="number" min="0" max="99" inputmode="numeric"></label><label>الرضع<input data-field66="infants" type="number" min="0" max="99" inputmode="numeric"></label><label>التسكين<select data-field66="r">'+rooms.map((r,i)=>'<option value="'+i+'">'+esc(r)+'</option>').join('')+'</select></label><label>طريقة السداد المطلوبة<select data-field66="payment"><option value="">اختار طريقة السداد</option>'+payments.map(x=>'<option>'+x+'</option>').join('')+'</select></label></div><button data-review66 class="full">راجع الرسالة قبل واتساب</button><p class="sub" data-review-status66>راجع رسالتك قبل فتح واتساب. إرسالها بموافقتك أنت فقط.</p><textarea readonly aria-label="معاينة رسالة واتساب" hidden></textarea>';

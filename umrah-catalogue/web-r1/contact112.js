@@ -79,7 +79,7 @@ function openBooking112(id='',custom=''){
  const o=activeBooking112(id);
  if(id&&!o)return notice('العرض غير متاح حاليًا؛ راجع البدائل.');
  closeBooking112(false);bookingFocus112=document.activeElement;
- booking112={id,channel:'',number:'',text:bookingPrefix69(custom||bookingText113(o)),room,custom:!!custom,snapshot:snapshot115(o)};
+ const selection=o?{...trip72State(o)}:null;booking112={id,channel:'',number:'',text:bookingPrefix69(custom||(o?trip77InquiryText(o,selection):bookingText113(o))),room:selection?.r??room,selection,custom:!!custom,snapshot:snapshot115(o)};
  drawBooking112();
 }
 function drawBooking112(){
@@ -98,7 +98,7 @@ function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))r
 function launchBooking112(){
  const b=booking112;if(!b||!businessContacts112.some(c=>c.international===b.number))return;
  if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id)))){closeBooking112();return notice('العرض اتغير أو انتهى، افتح تفاصيله من جديد.')}
- if(b.channel==='wa'){const current=b.id?activeBooking112(b.id):null;const text=bookingPrefix69(b.custom?b.text:bookingText113(current,b.room));if(text.length>3500)return notice('الرسالة أطول من الحد المسموح، تواصل مع المكتب.');const url=bookingLink112(b.number,text);if(url)location.href=url;return}
+ if(b.channel==='wa'){const current=b.id?activeBooking112(b.id):null;const text=bookingPrefix69(b.custom?b.text:current&&b.selection?trip77InquiryText(current,b.selection):bookingText113(current,b.room));if(text.length>3500)return notice('الرسالة أطول من الحد المسموح، تواصل مع المكتب.');const url=bookingLink112(b.number,text);if(url)location.href=url;return}
  if(b.channel==='call'&&typeof window.Device?.dial==='function'){try{Device.dial(b.number)}catch(e){notice('تعذر فتح الهاتف، انسخ الرقم للاتصال.')}return}
  copyBooking112();
 }

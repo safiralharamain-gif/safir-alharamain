@@ -56,3 +56,20 @@ for(const event of ['pointerdown','touchstart','wheel','keydown'])document.addEv
 document.addEventListener('scroll',()=>{if(restoring||pending)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(saveCurrent,500)},{capture:true,passive:true});return true}
 function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTimeout(later,60)}setTimeout(later,0)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
 })();
+
+
+/* R77: titles follow the current public view; do not touch URL or OG metadata. */
+(()=>{'use strict';
+ const HOME='سفير | برامج العمرة والخدمات السياحية',BRAND=' | سفير الحرمين';
+ function title(){if(typeof active==='undefined')return;let t=HOME;
+  if(active==='details'){const o=typeof activeBooking112==='function'&&activeBooking112(detail);t=o?String(o.title||'تفاصيل رحلة العمرة').trim().slice(0,120)+BRAND:'برنامج غير متاح'+BRAND}
+  else if(active==='summary')t='مقارنة برامج العمرة'+BRAND;
+  else if(active==='compare')t='سلة المقارنة'+BRAND;
+  else if(active==='home'&&typeof airport==='string'&&airport.trim())t='برامج العمرة من '+airport.trim().slice(0,70)+BRAND;
+  else if(active==='fav')t='الرحلات المفضلة'+BRAND;
+  if(document.title!==t)document.title=t
+ }
+ let pending=false;function schedule(){if(pending)return;pending=true;queueMicrotask(()=>{pending=false;title()})}
+ function start(){const p=document.getElementById('page');if(!p)return;const obs=new MutationObserver(schedule);obs.observe(p,{childList:true,subtree:true});obs.observe(document.body,{attributes:true,attributeFilter:['data-view']});window.addEventListener('popstate',schedule);window.addEventListener('pageshow',schedule);schedule()}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
+})();

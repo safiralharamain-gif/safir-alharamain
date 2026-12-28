@@ -53,7 +53,7 @@ function clearName(st){try{st.removeItem(NAME_KEY);return true}catch(e){return f
 const api={schedule,countdown,deadline,explicitNights,itinerary,readName,saveName,clearName,validName,cairoDay,daysBetween};
 if(typeof module!=='undefined'&&module.exports){module.exports=api;return}
 const e=x=>esc(String(x));
-const labelDay=n=>n===0?'اليوم حسب الإعلان':n===1?'متبقٍ يوم تقويمي واحد':'متبقٍ '+n.toLocaleString('ar-EG')+' أيام تقويمية';
+const labelDay=n=>n===0?'اليوم حسب الإعلان':n===1?'متبقٍ يوم تقويمي واحد':n===2?'متبقي يومان تقويميان':'متبقٍ '+n.toLocaleString('ar-EG')+(n<=10?' أيام تقويمية':' يومًا تقويميًا');
 function timelineMarkup(o){const i=itinerary(o);if(!i)return '';
  const card=(city,hotel,night)=>'<div class="it121-place"><strong>'+city+'</strong><p>'+e(hotel||'الفندق غير محدد بالإعلان')+'</p>'+(night?'<small>'+night+' ليلة حسب الإعلان</small>':'')+'</div>';
  const mk=card('مكة',i.mh,i.nights?.m),md=card('المدينة',i.dh,i.nights?.d),split=o.id==='asl1448_05'&&sourceOK(o)&&i.nights?.m===10&&i.nights?.d===4&&String(o.notes).includes('مكة 6 ليالٍ، ثم المدينة 4 ليالٍ، ثم مكة 4 ليالٍ');
