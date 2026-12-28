@@ -69,17 +69,15 @@ async function prepare(rows,fields,r){
    const part=batches[k],offset=k*3,cols=fields.map(([label,v])=>[label,v.slice(offset,offset+part.length)]);
    const blob=await image(part,cols,r,k,batches.length);if(token!==sequence||!modal||!currentPreview())return;
    const u=URL.createObjectURL(blob);urls.push(u);if(nativePhoto44()&&batches.length<=3){try{const encoded=await window.SafirNativePhoto44.encode(blob);if(token!==sequence||!modal||!currentPreview())return;nativeImages44.push(encoded)}catch(_){nativeImages44=[]}}
-   if(!native()&&typeof File==='function')files.push(new File([blob],'مقارنة-العمرة-'+(k+1)+'.jpg',{type:'image/jpeg'}));
+   if(typeof File==='function')files.push(new File([blob],'مقارنة-العمرة-'+(k+1)+'.jpg',{type:'image/jpeg'}));
    const fig=node('figure'),pan=node('div',null,'compare71Pan');const img=node('img');img.src=u;img.alt='صورة جدول المقارنة '+(k+1)+' من '+batches.length;pan.append(img);fig.append(pan,btn71('تكبير الصورة',e=>{const big=pan.classList.toggle('compare71Zoom');e.currentTarget.textContent=big?'تصغير الصورة':'تكبير الصورة';},'minor'));
    const cap=node('figcaption','الصورة '+(k+1)+' من '+batches.length);fig.append(cap);
-   if(!native()){const a=node('a','حفظ الصورة','compare71Save');a.href=u;a.download='مقارنة-العمرة-'+(k+1)+'.jpg';a.addEventListener('click',e=>{if(!currentPreview())e.preventDefault()});fig.append(a)}
+   {const a=node('a','حفظ الصورة','compare71Save');a.href=u;a.download='مقارنة-العمرة-'+(k+1)+'.jpg';a.addEventListener('click',e=>{if(!currentPreview())e.preventDefault()});fig.append(a)}
    display.append(fig);
   }
   if(token!==sequence||!modal||!currentPreview())return;
-  const can=nativePhoto44()?nativeImages44.length===batches.length&&nativeImages44.reduce((n,x)=>n+x.length,0)<=1200000:!native()&&files.length===batches.length&&navigator.share&&typeof navigator.canShare==='function'&&navigator.canShare({files});
-  if(can){share.hidden=false;share.disabled=false;status.textContent='الصورة جاهزة. اختار المشاركة أو حفظ الصورة.'}
-  else status.textContent=native()?'الصورة جاهزة للعرض. التطبيق الحالي يشارك النص والرابط فقط. افتح الرابط في Chrome أو خذ لقطة للصورة.':'الصورة جاهزة للحفظ؛ مشاركة الملفات غير متاحة على هذا المتصفح. احفظ الصورة ثم شارك النص والرابط.'
- }catch(e){if(token===sequence&&modal)status.textContent='تعذر تجهيز الصورة هنا؛ مشاركة النص والرابط ما زالت متاحة.'}
+  share.hidden=false;share.disabled=files.length!==batches.length;status.textContent=share.disabled?'تعذر تجهيز كل صور المقارنة. لم تتم المشاركة.':'الصورة والكابشن جاهزين.';if(!share.disabled&&navigator.userActivation?.isActive)share.click();
+ }catch(e){if(token===sequence&&modal)status.textContent='تعذر تجهيز صورة المقارنة. لم يتم إرسال النص وحده.'}
 }
 window.compare71Open=function(rows,r,url,diffs,fields,selection=null){
  if(window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
@@ -87,11 +85,10 @@ window.compare71Open=function(rows,r,url,diffs,fields,selection=null){
  close();focus=document.activeElement;state={rows,r,url,diffs,selection,selectionKey:selection?selection():null,text:caption(rows,r,url,diffs,fields),snapshots:new Map(rows.map(o=>[o.id,snapshot115(o)]))};
  const d=node('dialog',null,'compare71Dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','مشاركة وصورة المقارنة');modal=d;
  const top=node('div',null,'compare71Top');top.append(node('h2','شارك المقارنة'),btn71('إغلاق ×',close,'minor'));d.append(top);
- d.append(node('p','نفس البرامج ونفس نوع التسكين. راجع الصورة والنص قبل المشاركة.','sub'));
+ d.append(node('p','نفس البرامج ونفس نوع التسكين. الصورة والكابشن والرابط في مشاركة واحدة.','sub'));
  const status=node('p','جاري تجهيز صورة الجدول…','compare71Status');status.setAttribute('aria-live','polite');
  const actions=node('div',null,'compare71Actions');
- const share=btn71('شارك الصورة والنص والرابط',async()=>{if(!currentPreview())return notice('المقارنة اتغيرت. اقفل وافتحها من جديد.');try{if(nativePhoto44()){const reviewed=state,selection=sequence;if(window.SafirNativePhoto44.launch([...nativeImages44],reviewed.text,()=>state===reviewed&&sequence===selection&&currentPreview()))return;return notice('الصورة مش جاهزة أو المقارنة اتغيرت؛ جرّب مشاركة النص والرابط.')}if(!navigator.canShare?.({files}))return notice('الجهاز لا يدعم مشاركة الصورة. احفظها وشارك النص.');await navigator.share({title:'مقارنة برامج العمرة',text:state.text,files:[...files]})}catch(e){if(e.name!=='AbortError')notice('مشاركة الصورة لم تكتمل؛ احفظ الصورة أو شارك النص.')}},'primary');share.dataset.compareFile71='1';share.hidden=true;share.disabled=true;
- actions.append(share,btn71('شارك النص والرابط',()=>{if(!currentPreview())return notice('المقارنة اتغيرت. افتحها من جديد.');Device.share(state.text)},'primary'),btn71('نسخ النص',async()=>{if(!currentPreview())return notice('المقارنة اتغيرت. افتحها من جديد.');const review=state,ticket=sequence;const still=()=>modal===d&&state===review&&sequence===ticket&&currentPreview();try{await navigator.clipboard.writeText(review.text);if(still())notice('تم نسخ النص')}catch(_){if(!still())return;const ta=d.querySelector('textarea');if(!ta||!ta.isConnected)return;const preview=ta.closest('details');if(preview)preview.open=true;ta.focus();ta.select();notice('حدد النص وانسخه يدويًا.')}},'minor'));
+ const share=btn71('شارك الصورة والكابشن',async()=>{if(!currentPreview())return notice('المقارنة اتغيرت. افتحها من جديد.');const reviewed=state,ticket=sequence,still=()=>state===reviewed&&sequence===ticket&&currentPreview();const yes=await photoShare116.deliver([...files],reviewed.text,still,d,status,[...nativeImages44]);if(yes&&still())close()},'primary');share.dataset.compareFile71='1';share.hidden=false;share.disabled=true;actions.append(share);
  d.append(actions,status,node('div',null,'compare71Images'));const preview=node('details');preview.open=false;preview.append(node('summary','معاينة النص والرابط'));const ta=node('textarea');ta.readOnly=true;ta.value=state.text;ta.rows=12;ta.setAttribute('aria-label','نص المشاركة');preview.append(ta);d.append(preview);
  d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('close',close,{once:true});d.addEventListener('click',e=>{if(e.target===d)close()});document.body.append(d);d.showModal();watchPreview();prepare(rows,fields,r)
 };

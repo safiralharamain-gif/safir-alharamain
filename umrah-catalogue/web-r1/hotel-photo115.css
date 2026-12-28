@@ -1,0 +1,56 @@
+/* No visual change when the verified media registry is empty. */
+.hotelPhoto115[hidden],.hotelMedia115[hidden],.hotelGalleryGroup115[hidden],.hotelAlternativePane115[hidden]{display:none!important}
+.hotelPhoto115{margin:0;min-width:0;overflow:hidden;border:1px solid #d8cfbf;border-radius:10px;background:transparent;color:inherit}
+.hotelPhoto115 img{display:block;width:100%;height:auto;object-fit:contain;background:#f7f3eb}
+.hotelPhoto115 figcaption{display:flex;flex-direction:column;gap:2px;padding:5px 7px;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.hotelPhoto115 figcaption b{font-size:13px}
+.hotelPhoto115 figcaption small,.hotelPhotoCredit115{font-size:11px;line-height:1.35}
+.hotelPhotoCredit115 a{color:inherit;text-decoration:underline}
+.hotelPhotoCover115 img{height:clamp(105px,13vw,150px);object-fit:contain}
+.hotelPhotoCover115{margin-block:5px}
+.hotelPhoto-featured img,.hotelPhoto-compare img{height:86px}
+.hotelPhoto-featured figcaption,.hotelPhoto-compare figcaption{font-size:11px}
+.hotelPhoto-featured figcaption b,.hotelPhoto-compare figcaption b{font-size:12px}
+.hotelPhoto-featured,.hotelPhoto-compare{max-width:100%}
+.hotelMedia115{margin:12px 0;padding:12px;border:1px solid #d8cfbf;border-radius:12px;color:inherit}
+.hotelMedia115 h2,.hotelGalleryGroup115 h3{margin:0 0 6px;line-height:1.5}
+.hotelGalleryGroup115+.hotelGalleryGroup115{margin-top:14px}
+.hotelPhotoCaution115{font-size:13px;line-height:1.5;margin:4px 0 8px}
+.hotelPhotoRail115{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-block:3px}
+.hotelPhotoGallery115{flex:0 0 min(250px,78vw);scroll-snap-align:start}
+.hotelPhotoGallery115 img{height:160px}
+.hotelPhotoGallery115 a{display:block}
+.hotelPhotoGallery115 a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.hotelAlternative115{margin-top:10px}
+.hotelAlternative115 label{display:flex;flex-direction:column;gap:4px}
+.hotelAlternative115 select{max-width:100%;font:inherit}
+.hotelPhotoViewer115{max-width:min(94vw,1100px);max-height:90vh;padding:12px;border:1px solid #d8cfbf;border-radius:12px;background:#fff;color:#22272b;overflow:auto;text-align:center}
+.hotelPhotoViewer115::backdrop{background:#0009}
+.hotelPhotoViewer115>img{display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:auto}
+.hotelPhotoViewer115 [data-hotel-close115]{display:block;margin-inline-start:auto;min-width:44px;min-height:44px;font-size:22px}
+.hotelPhotoViewerNav115{display:flex;justify-content:center;gap:8px}
+.hotelPhotoViewerNav115 button{min-height:44px}
+.hotelPhotoViewerCaption115{font-size:13px;line-height:1.45}
+body.darkType .hotelPhoto115,body.darkType .hotelMedia115{border-color:#62686c}
+
+/* Existing global card-link styles must not turn simple credit links into giant CTA buttons. */
+.hotelGalleryGroup115 h3 small{white-space:nowrap;font-size:12px;font-weight:400}
+#page .hotelPhotoCredit115 a,.hotelMedia115 .hotelPhotoCredit115 a{display:inline!important;width:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important;text-decoration:underline!important}
+#page .hotelPhotoGallery115>a,.hotelMedia115 .hotelPhotoGallery115>a{display:block!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;width:100%!important}
+/* Hotel click-through and internal location: new content only. */
+.hotelPhotoCover115{display:grid;grid-template-columns:minmax(74px,30%) minmax(0,1fr);align-items:center;cursor:pointer}
+.hotelPhotoCover115 img{height:clamp(100px,10vw,132px)}
+.hotelPhoto-featured{grid-template-columns:64px minmax(0,1fr)}
+.hotelPhoto-featured img{height:78px}
+.hotelPhoto-compare{display:block}
+.hotelPhoto-compare img{height:86px}
+.hotelPhotoCredit115 small[dir=ltr]{display:block;overflow-wrap:anywhere;font-size:10px;text-align:start}
+.hotelNameLink116{color:inherit!important;text-decoration:underline!important;text-underline-offset:2px;display:inline!important;padding:0!important;border:0!important;min-height:0!important;background:transparent!important;box-shadow:none!important}
+.hotelInternalLinks116{margin:10px 0;font-size:14px}
+.hotelInternalLinks116>div{display:flex;flex-wrap:wrap;gap:8px}
+.hotelInternalLinks116 a{display:inline-flex!important;min-height:44px!important;align-items:center;padding:5px 8px!important}
+.hotelLocation116{margin:8px 0;padding:8px;border:1px solid #d8cfbf;border-radius:10px}
+.hotelLocation116 h3{margin:0 0 5px}
+.hotelLocation116 small{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.hotelMapFrame116 iframe{width:100%;height:260px;border:0;border-radius:8px}
+.hotelSource116{font-size:12px;line-height:1.45;overflow-wrap:anywhere}

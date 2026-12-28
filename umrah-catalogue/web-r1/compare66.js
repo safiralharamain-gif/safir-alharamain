@@ -18,7 +18,7 @@ function tableModel71(rows,r,diffs,adults=count66(compareCount)){
  return cols.map(([name,get])=>[name,rows.map(get)]).filter(([_,v])=>!diffs||(_==='تنبيه السعر والفندق'&&rows.some(o=>priceCaution95(o)))||_.startsWith('إجمالي أسعار ')||_==='التسكين وعدد البالغين'||new Set(v.map(compareValue102)).size>1)
 }
 function table(rows,r,diffs,adults=count66(compareCount)){
- return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+tableModel71(rows,r,diffs,adults).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(diffs?'<p class="sub">أخفينا التفاصيل المتطابقة والمعلومات غير المعلنة في كل البرامج؛ المعلومة الناقصة ليست تأكيدًا للتساوي.</p>':'')
+ return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(o.title)+'</small>'+(window.SafirHotelPhoto115?.offerCover(o,r,'compare')||'')+'</th>').join('')+'</tr></thead><tbody>'+tableModel71(rows,r,diffs,adults).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(diffs?'<p class="sub">أخفينا التفاصيل المتطابقة والمعلومات غير المعلنة في كل البرامج؛ المعلومة الناقصة ليست تأكيدًا للتساوي.</p>':'')
 }
 function tradeoffs(rows,r){
  const groups=UmrahComparison103.groups79(rows,r).filter(g=>g.rows.length>=2),lines=[];
@@ -42,7 +42,7 @@ function link(rows,r,diffs=false,adults=count66(compareCount)){
 function sharedTripLink66(o,r,adults=count66(compareCount)){const raw=publicTripURL49(o);if(!raw||!validRoom(r))return '';const u=new URL(raw);u.searchParams.set('room',String(r));u.searchParams.set('adults',String(adults));return u.href}
 function sharePanel(rows,r,missing=0,diffs=false,adults=count66(compareCount)){
  const url=link(rows,r,diffs,adults);if(!url)return rows.length>50?'<p class="sub">اختار ٥٠ برنامج أو أقل لمشاركة المقارنة.</p>':'';
- return '<section class="card compareShare66"><h3>شارك المقارنة بالصورة والرابط</h3><p class="sub">نفس البرامج ونفس نوع التسكين وعدد البالغين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' تم استبعاد '+missing+' برنامج غير متاح.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><div class="actions"><button class="primary" data-compare-share66>شارك المقارنة</button><button class="minor" data-compare-image71>صورة المقارنة</button></div></section>'
+ return '<section class="card compareShare66"><h3>شارك المقارنة بالصورة والرابط</h3><p class="sub">نفس البرامج ونفس نوع التسكين وعدد البالغين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' تم استبعاد '+missing+' برنامج غير متاح.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><div class="actions"><button class="primary" data-compare-share66 data-compare-image71>شارك المقارنة بالصورة</button></div></section>'
 }
 let shared=null;
 const initial=new URL(location.href),p=initial.searchParams;

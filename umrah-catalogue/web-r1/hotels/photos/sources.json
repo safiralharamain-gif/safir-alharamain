@@ -111,14 +111,58 @@
       "label": "معرض ميسان رحاب المسك الرسمي",
       "rights": "link-only; commercial reproduction permission not verified",
       "lastHttpStatus": 200
+    },
+    "makkah/al-massa-dar-al-faizeen": {
+      "url": "https://www.tadawl-aljazera.com/",
+      "label": "موقع دار الفائزين والصور الرسمية",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200,
+      "source": "https://www.tadawl-aljazera.com/",
+      "supplementalSources": []
+    },
+    "makkah/batoul-ajyad": {
+      "url": "https://batoulhotels.com/gallery/",
+      "label": "معرض صور بتول أجياد الرسمي",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200,
+      "source": "https://batoulhotels.com/?lang=ar",
+      "supplementalSources": [
+        "https://batoulhotels.com/haram-shuttle-ar/?lang=ar",
+        "https://batoulhotels.com/rooms/elementor-1459/",
+        "https://batoulhotels.com/location/"
+      ]
+    },
+    "makkah/snood-al-rayyan": {
+      "url": "https://www.snoodhotels.sa/en/hotel/2",
+      "label": "صور سنود الريان لدى المشغّل",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200,
+      "source": "https://www.snoodhotels.sa/en/hotel/2",
+      "supplementalSources": []
+    },
+    "madinah/jawharat-al-rasheed": {
+      "url": "https://jawharatalrasheedhotel.com/en/#rooms",
+      "label": "صور الغرف في موقع جوهرة الرشيد",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200,
+      "source": "https://jawharatalrasheedhotel.com/en/",
+      "supplementalSources": []
+    },
+    "makkah/swissotel-al-maqam": {
+      "url": "https://all.accor.com/hotel/A7X4/index.en.shtml#section-rooms",
+      "label": "صور وغرف سويس أوتيل المقام لدى أكور",
+      "rights": "link-only; commercial reproduction permission not verified",
+      "lastHttpStatus": 200,
+      "source": "https://all.accor.com/hotel/A7X4/index.en.shtml",
+      "supplementalSources": []
     }
   },
   "coverage": {
     "propertiesWithLocalRelatedImages": 2,
     "propertiesWithVerifiedExactRoomOrFacadePhotos": 0,
-    "otherProfilesOfficialLinkOnly": 11
+    "otherProfilesOfficialLinkOnly": 16
   },
-  "notes": "Photos are historical view/building context, not room or facade-only; licensed resized WebP, no crop. Exact hotel identity from provider. Openverse commercial exact-name searches 10 zero. Commons English and Arabic searched; no other licensed property image confirmed. No watermark removal, no booking portal images.",
+  "notes": "Photos are historical view/building context, not room or facade-only; licensed resized WebP, no crop. Exact hotel identity from provider. Openverse commercial exact-name searches 10 zero. Commons English and Arabic searched; no other licensed property image confirmed. No watermark removal, no booking portal images. Additional exact property galleries are link-only; no new copied media.",
   "officialVideos": {
     "madinah/maysan-rehab-al-mysk": {
       "url": "https://www.youtube.com/watch?v=jbtFtbgkueM",
@@ -127,5 +171,142 @@
       "rights": "official video link only; no copy or embedded player",
       "directHttpStatus": "timeout; search metadata verifies exact source and publisher"
     }
-  }
+  },
+  "sharedMedia": [
+    {
+      "identity": "hotel:فيرمونت برج الساعه",
+      "name": "فيرمونت برج الساعة",
+      "photos": [
+        {
+          "role": "context",
+          "caption": "صورة برج الساعة من الخارج (2026)؛ فندق فيرمونت داخل البرج، وليست صورة المدخل أو الغرفة.",
+          "author": "وكالة الأنباء السعودية (واس) / منصة الصور السعودية، 19 نوفمبر 2026 (تاريخ النشر). المصور غير مذكور.",
+          "source": "https://commons.wikimedia.org/wiki/File:Makkah_Clock_Tower_-_Makkah,_Saudi_Arabia,_2026.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "checkedOn": "2026-12-28",
+          "modifications": "تم تغيير المقاس وصيغة الملف فقط دون قص أو تعديل أو إزالة العلامة المائية.",
+          "thumb": "hotels/photos/fairmont-clock-exterior-360.webp",
+          "full": "hotels/photos/fairmont-clock-exterior-1000.webp",
+          "thumbSha256": "b6d7f3561a33fe71e713c31c49a050a53893f134632a6970a10645e618016620",
+          "sha256": "29aa582eb9fe68d02d347fbb2042fa06f931af7bfd0ca51e9e9b874d3e72fcde",
+          "thumbWidth": 360,
+          "thumbHeight": 541,
+          "width": 1000,
+          "height": 1502,
+          "rights": {
+            "display": true,
+            "derivatives": true,
+            "exactProperty": false,
+            "verifiedAssociation": true,
+            "share": false,
+            "shareDerivative": false,
+            "attributionRequired": true
+          }
+        }
+      ]
+    },
+    {
+      "identity": "madina:منازل التقوي",
+      "name": "منازل التقوى",
+      "photos": [
+        {
+          "role": "exterior",
+          "caption": "واجهة فندق منازل التقوى بالمدينة المنورة في أبريل 2023، وتظهر لافتة الفندق الأصلية. صورة تاريخية؛ ليست صورة الغرفة أو ضمانًا لحالة الفندق الآن.",
+          "coverCaption": "واجهة الفندق في أبريل 2023 · صورة تاريخية، ليست الغرفة أو ضمانًا لحالته الآن.",
+          "author": "Indonesiagood، Wikimedia Commons، 2 أبريل 2023",
+          "source": "https://commons.wikimedia.org/wiki/File:Hotel_di_Sekitar_Masjid_Nabawi_(Umroh_Ramadhan_2023)-3.jpg",
+          "license": "CC BY 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "checkedOn": "2026-12-28",
+          "modifications": "اقتصاص الصورة الأصلية لإبراز واجهة الفندق الواقعة يمين الصورة، وتصغير وتحويل إلى WebP فقط. لم تُضَف عناصر أو تتم إزالة أي علامة مائية.",
+          "shareCredit": "اقتصاص لإبراز الواجهة وتصغير وتحويل إلى WebP.",
+          "thumb": "hotels/photos/manazel-taqwa-exterior-360.webp",
+          "full": "hotels/photos/manazel-taqwa-exterior-1000.webp",
+          "thumbSha256": "f0b9185d14dcd3609641372d79295f9889f07d1d3f7ee7a7627bc3ec769e249c",
+          "sha256": "62d85760b87189e8353dc7264b3c9fed47a7669c1a697eca539a7c2310a61ed5",
+          "thumbWidth": 360,
+          "thumbHeight": 415,
+          "width": 1000,
+          "height": 1154,
+          "rights": {
+            "display": true,
+            "derivatives": true,
+            "exactProperty": true,
+            "verifiedAssociation": true,
+            "share": true,
+            "shareDerivative": true,
+            "attributionRequired": true
+          }
+        }
+      ]
+    }
+  ],
+  "verifiedLocations": [
+    {
+      "identity": "hotel:سدره الاحسان",
+      "source": "Google Maps public listing reviewed 2026-12-28",
+      "listing": "فندق سدرة الإحسان",
+      "lat": 21.4193508,
+      "lon": 39.8544102,
+      "addressObserved": "8688، العزيزية، 2251، مكة 24243",
+      "cid": "0x15c204889bd98019:0xf80aca01c94151ec",
+      "placeId": "ChIJGYDZm4gEwhUR7FFByQHKCvg",
+      "visualVerification": "فندق سدرة الإحسان / Sidrat Al Ehsan Hotel — name visible on facade",
+      "officialSource": null,
+      "reuseRights": "not established; external link only"
+    },
+    {
+      "identity": "hotel:سنود الريان",
+      "source": "Google Maps public listing reviewed 2026-12-28",
+      "listing": "فندق سنود الريان | Snood Al-Rayyan Hotel",
+      "lat": 21.4090903,
+      "lon": 39.8290102,
+      "addressObserved": "شارع أجياد، الروابي، مكة 24233",
+      "cid": "0x15c205ebdec57cc9:0xe91627846528c57c",
+      "placeId": null,
+      "visualVerification": "Bilingual Maps name; exterior image visible but sign cropped",
+      "officialSource": "https://www.snoodhotels.sa/en/hotel/2",
+      "reuseRights": "not established; external link only"
+    },
+    {
+      "identity": "madina:جوهره الرشيد",
+      "source": "Google Maps public listing reviewed 2026-12-28",
+      "listing": "فندق جوهرة الرشيد",
+      "lat": 24.4660402,
+      "lon": 39.6049226,
+      "addressObserved": "2292 طريق السلام، المدينة المنورة",
+      "cid": "0x15bdbf05d3ff8731:0x9674de593c9354d2",
+      "placeId": null,
+      "visualVerification": "JAWHARAT AL RASHEED HOTEL visible on facade",
+      "officialSource": "https://jawharatalrasheedhotel.com/en/#rooms",
+      "reuseRights": "not established; external link only"
+    },
+    {
+      "identity": "hotel:الماسه جراند",
+      "source": "Google Maps public listing reviewed 2026-12-28",
+      "listing": "فندق الماسة جراند",
+      "lat": 21.4143702,
+      "lon": 39.8276264,
+      "addressObserved": "6729 4804 شارع أجياد، الهجلة، مكة 24231",
+      "cid": "0x15c205c6808eb929:0x865e9cc2ca3ef8d3",
+      "placeId": null,
+      "visualVerification": "AL MASSA GRAND visible on facade; do not overwrite official address if discrepant",
+      "officialSource": "https://maysangroup.com/hotels/al-massa-grand-hotel/",
+      "reuseRights": "not established; external link only"
+    },
+    {
+      "identity": "hotel:الشهداء",
+      "source": "Google Maps public listing reviewed 2026-12-28",
+      "listing": "فندق الشهدا بالم ريتش",
+      "lat": 21.4148318,
+      "lon": 39.8281653,
+      "addressObserved": "6415 شارع أجياد، 4490، مكة 24231",
+      "cid": "0x15c21b5783f966c1:0xdbc5f34f25663055",
+      "placeId": "ChIJwWb5g1cbwhURVTBmJU_zxds",
+      "visualVerification": "Exact listing and exterior image; sign not legible in observed thumbnail",
+      "officialSource": null,
+      "reuseRights": "not established; external link only"
+    }
+  ]
 }

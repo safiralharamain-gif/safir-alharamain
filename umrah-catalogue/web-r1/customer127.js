@@ -4,8 +4,7 @@ function explorer118Draw(){UmrahExplorer118.mount($('explorer118Root'),{
  ...marketOpts117(),storage:window.localStorage,reference:publicTripURL49,
  duration:o=>DurationPrice119.duration(o),
  confirmedPayment:(o,r,n)=>paymentTerms102(o,r,n),
- share:(typeof Device!=='undefined'&&typeof Device.share==='function')?t=>Device.share(t):
- (typeof navigator.share==='function'?t=>navigator.share({text:t}).catch(()=>{}):undefined)
+ share:t=>photoShare116.text('اختيارات رحلتك',t)
 })}
 function paymentSchedule127(total,deposit,months){
  if(!Number.isFinite(total)||total<=0||total>1e9||!Number.isFinite(deposit)||deposit<=0||deposit>=100||!Number.isInteger(months)||months<1||months>240)return null;

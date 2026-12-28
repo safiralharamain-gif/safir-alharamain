@@ -56,8 +56,7 @@ function t2ShareText(s,h){return s.city&&(h.ar||h.en)?'الفندق / Hotel: '+(
 async function t2Share(){
  const text=t2ShareText(t2Read(),t2Hotel());if(!text)return notice('احفظ الفندق والمدينة الأول.');
  if(!confirm('هيتم فتح قائمة المشاركة لاختيار المستلم بنفسك. البيانات التي ستشاركها:\n'+text+'\nمتابعة؟'))return;
- if(typeof navigator.share!=='function')return notice('المشاركة المباشرة مش متاحة هنا. استخدم عرض البطاقة بنفسك.');
- try{await navigator.share({title:'بطاقة الرجوع للفندق',text})}catch(e){if(e.name!=='AbortError')notice('لم تكتمل المشاركة. استخدم البطاقة على الشاشة.')}
+ photoShare116.text('بطاقة الرجوع للفندق',text)
 }
 const T2_PHRASES=[
 ['الطريق','أنا تائه وأحتاج مساعدة.','I am lost and need help.'],['الطريق','أين هذا الفندق؟','Where is this hotel?'],['الطريق','أين أقرب نقطة إرشاد رسمية؟','Where is the nearest official information point?'],['الطريق','أين مدخل / مخرج هذا المكان؟','Where is the entrance / exit?'],['الطريق','أين نقطة التجمع؟','Where is the meeting point?'],['النقل','أين موقف الحافلات؟','Where is the bus stop?'],['النقل','هل هذه الحافلة تذهب إلى الفندق؟','Does this bus go to the hotel?'],['النقل','كم تكلفة الرحلة؟','How much does the ride cost?'],['الخدمات','أين دورة المياه؟','Where is the restroom?'],['الخدمات','أين أقرب صيدلية؟','Where is the nearest pharmacy?'],['الخدمات','أين أجد ماء للشرب؟','Where can I get drinking water?'],['الطوارئ','أحتاج طبيبًا أو مساعدة طبية.','I need a doctor or medical help.'],['الطوارئ','اتصل بالإسعاف من فضلك.','Please call an ambulance.'],['الطوارئ','فقدت حقيبتي.','I have lost my bag.'],['الطوارئ','لم أستطع الوصول إلى مجموعتي.','I cannot reach my group.']];
