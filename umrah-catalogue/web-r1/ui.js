@@ -56,15 +56,13 @@ function offerCard(o,showPrice=true){let b=E('button','home134-card');b.type='bu
 function rail(title,sub,id,cards){if(!cards.length)return null;let s=E('section','home134-section'),head=E('div','home134-head');head.append(E('h2','',title),E('small','',sub));let r=E('div','home134-rail');r.id=id;r.tabIndex=0;r.setAttribute('aria-label',title);cards.forEach(c=>r.append(c));s.append(head,r);return s}
 function hotelCard(o,k,city){let b=E('button','home134-card home134-hotel');b.type='button';let pic=E('div','home134-city '+(k==='hotel'?'home134-makkah':'home134-madina'));pic.setAttribute('aria-label','صورة عامة لمدينة '+city+'، وليست صورة الفندق');pic.setAttribute('role','img');b.append(pic,E('strong','',clean(o[k])),E('small','',k==='hotel'?'صورة توضيحية لمكة · ليست للفندق':'صورة توضيحية للمدينة المنورة · ليست للفندق'));b.addEventListener('click',()=>go('details',o.id));return b}
 function distinct(rows,k){let seen=new Set;return rows.filter(o=>{let x=clean(o[k]);if(x.length<3||/غير معلن|بدون مبيت|غير محدد|لم يعلن|لم يُعلن|المنطقة المركزية|مجموعة|أو ما يماثله/u.test(x)||seen.has(x))return false;seen.add(x);return true}).slice(0,6)}
-function build(){const rows=actual(),sig=JSON.stringify(rows.map(x=>[x.id,x.verified,x.title,x.prices,x.days,x.hotel,x.madina,x.company,x.start,x.installments,x.airfareUnknown108,x.partialCost106,x.estimateOnly106,x.priceState]));const target=document.querySelector('#homeShelf73');if(!target)return;
+function build(){const rows=actual(),sig=JSON.stringify(rows.map(x=>[x.id,x.verified,x.title,x.prices,x.days,x.hotel,x.madina,x.company,x.start,x.installments,x.airfareUnknown108,x.partialCost106,x.estimateOnly106,x.priceState,x.airfareBasisEGP,x.flightIncluded,x.included,x.currency]));const target=document.querySelector('#homeShelf73');if(!target)return;
  if(homeQuery135()){homeBlock?.remove();return}
  if(homeBlock?.isConnected&&sig===lastKey)return;homeBlock?.remove();lastKey=sig;
  const root=E('div','home134-wrap');root.id='home134Shelf';homeBlock=root;const hero=document.getElementById('heroR4');if(hero){for(const k of["--photo-makkah","--photo-madina"])root.style.setProperty(k,getComputedStyle(hero).getPropertyValue(k))}
  const add=x=>{if(x)root.append(x)};const quiet=(title,text,label,route)=>{let s=E('section','home134-note home135-static');s.append(E('strong','',title),E('p','',text));if(label){let b=E('button','',label);b.type='button';b.onclick=()=>go(route);s.append(b)}return s};
- let complete=rows.filter(o=>!partialCost106(o)&&!o.estimateOnly106&&!offerFirmConflict100(o)&&price(o)>0&&Number.isInteger(o.days)&&o.days>0);
- const byDays=new Map();for(const o of complete){if(!byDays.has(o.days))byDays.set(o.days,[]);byDays.get(o.days).push(o)}
- let lowest=[];for(const [days,a] of [...byDays].sort((a,b)=>a[0]-b[0])){a.sort((x,y)=>price(x)-price(y));lowest.push(a[0])}
- add(rail('أرخص لكل مدة','أقل سعر رباعي معلن مكتمل لكل مدة على حدة','home134Lowest',lowest.slice(0,6).map(o=>offerCard(o))));
+ const lowest=DurationPrice119.groups(rows.filter(o=>!offerFirmConflict100(o)),priceOpts119(0)).groups.map(g=>g.rows[0]);
+ add(rail('أرخص لكل مدة','أقل سعر رباعي معلن لكل مدة، مع شمول الطيران دون أساس تذكرة متغير؛ السعر النهائي حسب التأكيد.','home134Lowest',lowest.slice(0,6).map(o=>offerCard(o))));
 
  let sorted=rows.filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.verified||'')).sort((a,b)=>b.verified.localeCompare(a.verified)||clean(b.start).localeCompare(clean(a.start))) .slice(0,6);
  add(rail('آخر تحديثات العروض','أحدث البرامج المعلنة','home134Newest',sorted.map(o=>offerCard(o))));

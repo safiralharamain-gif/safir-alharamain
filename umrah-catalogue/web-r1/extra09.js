@@ -71,17 +71,17 @@ function recordPriceSnapshots(){
  if(viewLocal)return;
  let h=Object.assign(Object.create(null),read('priceHistory09',{})),ts=Date.now();
  for(let o of data().slice(0,300)){
-  let a=Array.isArray(h[o.id])?h[o.id]:[];
-  if(!a.length||JSON.stringify(a[a.length-1].prices)!==JSON.stringify(o.prices))a.push({prices:o.prices.slice(),seen:ts});
+  if(!fixedPublishedFare119(o))continue;const identity=UmrahMarket117.fareIdentity66(o);let a=Array.isArray(h[o.id])?h[o.id].filter(p=>p?.identity===identity):[];
+  if(!a.length||JSON.stringify(a[a.length-1].prices)!==JSON.stringify(o.prices))a.push({identity,prices:o.prices.slice(),seen:ts});
   h[o.id]=a.slice(-12)
  }
  let keys=Object.keys(h).slice(-300),safe=Object.create(null);for(let k of keys)safe[k]=h[k];
  try{save('priceHistory09',safe)}catch(e){}
 }
 function priceHistory(o){
- let h=read('priceHistory09',{})[o.id]||[];
+ if(!fixedPublishedFare119(o))return '';const identity=UmrahMarket117.fareIdentity66(o);let h=(read('priceHistory09',{})[o.id]||[]).filter(p=>p?.identity===identity);
  if(!h.length)return '';
- return '<details><summary>سجل الأسعار التي شاهدها جهازك</summary><small>هذا السجل محلي، ليس أرشيفًا شاملاً لأسعار الشركة ولا ضمانًا للسعر.</small>'+h.slice().reverse().map(p=>line(new Date(p.seen).toLocaleDateString('ar-EG'),rooms.map((r,i)=>r+' '+fmt(p.prices[i])).join(' | '))).join('')+'</details>'
+ return '<details><summary>سجل الأسعار التي شاهدها جهازك</summary><small>هذا سجل الأسعار المعلنة لنفس شروط البرنامج على جهازك، ليس أرشيفًا شاملاً ولا ضمانًا للسعر.</small>'+h.slice().reverse().map(p=>line(new Date(p.seen).toLocaleDateString('ar-EG'),rooms.map((r,i)=>r+' '+fmt(p.prices[i])).join(' | '))).join('')+'</details>'
 }
 
 /* R79 optional simplified catalogue and compact shortcuts derived solely from existing saved local choices. */
