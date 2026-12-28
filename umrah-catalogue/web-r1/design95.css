@@ -148,3 +148,12 @@ body[data-view=home]:has(#location52Consent:not([hidden])) #page #r25AirportChoo
 @media(min-width:1000px){
  html:not(.safirNative43) body[data-view=home]:not(.largeType) #results{scroll-margin-top:132px}
 }
+
+/* Recovery: the featured shelf is always navigable even with no strict comparable price. */
+.featuredNoticeRecovery99,.featuredEmptyRecovery99{margin:4px 0 8px;font-size:13px;line-height:1.5;color:inherit}
+.featuredEmptyRecovery99{padding:10px;border:1px solid currentColor;border-radius:8px}
+.webCatalogueR2 .shopMini110 .featuredCautionRecovery99{white-space:normal;overflow:visible;display:block;line-height:1.35;color:inherit;font-size:11px;font-weight:bold}
+.webCatalogueR2 .discoverCard101:has(.featuredCautionRecovery99){height:auto;min-height:142px;align-self:stretch}
+@media(max-width:820px){.webCatalogueR2 .discoverCard101:has(.featuredCautionRecovery99){min-height:118px}}
+/* Keep the five existing desktop shortcuts readable and distinct without moving the early search. */
+@media(min-width:1050px){body[data-view=home]:not(.largeType) #page .quickR4>button{min-height:88px;font-size:21px;padding:10px 8px}}
