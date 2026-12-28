@@ -4,7 +4,7 @@ const share69Base='https://safiralharamain.com/umrah-catalogue/web-r1/';
 const share69Months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function share69Date(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return '';const a=s.split('-').map(Number);return a[2]+' '+(share69Months[a[1]-1]||'')+' '+a[0]}
 function share69URL(o){return share69IDS.has(o.id)?share69Base+'trip/'+encodeURIComponent(o.id)+'/':publicTripURL49(o)}
-function share69Image(o){return share69IDS.has(o.id)?'trip/'+encodeURIComponent(o.id)+'/program.jpg':''}
+function share69Image(o){return share69IDS.has(o.id)?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r71':''}
 function share69Caption(o){
  if(!o||!activeBooking112(o.id))return '';
  const safe=s=>safePublicText100(String(s||'')),t=safe(o.title),hotel=safe(o.hotel),madina=safe(o.madina),title=/\d|[٠-٩]/.test(t)?'عمرة'+(hotel?' | '+hotel:''):t||'عمرة';
