@@ -13,12 +13,13 @@ function share69Caption(o){
  if(Number.isFinite(o.single)&&o.single>0)price.push('• فردي '+fmt(o.single));
  let result=['🕋 '+title,'✨ مع '+safe(companyName(o)),''];
  if(period)result.push('📅 السفر: '+period);
- if(o.airport||o.flight)result.push('✈️ '+[o.airport?'من '+safe(o.airport):'',o.flight?safe(o.flight):''].filter(Boolean).join(' | '));
+ if(o.airport||o.flight)result.push('✈️ '+[o.airport==='غير مذكور بالإعلان'?'مطار السفر غير مذكور بالإعلان':o.airport?'من '+safe(o.airport):'',o.flight?safe(o.flight):''].filter(Boolean).join(' | '));
  result.push('');
  if(hotel)result.push('🏨 مكة: '+hotel);
  if(madina)result.push('🕌 المدينة: '+madina);
  result.push('','💰 '+(o.estimateOnly106?'سعر الفرد المعلن يبدأ من:':'أسعار الفرد المعلنة:'),...price);
- if(partialFlight105(o))result.push('⚠️ السعر لا يشمل تذكرة الطيران.');
+ if(Number.isFinite(o.airfareBasisEGP)&&o.airfareBasisEGP>0)result.push('✈️ تذكرة الطيران محسوبة على '+fmt(o.airfareBasisEGP)+'؛ فرق السعر حسب التأكيد.');
+ else if(partialFlight105(o))result.push('⚠️ السعر لا يشمل تذكرة الطيران.');
  else if(o.airfareUnknown108||o.estimateOnly106)result.push('⚠️ شمول تذكرة الطيران غير مؤكد.');
  else if(/(?:تذاكر?\s+الطيران|تذكرة\s+الطيران)/.test(String(o.included||'')))result.push('✈️ الطيران مشمول حسب الإعلان.');
  if(o.installments===true)result.push('💳 التقسيط متاح حسب الإعلان'+(o.plan?' · '+safe(o.plan):''));

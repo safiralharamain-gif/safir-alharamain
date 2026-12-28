@@ -17,7 +17,7 @@ function card(o){
  const id=o.id,chosen=pair.includes(id),saved=fav.includes(id);
  return `<section class="trip card shopTrip110"><div class="shopCardHead110">${active==='firm'?'<span>'+esc(companyName(o))+'</span>':companyLink(o)}<button aria-label="حفظ في المفضلة" aria-pressed="${saved}" class="heart" onclick="toggle('${id}',true)">${saved?'♥':'♡'}</button></div>
  <div class="shopArtwork110" role="button" tabindex="0" aria-label="تفاصيل البرنامج" onclick="go('details','${id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();go('details','${id}')}">${thumbMarkup(o)}</div>${compactArtwork119(o)}
- <div class="shopMeta110">${publishedLabel122(o)}<span>${esc(o.airport||'مطار غير محدد')}</span>${o.installments?'<span class="pill">تقسيط</span>':''}${partialCost106(o)?'<span class="shopWarn110">سعر غير مكتمل</span>':''}</div>
+ <div class="shopMeta110">${publishedLabel122(o)}<span>${esc(o.airport||'مطار غير محدد')}</span>${o.installments?'<span class="pill">تقسيط</span>':''}${partialCost106(o)?'<span class="shopWarn110">سعر غير مكتمل</span>':o.airfareBasisEGP?'<span class="shopWarn110">الطيران محسوب على '+esc(fmt(o.airfareBasisEGP))+'</span>':''}</div>
  ${services122(o)}${swipeHandle122(o)}<div class="actions"><button class="primary" onclick="go('details','${id}')">التفاصيل</button>${partialCost106(o)?'<small>خارج مقارنة التكلفة الكاملة</small>':'<button aria-pressed="'+chosen+'" class="'+(chosen?'accent':'')+'" onclick="toggle(\''+id+'\')">'+(chosen?'✓ في المقارنة':'+ قارن')+'</button>'}</div><button class="shopBook112" onclick="openBooking112('${id}')">احجز لي في الرحلة</button></section>`
 }
 function filter(){
@@ -44,7 +44,7 @@ function applySearch(e){
 }
 function resetSearch(){shopPage110=1;q=limit=area=airport=region='';chip='الكل';room=0;sort=false;clearExtraFilters();go('home')}
 function filteredOffers100(){
- let a=visibleOffers102().filter(o=>extraFilter(o)&&(!region||areaFor(o)===region)&&norm([areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(' ')).includes(norm(q))&&(!area||o.area===area)&&(!airport||(airport==='برج العرب'?fromBorg102(o):o.airport===airport))&&(!limit||budgetEligible121(o,room)&&o.prices[room]<=Number(limit))&&(chip==='الكل'||(chip==='تقسيط'?o.installments:norm([o.title,o.period,o.season||''].join(' ')).includes(norm(chip)))))
+ let a=visibleOffers102().filter(o=>extraFilter(o)&&(!region||areaFor(o)===region)&&norm([areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(' ')).includes(norm(q))&&(!area||o.area===area)&&airportMatch70(o,airport)&&(!limit||budgetEligible121(o,room)&&o.prices[room]<=Number(limit))&&(chip==='الكل'||(chip==='تقسيط'?o.installments:norm([o.title,o.period,o.season||''].join(' ')).includes(norm(chip)))))
  if(sortMode==='price'||sortMode==='dayPrice')return durationRows119(a);sortOffers(a);return a
 }
 function showResults(){
