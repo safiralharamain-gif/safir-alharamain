@@ -39,7 +39,7 @@ function phrase(){
  case 'companies':case 'national46':return 'اختيارات من شركات سياحة مختلفة'+voc()+'، شوف البرامج وقارن براحتك.';
  case 'firm':case 'nationalCompany46':return 'دي برامج الشركة'+voc()+'، خلّينا نشوف اللي يناسبك.';
  case 'custom':case 'contact':return 'إحنا معاك'+voc()+'، احكي لنا عن الرحلة اللي بتتمناها.';
- default:return p.name?'ربنا يكتبلك العمرة قريب'+voc()+' ❤️ إحنا معاك خطوة بخطوة.':'ربنا يرزقك زيارة بيته الحرام.';
+ default:return p.name?'ربنا يكتبلك العمرة قريبًا ❤️':'ربنا يرزقك زيارة بيته الحرام.';
  }
 }
 const mappings={
@@ -54,7 +54,7 @@ const mappings={
 };
 function refresh(){
  if(!bar)return;
- const title=p.name?'أهلًا وسهلًا'+voc():'أهلًا بيك في سفير';
+ const title=p.name?'أهلًا'+voc():'أهلًا بيك';
  if(greeting.textContent!==title)greeting.textContent=title;
  const msg=phrase();if(context.textContent!==msg)context.textContent=msg;
  const bt='تعديل الاسم';if(toggle.textContent!==bt)toggle.textContent=bt;
@@ -85,7 +85,7 @@ function mount(){
  const row=el('div','personal63-row'),words=el('div','personal63-words');
  greeting=el('strong','personal63-title');context=el('p','personal63-context');words.append(greeting,context);
  toggle=button('',()=>edit.hidden?open():close());toggle.classList.add('personal63-namePref');toggle.hidden=!location.pathname.endsWith('/services/account.html');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','personal63-edit');
- const actions=el('div','personal63-top-actions');actions.append(toggle);const pref=button('تفضيلات السفر',()=>window.safirLocationOpen52?.());pref.className='personal63-travel';actions.append(pref);if(!location.pathname.endsWith('/services/account.html')){const a=el('a','personal63-link','سجّل حسابك المجاني في سفير');a.href=BASE+'services/account.html';actions.append(a)}row.append(words,actions);bar.append(row);
+ const actions=el('div','personal63-top-actions');actions.append(toggle);const pref=button('تفضيلات السفر',()=>window.safirLocationOpen52?.());pref.className='personal63-travel';if(location.pathname.startsWith(BASE+'services/'))actions.append(pref);if(!location.pathname.endsWith('/services/account.html')){const a=el('a','personal63-link','سجّل حسابك المجاني في سفير');a.href=BASE+'services/account.html';actions.append(a)}row.append(words,actions);bar.append(row);
  const trust=el('p','personal63-trust','خدمتنا مجانية، والحجز بسعر شركة السياحة وشروطها وقت التأكيد.');
  bar.append(trust);
  edit=el('form','personal63-edit');edit.id='personal63-edit';edit.hidden=true;

@@ -1,7 +1,7 @@
 /* Optional appearance only. Reuses prefs09.dark; never changes programme or customer data. */
 (function(){
  'use strict';
- const key='appearance121Decoration', allowed=['plain','crescent','geometry'], fonts=['ابحث عن برنامج أو فندق أو شركة','مثال: عمرة شعبان','مثال: فندق صفوة البيت','مثال: اسم شركة سياحة'];
+ const key='appearance121Decoration', allowed=['plain','crescent','geometry'], fonts=['ابحث باسم الفندق، الشركة، الشهر أو البرنامج...'];
  const reduce=typeof matchMedia==='function'?webMotionQuery108():null;
  let decor='plain',hintIndex=0,searchRef=null,scheduled=false;
  try{const saved=localStorage.getItem(key);if(allowed.includes(saved))decor=saved}catch(_){}
@@ -36,7 +36,7 @@
  function queue(){if(scheduled)return;scheduled=true;(typeof requestAnimationFrame==='function'?requestAnimationFrame:setTimeout)(sync)}
  function restore(){const s=searchRef;if(s&&s.dataset.appearanceOriginal121){s.placeholder=s.dataset.appearanceOriginal121;s.classList.remove('appearanceHint121')}}
  function cycle(){
-  const s=searchRef;
+  if(fonts.length===1){restore();return}const s=searchRef;
   if(!s||!s.isConnected||document.hidden||webMotionReduced32()||reduce?.matches||document.activeElement===s||s.value!==''||s.composing121){restore();return}
   const r=s.getBoundingClientRect();if(!r.width||r.bottom<=0||r.top>=innerHeight)return;
   hintIndex=(hintIndex+1)%fonts.length;s.placeholder=fonts[hintIndex];s.classList.remove('appearanceHint121');s.classList.add('appearanceHint121')

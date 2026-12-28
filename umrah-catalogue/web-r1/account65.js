@@ -14,7 +14,7 @@ const state=v=>({version:1,favorites:ids(v?.favorites,500),compare:ids(v?.compar
 const FIELDS=['favorites','compare','recent','followedCompanies','prefs'];
 const patch=v=>Object.fromEntries(FIELDS.filter(k=>Object.hasOwn(v||{},k)).map(k=>[k,state(v)[k]]));
 const local={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch{return false}},json(k){try{return JSON.parse(this.get(k)||'null')}catch{return null}}};
-let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=null,timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,remember,guestUi=null;
+let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=null,timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,remember,loginPane,guestUi=null;
 const el=(tag,cls,t)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
 const session={get(){try{return sessionStorage.getItem(FLAG)}catch{return null}},set(v){try{v?sessionStorage.setItem(FLAG,v):sessionStorage.removeItem(FLAG)}catch{}}};
 let persistLogin=local.get(FLAG)==='1'||!session.get();
@@ -72,7 +72,7 @@ function buttons(){
  if(!btn)return;
  btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك المجاني في سفير';
  if(settings&&!ready)settings.hidden=true;
- if(remember)remember.parentElement.hidden=ready;
+ if(ready&&loginPane){loginPane.hidden=true;btn.setAttribute('aria-expanded','false')}if(loginPane){const c=loginPane.querySelector('button');if(c)c.disabled=loading}
 }
 function persist(){if(!user||!current)return;local.set(key(user,'cache'),JSON.stringify(current));local.set(key(user,'queue'),Object.keys(pending).length?JSON.stringify(pending):null)}
 function display(s,cb){
@@ -181,7 +181,7 @@ function mount(){
  const bar=D.querySelector('.personal63'),actions=bar?.querySelector('.personal63-top-actions');if(!actions)return;
  const prev=actions.querySelector('a.personal63-link');if(prev)prev.remove();
  if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك المجاني في سفير');a.href=PORTAL;actions.append(a);return}
- btn=el('button','account65-login','سجّل حسابك المجاني في سفير');btn.type='button';btn.addEventListener('click',()=>ready?(settings.hidden=!settings.hidden):login());
+ btn=el('button','account65-login','سجّل حسابك المجاني في سفير');btn.type='button';btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','account65-loginPane117');btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;return}if(!loginPane)return;loginPane.hidden=!loginPane.hidden;btn.setAttribute('aria-expanded',String(!loginPane.hidden));if(!loginPane.hidden)loginPane.querySelector('button')?.focus({preventScroll:true})});
  actions.append(btn);
  const box=el('div','account65-box');out=el('p','account65-status','');out.setAttribute('role','status');
  const lab=el('label','account65-remember');remember=el('input');remember.type='checkbox';remember.checked=true;lab.append(remember,D.createTextNode(' تذكر دخولي'));
@@ -190,7 +190,7 @@ function mount(){
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,signout);settings.hidden=true;box.append(lab,out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
+ settings.append(account,retry,signout);settings.hidden=true;loginPane=el('div','account65-loginPane117');loginPane.id='account65-loginPane117';loginPane.hidden=true;const continueLogin=el('button','account65-login','متابعة بحساب Google');continueLogin.type='button';continueLogin.addEventListener('click',login);loginPane.append(lab,continueLogin);box.append(loginPane,out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
  if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

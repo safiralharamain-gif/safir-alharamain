@@ -19,20 +19,20 @@ function offer(r){
 function freshCurrent(){return navigator.onLine!==false&&window.SafirControl81?.fresh()===true&&!window.safirRevisionPending50?.()}
 function sync(){
  queued=false;
- if(!mq.matches||D.documentElement.classList.contains('safirNative43')||D.body.classList.contains('largeType')||!defaultContext()||!freshCurrent()){clear();return}
+ if(D.getElementById('portalBootR27')||!mq.matches||D.documentElement.classList.contains('safirNative43')||D.body.classList.contains('largeType')||!defaultContext()||!freshCurrent()){clear();return}
  const wrap=D.querySelector('#page>.webSearchWrapR2'),r=room,feed=window.SafirControl81.getFeed();
  if(!wrap||!wrap.querySelector('.r66Needs')){clear();return}
  if(lastReady&&wrap===lastWrap&&r===lastRoom&&feed===lastFeed)return;
  clear();lastWrap=wrap;lastRoom=r;lastFeed=feed;lastReady=true;
  const o=offer(r);if(!o)return;
  const href=publicTripURL49(o);if(!href)return;const url=new URL(href);url.searchParams.set('room',String(r));
- const price=priceDisplay106(o,r),warning=priceCaution95(o);
+ const price=priceDisplay106(o,r),warning=priceCaution95(o),leadSnapshot=snapshot115(o);
  const a=mk('a','earlyPrice112');a.id='earlyPrice112';a.href=url.href;a.dataset.id=o.id;a.dataset.room=String(r);
- const copy=mk('span','earlyPriceCopy112');copy.append(mk('small','earlyPriceLabel112','عرض من البرامج الحالية · التفاصيل ←'),mk('strong','earlyPriceHotel112',featuredHotelR3(o)+' · '+companyName(o)));
+ const copy=mk('span','earlyPriceCopy112');copy.append(mk('small','earlyPriceLabel112','عرض من البرامج الحالية · التفاصيل ←'),mk('strong','earlyPriceHotel112',featuredHotelR3(o)+' · '+companyName(o)));const date=share69Date(o.start),days=DurationPrice119.duration(o),meta=[safePublicText100(o.airport||''),date,days?days+' يومًا':''].filter(Boolean).join(' · ');if(meta)copy.append(mk('small','earlyPriceMeta117',meta));
  const amount=mk('span','earlyPriceAmount112');amount.append(mk('b','earlyPriceValue112',price),mk('small','earlyPriceUnit112',roomPriceLabel114(r)));
  const note=mk('small','earlyPriceNote112',warning||'راجع السعر والتوفر مع الشركة.');
  a.append(copy,amount,note);
- a.addEventListener('click',e=>{if(!freshCurrent()||!defaultContext()){e.preventDefault();clear();return}const now=offer(r);if(!now||now.id!==o.id||priceDisplay106(now,r)!==price||priceCaution95(now)!==warning||room!==r){e.preventDefault();lastReady=false;sync();if(typeof notice==='function')notice('تم تحديث العرض، راجع السعر الحالي قبل المتابعة.')}});
+ a.addEventListener('click',e=>{if(!freshCurrent()||!defaultContext()){e.preventDefault();clear();return}const now=offer(r);if(!now||now.id!==o.id||snapshot115(now)!==leadSnapshot||priceDisplay106(now,r)!==price||priceCaution95(now)!==warning||room!==r){e.preventDefault();lastReady=false;sync();if(typeof notice==='function')notice('تم تحديث العرض، راجع السعر الحالي قبل المتابعة.');return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||typeof go!=='function'||!activeBooking112(o.id))return;e.preventDefault();const old=trip72States.get(o.id);trip72States.set(o.id,trip81Norm(old?{...old,r,quote:null,fromLink:false}:{r,a:1,pay:'ask',quote:null,fromLink:false}));go('details',o.id)});
  wrap.append(a)
 }
 function queue(){if(queued)return;queued=true;requestAnimationFrame(sync)}

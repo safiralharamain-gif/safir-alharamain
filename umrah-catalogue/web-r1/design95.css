@@ -445,3 +445,50 @@ html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabl
 .programCard106 .program106price>.program106flight{text-align:center;align-self:center;max-width:100%;white-space:normal}
 .programCard106 .program106lodging>div{text-align:center;min-width:0}
 .programCard106 .program106lodging b{font-weight:700;text-align:center;overflow-wrap:anywhere}
+
+/* R117 owner-requested compact web top. No native, large-font, palette or data changes. */
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>b{display:none}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>small{white-space:nowrap}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4.hero132 .hero132-owner{padding:3px 16px!important;min-height:30px!important}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4 .hero132-owner-name{display:flex!important;justify-content:center;align-items:center;padding:1px 0!important;min-height:24px;gap:0!important}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4 .hero132-owner-name>b,
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4 .hero132-owner-name>.r27Greeting{display:none!important}
+html:not(.safirNative43) body:not(.largeType) .personal63 .account65-box:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]),.personal63-link:not([hidden]))){display:none}
+.account65-loginPane117{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.account65-loginPane117[hidden]{display:none!important}
+html:not(.safirNative43) body:not(.largeType) .personal63 .account65-loginPane117>button{min-height:38px;padding:6px 10px}
+#earlyPrice112 .earlyPriceMeta117{font-size:12px;line-height:1.35;color:inherit;overflow-wrap:anywhere}
+@media(min-width:1100px){
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .ayah49{height:42px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2{top:-42px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webHeaderInnerR2{padding-block:2px!important;row-gap:1px!important}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37{padding:1px 0 0;gap:4px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37>*{min-height:42px;padding-block:3px}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto!important;gap:2px 14px!important;padding:2px 16px!important;align-items:center}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-row{display:contents!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-words{grid-column:1;grid-row:1;gap:4px 8px}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-top-actions{grid-column:3!important;grid-row:1!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-trust{grid-column:2;grid-row:1;font-size:12px!important;padding:0;margin:0!important;line-height:1.45!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63-top-actions :is(button,a){min-height:38px!important;padding-block:3px!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63:has(.account65-loginPane117:not([hidden])) .account65-box{grid-column:1/-1!important;grid-row:auto!important;justify-content:flex-end}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143{margin-top:2px;gap:6px}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:3px 9px;line-height:1.35}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 strong{font-size:15px;line-height:1.4}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 small{font-size:12px;line-height:1.35}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 strong:first-child{grid-column:1;grid-row:1}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 small:nth-child(2){grid-column:1;grid-row:2}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 strong:nth-child(3){grid-column:2;grid-row:1}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 small:nth-child(4){grid-column:2;grid-row:2}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDownloadNudge143{padding:2px 7px;gap:6px}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDownloadNudge143 :is(a,button){min-height:38px!important}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDownloadNudge143 button{min-width:38px}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #viewport{padding-top:0!important}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4.hero132{grid-template-rows:36px minmax(0,1fr)!important}
+ html:not(.safirNative43) body:not(.largeType) #page .shopSearch110 input::placeholder{font-size:15px}
+}
+@media(max-width:650px){
+ html:not(.safirNative43) body:not(.largeType) .personal63-top-actions{justify-content:flex-end;gap:3px}
+ html:not(.safirNative43) body:not(.largeType) #page .shopSearch110 input::placeholder{font-size:11.5px}
+ html:not(.safirNative43) body:not(.largeType) .personal63:has(.account65-loginPane117:not([hidden])) .account65-box{grid-column:1/-1}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>small{font-size:10px}
+}
