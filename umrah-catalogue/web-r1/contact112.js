@@ -52,51 +52,61 @@ function publicTripURL49(o){
  if(!o||viewLocal||isDemo()||!/^[A-Za-z0-9_-]{1,120}$/.test(String(o.id||''))||!activeBooking112(o.id))return '';
  return 'https://safiralharamain.com/umrah-catalogue/web-r1/?trip='+encodeURIComponent(o.id);
 }
-function bookingText113(o,index=room,selection=null){
- if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';
- const url=o?trip72Direct(o,selection||{...trip72State(o),r:index}):'';
- if(url)return ['السلام عليكم، عايز أحجز الرحلة دي',travelDate116(o),url,'كود الرحلة: '+o.id,...bookingDetails114(o,index)].join(String.fromCharCode(10));
- return bookingMessage112(o,index);
-}
+function bookingText113(o,index=room,selection=null){if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';return trip77InquiryText(o,selection||{...trip72State(o),r:index})}
 function bookingPrefix69(text){const value=String(text||'').trim().replace(/^📩 الرسالة دي جاية من (?:موقع|تطبيق) سفير\s*/,'');return '📩 الرسالة دي جاية من '+(typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42?'تطبيق':'موقع')+' سفير\n\n'+value;}
 function bookingLink112(number,text){const c=businessContacts112.find(x=>x.international===number);return c?'https://wa.me/'+c.international.slice(1)+'?text='+encodeURIComponent(bookingPrefix69(text)):''}
 // Ready custom inquiry gets a real same-tab HTTPS link; reviewed text and current snapshot must match.
-function bookingReadyWA112(b,text){if(b?.id&&window.safirRevisionPending50?.())return false;
- if(!b||b.channel!=='wa'||!businessContacts112.some(c=>c.international===b.number))return '';
- if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id))))return '';
- const msg=bookingPrefix69(text);return msg.length<=3500?bookingLink112(b.number,msg):'';
+function bookingClearReview126(b){if(b){if(typeof bookingPhotoClear126==='function')bookingPhotoClear126(b);b.reviewed126='';b.reviewNumber126='';if(b.review66)b.review66.reviewed=''}}
+function bookingMarkReviewed126(b,text){b.reviewed126=bookingPrefix69(text);b.reviewNumber126=b.number}
+function bookingCanonicalWA126(b,text){
+ if(!b||booking112!==b||b.channel!=='wa'||!businessContacts112.some(c=>c.international===b.number)||b.reviewNumber126!==b.number)return '';
+ const msg=bookingPrefix69(text);if(!b.reviewed126||b.reviewed126!==msg||msg.length>3500)return '';
+ if(b.id){const o=activeBooking112(b.id);if(window.safirRevisionPending50?.()||!o||b.snapshot!==snapshot115(o)||!b.selection||Object.keys(b.review66?.bad||{}).length)return '';if(bookingPrefix69(trip77InquiryText(o,b.selection,b.context126))!==msg)return ''}
+ else if(bookingPrefix69(b.text)!==msg)return '';
+ return bookingLink112(b.number,msg)
 }
-function bookingCustomWA112(a){
- const href=bookingReadyWA112(booking112,booking112?.text||'');
- if(!href||a.getAttribute('href')!==href){notice('الرحلة أو الرسالة اتغيرت، افتح الاستفسار من جديد.');return false}
- return true
-}
-function openBooking112(id='',custom=''){
+function bookingReadyWA112(b,text){return b?.photo126?.ready&&b.photo126.manualAllowed?bookingCanonicalWA126(b,text):''}
+function bookingCustomWA112(a){const href=bookingReadyWA112(booking112,booking112?.reviewed126||'');if(!href||a.getAttribute('href')!==href){notice('الرحلة أو الرسالة اتغيرت، راجع الرسالة من جديد.');return false}return true}
+function openBooking112(id='',custom='',context126=''){
  if(id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const o=activeBooking112(id);
- if(id&&(!o||!trip81CanAct(id)))return notice('راجع بيانات المسافرين وتوفر العرض.');
+ if(id&&(!o||!trip81CanAct(id))){if(!trip81FocusError126(document.querySelector('#page .trip72Panel')))notice('راجع بيانات المسافرين وتوفر العرض.');return}
  closeBooking112(false);bookingFocus112=document.activeElement;
- const selection=o?{...trip72State(o)}:null;booking112={id,channel:'',number:'',text:bookingPrefix69(custom||(o?trip77InquiryText(o,selection):bookingText113(o))),room:selection?.r??room,selection,custom:!!custom,snapshot:snapshot115(o)};
+ const selection=o?{...trip72State(o)}:null;booking112={id,channel:'',number:'',text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
  drawBooking112();
 }
+/* One scrollable booking body, anchored footer, no background interaction. */
+let bookingInert126=[],bookingPage126=null;
+function bookingViewport126(){const p=$('bookingOverlay112');if(!p)return;const v=window.visualViewport;if(v){p.style.setProperty('--booking-vh126',Math.max(1,v.height)+'px');p.style.setProperty('--booking-top126',Math.max(0,v.offsetTop)+'px')}}
+function bookingLock126(panel){if(bookingPage126)return;const vp=$('viewport');bookingPage126={x:scrollX,y:scrollY,z:vp?.scrollTop||0};document.documentElement.classList.add('bookingOpen126');document.body.classList.add('bookingOpen126');bookingInert126=[];for(const el of document.body.children){if(el===panel||el.inert||['SCRIPT','STYLE','LINK'].includes(el.tagName))continue;el.inert=true;bookingInert126.push(el)}window.visualViewport?.addEventListener('resize',bookingViewport126);window.visualViewport?.addEventListener('scroll',bookingViewport126);bookingViewport126()}
+function bookingUnlock126(restore){const pos=bookingPage126;bookingPage126=null;for(const el of bookingInert126)el.inert=false;bookingInert126=[];document.documentElement.classList.remove('bookingOpen126');document.body.classList.remove('bookingOpen126');window.visualViewport?.removeEventListener('resize',bookingViewport126);window.visualViewport?.removeEventListener('scroll',bookingViewport126);if(restore&&pos){window.scrollTo(pos.x,pos.y);const vp=$('viewport');if(vp)vp.scrollTop=pos.z}}
+function bookingFamily126(o,b){if(!o||!b.selection)return '';const st=trip81Norm(b.selection),f=trip81Family(o,st),safe=esc,lines=[];const price=n=>n===null?'غير معلن':fmt(n),add=(k,v)=>lines.push('<div><dt>'+safe(k)+'</dt><dd>'+safe(v)+'</dd></div>');
+ add('التسكين المختار',rooms[st.r]);add('عدد البالغين',String(st.a));add('سعر الفرد حسب التسكين',f.n===null?'غير معلن':priceDisplay106(o,st.r));add('إجمالي البالغين فقط',price(f.adult));
+ if(st.c){add('الأطفال وعددهم',String(st.c));if(f.ck)add('أطفال بشروط السعر المعلنة ('+f.ck+')',fmt(f.childTotal));if(st.c>f.ck)add('أطفال لم تُحتسب تكلفتهم ('+(st.c-f.ck)+')','تحتاج تأكيدًا حسب العمر والسرير والسعر')}
+ if(st.i){add('الرضّع وعددهم',String(st.i));if(f.ik)add('رضّع بشروط السعر المعلنة ('+f.ik+')',fmt(f.infantTotal));if(st.i>f.ik)add('رضّع لم تُحتسب تكلفتهم ('+(st.i-f.ik)+')','تحتاج تأكيدًا حسب العمر والسعر')}
+ if((st.c||st.i)&&f.total!==null)add(f.partial||f.variable?'إجمالي البنود المعلنة للأسرة':'إجمالي الأسرة حسب الأسعار المعلنة',fmt(f.total));if(f.pending)add('التكلفة غير المحسوبة','لا يوجد إجمالي نهائي مؤكد للأسرة');
+ const pay=st.pay==='installment'?(o.installments===true?installmentStatus72(o,st.r,st.a)+'؛ نراجع التوفر النهائي.':'التقسيط غير معلن؛ استفسار فقط، مش موافقة على التقسيط.'):st.pay==='cash'?'كاش':'استفسار عن طريقة السداد';add('طريقة السداد المطلوبة',pay);const caution=priceCaution95(o);return '<section class="bookingFamily126" aria-label="ملخص الأسرة والسعر"><h3>ملخص الأسرة والتكلفة</h3><dl>'+lines.join('')+'</dl>'+(caution?'<p class="notice">'+safe(caution)+'</p>':'')+'<small>ده ملخص السعر المعلن، مش تأكيد توفر أو حجز. هنراجع التفاصيل قبل الحجز.</small></section>'}
+function bookingRefreshFamily126(o,b,invalid=false){const el=document.querySelector('#bookingOverlay112 .bookingFamily126');if(!el)return;if(invalid){el.hidden=true;return}el.outerHTML=bookingFamily126(o,b)}
 function drawBooking112(){
  if(!booking112)return;
- let panel=$('bookingOverlay112');
- if(!panel){panel=document.createElement('div');panel.id='bookingOverlay112';panel.className='bookingOverlay112';panel.addEventListener('click',e=>{if(e.target===panel)closeBooking112()});document.body.append(panel)}
- const b=booking112,o=activeBooking112(b.id);
- if(b.id&&!o){closeBooking112();return notice('العرض لم يعد متاحًا.')}
- const contacts=businessContacts112.map((c,i)=>'<label class="bookingNumber112"><input type="radio" name="contact112" value="'+i+'" '+(b.number===c.international?'checked':'')+' onchange="selectBooking112('+i+')"><span><b>'+esc(c.label)+'</b><bdi dir="ltr">'+c.phone+'</bdi></span></label>').join('');
- panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+(o?'احجز لي في الرحلة':'تواصل مع سفير الحرمين')+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div>'+(o?'<p class="bookingProgram112">'+'<strong data-travel-date116>'+esc(travelDate116(o))+'</strong><br>'+esc(o.title)+'</p>':'')+'<small>اختار طريقة التواصل والرقم من فريقنا. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+ (b.channel?'<fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+(b.number?'<div class="actions bookingActions112">'+(b.channel==='wa'?(b.custom&&bookingReadyWA112(b,b.text)?'<a class="primary bookingWaReady112" href="'+esc(bookingReadyWA112(b,b.text))+'" onclick="return bookingCustomWA112(this)">افتح واتساب</a>':'<button class="primary" onclick="launchBooking112()">افتح واتساب</button>'):typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42&&typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">افتح شاشة الاتصال</button>':'<a class="primary bookingTel112" href="tel:'+esc(b.number)+'">اتصال</a>')+'<button onclick="copyBooking112()">نسخ الرقم</button></div>':'')+'<button class="full minor" onclick="closeBooking112()">رجوع</button></section>';
- trip72Review();panel.querySelector('section').focus({preventScroll:true});
+ let panel=$('bookingOverlay112');const previous=panel?.querySelector('.bookingBody126')?.scrollTop||0,focused=document.activeElement?.getAttribute('name')==='contact112';
+ if(!panel){panel=document.createElement('div');panel.id='bookingOverlay112';panel.className='bookingOverlay112';panel.addEventListener('click',e=>{if(e.target===panel)closeBooking112()});document.body.append(panel);bookingLock126(panel)}
+ const b=booking112,o=activeBooking112(b.id);if(b.id&&!o){closeBooking112();return notice('العرض لم يعد متاحًا.')}
+ const selected=businessContacts112.find(c=>c.international===b.number),contacts=businessContacts112.map((c,i)=>'<label class="bookingNumber112"><input type="radio" name="contact112" value="'+i+'" '+(b.number===c.international?'checked':'')+' onchange="selectBooking112('+i+')"><span><b>'+esc(c.label)+'</b><bdi dir="ltr">'+c.phone+'</bdi></span></label>').join('');
+ const ready=b.channel==='wa'&&selected?bookingReadyWA112(b,b.text):'',waText=selected?'افتح واتساب مع '+esc(selected.label):'اختار فردًا من فريق سفير';
+ let main='';if(!b.channel||!selected)main='<button type="button" class="primary bookingWa126" disabled>اختار '+(!b.channel?'طريقة التواصل والرقم':'رقم من فريقنا')+'</button>';else if(b.channel==='wa')main=ready?'<a class="primary bookingWaReady112 bookingWa126" href="'+esc(ready)+'" onclick="return bookingCustomWA112(this)">'+waText+'</a>':'<button class="primary bookingWa126" onclick="launchBooking112()">'+waText+'</button>';else main=typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42&&typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">اتصال بـ '+esc(selected.label)+'</button>':'<a class="primary bookingTel112" href="tel:'+esc(b.number)+'">اتصال بـ '+esc(selected.label)+'</a>';
+ const title=o?(trip72Price(o,b.selection?.r??b.room)===null?'استفسار عن سعر التسكين والتوافر':'طلب حجز مبدئي / استفسار'):'تواصل مع سفير الحرمين';
+ panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+title+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div><div class="bookingBody126">'+(o?'<p class="bookingProgram112">'+'<strong data-travel-date116>'+esc(travelDate116(o))+'</strong><br>'+esc(o.title)+'</p>':'')+'<small>اختار طريقة التواصل والرقم من فريقنا. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+(b.channel?'<fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+bookingFamily126(o,b)+'<div class="bookingPreview126"></div></div><footer class="bookingFooter126"><div class="bookingActions112">'+main+'</div><div class="bookingFooterSecondary126">'+(selected?'<button type="button" onclick="copyBooking112()">نسخ الرقم</button>':'')+'<button type="button" class="minor" onclick="closeBooking112()">رجوع</button></div></footer></section>';
+ trip72Review();const body=panel.querySelector('.bookingBody126');if(body)body.scrollTop=previous;const focus=focused?panel.querySelector('input[name="contact112"]:checked'):null;(focus||panel.querySelector('section')).focus({preventScroll:true});bookingViewport126();
 }
-function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;booking112.channel=c;booking112.number='';drawBooking112()}
-function selectBooking112(i){if(!booking112||!businessContacts112[i])return;booking112.number=businessContacts112[i].international;drawBooking112()}
-function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))return false;const el=$('bookingOverlay112');if(el)el.remove();booking112=null;if(restore&&bookingFocus112?.isConnected)bookingFocus112.focus();bookingFocus112=null;return true}
+function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;bookingClearReview126(booking112);booking112.channel=c;booking112.number='';drawBooking112()}
+function selectBooking112(i){if(!booking112||!businessContacts112[i])return;bookingClearReview126(booking112);booking112.number=businessContacts112[i].international;drawBooking112()}
+function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))return false;const el=$('bookingOverlay112');if(el)el.remove();bookingUnlock126(restore);if(typeof bookingClearReview126==='function')bookingClearReview126(booking112);booking112=null;if(restore&&bookingFocus112?.isConnected)bookingFocus112.focus({preventScroll:true});bookingFocus112=null;return true}
 function launchBooking112(){
  if(booking112?.id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const b=booking112;if(!b||!businessContacts112.some(c=>c.international===b.number))return;
  if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id)))){closeBooking112();return notice('العرض اتغير أو انتهى، افتح تفاصيله من جديد.')}
- if(b.channel==='wa'){const current=b.id?activeBooking112(b.id):null;const text=bookingPrefix69(b.custom?b.text:current&&b.selection?trip77InquiryText(current,b.selection):bookingText113(current,b.room));if(text.length>3500)return notice('الرسالة أطول من الحد المسموح، تواصل مع المكتب.');const url=bookingLink112(b.number,text);if(url)location.href=url;return}
+ if(b.channel==='wa'){const url=bookingReadyWA112(b,b.reviewed126);if(!url)return notice('راجع الرسالة الأول.');location.href=url;return}
  if(b.channel==='call'&&typeof window.Device?.dial==='function'){try{Device.dial(b.number)}catch(e){notice('تعذر فتح الهاتف، انسخ الرقم للاتصال.')}return}
  copyBooking112();
 }

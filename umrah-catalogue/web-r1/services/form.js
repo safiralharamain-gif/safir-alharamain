@@ -1,16 +1,73 @@
 'use strict';
+/* Photo-first service draft: only fixed choices and typed numeric/date fields enter the factual artwork. */
+window.SafirServicePhoto127=(()=>{
+ const allowed=new Set(['نوع التعاون الإعلاني','طريقة التعاون','نوع الخدمة','أهتم بعروض','الدرجة','نوع التذكرة','الهدية','عدد المعتمرين','الشهر المفضل','الميزانية الإجمالية بالجنيه','طريقة السداد','مطار السفر','نوع الحج','الوجبات المفضلة','عدد المسافرين','نوع الإقامة','مكان الإقامة','تاريخ الوصول','تاريخ المغادرة','عدد الليالي','عدد الأفراد','مستوى الفندق','المسافة من الحرم','الموقع المفضل','نظام الوجبات','نوع الغرفة','عدد غرف النوم','العملة','ميزانية الليلة من','ميزانية الليلة إلى','عدد الركاب','عدد الحقائب','نوع الرحلة','تاريخ الذهاب','وقت الذهاب','تاريخ العودة (إن وجد)','وقت العودة','الوجهة','تاريخ السفر','مدة الرحلة','ميزانية الفرد','عدد الكبار','عدد الأطفال','عدد الرضع','نوع الحجز','حجز مقعد إضافي في الباص','طريقة الدفع المفضلة','الشهر','الوجبات','طريقة الدفع','الدولة','نوع التأشيرة','المدة المطلوبة','تاريخ السفر المتوقع']);
+ const safeBrand=new Set(['سفير الحرمين','سفير الحج','سفير الرحلات','سفير الفنادق','سفير الطيران','سفير النقل','سفير التأشيرات','متجر سفير']);
+ function rows(form){return [...form.elements].flatMap(e=>{
+  if(e.disabled||!allowed.has(e.name)||!e.value.trim())return [];
+  const v=e.value.trim();
+  if(e.tagName==='SELECT'&&e.selectedOptions.length===1&&e.selectedOptions[0].value===v)return [[e.name,v]];
+  if(e.type==='number'&&/^\d{1,8}$/.test(v)&&e.validity.valid)return [[e.name,Number(v).toLocaleString('ar-EG')]];
+  if(e.type==='date'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&e.validity.valid)return [[e.name,v]];
+  if(e.type==='time'&&/^\d{2}:\d{2}$/.test(v)&&e.validity.valid)return [[e.name,v]];
+  return [];
+ })}
+ const fingerprint=form=>JSON.stringify([...new FormData(form)].map(([k,v])=>[k,String(v)]));
+ const state=new WeakMap();
+ function clear(host){const old=state.get(host);if(old){old.panel.remove();state.delete(host)}}
+ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+ const button=(text)=>{const b=el('button',text,'btn light');b.type='button';return b};
+ async function artwork(brand,title,items){
+  const c=document.createElement('canvas');c.width=1000;c.height=460+Math.max(1,items.length)*49;
+  const x=c.getContext('2d');if(!x)throw Error('canvas');
+  x.fillStyle='#faf8f3';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22272b';x.fillRect(0,0,1000,145);x.fillStyle='#c6a15b';x.fillRect(0,145,1000,7);
+  x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
+  function line(t,y,color='#22272b',size=34,weight=600){x.fillStyle=color;x.font=weight+' '+size+'px Arial, sans-serif';x.fillText(t,930,y,860)}
+  line('أصل المقام · '+brand,66,'#fff',48,700);line('رحلة تليق بمقامك',115,'#f0d39a',26);
+  line(title,205,'#896326',42,700);line('بطاقة بيانات الاستفسار · ليست عرض سعر أو حجزًا مؤكدًا',265,'#22272b',28);
+  items.forEach(([k,v],i)=>{const y=300+i*49;x.fillStyle=i%2?'#f6f0e5':'#fff';x.fillRect(65,y,870,47);line(k+' : '+v,y+24,'#22272b',31,600)});
+  if(!items.length)line('تفاصيل الطلب موجودة في الرسالة المراجَعة',325);
+  line('السعر والتوفر حسب التأكيد · لا تظهر البيانات الشخصية هنا',c.height-82,'#896326',27);
+  line('safiralharamain.com',c.height-39,'#22272b',25);
+  const data=c.toDataURL('image/jpeg',.9);if(!data.startsWith('data:image/jpeg;base64,'))throw Error('image');
+  const blob=await new Promise((resolve,reject)=>c.toBlob(b=>b&&b.size>0?resolve(b):reject(Error('image')),'image/jpeg',.9));
+  return {data,file:new File([blob],'Safir-Service-Request.jpg',{type:'image/jpeg'}),width:c.width,height:c.height};
+ }
+ function render(host,{brand,title,items,message,phone,valid,web=false}){
+  clear(host);host.hidden=false;const panel=el('section','','servicePhoto127'),st={panel,ready:false};state.set(host,st);host.append(panel);
+  const current=()=>state.get(host)===st&&panel.isConnected&&!host.hidden&&valid();
+  const h=el('h3','معاينة صورة بيانات الطلب');panel.append(h,el('p','الصورة بطاقة بيانات واضحة وليست صورة فندق أو منتج. البيانات الشخصية تظل في نص الرسالة الذي راجعته فقط.'));
+  const status=el('p','جاري تجهيز الصورة…','note');status.setAttribute('role','status');panel.append(status);
+  const go=()=>{if(current())return true;status.textContent='الطلب اتغير. جهّزه من جديد قبل المشاركة.';return false};
+  artwork(safeBrand.has(brand)?brand:'سفير الحرمين',title,items).then(a=>{
+   if(!current())return;st.ready=true;const img=el('img');img.src=a.data;img.alt='بطاقة بيانات الاستفسار من سفير';img.width=a.width;img.height=a.height;panel.insertBefore(img,status);
+   const actions=el('div','','actions');const share=button('شارك الصورة والرسالة معًا'),save=button('احفظ الصورة'),copy=button('انسخ الرسالة'),open=button('افتح واتساب لإرفاق الصورة'),openWeb=button('افتح واتساب ويب لإرفاق الصورة');
+   open.disabled=openWeb.disabled=true;let saved=false,copied=false;
+   const fallback=()=>{open.disabled=openWeb.disabled=!(saved&&copied)};
+   const payload={files:[a.file],text:message};let supported=false;try{supported=!!navigator.share&&!!navigator.canShare?.(payload)}catch{}
+   share.hidden=!supported;share.addEventListener('click',async()=>{if(!go())return;try{await navigator.share(payload);if(current())status.textContent='تم فتح خيارات مشاركة الصورة والرسالة؛ لا نؤكد إرسالها.'}catch(e){if(current())status.textContent=e?.name==='AbortError'?'تم إلغاء المشاركة؛ لم نرسل شيئًا.':'المشاركة المباشرة لم تكتمل. احفظ الصورة وانسخ الرسالة وأرفقها بنفسك.'}});
+   save.addEventListener('click',()=>{if(!go())return;try{const ael=el('a');ael.href=a.data;ael.download=a.file.name;document.body.append(ael);ael.click();ael.remove();saved=true;fallback();status.textContent='طلبنا تنزيل الصورة. تأكد إنها اتحفظت قبل الإرفاق.'}catch{status.textContent='تعذر تجهيز تنزيل الصورة؛ جرّب تجهيز الطلب مرة أخرى.'}});
+   copy.addEventListener('click',async()=>{if(!go())return;try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(message);if(!current())return;copied=true;fallback();status.textContent='تم نسخ نص الرسالة الحالية.'}catch{if(!current())return;const ta=el('textarea');ta.value=message;ta.readOnly=true;ta.rows=5;ta.setAttribute('aria-label','نص الرسالة للنسخ اليدوي');panel.append(ta);ta.focus();ta.select();status.textContent='انسخ النص المحدد بنفسك. افتح واتساب بعد حفظ الصورة والنسخ.';const done=button('نسخت النص بنفسي');panel.append(done);done.onclick=()=>{if(go()){copied=true;fallback();done.remove()}}}});
+   function chat(asWeb){if(!go()||!saved||!copied)return;const number=String(phone());if(!/^20\d{10}$/.test(number))return;const url=asWeb?'https://web.whatsapp.com/send?phone='+number:'https://wa.me/'+number;const link=el('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();status.textContent='افتح المحادثة، ألصق النص وأرفق الصورة المحفوظة يدويًا قبل الإرسال.'}
+   open.onclick=()=>chat(false);openWeb.onclick=()=>chat(true);openWeb.hidden=!web;
+   actions.append(share,save,copy,open,openWeb);panel.append(actions);status.textContent=supported?'اختار واتساب والموظف من قائمة المشاركة. لو عايز الرقم المحدد، احفظ الصورة وانسخ الرسالة وأرفقها يدويًا.':'جهازك لا يدعم مشاركة صورة ونص معًا مباشرة. احفظ الصورة وانسخ الرسالة، ثم افتح واتساب وأرفق الصورة بنفسك.';
+  }).catch(()=>{if(current())status.textContent='تعذر تجهيز الصورة. أعد تجهيز الطلب؛ لن نفتح رسالة بدون صورة.'});
+ }
+ return Object.freeze({rows,fingerprint,clear,render});
+})();
+
 document.querySelectorAll('form[data-service]').forEach(form=>{
- const preview=form.querySelector('#preview'),send=form.querySelector('#send-wa');
+ const preview=form.querySelector('#preview'),send=form.querySelector('#send-wa');const host=document.createElement('div');send.parentElement.after(host);host.hidden=true;const clear=()=>{SafirServicePhoto127.clear(host);host.hidden=true;preview.hidden=true;send.hidden=true;send.removeAttribute('href')};
  const activityBrand111=['سفير الحج','سفير الرحلات','سفير الطيران','سفير النقل','سفير التأشيرات'].includes(form.dataset.serviceBrand)?form.dataset.serviceBrand:null;
- form.addEventListener('input',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
- form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;let entries=[...new FormData(form)].filter(([k,v])=>String(v).trim());let lines=['📩 الرسالة دي جاية من '+((navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40')?'تطبيق':'موقع')+' سفير','',(activityBrand111?'السلام عليكم، عندي استفسار من خلال '+activityBrand111:'السلام عليكم، استفسار من سفير الحرمين'),form.dataset.service,...entries.map(([k,v])=>k+': '+String(v).trim())];let message=lines.join('\n');preview.textContent=message;preview.hidden=false;send.href='https://wa.me/201150337383?text='+encodeURIComponent(message);send.hidden=false;preview.scrollIntoView({block:'nearest',behavior:'auto'});});
- form.addEventListener('reset',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
+ form.addEventListener('input',clear);form.addEventListener('change',clear);
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;let entries=[...new FormData(form)].filter(([k,v])=>String(v).trim());let lines=['📩 الرسالة دي جاية من '+((navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40')?'تطبيق':'موقع')+' سفير','',(activityBrand111?'السلام عليكم، عندي استفسار من خلال '+activityBrand111:'السلام عليكم، استفسار من سفير الحرمين'),form.dataset.service,...entries.map(([k,v])=>k+': '+String(v).trim())];let message=lines.join('\n');preview.textContent=message;preview.hidden=false;send.hidden=true;send.removeAttribute('href');const token=SafirServicePhoto127.fingerprint(form);SafirServicePhoto127.render(host,{brand:activityBrand111||'سفير الحرمين',title:form.dataset.service,items:SafirServicePhoto127.rows(form),message,phone:()=> '201150337383',valid:()=>!preview.hidden&&SafirServicePhoto127.fingerprint(form)===token});preview.scrollIntoView({block:'nearest',behavior:'auto'});});
+ form.addEventListener('reset',clear);
 });
 const search=document.getElementById('archive-search');
 if(search){let cards=[...document.querySelectorAll('[data-archive-card]')],count=document.getElementById('archive-count');const norm=s=>String(s).normalize('NFKC').replace(/[\u064b-\u065f\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase();search.addEventListener('input',()=>{let q=norm(search.value.trim());let n=0;for(const c of cards){c.hidden=q&&!norm(c.textContent+" "+(c.dataset.search||"")).includes(q);if(!c.hidden)n++}count.textContent=n+' رحلة سابقة';})}
 
 /* Same revision watcher, also on individual service pages. */
-(()=>{if([...document.scripts].some(s=>s.src.includes("/live-update-r41.js")))return;const script=document.createElement("script");script.src="/umrah-catalogue/web-r1/live-update-r41.js?site=r111";script.defer=true;document.head.appendChild(script)})();
+(()=>{if([...document.scripts].some(s=>s.src.includes("/live-update-r41.js")))return;const script=document.createElement("script");script.src="/umrah-catalogue/web-r1/live-update-r41.js?site=r121";script.defer=true;document.head.appendChild(script)})();
 
 /* R43: app-only chrome shared by all public service pages. */
 (()=>{if(!(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'))return;
