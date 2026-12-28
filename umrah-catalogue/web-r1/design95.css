@@ -437,3 +437,11 @@ html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabl
  html:not(.safirNative43):not(.simple79) #heroR4.hero132:not([data-paused=true]) .hero134-cinema{animation:safirFade43 650ms ease-out both!important;transform:none!important;will-change:auto!important}
  html:not(.safirNative43):not(.simple79) #heroR4.hero132:not([data-paused=true]) :is(.heroTextR4>*,.hero132-feature,.hero131-figure,.hero133-founder){animation:safirFade43 550ms ease-out both!important;transform:none!important;transition:none!important}
 }
+
+/* R114: centered program card labels/prices and hotel names; no palette change. */
+.programCard106 .program106price{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}
+.programCard106 .program106price>div{width:100%;display:grid;justify-items:center;text-align:center}
+.programCard106 .program106price small,.programCard106 .program106amount{text-align:center;overflow-wrap:anywhere}
+.programCard106 .program106price>.program106flight{text-align:center;align-self:center;max-width:100%;white-space:normal}
+.programCard106 .program106lodging>div{text-align:center;min-width:0}
+.programCard106 .program106lodging b{font-weight:700;text-align:center;overflow-wrap:anywhere}

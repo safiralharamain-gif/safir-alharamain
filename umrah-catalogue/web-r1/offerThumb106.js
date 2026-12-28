@@ -34,7 +34,7 @@
    +'<div class="program106head">'+(large?'<small class="program106firm">'+html(m.firm)+'</small>':'')+'<b class="program106title">'+html(m.title)+'</b>'
    +'<div class="program106meta"><span>'+html(large?m.period:(m.date||m.period))+'</span><span>'+html(m.days)+'</span></div></div></div>'
    +'<div class="program106lodging"><div><small>مكة</small><b>'+html(m.makkah)+'</b></div><div><small>المدينة</small><b>'+html(m.madina)+'</b></div></div>'
-   +'<div class="program106price"><div><small>للفرد · غرفة '+html(m.room)+'</small><b class="program106amount">'+html(m.priceText)+'</b></div>'
+   +'<div class="program106price"><div><small>سعر الفرد في الغرفة '+html(({رباعي:'الرباعية',ثلاثي:'الثلاثية',ثنائي:'الثنائية'})[m.room])+'</small><b class="program106amount">'+html(m.priceText)+'</b></div>'
    +(m.noFlight?'<span class="program106flight">بدون تذكرة طيران</span>':m.airfareUnknown?'<span class="program106flight">سعر الخدمات المعلنة</span>':m.estimate?'<span class="program106flight">سعر ابتدائي · التفاصيل غير مكتملة</span>':'')+'</div>'
    +(large&&String(o.id||'').startsWith('royalty651_117_')?'<small class="program106caption">ملخص البرنامج</small>':'')+(large&&(m.noFlight||m.estimate||m.airfareUnknown)?'<small class="program106caption">لا يمثل التكلفة الكاملة</small>':'')+'</div>';
  }

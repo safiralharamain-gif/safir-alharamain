@@ -29,7 +29,7 @@ function sync(){
  const price=priceDisplay106(o,r),warning=priceCaution95(o);
  const a=mk('a','earlyPrice112');a.id='earlyPrice112';a.href=url.href;a.dataset.id=o.id;a.dataset.room=String(r);
  const copy=mk('span','earlyPriceCopy112');copy.append(mk('small','earlyPriceLabel112','عرض من البرامج الحالية · التفاصيل ←'),mk('strong','earlyPriceHotel112',featuredHotelR3(o)+' · '+companyName(o)));
- const amount=mk('span','earlyPriceAmount112');amount.append(mk('b','earlyPriceValue112',price),mk('small','earlyPriceUnit112','للفرد · '+rooms[r]));
+ const amount=mk('span','earlyPriceAmount112');amount.append(mk('b','earlyPriceValue112',price),mk('small','earlyPriceUnit112',roomPriceLabel114(r)));
  const note=mk('small','earlyPriceNote112',warning||'راجع السعر والتوفر مع الشركة.');
  a.append(copy,amount,note);
  a.addEventListener('click',e=>{if(!freshCurrent()||!defaultContext()){e.preventDefault();clear();return}const now=offer(r);if(!now||now.id!==o.id||priceDisplay106(now,r)!==price||priceCaution95(now)!==warning||room!==r){e.preventDefault();lastReady=false;sync();if(typeof notice==='function')notice('تم تحديث العرض، راجع السعر الحالي قبل المتابعة.')}});

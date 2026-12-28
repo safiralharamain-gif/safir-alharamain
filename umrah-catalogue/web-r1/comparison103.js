@@ -31,8 +31,8 @@ function missing(o,r){
  if(!known(o.distance))questions.push('ما مسافة المشي الفعلية للحرم ووسيلة النقل إن وجدت؟');
  if(!known(o.meals))questions.push('هل توجد وجبات مشمولة؟');
  if(!known(o.included)||!known(o.excluded))questions.push('هل السعر يشمل الطيران والتأشيرة والباركود والانتقالات؟ وما المصاريف الإضافية؟');
- if(!positive(o.prices?.[r]))questions.push('ما سعر الفرد في غرفة '+ROOMS[r]+'؟');
- else questions.push('هل السعر المعلن للفرد في غرفة '+ROOMS[r]+' متاح حاليًا؟');
+ if(!positive(o.prices?.[r]))questions.push('ما '+roomPriceLabel114(r)+'؟');
+ else questions.push('هل '+roomPriceLabel114(r)+' المعلن متاح حاليًا؟');
  questions.push('هل الغرفة خاصة ومؤكدة للمجموعة أم مشاركة، وكم سرير أساسي وإضافي؟');
  return questions;
 }
@@ -42,12 +42,12 @@ function code(o,r){
  let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}
  return 'UM-'+(h>>>0).toString(36).toUpperCase().padStart(7,'0');
 }
-function draft(o,r){return ['السلام عليكم، أرغب في مراجعة برنامج العمرة المعلن:',text(o.title),'موعد: '+text(o.period||o.start),'مرجع العرض المحلي: '+code(o,r),'سعر الفرد المعلن: '+priceDisplay106(o,r)+(priceCaution95(o)?' ('+priceCaution95(o)+')':'')+' · غرفة '+ROOMS[r],'أرجو تأكيد التفاصيل التالية:',...missing(o,r).map((q,i)=>(i+1)+'. '+q)].join('\n')}
+function draft(o,r){return ['السلام عليكم، أرغب في مراجعة برنامج العمرة المعلن:',text(o.title),'موعد: '+text(o.period||o.start),'مرجع العرض المحلي: '+code(o,r),roomPriceLabel114(r)+': '+priceDisplay106(o,r)+(priceCaution95(o)?' ('+priceCaution95(o)+')':''),'أرجو تأكيد التفاصيل التالية:',...missing(o,r).map((q,i)=>(i+1)+'. '+q)].join('\n')}
 function snapshot(o,r){return JSON.stringify([o.id,o.start,o.period,o.days,o.hotel,o.madina,o.airport,o.flight,o.prices?.[r],r])}
 function reel(rows,r){
  if(rows.length<2)return 'اختار برنامجين على الأقل للمقارنة أولًا.';
  const [a,b]=rows;let v='مسودة ريلز للمراجعة · برنامجان من عروض منشورة، لا وعد بالتوفر.\n';
- for(const o of [a,b])v+='• '+text(o.title)+' | '+priceDisplay106(o,r)+' للفرد، '+ROOMS[r]+' | '+text(o.period||o.start)+' | مكة: '+text(o.hotel)+' | المدينة: '+text(o.madina)+'\n'+(priceCaution95(o)?priceCaution95(o)+'\n':'');
+ for(const o of [a,b])v+='• '+text(o.title)+' | '+roomPriceLabel114(r)+': '+priceDisplay106(o,r)+' | '+text(o.period||o.start)+' | مكة: '+text(o.hotel)+' | المدينة: '+text(o.madina)+'\n'+(priceCaution95(o)?priceCaution95(o)+'\n':'');
  if(samePrice79(a,b,r))v+='فرق سعر الفرد المعلن: '+Math.abs(a.prices[r]-b.prices[r]).toLocaleString('ar-EG')+' ج.م. ';
  if(positive(a.days)&&positive(b.days))v+='فرق المدة المعلنة: '+Math.abs(a.days-b.days)+' أيام. ';
  v+='راجع اختلاف الفندق والطيران والخدمات والمصاريف قبل الاختيار، واسأل عن السعر والتوفر الحالي.';
@@ -105,7 +105,7 @@ function compareCriteria(rows){
 }
 function comparePanel(rows){
  if(rows.length<2)return '';
- return '<section class="card cp103"><h2>اختيارات مبسطة</h2>'+compareCriteria(rows)+'<details><summary>مقارنة للوالدين بخط كبير</summary><div class="cp103-large">'+rows.map(o=>'<article><h3>'+e(o.title)+'</h3><p>'+e(text(o.period||o.start))+' · '+e(positive(o.days)?o.days+' يوم':'المدة غير محددة')+'</p><p>مكة: '+e(text(o.hotel))+'<br>المدينة: '+e(text(o.madina))+'</p><p>'+e(priceDisplay106(o,room))+' للفرد · '+e(ROOMS[room])+'</p><p>'+e(priceCaution95(o))+'</p><p>'+e(hotelStatus(o.hotel,o.notes))+'</p></article>').join('')+'</div><small>السعر والتوفر يحتاجان تأكيدًا من الشركة.</small></details>'+'<p class="sub">الفرق في السعر لا يحدد وحده قيمة الفندق أو الليالي؛ راجع تفاصيل الإعلان.</p>'+'<details><summary>فكرة ريلز من أول برنامجين</summary><textarea id="cp103-reel" readonly rows="9">'+e(reel(rows,room))+'</textarea><button id="cp103-share-reel" type="button">مشاركة المسودة للمراجعة</button></details><p class="sub">تشابه المواعيد أو الفنادق لا يعني أنهما نفس الرحلة؛ نعرض كل عرض مستقلًا.</p></section>';
+ return '<section class="card cp103"><h2>اختيارات مبسطة</h2>'+compareCriteria(rows)+'<details><summary>مقارنة للوالدين بخط كبير</summary><div class="cp103-large">'+rows.map(o=>'<article><h3>'+e(o.title)+'</h3><p>'+e(text(o.period||o.start))+' · '+e(positive(o.days)?o.days+' يوم':'المدة غير محددة')+'</p><p>مكة: '+e(text(o.hotel))+'<br>المدينة: '+e(text(o.madina))+'</p><p>'+e(roomPriceLabel114(room))+': '+e(priceDisplay106(o,room))+'</p><p>'+e(priceCaution95(o))+'</p><p>'+e(hotelStatus(o.hotel,o.notes))+'</p></article>').join('')+'</div><small>السعر والتوفر يحتاجان تأكيدًا من الشركة.</small></details>'+'<p class="sub">الفرق في السعر لا يحدد وحده قيمة الفندق أو الليالي؛ راجع تفاصيل الإعلان.</p>'+'<details><summary>فكرة ريلز من أول برنامجين</summary><textarea id="cp103-reel" readonly rows="9">'+e(reel(rows,room))+'</textarea><button id="cp103-share-reel" type="button">مشاركة المسودة للمراجعة</button></details><p class="sub">تشابه المواعيد أو الفنادق لا يعني أنهما نفس الرحلة؛ نعرض كل عرض مستقلًا.</p></section>';
 }
 function shareDraft(value,status){if(global.Device&&typeof global.Device.share==='function'){global.Device.share(value);return}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(value).then(()=>{if(status)status.textContent='تم نسخ المسودة'}).catch(()=>{if(status)status.textContent='حدد نص المسودة وانسخه يدويًا'});return}if(status)status.textContent='حدد نص المسودة وانسخه يدويًا'}
 function mount(){
