@@ -3,16 +3,16 @@
 'use strict';
 let modal=null,urls=[],files=[],nativeImages44=[],state=null,sequence=0,focus=null,watch=null,timer=0;
 const clean=x=>safePublicText100(String(x??''));
-window.compare71Date=function(o){const period=clean(o.period);if(period&&/محرم|صفر|ربيع|جمادى|رجب|شعبان|رمضان|شوال|القعدة|الحجة/.test(period))return period;const start=share69Date(o.start),end=share69Date(o.returnDate||o.end);return start?start+(end?' إلى '+end:''):period};
+window.compare71Date=function(o){const period=clean(durationCopy122(o.period));if(period&&/محرم|صفر|ربيع|جمادى|رجب|شعبان|رمضان|شوال|القعدة|الحجة/.test(period))return period;const start=share69Date(o.start),end=share69Date(o.returnDate||o.end);return start?start+(end?' إلى '+end:''):period};
 const native=()=>typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42;const nativePhoto44=()=>!!window.SafirNativePhoto44?.enabled;
 function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn71(label,action,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',action);return b}
 function caption(rows,r,url,diffs,fields){
- const n=Number(new URL(url).searchParams.get('adults')),adults=Number.isInteger(n)&&n>=1&&n<=50?n:[4,3,2][r];const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+rooms[r]+' · '+rows.length+' برنامج · '+adults+' بالغين',...(adults%[4,3,2][r]?['⚠️ عدد البالغين لا يُكمل غرف التسكين المختار؛ راجع توزيع الغرف والسعر.']:[]),''];
+ const n=Number(new URL(url).searchParams.get('adults')),adults=Number.isInteger(n)&&n>=1&&n<=50?n:[4,3,2][r];const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' · '+programsLabel122(rows.length)+' · '+adultsLabel122(adults),...(adults%[4,3,2][r]?['⚠️ عدد البالغين لا يُكمل غرف التسكين المختار؛ راجع توزيع الغرف والسعر.']:[]),''];
  rows.slice(0,8).forEach((o,i)=>{
-  if(diffs){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(o.title));for(const [label,values] of fields)lines.push(clean(label)+': '+((label==='تنبيه السعر والفندق'?values[i]:clean(values[i]))||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
-  const period=compare71Date(o),date=period+(o.days&&!/\d+\s*(?:يوم|أيام|ليال)/.test(period)?' | '+o.days+' يوم':'');
-  lines.push((i+1)+') '+clean(companyName(o)), '📅 '+(date||'الموعد غير معلن'),'🏨 مكة: '+(clean(o.hotel)||'غير معلن')+' | المدينة: '+(clean(o.madina)||'غير معلن'),'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?roomPriceLabel114(r)+': '+priceDisplay106(o,r):'السعر غير معلن'));
+  if(diffs){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(durationCopy122(o.title)));for(const [label,values] of fields)lines.push(clean(label)+': '+((label==='تنبيه السعر والفندق'?values[i]:clean(values[i]))||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
+  const period=compare71Date(o),date=period+(o.days&&!/\d+\s*(?:يوم|أيام|ليال)/.test(period)?' | '+daysLabel122(o.days):'');
+  lines.push((i+1)+') '+clean(companyName(o)), '📅 '+(date||'الموعد غير معلن'),'🏨 مكة: '+hotelCompare122(o,'hotel').display+' | المدينة: '+hotelCompare122(o,'madina').display,'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?roomPriceLabel114(r)+': '+priceDisplay106(o,r):'السعر غير معلن'));
   if(DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[r])&&o.prices[r]>0)lines.push('إجمالي أسعار البالغين المعلنة: '+fmt(o.prices[r]*adults));
   if(priceCaution95(o))lines.push('⚠️ '+priceCaution95(o));
   if(o.installments===true)lines.push('💳 تقسيط معلن'+(o.plan?' · '+clean(o.plan):''));
@@ -39,7 +39,7 @@ async function image(rows,table,r,i,total){
  const n=rows.length,W=260+n*440,pad=22,labelW=240,cellW=440;
  const c=document.createElement('canvas');c.width=W;c.height=900;const g=c.getContext('2d');if(!g)throw Error('canvas');
  const font=(size,b=false)=>(b?'700 ':'400 ')+size+'px Shamel, Arial, sans-serif';
- const blocks=[['التفاصيل',rows.map(o=>clean(companyName(o))+' | '+clean(o.title))],...table];
+ const blocks=[['التفاصيل',rows.map(o=>clean(companyName(o))+' | '+clean(durationCopy122(o.title)))],...table];
  const layouts=blocks.map(([label,values],k)=>{
   g.font=font(k===0?30:27,k===0||label===roomPriceLabel114(r));let lines=values.map(v=>wrap(g,v,cellW-pad*2,label==='تنبيه السعر والفندق'));g.font=font(26,true);let labels=wrap(g,label,labelW-pad*2);
   let h=Math.max(k===0?104:74,Math.max(labels.length,...lines.map(a=>a.length))*40+pad*2);return {label,labels,lines,h}
@@ -47,7 +47,7 @@ async function image(rows,table,r,i,total){
  const H=158+layouts.reduce((a,x)=>a+x.h,0)+108;if(H>4500||W*H>13e6)throw Error('large image');
  c.height=H;g.fillStyle='#fffdf8';g.fillRect(0,0,W,H);g.direction='rtl';g.textAlign='right';g.textBaseline='top';
  g.fillStyle='#292f33';g.fillRect(0,0,W,140);g.fillStyle='#f2dfad';g.font=font(38,true);g.fillText('سفير الحرمين | مقارنة برامج العمرة',W-28,25);
- g.fillStyle='#fff';g.font=font(25);g.fillText('التسكين: '+rooms[r]+' | '+(i+1)+' / '+total,W-28,83);
+ g.fillStyle='#fff';g.font=font(25);g.fillText('التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' | '+(i+1)+' / '+total,W-28,83);
  let y=158;
  for(let k=0;k<layouts.length;k++){
   const l=layouts[k],price=l.label===roomPriceLabel114(r);

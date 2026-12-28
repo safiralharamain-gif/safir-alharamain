@@ -90,11 +90,41 @@ function money09(){
 function saveBudget09(e){e.preventDefault();let b=read('money09',{rate:'',budget:'',spend:[]});b.rate=$('sarRate').value;b.budget=$('sarBudget').value;if(b.rate!==''&&(!Number.isFinite(+b.rate)||+b.rate<=0)||b.budget!==''&&(!Number.isFinite(+b.budget)||+b.budget<0))return notice('راجع سعر الصرف والميزانية');moneyDraft77=null;save('money09',b);render()}
 function addSpend09(e){e.preventDefault();let b=read('money09',{rate:'',budget:'',spend:[]}),amount=Number($('spendAmount').value),name=$('spendName').value.trim();if(!name||!Number.isFinite(amount)||amount<=0)return notice('راجع المصروف');b.spend.push({name,amount});save('money09',b);render()}
 function removeSpend09(i){let b=read('money09',{rate:'',budget:'',spend:[]});if(confirm('حذف المصروف؟')){b.spend.splice(i,1);save('money09',b);render()}}
-let compareCount=read('compareCount09',2);
-function familyCompareRows(rows){let count=Math.max(1,Math.min(50,Math.trunc(Number(compareCount)||1)));
- return '<section class="card"><h3>إجمالي تكلفة البالغين</h3><label>عدد البالغين<input type="number" min="1" max="50" value="'+count+'" onchange="setCompareCount(this.value)"></label><div id="familyCompareTotals77">'+rows.map(o=>line(esc(companyName(o))+' · '+esc(o.title),o.prices[room]?localFmt(o.prices[room]*count)+(priceCaution95(o)?' · '+priceCaution95(o):''):'غير متاح')).join('')+'</div><small>لا يشمل الأطفال أو رسومًا غير معلنة؛ التسكين النهائي يحتاج تأكيد الشركة.</small>'+(count%[4,3,2][room]!==0?'<p class="notice">عدد البالغين لا يُكمل غرف نوع التسكين المختار؛ راجع التوزيع والسعر مع الشركة.</p>':'')+'</section>'
+let compareCount=read('compareCount09',2),compareOrigin122=null;
+function adultsLabel122(n){n=Number(n);return n===1?'بالغ واحد':n===2?'بالغان':n+' '+(n>=3&&n<=10?'بالغين':'بالغًا')}
+function daysLabel122(n){n=Number(n);return n===1?'يوم واحد':n===2?'يومان':n+' '+(n>=3&&n<=10?'أيام':'يومًا')}
+function durationCopy122(v){return String(v??'').replace(/([0-9٠-٩]{1,2})\s*(?:أيام|ايام|يومًا|يوما|يوم)(?![\p{L}])/gu,(_,n)=>daysLabel122(Number(n.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632))))) }
+function programsLabel122(n){n=Number(n);return n===1?'برنامج واحد':n===2?'برنامجان':n+' '+(n>=3&&n<=10?'برامج':'برنامجًا')}
+function hotelCompare122(o,k){
+ const raw=String(o?.[k]??'').trim(),records=(window.HotelSearch135?.records?.(o)||[]).filter(h=>h.city===k);
+ if(!records.length){const key=compareValue102(raw);return {key,display:key==='__unknown__'?'غير معلن':raw,ids:[],conditional:false}}
+ const conditional=records.some(h=>h.conditional)||records.length>1||/أو ما يعادل|او ما يعادل|بديل محتمل/.test(raw),group=records.some(h=>h.group);
+ const ids=[...new Set(records.map(h=>h.identity))].sort();
+ const label=records.map(h=>h.label).join(' أو ');
+ return {key:JSON.stringify([ids,conditional,group]),display:label+(conditional?' · بدائل معلنة تحتاج تأكيدًا':group?' · مجموعة تحتاج تحديد الفندق':''),ids,conditional:conditional||group}
 }
-function setCompareCount(v){v=Number(v);if(!Number.isInteger(v)||v<1||v>50)return notice('اختار عددًا من 1 إلى 50');compareCount=v;save('compareCount09',v);render()}
+function compareFromTrip122(id){
+ if(active!=='details'||detail!==id||!pair.includes(id))return;
+ const o=activeBooking112(id);if(!o||!trip81CanAct(id))return;
+ const st=trip72State(o),old=Number(compareCount);
+ if(compareOrigin122?.id===id&&compareOrigin122.count===st.a&&compareOrigin122.r===st.r)return;
+ if(st.a>50){compareOrigin122={id,count:st.a,r:st.r,exceeds:true};return}
+ const previous=Number.isInteger(old)&&old>=1&&old<=50&&old!==st.a?old:null;
+ compareCount=st.a;room=st.r;save('compareCount09',compareCount);
+ compareOrigin122={id,count:st.a,r:st.r,previous};
+}
+function compareOriginMarkup122(){
+ const x=compareOrigin122;
+ if(!x||!pair.includes(x.id))return '';
+ if(x.exceeds)return '<p class="notice">اختيار الرحلة '+adultsLabel122(x.count)+'، والمقارنة تدعم حتى 50 بالغًا. العدد المعروض في المقارنة مستقل؛ عدّله قبل المقارنة.</p>';
+ if(x.count!==compareCount)return '';
+ return '<section class="card compareOrigin122"><p>عدد المقارنة مطابق لاختيارك في الرحلة: <b>'+esc(adultsLabel122(x.count))+'</b>. الحساب للبالغين فقط.</p>'+(x.previous!==null&&x.previous!==undefined?'<button type="button" class="minor" onclick="restoreCompareCount122()">استخدم عدد المقارنة السابق ('+esc(adultsLabel122(x.previous))+')</button>':'')+'</section>'
+}
+function restoreCompareCount122(){const n=compareOrigin122?.previous;if(Number.isInteger(n)&&n>=1&&n<=50){compareOrigin122=null;compareCount=n;save('compareCount09',n);render()}}
+function familyCompareRows(rows){let count=Math.max(1,Math.min(50,Math.trunc(Number(compareCount)||1)));
+ return '<section class="card"><h3>إجمالي تكلفة البالغين</h3><label>عدد البالغين<input type="number" min="1" max="50" value="'+count+'" onchange="setCompareCount(this.value)"></label><div id="familyCompareTotals77">'+rows.map(o=>line(esc(companyName(o))+' · '+esc(o.title),DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[room])&&o.prices[room]>0?localFmt(o.prices[room]*count)+(priceCaution95(o)?' · '+priceCaution95(o):''):'غير متاح')).join('')+'</div><small>لا يشمل الأطفال أو رسومًا غير معلنة؛ التسكين النهائي يحتاج تأكيد الشركة.</small>'+(count%[4,3,2][room]!==0?'<p class="notice">عدد البالغين لا يُكمل غرف نوع التسكين المختار؛ راجع التوزيع والسعر مع الشركة.</p>':'')+'</section>'
+}
+function setCompareCount(v){v=Number(v);if(!Number.isInteger(v)||v<1||v>50)return notice('اختار عددًا من 1 إلى 50');compareOrigin122=null;compareCount=v;save('compareCount09',v);render()}
 function recent09(){
  const cutoff=Date.now()-7*86400000;
  const a=data().filter(o=>o.verified&&Date.parse(o.verified+'T00:00:00+02:00')>=cutoff);
