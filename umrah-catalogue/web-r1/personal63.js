@@ -43,7 +43,7 @@ function refresh(){
  const title=p.name?'أهلًا وسهلًا'+voc():'أهلًا بيك في سفير';
  if(greeting.textContent!==title)greeting.textContent=title;
  const msg=phrase();if(context.textContent!==msg)context.textContent=msg;
- const bt=p.name?'اسمك إيه صحيح؟':'نناديك بإيه؟';if(toggle.textContent!==bt)toggle.textContent=bt;
+ const bt='تعديل الاسم';if(toggle.textContent!==bt)toggle.textContent=bt;
  // Restrict text changes to headings; never change offer data, prices, controls or link accessible names.
  for(const h of d.querySelectorAll('#page h1,#page h2,#page h3')){
   if(h.children.length)continue;
@@ -55,13 +55,23 @@ function refresh(){
 }
 function open(){edit.hidden=false;toggle.setAttribute('aria-expanded','true');formName.value=pending?pending.name:p.name;refresh();formName.focus()}
 function close(){edit.hidden=true;toggle.setAttribute('aria-expanded','false');pending=null;status.textContent=''}
+function mountUtility143(){
+ if(!location.pathname.startsWith(BASE)||location.pathname.includes('/services/')||!d.getElementById('page')||typeof p47Calendar!=='function')return;
+ const box=el('aside','safirUtility143');box.id='safirUtility143';box.setAttribute('aria-label','تاريخ اليوم وتطبيق سفير');box.hidden=d.body.dataset.view!=='home';
+ const date=el('div','safirDate143');let dayKey='';const update=()=>{let info;try{info=p47Calendar()}catch{return}if(info.greg===dayKey)return;dayKey=info.greg;date.replaceChildren(el('strong','',info.greg),el('small','','بتوقيت القاهرة · '+info.hijri+' (تقريبي)'));
+ if(Number.isInteger(info.ramadan)&&info.ramadan>=0){date.append(el('strong','',info.ramadan===0?'الموعد الفلكي المتوقع لرمضان اليوم':'باقي '+info.ramadan.toLocaleString('ar-EG')+' يوم على رمضان'));const note=el('small','','موعد فلكي متوقع، يُحسم بالرؤية الشرعية · ');const source=el('a','','المصدر');source.href='https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf#page=76';source.target='_blank';source.rel='noopener noreferrer';note.append(source);date.append(note)}};
+ box.append(date);update();setInterval(update,60000);d.addEventListener('visibilitychange',()=>{if(!d.hidden)update()});
+ const native=/SafirLiveApp\/|; wv\)|\bwv\b/i.test(navigator.userAgent||'');let dismissed=false;try{dismissed=localStorage.getItem('safir-download-nudge143')==='1'}catch{}
+ if(!native&&!dismissed){const app=el('div','safirDownloadNudge143');app.id='safirDownloadNudge143';const a=el('a','','حمّل تطبيق سفير للموبايل');a.href=BASE+'services/download.html';const close=el('button','','×');close.type='button';close.setAttribute('aria-label','إغلاق رسالة تحميل التطبيق');close.addEventListener('click',()=>{app.hidden=true;try{localStorage.setItem('safir-download-nudge143','1')}catch{}});app.append(a,close);box.append(app)}
+ bar.after(box);new MutationObserver(()=>{box.hidden=d.body.dataset.view!=='home'}).observe(d.body,{attributes:true,attributeFilter:['data-view']});
+}
 function mount(){
  const header=d.querySelector('header.webHeaderR2,header.serviceHeader37');if(!header||bar)return;
  bar=el('section','personal63');bar.setAttribute('aria-label','سفير معاك');
  const row=el('div','personal63-row'),words=el('div','personal63-words');
  greeting=el('strong','personal63-title');context=el('p','personal63-context');words.append(greeting,context);
- toggle=button('',()=>edit.hidden?open():close());toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','personal63-edit');
- const actions=el('div','personal63-top-actions');actions.append(toggle);if(!location.pathname.endsWith('/services/account.html')){const a=el('a','personal63-link','حسابي');a.href=BASE+'services/account.html';actions.append(a)}row.append(words,actions);bar.append(row);
+ toggle=button('',()=>edit.hidden?open():close());toggle.classList.add('personal63-namePref');toggle.hidden=!location.pathname.endsWith('/services/account.html');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','personal63-edit');
+ const actions=el('div','personal63-top-actions');actions.append(toggle);const pref=button('تفضيلات السفر',()=>window.safirLocationOpen52?.());pref.className='personal63-travel';actions.append(pref);if(!location.pathname.endsWith('/services/account.html')){const a=el('a','personal63-link','سجّل حسابك المجاني في سفير');a.href=BASE+'services/account.html';actions.append(a)}row.append(words,actions);bar.append(row);
  const trust=el('p','personal63-trust','خدمتنا مجانية، والحجز بسعر شركة السياحة وشروطها وقت التأكيد.');
  bar.append(trust);
  edit=el('form','personal63-edit');edit.id='personal63-edit';edit.hidden=true;
@@ -73,7 +83,7 @@ function mount(){
  status=el('p','personal63-status');status.setAttribute('role','status');
  edit.append(desc,nameLabel,controls,status);bar.append(edit);header.after(bar);
  edit.addEventListener('submit',e=>{e.preventDefault();const v=clean({name:formName.value,style:'neutral'});if(!v){status.textContent='اكتب اسم بسيط من حروف فقط، لحد ٣٢ حرف.';return}save(v);close();refresh();toggle.focus()});
- refresh();if(pending)open();
+ refresh();mountUtility143(); // No automatic name-entry prompt. Legacy editor remains available in account preferences.
  const page=d.getElementById('page');if(page){let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})};new MutationObserver(schedule).observe(page,{childList:true,subtree:true});new MutationObserver(schedule).observe(d.body,{attributes:true,attributeFilter:['data-view']})}
  window.addEventListener('storage',e=>{if(!accountChange&&e.key===KEY){try{p=clean(JSON.parse(e.newValue))||{name:'',style:'neutral'}}catch{p={name:'',style:'neutral'}}refresh()}});
 }

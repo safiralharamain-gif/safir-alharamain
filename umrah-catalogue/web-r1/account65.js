@@ -70,7 +70,7 @@ function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAni
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
 function buttons(){
  if(!btn)return;
- btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'تسجيل الدخول بـ Google';
+ btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك المجاني في سفير';
  if(settings&&!ready)settings.hidden=true;
  if(remember)remember.parentElement.hidden=ready;
 }
@@ -180,8 +180,8 @@ addEventListener('online',()=>{flush().catch(()=>{});if(ownerSession81())ownerCh
 function mount(){
  const bar=D.querySelector('.personal63'),actions=bar?.querySelector('.personal63-top-actions');if(!actions)return;
  const prev=actions.querySelector('a.personal63-link');if(prev)prev.remove();
- if(NATIVE){const a=el('a','personal63-link account65-native','تسجيل الدخول بـ Google');a.href=PORTAL;actions.append(a);return}
- btn=el('button','account65-login','تسجيل الدخول بـ Google');btn.type='button';btn.addEventListener('click',()=>ready?(settings.hidden=!settings.hidden):login());
+ if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك المجاني في سفير');a.href=PORTAL;actions.append(a);return}
+ btn=el('button','account65-login','سجّل حسابك المجاني في سفير');btn.type='button';btn.addEventListener('click',()=>ready?(settings.hidden=!settings.hidden):login());
  actions.append(btn);
  const box=el('div','account65-box');out=el('p','account65-status','');out.setAttribute('role','status');
  const lab=el('label','account65-remember');remember=el('input');remember.type='checkbox';remember.checked=true;lab.append(remember,D.createTextNode(' تذكر دخولي'));

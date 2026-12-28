@@ -297,3 +297,136 @@ html body.darkType #nav.r24-nav button.sel{color:#22272B!important}
 html body.darkType #nav.r24-nav .r24-nav-marker{
  background:#C6A15B!important;border-color:#D7BC84!important
 }
+
+/* Safir visual pass, scoped to web, no changes to the native overlay. */
+html:not(.safirNative43) body{
+ --sf-ink:#202d32;--sf-gold:#ecc980;--sf-edge:#e5ded1;--sf-surface:white;
+ --sf-note:#705122;--sf-paper:#faf8f3;--sf-shadow:0 5px 18px #4430190b;
+}
+html:not(.safirNative43) body.darkType{
+ --sf-ink:#f5efdf;--sf-gold:#efcd89;--sf-edge:#495357;--sf-surface:#232c30;
+ --sf-note:#efd292;--sf-paper:#182125;--sf-shadow:none;
+}
+html:not(.safirNative43) body[data-view=home]{background:var(--sf-paper)!important}
+html:not(.safirNative43) body:not(.largeType) .personal63{
+ margin:0 auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ max-width:1390px;background:transparent!important;padding:6px 16px!important
+}
+html:not(.safirNative43) body:not(.largeType) .personal63-words{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+html:not(.safirNative43) body:not(.largeType) .personal63-context{color:var(--sf-note)!important}
+@media(min-width:980px){
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-status:not(:empty),.account65-options:not([hidden]))){
+  grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px
+ }
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-row{display:contents}
+ html:not(.safirNative43) body:not(.largeType) .personal63 .personal63-top-actions{grid-column:2;grid-row:1/3}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-status:not(:empty),.account65-options:not([hidden]))) .account65-box{grid-column:3;grid-row:1/3}
+}
+html:not(.safirNative43) body #viewport #location52Consent:not([hidden]){
+ background:var(--sf-surface)!important;border:1px solid var(--sf-edge)!important;
+ border-inline-start:4px solid #c59e59!important;border-radius:14px!important;box-shadow:none!important;margin-block:6px!important
+}
+html:not(.safirNative43) body #location52Consent .loc53Foot{justify-content:flex-start}
+html:not(.safirNative43) body #page .webSearchWrapR2{
+ background:var(--sf-surface)!important;border:1px solid var(--sf-edge)!important;
+ border-radius:18px!important;box-shadow:var(--sf-shadow)!important;
+}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSearchWrapR2{padding:clamp(10px,1.2vw,18px)!important}
+html:not(.safirNative43) body #page .shopSearch110 input{border-radius:11px!important;border:1px solid #bca77c!important;min-width:0}
+html:not(.safirNative43) body #page .shopSearch110 input:focus{outline:3px solid #c4954090;outline-offset:1px}
+html:not(.safirNative43) body #page #r25AirportChooser{background:transparent!important;border:none!important}
+html:not(.safirNative43) body #page .r25-airport-choices button{border-radius:11px!important}
+html:not(.safirNative43) body #page .r66Needs{border-top:1px solid var(--sf-edge);padding-top:6px}
+html:not(.safirNative43) body #page #heroR4.hero132{border-radius:18px!important;box-shadow:var(--sf-shadow)!important}
+html:not(.safirNative43) body #page #heroR4.hero132 .hero132-owner{padding:8px 16px!important;min-height:0!important}
+html:not(.safirNative43) body #page .quickR4>button{border:1px solid var(--sf-edge)!important;border-radius:12px!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110{
+ border:1px solid var(--sf-edge)!important;border-inline-start:4px solid hsl(var(--tone29,38) 42% 59%)!important;
+ background:var(--sf-surface)!important;border-radius:18px!important;box-shadow:var(--sf-shadow)!important;
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopCardHead110{
+ background:hsl(var(--tone29,38) 50% 60% / .12)!important;border:0!important;border-radius:10px!important
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 :is(.shopArtwork110,.programCard106,.program106lodging){
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .program106price{
+ background:#213237!important;color:white!important;border:none!important;border-radius:11px!important;padding:8px 12px!important
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .program106price small{color:#f5dca8!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopMeta110{flex-wrap:wrap;gap:5px;align-content:flex-start}
+html:not(.safirNative43) body:not(.largeType) #page .shopGrid110>.shopTrip110 .shopWarn110{font-size:13px!important;line-height:1.55!important;white-space:normal!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .cardActions73 button{border-radius:10px!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .cardActions73 .primary{background:var(--sf-surface)!important;color:var(--sf-ink)!important;border:1px solid var(--sf-ink)!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{
+ background:linear-gradient(105deg,#dfb465,#f3d79d)!important;color:#272116!important;border:1px solid #d4a957!important;border-radius:10px!important;box-shadow:none!important;min-height:46px!important
+}
+html:not(.safirNative43) body #page .shopSearch110{margin-bottom:14px!important}
+html:not(.safirNative43) body:not(.largeType) #page .shopGrid110>.shopTrip110>.shopMeta110{min-height:52px;align-items:flex-start}
+html:not(.safirNative43) body:not(.largeType) #page #heroR4 .hero132-owner-name{display:flex!important;align-items:center;flex-wrap:wrap;gap:2px 12px}
+html:not(.safirNative43) body:not(.largeType) #page #heroR4 .hero132-owner-name b{font-size:18px!important}
+html:not(.safirNative43) body:not(.largeType) #page #heroR4 .hero132-owner-name small{font-size:14px!important}
+@media(min-width:1050px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive):has(>#heroR4):has(>.webSearchWrapR2)>.webSearchWrapR2{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:7px}
+ html:not(.safirNative43) body:not(.largeType) #viewport #location52Consent:not([hidden]){max-width:calc(100% - 4px)!important;column-gap:12px}
+ html:not(.safirNative43) body:not(.largeType) #page #heroR4.hero132{grid-template-rows:auto minmax(300px,auto)}
+}
+@media(max-width:650px){
+ html:not(.safirNative43) body:not(.largeType) .personal63-words{gap:2px 6px}
+ html:not(.safirNative43) body:not(.largeType) .personal63-row{gap:3px}
+ html:not(.safirNative43) body:not(.largeType) #location52Consent .loc53Foot{gap:0 5px;justify-content:center}
+ html:not(.safirNative43) body:not(.largeType) #page .shopSearch110{gap:6px}
+}
+/* Share the five existing card rows when there are adjacent offers. */
+@supports(grid-template-rows:subgrid){
+ @media(min-width:651px){
+ html:not(.safirNative43) body #page .shopGrid110>.shopTrip110:has(>.shopBook112:nth-child(5):last-child){
+ display:grid!important;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:6px;align-items:stretch
+ }
+ html:not(.safirNative43) body #page .shopGrid110>.shopTrip110>.shopMeta110{min-height:0}
+ }
+}
+
+/* Keep existing touch target heights and motion policy. Improve separation in dark mode. */
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .shopCardHead110{background:#2a353a!important}
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price{background:#121d22!important;border:1px solid #62727a!important}
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price small{color:#efcd89!important}
+/* Keep the owner's approved red booking action; reserve quieter gold for detail. */
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{background:#a72d37!important;color:#fff!important;border:1px solid #a72d37!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .cardActions73 .primary{background:#e4c78d!important;color:#22272b!important;border:1px solid #cfab63!important}
+
+/* Safir card palette: a quiet white canvas with restrained 5% program accents. No layout, functionality or motion rules. */
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29{
+ background:#ffffff!important;border-color:#e5e0d6!important;
+ border-inline-start-color:hsl(var(--tone29,38) 20% 65%)!important
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{
+ background:#faf8f3!important;
+ background:color-mix(in srgb,hsl(var(--tone29,38) 24% 56%) 5%,#fff)!important;
+ color:#594c39!important
+}
+body.darkType #page .shopGrid110>.shopTrip110.tint29,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110.tint29{
+ background:#232c30!important;border-color:#485358!important;
+ border-inline-start-color:hsl(var(--tone29,38) 19% 57%)!important
+}
+body.darkType #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{
+ background:#293438!important;
+ background:color-mix(in srgb,hsl(var(--tone29,38) 22% 55%) 5%,#293438)!important;
+ color:#e9dfcb!important
+}
+/* Neutral price panels, single consistent treatment in every program, including native web catalogue. */
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price{background:#22272b!important;color:#fff!important}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price small,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price small{color:#f1dcae!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106price,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price{background:#151f24!important;color:#fff!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106price small,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price small{color:#f1dcae!important}
+/* Keep the owner's booking action red, but avoid the original bright scarlet. */
+body #page .shopGrid110>.shopTrip110 .shopBook112:enabled,
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{background:#963640!important;color:#fff!important;border-color:#963640!important}
