@@ -59,7 +59,7 @@
  function close(){stageTicket++;if(panel){panel.remove();panel=null;select=status=geoBtn=null}}
  function button(txt,cls,cb){let x=E('button',cls,txt);x.type='button';x.addEventListener('click',cb);return x}
  function clearPanel(title,desc){stageTicket++;
-   if(!panel){panel=E('aside','loc52Consent loc53Compact');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');const content=D.getElementById('page'),header=D.querySelector('header');if(content)content.before(panel);else if(header)header.after(panel);else D.body.prepend(panel)}
+   if(!panel){panel=E('aside','loc52Consent loc53Compact');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');const content=D.getElementById('page'),header=D.querySelector('header');if(content){if(main&&typeof active==='string'&&active!=='home')content.after(panel);else content.before(panel)}else if(header)header.after(panel);else D.body.prepend(panel)}
    panel.replaceChildren();select=status=geoBtn=null;
    panel.append(E('h2','loc53Heading',title),E('p','loc53Description',desc));
  }
@@ -150,7 +150,7 @@
    const title=E('div','loc52SpotText');title.append(E('strong','',country?'مكانك: '+country.name:'أنت من '+(province||'أنهي محافظة؟')),E('small','',''));p.append(title);
    const c=button(province||country?'تغيير المكان':'اختار محافظتك','loc52Link',()=>choose());p.append(c);return p
  }
- function refresh(){
+ function refresh(){const content=D.getElementById('page');if(panel&&main&&content&&typeof active==='string'){if(active==='home'&&panel.nextElementSibling!==content)content.before(panel);else if(active!=='home'&&content.nextElementSibling!==panel)content.after(panel)}
    mountFooter();const airportCard=D.getElementById('r25AirportChooser'),onHome=main&&D.body?.dataset?.view==='home';
    if(onHome&&pendingAirport)selectRecommendedAirport(false);
    if(onHome&&airportCard){
@@ -174,6 +174,7 @@
  if(main&&typeof window.priority==='function'){
    const orig=window.priority;window.priority=function(g){return province?g===province?0:g?1:2:orig.call(this,g)}
  }
+ window.safirLocationBoot83=()=>{if(!main||accountLocation65||panel||mode==='essential'||province||country)return;choose();if(!native&&!mode&&navigator.geolocation&&navigator.permissions&&window.isSecureContext)Promise.race([navigator.permissions.query({name:'geolocation'}),new Promise(ok=>setTimeout(()=>ok(null),600))]).then(perm=>{if(accountLocation65||mode||!panel)return;if(perm?.state==='denied'&&geoBtn)manual('','اختار محافظتك بنفسك.');else if(perm?.state==='granted'&&geoBtn)detect(true)}).catch(()=>{})};
  function init(){
    if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r74';D.head.append(link)}
    refresh();if(!mode||mode==='personal'&&!province&&!country)setTimeout(async()=>{
