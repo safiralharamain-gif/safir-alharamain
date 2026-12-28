@@ -24,8 +24,8 @@ function hero132Content(i){const v=heroSlidesR4[i];return"<small>"+esc(v[0])+"</
 function hero132IsPaused(){return false}
 function hero132Markup(cls){return'<section id="heroR4" class="'+cls+' hero131 hero132 hero133" data-slide="'+heroIndexR4+'" data-paused="'+heroPausedR4+'" aria-label="سفير الحرمين ومميزات برامج العمرة" aria-description="الصور بتتغير تلقائيًا، اسحب أو استخدم الأسهم للتنقل." tabindex="0" onfocusin="heroHoldR4=Date.now()+3500"><div class="hero132-owner"><div class="hero132-owner-name"><b>سفير الحرمين</b><small>اكتشف مميزات برنامجك للعمرة</small></div></div><div class="heroTextR4">'+hero132Content(heroIndexR4)+'</div><div class="hero131-pictures">'+hero132Pictures(heroIndexR4)+'</div></section>'}
 const directoryRegisteredTotal68=2239; // ETAA factual registry snapshot, 27 Dec 2026; aggregate only.
-function homeMetrics135(){const rows=data().filter(o=>o?.id&&!String(o.id).startsWith("demo")),durations=new Set(rows.map(o=>o.days).filter(d=>Number.isInteger(d)&&d>0));return[rows.length,durations.size,rows.filter(o=>o.installments===true).length]}
-function homeMetricsMarkup135(){const v=homeMetrics135();return'<div class="statsR4"><span><b>'+v[0]+"</b> برنامج عمرة</span><span><b>"+v[1]+"</b> مدة مختلفة</span><span><b>"+v[2]+"</b> برنامج بالتقسيط</span></div>"}
+function homeMetrics135(){const rows=data().filter(o=>o?.id&&!String(o.id).startsWith("demo")),firms=new Set(rows.map(o=>firmResolution100(o.company,o.license).record?.license).filter(Boolean)),names=new Set();for(const o of rows){for(const h of (window.HotelSearch135?.records?.(o)||[])){if(!h.group&&h.identity)names.add(h.identity)}}return[rows.length,firms.size,names.size]}
+function homeMetricsMarkup135(){const v=homeMetrics135();return'<div class="statsR4"><span><b>'+v[0]+"</b> برنامج عمرة</span><span><b>"+v[1]+"</b> شركة سياحة بعروض معلنة</span><span><b>"+v[2]+"</b> اسم فندق معلن</span></div>"}
 function homeQuery135(){return typeof q==='string'&&q.trim().length>0||!!document.querySelector('.r25SearchActive')}
 function hero132SyncMotion(){let e=$('heroR4');if(e)e.dataset.paused='false'}
 function pauseHeroR4(){heroPausedR4=false;hero132SyncMotion()}
@@ -55,7 +55,7 @@ const clean=x=>String(x||'').trim(),price=o=>Number(o.prices?.[0]),actual=()=>da
 function offerCard(o,showPrice=true){let b=E('button','home134-card');b.type='button';b.addEventListener('click',()=>go('details',o.id));b.append(E('strong','',clean(o.title)),E('small','',clean(o.company)),E('span','home134-meta',[o.days?o.days+' يوم':'',o.start||''].filter(Boolean).join(' · ')));if(showPrice&&price(o)>0&&!partialCost106(o)&&!o.estimateOnly106)b.append(E('b','home134-price',fmt(price(o))+' · رباعي'));else b.append(E('small','','راجع تفاصيل السعر'));return b}
 function rail(title,sub,id,cards){if(!cards.length)return null;let s=E('section','home134-section'),head=E('div','home134-head');head.append(E('h2','',title),E('small','',sub));let r=E('div','home134-rail');r.id=id;r.tabIndex=0;r.setAttribute('aria-label',title);cards.forEach(c=>r.append(c));s.append(head,r);return s}
 function hotelCard(o,k,city){let b=E('button','home134-card home134-hotel');b.type='button';let pic=E('div','home134-city '+(k==='hotel'?'home134-makkah':'home134-madina'));pic.setAttribute('aria-label','صورة عامة لمدينة '+city+'، وليست صورة الفندق');pic.setAttribute('role','img');b.append(pic,E('strong','',clean(o[k])),E('small','',k==='hotel'?'صورة توضيحية لمكة · ليست للفندق':'صورة توضيحية للمدينة المنورة · ليست للفندق'));b.addEventListener('click',()=>go('details',o.id));return b}
-function distinct(rows,k){let seen=new Set;return rows.filter(o=>{let x=clean(o[k]);if(x.length<3||/غير معلن|بدون مبيت|غير محدد|لم يعلن|لم يُعلن/u.test(x)||seen.has(x))return false;seen.add(x);return true}).slice(0,12)}
+function distinct(rows,k){let seen=new Set;return rows.filter(o=>{let x=clean(o[k]);if(x.length<3||/غير معلن|بدون مبيت|غير محدد|لم يعلن|لم يُعلن|المنطقة المركزية|مجموعة|أو ما يماثله/u.test(x)||seen.has(x))return false;seen.add(x);return true}).slice(0,6)}
 function build(){const rows=actual(),sig=JSON.stringify(rows.map(x=>[x.id,x.verified,x.title,x.prices,x.days,x.hotel,x.madina,x.company,x.start,x.installments,x.airfareUnknown108,x.partialCost106,x.estimateOnly106,x.priceState]));const target=document.querySelector('#homeShelf73');if(!target)return;
  if(homeQuery135()){homeBlock?.remove();return}
  if(homeBlock?.isConnected&&sig===lastKey)return;homeBlock?.remove();lastKey=sig;
@@ -64,12 +64,12 @@ function build(){const rows=actual(),sig=JSON.stringify(rows.map(x=>[x.id,x.veri
  let complete=rows.filter(o=>!partialCost106(o)&&!o.estimateOnly106&&!offerFirmConflict100(o)&&price(o)>0&&Number.isInteger(o.days)&&o.days>0);
  const byDays=new Map();for(const o of complete){if(!byDays.has(o.days))byDays.set(o.days,[]);byDays.get(o.days).push(o)}
  let lowest=[];for(const [days,a] of [...byDays].sort((a,b)=>a[0]-b[0])){a.sort((x,y)=>price(x)-price(y));lowest.push(a[0])}
- add(rail('أرخص لكل مدة','أقل سعر رباعي معلن مكتمل لكل مدة على حدة','home134Lowest',lowest.slice(0,14).map(o=>offerCard(o))));
+ add(rail('أرخص لكل مدة','أقل سعر رباعي معلن مكتمل لكل مدة على حدة','home134Lowest',lowest.slice(0,6).map(o=>offerCard(o))));
 
- let sorted=rows.filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.verified||'')).sort((a,b)=>b.verified.localeCompare(a.verified)||clean(b.start).localeCompare(clean(a.start))).slice(0,12);
+ let sorted=rows.filter(o=>/^\d{4}-\d{2}-\d{2}$/.test(o.verified||'')).sort((a,b)=>b.verified.localeCompare(a.verified)||clean(b.start).localeCompare(clean(a.start))) .slice(0,6);
  add(rail('آخر تحديثات العروض','أحدث البرامج المعلنة','home134Newest',sorted.map(o=>offerCard(o))));
 
- let installment=rows.filter(o=>o.installments===true).slice(0,12);
+ let installment=rows.filter(o=>o.installments===true).slice(0,3);
  add(rail('برامج تقسيط','الشروط حسب العرض المعلن، راجع التفاصيل','home134Install',installment.map(o=>offerCard(o))));
 
  add(rail('فنادق مكة المكرمة','أسماء الفنادق في العروض، الصور العامة لمكة وليست صور الفنادق','home134Makkah',distinct(rows,'hotel').map(o=>hotelCard(o,'hotel','مكة'))));
@@ -77,7 +77,7 @@ function build(){const rows=actual(),sig=JSON.stringify(rows.map(x=>[x.id,x.veri
  add(rail('فنادق المدينة المنورة','أسماء الفنادق في العروض، الصور العامة للمدينة وليست صور الفنادق','home134Madina',distinct(rows,'madina').map(o=>hotelCard(o,'madina','المدينة'))));
 
  if(typeof hero132Photos!=='undefined')add(rail('اكتشف مميزات التطبيق','اختار الخدمة اللي تناسبك','home134Features',hero132Photos.map((f,i)=>{let b=E('button','home134-card home134-feature');b.type='button';b.append(E('span','home134-icon',['⌕','▤','≋','◇','✈','◈','▦','◷','♧','↗','✦','♡','▣','⌂','▥','✓','✧','▧','▣','∑'][i]),E('strong','',f.title));b.addEventListener('click',()=>heroFeatureOpen132(i+3));return b})));
- const alert=E('section','home134-note');let dated=rows.map(o=>o.verified).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')).sort().at(-1);alert.append(E('strong','','آخر تحديثات الدليل'),E('p','',dated?'آخر تحديث للعروض: '+dated+' · '+rows.length+' برنامج في الدليل. التوفر النهائي والسعر عند تأكيد الشركة.':'لا يوجد تاريخ تحديث منشور. التوفر النهائي عند الشركة.'));root.append(alert);
+ const alert=E('section','home134-note');let dated=rows.map(o=>o.verified).filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x||'')).sort().at(-1);alert.append(E('strong','','آخر تحديثات الدليل'),E('p','',dated?'آخر مراجعة للمصادر: '+dated+' · '+rows.length+' برنامج في الدليل. التوفر النهائي والسعر عند تأكيد الشركة.':'لا يوجد تاريخ تحديث منشور. التوفر النهائي عند الشركة.'));root.append(alert);
  // Do not show an empty testimonials section; reintroduce only on verified testimonials.
  let sessions=[];try{sessions=majlis106State().events.filter(x=>x.status==='موعد مُعلن'&&Date.parse(x.time)>Date.now())}catch(_){}
  if(sessions.length)add(rail("لقاءات قادمة","المواعيد المنشورة فعليًا","home134Majlis",sessions.map(x=>{let b=E("button","home134-card");b.type="button";b.append(E("strong","",x.title),E("small","",x.time));b.addEventListener("click",()=>go("majlis106Main"));return b})));else{let s=E("section","home134-note");s.append(E("strong","","مجلس سفير الحرمين"),E("p","","لا توجد لقاءات قادمة معلنة حاليًا. تابع المجلس عند نشر موعد موثّق."));let b=E("button","","افتح المجلس");b.onclick=()=>go("majlis106Main");s.append(b);root.append(s)}
