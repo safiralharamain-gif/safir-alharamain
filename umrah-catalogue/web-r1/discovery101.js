@@ -181,7 +181,7 @@ function init(){
  .ex118-hotel-prices66 strong{font-size:13px}.ex118-hotel-prices66 small{font-size:11px}
  .ex118-hotel-group66 .ex118-card>small{display:block;font-size:12px;margin:4px 0}
  `;D.head.append(style);
- const mount=()=>{pending=false;if(typeof active==='undefined'||active!=='home')return;const search=D.querySelector('.shopSearch110'),wrap=search?.closest('.webSearchWrapR2');if(!wrap||wrap.querySelector('.r66Needs'))return;
+ const mount=()=>{pending=false;if(typeof active==='undefined'||active!=='home'||D.getElementById('portalBootR27'))return;const search=D.querySelector('.shopSearch110'),wrap=search?.closest('.webSearchWrapR2');if(!wrap||wrap.querySelector('.r66Needs'))return;
  const box=make('details',undefined,'r66Needs');box.append(make('summary','اختيار سريع حسب احتياجك'));
  const row=make('div',undefined,'r66NeedsGrid');box.append(row);
  const quick=(label,value)=>{const b=make('button',label,'minor');b.type='button';b.onclick=()=>{const input=search.querySelector('input');if(!input)return;q=value;input.value=value;shopPage110=1;showResults();requestAnimationFrame(()=>D.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'}))};row.append(b)};
@@ -190,6 +190,7 @@ function init(){
  route('ميزانيتي',()=>go('matcher'));route('عمرتي في إجازتي',()=>go('leavePage102'));route('رحلات برج العرب',()=>go('borg102'));route('أسرة أو مجموعة',()=>{window.safirExplorerTab66='group';go('explorer118Page')});route('مسافر مع والديّ',()=>advisor117.start());
  box.append(make('small','الاختيارات من البرامج المعلنة فقط. لكبار السن، اسأل عن مسافة المشي والنقل وإمكانية الوصول؛ البيانات غير المؤكدة لا تُعتبر مناسبة تلقائيًا.','r66NeedsHint'));wrap.append(box);
  };
+ window.safirMountNeeds119=mount;
  const queue=()=>{if(!pending){pending=true;requestAnimationFrame(mount)}};
  new MutationObserver(queue).observe(D.getElementById('page'),{childList:true,subtree:true});queue();
 }

@@ -35,6 +35,7 @@ function sync(){
  a.addEventListener('click',e=>{if(!freshCurrent()||!defaultContext()){e.preventDefault();clear();return}const now=offer(r);if(!now||now.id!==o.id||snapshot115(now)!==leadSnapshot||priceDisplay106(now,r)!==price||priceCaution95(now)!==warning||room!==r){e.preventDefault();lastReady=false;sync();if(typeof notice==='function')notice('تم تحديث العرض، راجع السعر الحالي قبل المتابعة.');return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||typeof go!=='function'||!activeBooking112(o.id))return;e.preventDefault();const old=trip72States.get(o.id);trip72States.set(o.id,trip81Norm(old?{...old,r,quote:null,fromLink:false}:{r,a:1,pay:'ask',quote:null,fromLink:false}));go('details',o.id)});
  wrap.append(a)
 }
+window.safirMountLead119=sync;
 function queue(){if(queued)return;queued=true;requestAnimationFrame(sync)}
 function start(){
  const page=D.getElementById('page'),status=D.getElementById('control81-status');

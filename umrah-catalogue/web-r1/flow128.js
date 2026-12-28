@@ -105,11 +105,13 @@ function style(){if(D.getElementById('r25AirportStyle'))return;const s=E('style'
 `;D.head.append(s)}
 function groupForm(){const form=D.getElementById("filterForm");if(!form||form.dataset.r25Grouped)return;const card=form.querySelector("section.card");if(!card)return;const ids=["season","kind","maxCost","zone","governorate","port","companyFilter","dateFrom","dateTo","durationMin","durationMax"];if(ids.some(id=>!form.querySelector("#"+id)))return;form.dataset.r25Grouped="1";const label=id=>form.querySelector("#"+id).closest("label"),pair=id=>form.querySelector("#"+id).closest(".pair");const groups=[["١","السفر والموسم",[label("port"),label("season"),pair("dateFrom"),pair("durationMin")]],["٢","التسكين والميزانية",[label("kind"),label("maxCost"),form.querySelector(".budget121")]],["٣","الفندق والشركة",[label("zone"),label("governorate"),label("companyFilter")]]];groups[0][2].push(card.querySelector("small"));const deck=E("div","r25-filterDeck");for(const[i,title,nodes]of groups){const group=E("section","r25-filterGroup"),h=E("h3","r25-filterTitle");h.append(E("span","r25-filterIndex",i),E("span","",title));const fields=E("div","r25-filterFields");for(const node of nodes.filter(Boolean)){if(node.classList.contains("budget121")||node.matches("small")||node.querySelector("#companyFilter"))node.classList.add("r25-wide");fields.append(node)}group.append(h,fields);deck.append(group)}card.replaceWith(deck);const buttons=[...form.children].filter(x=>x!==deck&&x.matches("button"));if(buttons.length){const actions=E("div","r25-filterActions");buttons.forEach(b=>actions.append(b));form.append(actions)}}
 function home(){
+ if(D.getElementById('portalBootR27'))return;
  const search=D.querySelector('.shopSearch110');if(!search)return;let wrap=search.closest('.webSearchWrapR2');if(!wrap){wrap=E('div','webSearchWrapR2');search.before(wrap);wrap.append(search)}
  let chooser=wrap.querySelector('#'+Z);if(!chooser){chooser=createChooser();search.after(chooser)}else if(search.nextElementSibling!==chooser)search.after(chooser);drawChoice();
  // Keep برج العرب shortcut linked directly to verified airport results; airport selector remains independently available.
 }
-let scheduled=false;function scan(){scheduled=false;style();if(typeof active!=='string')return;if(active==='home')home();groupForm()}
+window.safirMountAirport119=()=>{if(typeof active!=='string'||active!=='home'||D.getElementById('portalBootR27'))return;style();home()};
+let scheduled=false;function scan(){scheduled=false;style();if(typeof active!=='string')return;if(active==='home')window.safirMountAirport119();groupForm()}
 function queue(){if(!scheduled){scheduled=true;requestAnimationFrame(scan)}}function start(){new MutationObserver(queue).observe(D.body,{childList:true,subtree:true});queue()}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
