@@ -15,3 +15,17 @@
 .compare-pick{min-height:44px;display:flex;align-items:center;gap:9px;color:var(--ink);font-weight:bold}.compare-pick input,#only-diff{width:20px;height:20px;accent-color:var(--deep)}.table-scroll{overflow-x:auto;max-width:100%;margin-top:12px}.hotel-compare{width:100%;min-width:510px;border-collapse:collapse}.hotel-compare th,.hotel-compare td{padding:11px;border:1px solid var(--line);text-align:right;font-size:14px;min-width:135px}.hotel-compare thead th{background:var(--warm);color:var(--deep)}@media(min-width:768px){#verified .controls{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .brand img{width:112px;height:49px}.facts-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.swipe-hint{display:none;color:var(--muted);font-size:13px;margin:8px 0 0}@media(max-width:560px){.brand img{width:90px;height:44px}.facts-grid{grid-template-columns:1fr}.swipe-hint{display:block}.hotel-compare th,.hotel-compare td{min-width:110px}.hotel-compare{min-width:390px}.section-head #refresh{font-size:11px;white-space:nowrap;flex-shrink:0;padding-inline:7px}}
+
+.hotelInquiry122{border-top:1px solid var(--line,#e5ded2);margin-top:8px;padding-top:7px}
+.hotelInquiry122 summary{cursor:pointer;font-weight:700;color:var(--deep,#896326);padding:8px 2px;min-height:44px}
+.hotelInquiry122 textarea,.hotelSharePreview122 textarea{display:block;width:100%;max-width:100%;font:inherit;line-height:1.6;padding:9px;border:1px solid #d8cfbf;border-radius:9px;background:var(--panel,#fff);color:inherit;resize:vertical;direction:rtl}
+.hotelInquiry122 .outline,.hotelInquiry122 .trip-link{display:block;width:100%;margin:7px 0;min-height:44px}
+.hotelSharePreview122{max-width:min(94vw,630px);max-height:92vh;border:1px solid #d8cfbf;border-radius:14px;padding:15px;background:var(--panel,#fff);color:var(--ink,#22272b);overflow:auto}
+.hotelSharePreview122::backdrop{background:#0008}
+.hotelSharePreview122 h2{font-size:20px;margin:5px 0}
+.hotelSharePreview122 figure{margin:10px 0}
+.hotelSharePreview122 img{display:block;max-width:100%;max-height:40vh;width:auto;height:auto;object-fit:contain;margin:auto;border:1px solid #d8cfbf;border-radius:8px}
+.hotelSharePreview122 figcaption{font-size:13px;text-align:center;margin:6px}
+.hotelSharePreview122 .shareActions122{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.hotelSharePreview122 button{flex:1 1 auto;min-height:44px}
+.hotelSharePreview122 textarea{height:115px}
