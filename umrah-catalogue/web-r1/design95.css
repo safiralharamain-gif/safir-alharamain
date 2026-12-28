@@ -430,3 +430,10 @@ html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program1
 /* Keep the owner's booking action red, but avoid the original bright scarlet. */
 body #page .shopGrid110>.shopTrip110 .shopBook112:enabled,
 html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{background:#963640!important;color:#fff!important;border-color:#963640!important}
+
+/* Desktop adopts the established ONLINE Android hero fade; no geometry/layout changes.
+ * Offline app finite effects remain authentic on desktop; reduced/simple motion is never overridden. */
+@media(min-width:1050px) and (prefers-reduced-motion:no-preference){
+ html:not(.safirNative43):not(.simple79) #heroR4.hero132:not([data-paused=true]) .hero134-cinema{animation:safirFade43 650ms ease-out both!important;transform:none!important;will-change:auto!important}
+ html:not(.safirNative43):not(.simple79) #heroR4.hero132:not([data-paused=true]) :is(.heroTextR4>*,.hero132-feature,.hero131-figure,.hero133-founder){animation:safirFade43 550ms ease-out both!important;transform:none!important;transition:none!important}
+}
