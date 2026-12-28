@@ -1,15 +1,16 @@
 'use strict';
 document.querySelectorAll('form[data-service]').forEach(form=>{
  const preview=form.querySelector('#preview'),send=form.querySelector('#send-wa');
+ const activityBrand111=['سفير الحج','سفير الرحلات','سفير الطيران','سفير النقل','سفير التأشيرات'].includes(form.dataset.serviceBrand)?form.dataset.serviceBrand:null;
  form.addEventListener('input',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
- form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;let entries=[...new FormData(form)].filter(([k,v])=>String(v).trim());let lines=['📩 الرسالة دي جاية من '+((navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40')?'تطبيق':'موقع')+' سفير','','السلام عليكم، استفسار من سفير الحرمين',form.dataset.service,...entries.map(([k,v])=>k+': '+String(v).trim())];let message=lines.join('\n');preview.textContent=message;preview.hidden=false;send.href='https://wa.me/201150337383?text='+encodeURIComponent(message);send.hidden=false;preview.scrollIntoView({block:'nearest',behavior:'auto'});});
+ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;let entries=[...new FormData(form)].filter(([k,v])=>String(v).trim());let lines=['📩 الرسالة دي جاية من '+((navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40')?'تطبيق':'موقع')+' سفير','',(activityBrand111?'السلام عليكم، عندي استفسار من خلال '+activityBrand111:'السلام عليكم، استفسار من سفير الحرمين'),form.dataset.service,...entries.map(([k,v])=>k+': '+String(v).trim())];let message=lines.join('\n');preview.textContent=message;preview.hidden=false;send.href='https://wa.me/201150337383?text='+encodeURIComponent(message);send.hidden=false;preview.scrollIntoView({block:'nearest',behavior:'auto'});});
  form.addEventListener('reset',()=>{preview.hidden=true;send.hidden=true;send.removeAttribute('href')});
 });
 const search=document.getElementById('archive-search');
 if(search){let cards=[...document.querySelectorAll('[data-archive-card]')],count=document.getElementById('archive-count');const norm=s=>String(s).normalize('NFKC').replace(/[\u064b-\u065f\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').toLowerCase();search.addEventListener('input',()=>{let q=norm(search.value.trim());let n=0;for(const c of cards){c.hidden=q&&!norm(c.textContent+" "+(c.dataset.search||"")).includes(q);if(!c.hidden)n++}count.textContent=n+' رحلة سابقة';})}
 
 /* Same revision watcher, also on individual service pages. */
-(()=>{if([...document.scripts].some(s=>s.src.includes("/live-update-r41.js")))return;const script=document.createElement("script");script.src="/umrah-catalogue/web-r1/live-update-r41.js?site=r82";script.defer=true;document.head.appendChild(script)})();
+(()=>{if([...document.scripts].some(s=>s.src.includes("/live-update-r41.js")))return;const script=document.createElement("script");script.src="/umrah-catalogue/web-r1/live-update-r41.js?site=r111";script.defer=true;document.head.appendChild(script)})();
 
 /* R43: app-only chrome shared by all public service pages. */
 (()=>{if(!(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40'))return;

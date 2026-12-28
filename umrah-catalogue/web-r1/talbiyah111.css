@@ -1,0 +1,4 @@
+/* Optional small speaker control, no change to page palette or layout rules. */
+.talbiyahControl111{flex:0 0 40px;min-width:40px;width:40px;height:40px;min-height:40px;padding:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8c7a4;border-radius:50%;background:transparent;color:inherit;cursor:pointer;line-height:1;box-sizing:border-box}
+.talbiyahControl111[hidden],.talbiyahCredit111[hidden]{display:none!important}.talbiyahControl111 svg{width:20px;height:20px;display:block;pointer-events:none}.talbiyahControl111:focus-visible{outline:2px solid #b89248;outline-offset:2px}.talbiyahCredit111{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:390px){.talbiyahControl111{flex-basis:36px;width:36px;min-width:36px;height:36px;min-height:36px;padding:6px}.talbiyahControl111 svg{width:18px;height:18px}}

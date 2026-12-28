@@ -15,6 +15,20 @@ const el=(tag,cls,text)=>{const x=d.createElement(tag);if(cls)x.className=cls;if
 const button=(text,fn)=>{const b=el('button','personal63-button',text);b.type='button';b.addEventListener('click',fn);return b};
 let bar,greeting,context,toggle,edit,formName,status;
 function phrase(){
+ const service111=location.pathname.startsWith(BASE+'services/')?location.pathname.slice((BASE+'services/').length):'';
+ const servicePhrases111={
+  'hajj.html':'ربنا يكتبلك حجًا مبرورًا'+voc()+' ويرزقك التوفيق.',
+  'travel.html':'خلّينا نختار الرحلة اللي تناسبك'+voc()+'، وابدأ التخطيط لرحلتك الجاية.',
+  'archive.html':'تصفّح رحلاتنا السابقة'+voc()+' واستكشف وجهتك الجاية.',
+  'flights.html':'خلّينا نساعدك تختار رحلة الطيران اللي تناسبك'+voc()+'.',
+  'hotels.html':'خلّينا نساعدك تختار الإقامة اللي تناسبك'+voc()+'.',
+  'visa.html':'خلّينا نراجع احتياجات سفرك'+voc()+' ومتطلبات التأشيرة.',
+  'transport.html':'خلّينا نختار وسيلة النقل اللي تناسبك'+voc()+'.',
+  'store.html':'جهّز احتياجات سفرك'+voc()+' مع متجر سفير.',
+  'index.html':'اختار الخدمة السياحية اللي تناسبك'+voc()+'.'
+ };
+ if(Object.prototype.hasOwnProperty.call(servicePhrases111,service111))return servicePhrases111[service111];
+ if(/^trip-(?:fb-[A-Za-z0-9]+|legacy-[0-9]+)\.html$/.test(service111))return 'شوف تفاصيل الرحلة السابقة'+voc()+' واستفسر عن الرحلة الجاية.';
  const r=d.body.dataset.view||'';
  switch(r){
  case 'compare':return say('خلّينا نقارن الرحلات مع بعض','بص','بصي')+voc()+(p.style==='neutral'?' ونشوف الأنسب.': '، خلّينا نقارن الرحلات ونشوف الأنسب.');
