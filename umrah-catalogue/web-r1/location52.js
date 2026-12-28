@@ -27,7 +27,7 @@
  const preferred=()=>province?(localBorg.has(province)?'برج العرب':'القاهرة'):'';
  const air=o=>{let a=String(o?.airport||'').trim();return a==='مطار برج العرب'?'برج العرب':a==='مطار القاهرة'?'القاهرة':a};
  function currentRows(){try{return typeof data==='function'?data():[]}catch(_){return []}}
- function countAirport(a){let rows=currentRows();try{if(typeof visibleOffers102==='function')rows=visibleOffers102()}catch(_){}return rows.filter(o=>air(o)===a).length}
+ function countAirport(a){let rows=currentRows();try{if(typeof visibleOffers102==='function')rows=visibleOffers102()}catch(_){}return rows.filter(o=>typeof airportMatch70==='function'?airportMatch70(o,a):air(o)===a).length}
  function selectRecommendedAirport(scroll=false){
    if(!main||typeof active!=='string'||active!=='home'||typeof airport!=='string'||typeof showResults!=='function'||!D.getElementById('results'))return false;
    const a=preferred(),n=a?countAirport(a):0;
