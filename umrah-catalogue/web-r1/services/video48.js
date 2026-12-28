@@ -23,17 +23,17 @@ const v48Videos=Object.freeze([
 const v48=n=>document.getElementById(n);
 const v48Native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');
 const v48Categories={live:'البث الرسمي',own:'قناة سفير الحرمين',guide:'مناسك العمرة',hajj:'مناسك الحج',women:'للمعتمرات',prep:'الاستعداد للرحلة'};
-let v48Selected=v48Videos.find(x=>x.key===new URLSearchParams(location.search).get('v'))||v48Videos[0],v48Group='all',v48Frame=null;
+let v48Selected=v48Videos.find(x=>x.key===new URLSearchParams(location.search).get('v'))||v48Videos[0],v48Group='all',v48Frame=null,v48Timer=0;
 function v48Node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function v48ExternalUrl(o){return 'https://www.youtube.com/watch?v='+o.id+(o.start?'&t='+o.start+'s':'')+(o.playlist?'&list='+o.playlist:'')}
-function v48Stop(){if(v48Frame){v48Frame.remove();v48Frame=null}v48('v48Preview').hidden=false;v48('v48Stop').hidden=true}
+function v48Stop(){clearTimeout(v48Timer);v48Timer=0;if(v48Frame){v48Frame.remove();v48Frame=null}v48('v48Preview').hidden=false;v48('v48Stop').hidden=true}
 function v48Draw(){
  const o=v48Selected;v48Stop();v48('v48Title').textContent=o.title;v48('v48Category').textContent=v48Categories[o.group];v48('v48Source').textContent=o.source;
  v48('v48Cover').src=o.cover;v48('v48Cover').alt='صورة توضيحية: '+o.title;
  v48('v48Preview').classList.toggle('v48LogoCover',o.cover.endsWith('logowide.png'));
  v48('v48External').href=v48ExternalUrl(o);
- v48('v48Official').hidden=!(o.official||o.channel);v48('v48Broadcaster').hidden=!o.live;if(o.live)v48('v48Broadcaster').href=o.official;if(o.official||o.channel){v48('v48Official').href=o.channel||o.official;v48('v48Official').textContent=o.live?'البث الحالي للقناة ↗':'قائمة التحميلات الأصلية ↗'}
- if(v48Native){v48('v48Play').querySelector('b').textContent='شاهد على يوتيوب';v48('v48Play').setAttribute('aria-label','فتح الفيديو على يوتيوب');v48('v48Status').textContent='اضغط للمشاهدة على يوتيوب.'}
+ v48('v48Official').hidden=!(o.official||o.channel);v48('v48Broadcaster').hidden=!o.live;if(o.live)v48('v48Broadcaster').href=o.official;if(o.official||o.channel){v48('v48Official').href=o.channel||o.official;v48('v48Official').textContent=o.live?'صفحة بث القناة على يوتيوب ↗':'قائمة التحميلات الأصلية ↗'}
+ if(v48Native){v48('v48Play').querySelector('b').textContent=o.live?'شاهد على الأولى':'شاهد على يوتيوب';v48('v48Play').setAttribute('aria-label',o.live?'فتح صفحة بث القناة الرسمية على الأولى':'فتح الفيديو على يوتيوب');v48('v48Status').textContent=o.live?'اضغط لفتح صفحة البث الرسمية على منصة الأولى. التوفر عند القناة نفسها.':'اضغط للمشاهدة على يوتيوب.'}
  else{v48('v48Play').querySelector('b').textContent='شاهد الفيديو';v48('v48Play').setAttribute('aria-label','شاهد الفيديو');v48('v48Status').textContent='اختار الفيديو من القائمة واضغط تشغيل.'}
  v48DrawList()
 }
@@ -44,21 +44,25 @@ function v48DrawList(){
   const thumb=v48Node('span','v48Thumb');const pic=v48Node('img');pic.src=o.cover;pic.alt='';pic.loading='lazy';thumb.append(pic);
   const info=v48Node('span','v48ItemInfo');info.append(v48Node('strong','',o.title),v48Node('small','',o.source));
   if(o.live)info.append(v48Node('span','v48Badge','بث القناة الرسمي'));else if(o.playlist)info.append(v48Node('span','v48Badge','قائمة متجددة'));else if(o.duration)info.append(v48Node('span','v48Duration',o.duration));
-  b.append(thumb,info,v48Node('span','v48Arrow','▶'));b.addEventListener('click',()=>{v48Selected=o;const u=new URL(location.href);u.searchParams.set('v',o.key);history.replaceState(null,'',u);v48Draw();if(!v48Native)v48Play();if(innerWidth<800)document.querySelector('.v48Stage').scrollIntoView({block:'start',behavior:'smooth'})});list.append(b)
+  b.append(thumb,info,v48Node('span','v48Arrow','▶'));b.addEventListener('click',()=>{v48Selected=o;const u=new URL(location.href);u.searchParams.set('v',o.key);history.replaceState(null,'',u);v48Draw();if(!v48Native)v48Play();else if(innerWidth<800)v48AlignPlayer()});list.append(b)
  }
  for(const b of document.querySelectorAll('.v48Tabs button'))b.setAttribute('aria-pressed',String(b.dataset.group===v48Group))
 }
+function v48AlignPlayer(){const stage=document.querySelector('.v48Stage');if(!stage)return;requestAnimationFrame(()=>stage.scrollIntoView({block:'start',behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}))}
+function v48FallbackText(o){return o.live?'لو الشاشة سوداء أو الفيديو مش متاح، افتح المصدر الرسمي من الروابط تحت المشغل. حالة البث عند القناة نفسها.':'لو الشاشة سوداء أو الفيديو مش متاح، افتحه من يوتيوب. تحميل مربع المشغل مش تأكيد إن الفيديو بدأ.'}
 function v48Play(){
  const o=v48Selected;
- if(v48Native){location.href=v48ExternalUrl(o);return}
+ if(v48Native){location.href=o.live&&o.official?o.official:v48ExternalUrl(o);return}
  if(v48Frame)return;
  if(!/^[A-Za-z0-9_-]{11}$/.test(o.id)||o.playlist&&!/^UU[A-Za-z0-9_-]{22}$/.test(o.playlist))return;
  const u=new URL('https://www.youtube-nocookie.com/embed/'+o.id);
  u.searchParams.set('autoplay','1');u.searchParams.set('playsinline','1');u.searchParams.set('rel','0');
  if(o.start)u.searchParams.set('start',String(o.start));if(o.playlist){u.searchParams.set('listType','playlist');u.searchParams.set('list',o.playlist)}
  const frame=document.createElement('iframe');frame.title=o.title+' — مشغل يوتيوب';frame.src=u.href;frame.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';
- frame.addEventListener('load',()=>{if(v48Frame===frame)v48('v48Status').textContent='لو يوتيوب طلب ضغط تشغيل داخل المربع، اضغط زر التشغيل. لو البث اتغير استخدم رابط القناة الرسمي.'},{once:true});
- v48Frame=frame;v48('v48Preview').hidden=true;v48('v48Screen').append(frame);v48('v48Stop').hidden=false;v48('v48Status').textContent='جارٍ تحميل الفيديو…'
+ frame.addEventListener('load',()=>{if(v48Frame!==frame)return;clearTimeout(v48Timer);v48Timer=0;v48('v48Status').textContent=v48FallbackText(o)},{once:true});
+ const unavailable=()=>{if(v48Frame!==frame)return;v48Stop();v48('v48Status').textContent='مشغل يوتيوب لم يفتح حاليًا. جرّب تاني أو استخدم الرابط الأصلي تحت المشغل.'};
+ frame.addEventListener('error',unavailable,{once:true});
+ v48Frame=frame;v48('v48Preview').hidden=true;v48('v48Screen').append(frame);v48('v48Stop').hidden=false;v48('v48Status').textContent='جارٍ طلب مشغل يوتيوب… '+v48FallbackText(o);v48Timer=setTimeout(unavailable,12000);v48AlignPlayer()
 }
 v48('v48Play').addEventListener('click',v48Play);v48('v48Stop').addEventListener('click',()=>{v48Stop();v48('v48Status').textContent='تم إغلاق المشغل. تقدر تختار فيديو تاني.'});
 for(const b of document.querySelectorAll('.v48Tabs button'))b.addEventListener('click',()=>{if(['all','live','own','guide','hajj','women','prep'].includes(b.dataset.group)){v48Group=b.dataset.group;v48DrawList()}});
