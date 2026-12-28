@@ -13,7 +13,7 @@ function webMotionReduced32(){return SAFIR_LIVE42&&webMotionOS32()}
 function webMotionModal32(){return [...document.querySelectorAll('[aria-modal="true"]')].some(e=>!e.hidden&&e.getAttribute('aria-hidden')!=='true'&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden')}
 function webMotionContentFocused32(el){const f=document.activeElement;return !!(f&&f!==el&&el.contains(f)&&!f.matches('[data-web-motion32]'))}
 
-const WEB_PUBLIC_NUMBERS=new Set(['+201150337383','+201155011636']);
+const WEB_PUBLIC_NUMBERS=new Set(['+201150337383','+201155011636','+201206858005','+201040558052']);
 const Device=Object.freeze({dial(n){if(WEB_PUBLIC_NUMBERS.has(n))location.href='tel:'+n},async copyPublicNumber(n){if(!WEB_PUBLIC_NUMBERS.has(n))return;try{await navigator.clipboard.writeText(n);notice('تم نسخ الرقم')}catch(e){const input=document.createElement('input');input.value=n;input.readOnly=true;document.getElementById('bookingOverlay112')?.querySelector('section')?.append(input);input.select();notice('حدد الرقم وانسخه يدويًا.')}},async share(text){const value=String(text||'');if(SAFIR_LIVE42&&navigator.userActivation?.isActive){if(!value||value.length>10000)return;try{location.assign(SAFIR_PATH42+'native-share?text='+encodeURIComponent(value))}catch(_){}return;}try{if(navigator.share){await navigator.share({text:value});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(value);notice('تم نسخ النص')}catch(e){const t=document.createElement('textarea');t.value=value;t.readOnly=true;document.getElementById('page').append(t);t.select();notice('حدد النص وانسخه يدويًا.')}}});window.Device=Device;
 const viewLocal=false,local=()=>bundledFeed.offers;
 
