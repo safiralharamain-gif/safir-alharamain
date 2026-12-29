@@ -130,7 +130,7 @@ function persist(){if(!user||!current)return;local.set(key(user,'cache'),JSON.st
 function display(s,cb){
  window.safirAccountStore65.enter({fav:s.favorites,liveCart:s.compare,pair:s.compare,r27RecentPublicOfferIds:s.recent,companyFav09:s.followedCompanies});if(user&&auth?.currentUser?.uid===user.uid)window.SafirFavorites128?.account(user.uid);
  fav=s.favorites.slice();pair=s.compare.slice();companyFavorites=s.followedCompanies.slice();
- if(!guestUi)guestUi={room,persons,chip};
+ if(!guestUi)guestUi={room,persons,chip,payment154};
  if(['رباعي','ثلاثي','ثنائي'].includes(s.prefs.room))room=rooms.indexOf(s.prefs.room);
  if(s.prefs.partySize>0)persons=s.prefs.partySize;
  window.safirPersonal65?.enter({name:s.prefs.displayName,style:'neutral'},x=>setField('prefs',{...current.prefs,displayName:x.name,addressStyle:'neutral'}));
@@ -140,7 +140,7 @@ function display(s,cb){
 function guest(){
  if(!window.safirAccountStore65.active())return;
  window.safirAccountStore65.leave();window.SafirFavorites128?.resetGuest();fav=read('fav',[]);pair=getCart();companyFavorites=read('companyFav09',[]);
- if(guestUi){room=guestUi.room;persons=guestUi.persons;chip=guestUi.chip;guestUi=null}
+ if(guestUi){room=guestUi.room;persons=guestUi.persons;setSeasonPayment154(guestUi.chip,guestUi.payment154);guestUi=null}
  window.safirPersonal65?.leave();window.safirAccountLocation65?.leave();try{render()}catch{}
 }
 function setField(k,v){

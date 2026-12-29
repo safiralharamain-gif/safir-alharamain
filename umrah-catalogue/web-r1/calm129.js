@@ -98,11 +98,7 @@ for(const event of ['pointerdown','wheel','touchstart','keydown'])d.addEventList
 const choose=window.shopChip110;
 window.shopChip110=function(k){
  if(active!=='home')return choose.apply(this,arguments);
- q=limit=area=airport=region='';chip='الكل';clearExtraFilters();shopPage110=1;window.safirStatusReset109?.();resultCostFilter82='all';priceDuration119=15;
- if(k==='price'||k==='date')sortMode=k;
- if(k==='borg')airport='برج العرب';
- if(k==='installments')chip='تقسيط';
- if(k==='ramadan')chip='رمضان';
+ if(!shopChipApply154(k))return;
  render();align();
 };
 for(const name of ['applySearch','resetSearch']){
