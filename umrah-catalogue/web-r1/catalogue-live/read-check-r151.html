@@ -1,0 +1,172 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MWGw5gLJdp+WHGzxe+jKn5sCcyA8HPV0rN6jf0lsKic=' 'sha256-4S11iTjaUidSFMaLaS5mSsw2g+Pa4ga4QIj3qbU8jts=' 'sha256-gPSX2vuDsKx6FisPMuwCRys4xTh0v7k/hBdrfaHONwc='; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'"><title>سفير | اختبار قراءة مؤقت</title></head><body><main><h1>اختبار قراءة النسخة المطابقة</h1><p id="result">جارٍ الاختبار…</p><p id="detail">لا يتم تعديل أو إرسال أي بيانات.</p></main><script>(function(g){'use strict';
+const BASE='a2f2d4b15cc100432255c45509c2df0576b5585dd566d89a91af1eba7c201b32', fields=['schema','catalogueVersion','baseSha256','dataSha256','issuedAt','expiresAt'];
+const exact=(x,k)=>x!==null&&typeof x==='object'&&!Array.isArray(x)&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===k.length&&k.every(v=>Object.hasOwn(x,v));
+const stamp=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+function check(x,msg){if(!x)throw Error(msg)}
+function validPointer(p,now){return exact(p,fields)&&p.schema===1&&Number.isSafeInteger(p.catalogueVersion)&&p.catalogueVersion>=1&&p.catalogueVersion<=2147483647&&p.baseSha256===BASE&&typeof p.dataSha256==='string'&&/^[a-f0-9]{64}$/.test(p.dataSha256)&&stamp(p.issuedAt)&&stamp(p.expiresAt)&&Date.parse(p.issuedAt)<=now+60000&&Date.parse(p.expiresAt)>now&&Date.parse(p.expiresAt)>Date.parse(p.issuedAt)&&Date.parse(p.expiresAt)-Date.parse(p.issuedAt)<=86400000}
+function pinnedEndpoint(s){if(typeof s!=='string')return false;try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='script.google.com'&&u.port===''&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/macros\/s\/[A-Za-z0-9_-]{20,160}\/exec$/.test(u.pathname)&&u.href===s}catch(_){return false}}
+function finalURL(s,requested,redirected){if(!redirected)return s===requested;try{const u=new URL(s);return u.protocol==='https:'&&u.hostname==='script.googleusercontent.com'&&u.port===''&&!u.username&&!u.password&&!u.hash&&u.pathname==='/macros/echo'&&u.searchParams.getAll('user_content_key').length===1&&u.searchParams.getAll('lib').length===1&&u.searchParams.get('user_content_key').length>0&&u.searchParams.get('lib').length>0&&[...u.searchParams.keys()].every(k=>['user_content_key','lib'].includes(k))}catch(_){return false}}
+function create({endpoint,fetcher=g.fetch,now=Date.now,random=()=>g.crypto.getRandomValues(new Uint8Array(24))}={}){
+ check(pinnedEndpoint(endpoint),'unprovisioned pointer endpoint');let last=null;
+ async function current(){
+  const nonce=Array.from(random(),x=>x.toString(16).padStart(2,'0')).join('');check(/^[a-f0-9]{48}$/.test(nonce)&&nonce!==last,'nonce');last=nonce;
+  const url=endpoint+'?nonce='+nonce;
+  // Google's ContentService intentionally redirects to googleusercontent.com. No credentials/referrer.
+  const r=await fetcher(url,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:'follow',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  check(r.ok&&r.type!=='opaque'&&r.type!=='opaqueredirect'&&finalURL(r.url,url,r.redirected)&&/^application\/json(?:;|$)/i.test(String(r.headers.get('content-type'))),'pointer transport');
+  const raw=new Uint8Array(await r.arrayBuffer());check(raw.length>0&&raw.length<=4096,'pointer size');
+  const x=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(raw)),t=now();
+  check(exact(x,['schema','nonce','servedAt','pointer'])&&x.schema===1&&x.nonce===nonce&&stamp(x.servedAt)&&Math.abs(Date.parse(x.servedAt)-t)<=60000&&validPointer(x.pointer,t),'pointer challenge');
+  return Object.freeze({...x.pointer});
+ }
+ return Object.freeze({current});
+}
+g.SafirGooglePointer=Object.freeze({create,pinnedEndpoint,validPointer,finalURL});
+if(typeof module==='object'&&module.exports)module.exports=g.SafirGooglePointer;
+})(typeof window==='undefined'?globalThis:window);
+</script><script>/* Declarative catalogue verification. Staged; no production key or endpoint enabled. */
+(function(g){'use strict';
+const ROOT='https://safiralharamain.com/umrah-catalogue/web-r1/';
+const BASE_BUILD=151,BASE_REV='bb71f573ded7da5c253e0d877ec3a743cf54d595df44838e3ff848a591160f32',BASE_SHA='a2f2d4b15cc100432255c45509c2df0576b5585dd566d89a91af1eba7c201b32';
+const DOMAIN='safir-catalogue-attestation/v1', MAX=2000000, MAX_AGE=600000, MAX_TTL=86400000, ID=/^[A-Za-z0-9_-]{1,80}$/, SHA=/^[a-f0-9]{64}$/;
+const enc=new TextEncoder,dec=new TextDecoder('utf-8',{fatal:true}),isObj=o=>o!==null&&typeof o==='object'&&!Array.isArray(o)&&Object.getPrototypeOf(o)===Object.prototype;
+const exact=(o,k)=>isObj(o)&&Object.keys(o).length===k.length&&k.every(s=>Object.hasOwn(o,s));
+function assert(ok,msg){if(!ok)throw Error(msg)}
+const b64=s=>{assert(typeof s==='string'&&/^[A-Za-z0-9_-]+$/.test(s),'signature encoding');return Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
+const hash=async bytes=>Array.from(new Uint8Array(await g.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+const ts=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString()===s;
+const day=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+const money=v=>v===null||Number.isSafeInteger(v)&&v>0&&v<=100000000;
+const safeText=v=>typeof v==='string'&&v.length<=6000&&!/[\u0000-\u001f\u007f<>]/.test(v);
+const https=v=>{try{const u=new URL(v);return typeof v==='string'&&v.length<2048&&u.protocol==='https:'&&!u.username&&!u.password&&!u.hash&&!/[<>"'\s]/.test(v)}catch(_){return false}};
+function freeze(o){if(o&&typeof o==='object'&&!Object.isFrozen(o)){Object.freeze(o);Object.values(o).forEach(freeze)}return o}
+const fields=['schema','catalogueVersion','baseBuild','baseRevision','baseSha256','issuedAt','expiresAt','dataSha256','dataBytes'];
+function canonical(m){return enc.encode(JSON.stringify([DOMAIN,...fields.map(k=>m[k])]))}
+function validateManifest(m,now,signatureBytes=64){
+ assert(exact(m,[...fields,'signature']),'manifest fields');
+ assert(m.schema===1&&Number.isSafeInteger(m.catalogueVersion)&&m.catalogueVersion>=1&&m.catalogueVersion<=2147483647&&m.baseBuild===BASE_BUILD&&m.baseRevision===BASE_REV&&m.baseSha256===BASE_SHA,'manifest base');
+ assert(ts(m.issuedAt)&&ts(m.expiresAt)&&Date.parse(m.issuedAt)<=now+60000&&Date.parse(m.expiresAt)>now&&Date.parse(m.expiresAt)-Date.parse(m.issuedAt)<=MAX_TTL&&Date.parse(m.expiresAt)>Date.parse(m.issuedAt),'manifest time');
+ assert(SHA.test(m.dataSha256)&&Number.isSafeInteger(m.dataBytes)&&m.dataBytes>0&&m.dataBytes<=MAX,'manifest digest');
+ const sig=b64(m.signature);assert(sig.length===signatureBytes,'signature length');return sig
+}
+const allowed=['airfareBasisEGP','airfareUnknown108','airport','area','baby','bundled','company','days','deposit','distance','estimateOnly106','exchangeRateEGPPerSAR','excluded','first','flight','flightExcluded105','hotel','id','included','installments','kid','license','madina','madinaDays','makkahNights','meals','medinaNights','mekkaDays','months','notes','partialCost106','paused','period','plan','priceState','prices','returnDate','season','single','sourceLabel','sourceUrl','start','thumb','title','until','verified'];
+const bool=['airfareUnknown108','bundled','estimateOnly106','flightExcluded105','installments','partialCost106','paused'];
+const monetary=['airfareBasisEGP','baby','kid','single'];
+const integers=['days','madinaDays','makkahNights','medinaNights','mekkaDays','months','deposit'];
+const immutable=['id','license','company','start','hotel','madina','period','airport','days','returnDate','first'];
+// Free-text notes can define fare/FX/fees/child/bed/installment semantics.
+// Automatic observations never mutate them; reviewed typed migration is a separate release.
+const adjustable=['prices','paused','verified','sourceLabel','sourceUrl'];
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function validateNew(r,profiles){
+ assert(isObj(r)&&Object.keys(r).every(k=>allowed.includes(k)),'offer field');
+ const required=['id','title','company','license','hotel','madina','period','start','until','verified','sourceLabel','sourceUrl','prices','installments','paused','bundled','notes','days'];
+ assert(required.every(k=>Object.hasOwn(r,k))&&ID.test(r.id)&&/^[a-z0-9_-]+$/i.test(r.id),'offer required/id');
+ assert(r.license&&/^[1-9]\d{0,7}$/.test(r.license)&&profiles.filter(p=>String(p.license)===r.license&&p.name===r.company&&p.category==='أ').length===1,'company');
+ assert(day(r.start)&&day(r.verified)&&(!r.returnDate||day(r.returnDate)&&r.returnDate>=r.start)&&typeof r.until==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|[+-]\d\d:\d\d)$/.test(r.until)&&Number.isFinite(Date.parse(r.until)),'dates');
+ assert(Array.isArray(r.prices)&&r.prices.length===3&&r.prices.every(money)&&r.prices.some(x=>x!==null),'prices');
+ assert(https(r.sourceUrl)&&safeText(r.sourceLabel)&&r.sourceLabel.length>0,'source');
+ assert(r.installments===false,'new installment held');
+ // New row is deliberately conservative; documented fare uncertainty explicit, never imply complete comparison.
+ assert(r.airfareUnknown108===true||r.flightExcluded105===true||r.estimateOnly106===true||r.partialCost106===true||Number.isSafeInteger(r.airfareBasisEGP),'fare basis');
+ for(const [k,v] of Object.entries(r)){
+  if(k==='prices'||k==='sourceUrl'||['start','returnDate','verified','until'].includes(k))continue;
+  if(bool.includes(k))assert(typeof v==='boolean','boolean');
+  else if(monetary.includes(k))assert(money(v),'money');
+  else if(integers.includes(k))assert(Number.isSafeInteger(v)&&v>=0&&v<=365&&(k!=='deposit'||v<=100),'integer');
+  else if(k==='exchangeRateEGPPerSAR')assert(typeof v==='number'&&Number.isFinite(v)&&v>0&&v<=1000,'exchange');
+  else if(k==='thumb')assert(typeof v==='string'&&/^[a-z0-9_-]+\.(?:png|jpg|jpeg|webp)$/i.test(v),'thumb');
+  else assert(v===null||safeText(v),'text');
+ }
+ assert(r.days>0&&r.days<=90&&!Object.hasOwn(r,'deposit')&&!Object.hasOwn(r,'months')&&!Object.hasOwn(r,'plan'),'held terms');
+ // Existing renderer accepts only known price states. Do not let new offer claim completeness.
+ assert(!r.priceState||['needs_check','needs-review','unknown','estimate'].includes(r.priceState),'price state');
+}
+function validateTransition(b,r){
+  assert(immutable.every(k=>eq(b[k],r[k])),'identity change');
+  assert([...new Set([...Object.keys(b),...Object.keys(r)])].every(k=>adjustable.includes(k)||eq(b[k],r[k])),'protected fare or booking field');
+  if(!eq(b.prices,r.prices))assert(Array.isArray(r.prices)&&r.prices.length===3&&r.prices.every(money)&&r.prices.every((x,i)=>x===null?b.prices[i]===null:b.prices[i]!==null),'no new inferred room price');
+  if(!eq(b.paused,r.paused))assert(typeof r.paused==='boolean'&&r.paused===true,'no reopen');
+  if(!eq(b.verified,r.verified))assert(day(r.verified)&&(!b.verified||r.verified>=b.verified),'source date');
+  if(!eq(b.sourceUrl,r.sourceUrl))assert(https(r.sourceUrl),'source URL');
+  if(!eq(b.sourceLabel,r.sourceLabel))assert(safeText(r.sourceLabel)&&r.sourceLabel.length>0,'source label');
+  // Existing advertised end dates cannot be extended without a full review/migration.
+  assert(eq(b.until,r.until),'expiry changed');
+}
+function applyProjection(base,p,v){
+ assert(exact(p,['schema','catalogueVersion','baseSha256','offers'])&&p.schema===1&&p.catalogueVersion===v&&p.baseSha256===BASE_SHA&&Array.isArray(p.offers)&&p.offers.length>=base.offers.length&&p.offers.length<=1500,'projection');
+ const prior=new Map(base.offers.map(r=>[r.id,r])),seen=new Set();
+ for(const r of p.offers){
+  assert(isObj(r)&&typeof r.id==='string'&&ID.test(r.id)&&!seen.has(r.id),'unique id');seen.add(r.id);
+  const b=prior.get(r.id);
+  if(!b){validateNew(r,base.profiles);continue}
+  validateTransition(b,r);
+ }
+ assert(base.offers.every(r=>seen.has(r.id)),'missing legacy id');
+ return Object.freeze({...base,offers:Object.freeze(p.offers.map(r=>eq(prior.get(r.id),r)?prior.get(r.id):freeze(r)))});
+}
+async function importTrustKey(jwk){
+ assert(isObj(jwk)&&!Object.hasOwn(jwk,'d')&&!Object.hasOwn(jwk,'p')&&!Object.hasOwn(jwk,'q'),'public key only');
+ if(jwk.kty==='EC'&&jwk.crv==='P-256'&&(!jwk.alg||jwk.alg==='ES256'))return g.crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
+ if(jwk.kty==='RSA'&&(!jwk.alg||jwk.alg==='RS256')){const key=await g.crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);assert(key.algorithm.modulusLength>=2048&&key.algorithm.modulusLength<=4096,'RSA modulus');return key}
+ throw Error('unsupported pinned key');
+}
+function create({base,key,transport,storage,now=Date.now}){
+ assert(base?.schema===1&&base.preview===false&&Array.isArray(base.offers)&&base.offers.length===396&&Array.isArray(base.profiles),'baseline');
+ assert(key?.type==='public'&&key.usages.includes('verify')&&typeof transport?.current==='function','disabled; key and independent current authority required');
+ const rsa=key.algorithm.name==='RSASSA-PKCS1-v1_5',algorithm=rsa?{name:'RSASSA-PKCS1-v1_5'}:{name:'ECDSA',hash:'SHA-256'},signatureBytes=rsa?key.algorithm.modulusLength/8:64;
+ assert(rsa&&key.algorithm.modulusLength>=2048&&key.algorithm.modulusLength<=4096&&key.algorithm.hash.name==='SHA-256'||!rsa&&key.algorithm.name==='ECDSA'&&key.algorithm.namedCurve==='P-256','pinned algorithm');let generation=0,digest='',current=base,verifiedAt=0,expiresAt=0,fresh=false,seq=0;
+ // High water is never treated as authorization. Storage tampering can at worst block updates.
+ try{const s=JSON.parse(storage?.getItem('safir-catalogue-highwater-v1')||'null');if(exact(s,['version','digest'])&&Number.isSafeInteger(s.version)&&s.version>0&&s.version<=2147483647&&SHA.test(s.digest)){generation=s.version;digest=s.digest}}catch(_){}
+ async function pull(){
+  const ticket=++seq;fresh=false;
+  try{
+   const pointer=await transport.current(),a=await transport.manifest(),verify=async m=>assert(await g.crypto.subtle.verify(algorithm,key,validateManifest(m,now(),signatureBytes),canonical(m)),'manifest signature');
+   await verify(a);
+   const bind=(q,m)=>exact(q,['schema','catalogueVersion','dataSha256','baseSha256','issuedAt','expiresAt'])&&q.schema===1&&q.catalogueVersion===m.catalogueVersion&&q.dataSha256===m.dataSha256&&q.baseSha256===m.baseSha256&&q.issuedAt===m.issuedAt&&q.expiresAt===m.expiresAt;
+   assert(bind(pointer,a),'independent current generation');
+   assert(a.catalogueVersion>=generation&&(a.catalogueVersion!==generation||a.dataSha256===digest),'replay or equivocation');
+   const raw=await transport.payload(a.catalogueVersion,a.dataSha256);assert(raw instanceof Uint8Array&&raw.length===a.dataBytes&&await hash(raw)===a.dataSha256,'projection digest');
+   const p=JSON.parse(dec.decode(raw)),next=applyProjection(base,p,a.catalogueVersion);
+   // Across accepted generations in this process, preserve all added IDs/identities;
+   // protected ledger must enforce the same across restart/clients.
+   const newById=new Map(next.offers.map(o=>[o.id,o]));
+   for(const o of current.offers){const n=newById.get(o.id);assert(n,'prior offer deleted');validateTransition(o,n)}
+   const b=await transport.manifest(),latest=await transport.current();await verify(b);assert(eq(fields.map(k=>a[k]),fields.map(k=>b[k]))&&bind(latest,b),'manifest rotation or current authority changed');
+   assert(ticket===seq,'superseded');
+   generation=a.catalogueVersion;digest=a.dataSha256;current=next;verifiedAt=now();expiresAt=Date.parse(a.expiresAt);fresh=true;
+   try{storage?.setItem('safir-catalogue-highwater-v1',JSON.stringify({version:generation,digest}))}catch(_){}
+   return true
+  }catch(_){if(ticket===seq)fresh=false;return false}
+ }
+ function invalidate(){++seq;fresh=false}
+ function state(){return {generation,digest,verifiedAt,fresh:fresh&&now()-verifiedAt<=MAX_AGE&&now()<expiresAt}}
+ return Object.freeze({pull,invalidate,state,getFeed:()=>current,verify:async()=>{const before=state();if(!before.fresh)return false;if(!await pull())return false;const after=state();return before.generation===after.generation&&before.digest===after.digest&&after.fresh}});
+}
+function sameOriginTransport(fetcher=g.fetch){
+ async function get(path,max){
+  const url=ROOT+path,r=await fetcher(url,{method:'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+  assert(r.ok&&r.url===url&&String(r.headers.get('content-type')).includes('application/json'),'transport');
+  const bytes=new Uint8Array(await r.arrayBuffer());assert(bytes.length<=max,'transport size');return bytes
+ }
+ const pointer=g.SafirGooglePointer.create({endpoint:g.SafirGooglePointerEndpoint,fetcher});
+ return {current:pointer.current,manifest:async()=>JSON.parse(dec.decode(await get('catalogue-live/attestation.json',8192))),payload:(v,h)=>{assert(Number.isSafeInteger(v)&&v>=1&&SHA.test(h),'path');return get('catalogue-live/'+v+'-'+h+'.json',MAX)}}
+}
+g.SafirCatalogueTrust=Object.freeze({BASE_BUILD,BASE_REV,BASE_SHA,canonical,hash,validateManifest,applyProjection,validateTransition,create,importTrustKey,sameOriginTransport});
+if(typeof module==='object'&&module.exports)module.exports=g.SafirCatalogueTrust;
+})(typeof window==='undefined'?globalThis:window);
+</script><script>(async()=>{'use strict';const result=document.getElementById('result'),detail=document.getElementById('detail');try{
+ const root='https://safiralharamain.com/umrah-catalogue/web-r1/';
+ const expiry=Date.parse('2026-12-30T08:50:21.987Z');if(Date.now()>=expiry){result.textContent='انتهت مدة اختبار القراءة';return;}
+ globalThis.SafirGooglePointerEndpoint="https://script.google.com/macros/s/AKfycby2DQ6HtIgvO_1O383iq68Qrgp18JOuzScN5oT68yGtsjU02E5LvdBVrMqsItXl72jg/exec";
+ const jwk={"kty":"RSA","alg":"RS256","n":"z5krFYZb5uu2G2_hIOIeochXSrB2byGoHDDf4uxm-KMfiM-TTaDu6cFkFgJmpydWaRCqI82y0mgXNS7PaYkyx3NxXQXRCHhtEGeFPlfvRgfYLLqs4Hh8rSvdRfwQbnDQ-ttxn4YLJ2ysfcmFzw8njRx-BP8cH07Ihu371f2BB6r7qW1b9bp5cei77SmQtjq70-DUXNauHXzF0zBosmanjpSYEXcmVIXMe06Uugal5Bngb_r_aWvfUixZlQWAnZx4roMokzIolgQuvDzQcm8iDcQ7ccP32F2Tu6rZohZNpiROOEF86HiLYO8AOHjyFnsFOVcuL6EXGbyLBU9x5GNZdxKyhSX4PVWEmK8bEkxXjAkvqciQzJB-o2gzn4EW5p3Ijpl9fXNX0LgmuHl8vKtpnzhlCrPd86uFUjTFoy7L7AQZNObDt5OLoTfp97IWkihDJohWwBPwLvD42WiwOlh0dy-UtUCELAbJcEf51ndyvRwFnadI5hr8QOYfmAnCiK4T","e":"AQAB"},trust=globalThis.SafirCatalogueTrust;
+ const r=await fetch(root+'data.js',{credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});if(!r.ok||r.url!==root+'data.js')throw Error('baseline transport');
+ const raw=new Uint8Array(await r.arrayBuffer());if(raw.length!==537686||await trust.hash(raw)!==trust.BASE_SHA)throw Error('baseline digest');
+ const txt=new TextDecoder('utf-8',{fatal:true}).decode(raw),base=JSON.parse(txt.slice('const bundledFeed='.length,txt.indexOf(';\nconst directoryRecords102')));
+ const key=await trust.importTrustKey(jwk),reader=trust.create({base,key,transport:trust.sameOriginTransport(),storage:null});
+ if(!await reader.pull()||!await reader.verify())throw Error('signature/current pointer failed');
+ const data=reader.getFeed();if(data.offers.length!==396||JSON.stringify(data.offers)!==JSON.stringify(base.offers))throw Error('baseline mismatch');
+ result.textContent='PASS | 396 برنامجًا مطابقًا وموقّعًا';
+ detail.textContent='تم التحقق من الرابط والتوقيع ونسخة العروض بنجاح. لا توجد تغييرات في الموقع، والاختبار للقراءة فقط.';
+ }catch(e){result.textContent='HOLD | لا يمكن إكمال اختبار القراءة';detail.textContent=String(e.message||'غير متاح').slice(0,90);}
+ })();</script></body></html>
