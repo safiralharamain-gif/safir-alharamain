@@ -105,7 +105,7 @@ function openSelectedCatalog79(ids){
 }
 function selectedOffer128(id,book=false){const o=activeBooking112(id);if(!o)return notice('البرنامج غير متاح حاليًا.');const prior=trip72States.get(id);trip72States.set(id,trip81Norm({...prior,r:sharedCatalogState79.r,a:prior?.a??1,pay:prior?.pay??'ask',quote:null,fromLink:false}));go('details',id);if(book)openBooking112(id)}
 function sharedCatalogCard79(o){const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),r=sharedCatalogState79.r,caution=priceCaution95(o)||'الأسعار والتوفر النهائي عند التواصل.';
- return '<section class="trip card sharedCatalogCard79"><p><b>'+h(companyName(o))+tripBadge115(o)+'</b></p>'+thumbMarkup(o,false,r)+'<small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="selectedOffer128(&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="selectedOffer128(&quot;'+id+'&quot;,true)">احجز لي في الرحلة</button></div></section>'
+ return '<section class="trip card sharedCatalogCard79"><p><b>'+h(companyName(o))+tripBadge115(o)+'</b></p>'+thumbMarkup(o,false,r)+'<small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="selectedOffer128(&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="selectedOffer128(&quot;'+id+'&quot;,true)">' + esc(detailCta122(o,r)) + '</button></div></section>'
 }
 function sharedCatalog79Screen(){
  const rows=sharedCatalogResolve79(),unavailable=sharedCatalogState79.skipped+sharedCatalogState79.ids.length-rows.length;
