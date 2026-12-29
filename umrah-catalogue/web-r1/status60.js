@@ -22,10 +22,10 @@
  function changeMode(m){if(m===showing)return;showing=m;dateFrom=dateTo='';shopPage110=1;showResults()}
  function bar(){
   const a=current(),z=closed(),all=showing==='current'?a:z,counts=new Map();let rows;
-  if(showing==='current'){const old=[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119];try{dateFrom=dateTo='';rows=filteredOffers100()}finally{[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119]=old}}else rows=z.filter(x=>!q||norm([x.company,x.hotel,x.start].join(' ')).includes(norm(q)));
+  if(showing==='current'){const old=[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119];try{dateFrom=dateTo='';rows=['price','dayPrice'].includes(sortMode)?costFilter82(priceFacetBase109()):filteredOffers100()}finally{[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119]=old}}else rows=z.filter(x=>!q||norm([x.company,x.hotel,x.start].join(' ')).includes(norm(q)));
   for(const x of all)if(validDate(x.start))counts.set(x.start.slice(0,7),0);
   for(const x of rows)if(validDate(x.start)){const m=x.start.slice(0,7);counts.set(m,(counts.get(m)||0)+1)}
-  if(showing==='current'&&(sortMode==='price'||sortMode==='dayPrice')){for(const m of counts.keys()){const old=[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119];try{[dateFrom,dateTo]=dateBounds(m);counts.set(m,filteredOffers100().length)}finally{[dateFrom,dateTo,priceDuration119,priceChoices119,priceUnranked119]=old}}}const section=E('section','status60');section.setAttribute('aria-label','حالة البرامج ومواعيد السفر');
+  const section=E('section','status60');section.setAttribute('aria-label','حالة البرامج ومواعيد السفر');
   const sw=E('div','status60Switch');sw.setAttribute('role','group');sw.setAttribute('aria-label','حالة البرامج');
   sw.append(button('برامج حالية','status60Tab',showing==='current',()=>changeMode('current'),a.length),button('مواعيد منتهية أو مقفولة','status60Tab',showing==='closed',()=>changeMode('closed'),z.length));section.append(sw);
   const rail=E('div','status60Months');rail.setAttribute('role','group');rail.setAttribute('aria-label','شهر السفر');const selected=selectedMonth();
@@ -33,7 +33,7 @@
   for(const [m,n] of [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
    const [y,v]=m.split('-').map(Number);rail.append(button(months[v-1]+' '+y,'status60Month',selected===m,()=>setMonth(m),n));
   }section.append(rail);
-  if(showing==='current'){const missing=rows.filter(x=>!validDate(x.start)).length;if(missing)section.append(E('small','status60Note',missing+' برنامج من غير تاريخ سفر معلن؛ موجودين في كل المواعيد.'))}
+  if(showing==='current'){const missing=rows.filter(x=>!validDate(x.start)).length;if(missing&&!selected)section.append(E('small','status60Note',missing+' برنامج محتاج تأكيد موعد السفر بالميلادي.'))}
   return section;
  }
  function archivedResults(r){

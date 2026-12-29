@@ -37,13 +37,13 @@ function priceCaution95(o,{proof=true,hotel=true}={}){
  if(r.fx)out.push('السعر يتأثر بتغير سعر الصرف.');
  if(r.fees)out.push('رسوم إضافية أو ضوابط جديدة محتملة.');
  if(r.starting)out.push('سعر يبدأ من؛ التفاصيل والتسكين حسب التأكيد.');
- if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف لم تُذكر في الإعلان؛ السعر المعلن ليس تكلفة كاملة مؤكدة.');
- if(proof&&!fixedPublishedFare119(o)&&!out.length)out.push('أساس التكلفة الكاملة غير موثق؛ اعتمد السعر المعلن للخدمات الموضحة فقط.');
+ if(airfareUnclear106(o)||o.estimateOnly106)out.push('في تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.');
+ if(proof&&!fixedPublishedFare119(o)&&!out.length)out.push('السعر للخدمات المذكورة بس. أكّد إجمالي التكلفة مع الشركة.');
  if(proof&&!DurationPrice119.duration(o))out.push('مدة الرحلة تحتاج تحديدًا؛ لا تدخل مقارنة السعر لنفس المدة.');
  if(hotel){const h=hotelCaution95(o);if(h)out.push(h)}
  return out.join(' ')
 }
-function cardCaution95(o){const r=fareRisk95(o),out=[];if(partialFlight105(o))out.push('الطيران غير مشمول');else if(r.air)out.push(r.basis?'التذكرة تقديرية '+fmt(r.basis)+' · قابلة للتغيير':'التذكرة تقديرية · قابلة للتغيير');if(r.fx)out.push('سعر الصرف متغير');if(r.starting)out.push('سعر يبدأ من');if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف غير مذكورة');if(r.fees)out.push('رسوم محتملة');if(!out.length&&!fixedPublishedFare119(o))out.push('الأساس الكامل للسعر يحتاج تأكيد');if(hotelCaution95(o))out.push('الفندق النهائي يحتاج تحديد');return out.join(' · ')}
+function cardCaution95(o){const r=fareRisk95(o),out=[];if(partialFlight105(o))out.push('الطيران غير مشمول');else if(r.air)out.push(r.basis?'التذكرة تقديرية '+fmt(r.basis)+' · قابلة للتغيير':'التذكرة تقديرية · قابلة للتغيير');if(r.fx)out.push('سعر الصرف متغير');if(r.starting)out.push('سعر يبدأ من');if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف غير مذكورة');if(r.fees)out.push('رسوم محتملة');if(!out.length&&!fixedPublishedFare119(o))out.push('إجمالي التكلفة محتاج تأكيد');if(hotelCaution95(o))out.push('الفندق النهائي يحتاج تحديد');return out.join(' · ')}
 function materialWarning95(o){return priceCaution95(o,{proof:false})}
 function incompletePriceLabel106(o){return priceCaution95(o,{proof:false,hotel:false})}
 const flightLabel105=o=>{const warning=priceCaution95(o);return warning?'<div class="notice">'+esc(warning)+'</div>':''};

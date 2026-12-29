@@ -12,7 +12,7 @@ const hero133Portrait=safirAsset85R27("Qb|TeQfmMJS4BclR!}$~Mr!~7@E-x40V)sy4go$H3
 let heroIndexR4=0,heroPausedR4=false,heroHoldR4=0,hero132Last=0,hero132Node=null;
 const desktopHeroParity143=matchMedia("(min-width: 1050px)"); // online app hero cadence on desktop, not phone
 
-const heroSlidesR4=[['مكة المكرمة','عمرتك تبدأ هنا','قارن برامج العمرة والفنادق والأسعار، واختار رحلتك واطلب الحجز.','استعرض البرامج','heroFeatureOpen132(0)'],['المدينة المنورة','زيارة طيبة','استعرض البرامج والفنادق المعلنة في المدينة.','دليل الفنادق','heroFeatureOpen132(1)'],['سفير الحرمين · أصل المقام','أحمد شريف','رحلة تليق بمقامك. معاك خطوة بخطوة لاختيار برنامج العمرة المناسب.','تواصل معنا',"heroFeatureOpen132(1)"],...hero132Photos.map((f,i)=>['من مميزات برنامجنا',f.title,f.text,f.cta,'heroFeatureOpen132('+(i+3)+')'])];
+const heroSlidesR4=[['مكة المكرمة','عمرتك تبدأ هنا','قارن أسعار وفنادق برامج العمرة من شركات مختلفة في مكان واحد.','استعرض البرامج','heroFeatureOpen132(0)'],['المدينة المنورة','زيارة طيبة','استعرض البرامج والفنادق المعلنة في المدينة.','دليل الفنادق','heroFeatureOpen132(1)'],['سفير الحرمين · أصل المقام','أحمد شريف','رحلة تليق بمقامك. معاك خطوة بخطوة لاختيار برنامج العمرة المناسب.','تواصل معنا',"heroFeatureOpen132(1)"],...hero132Photos.map((f,i)=>['من مميزات برنامجنا',f.title,f.text,f.cta,'heroFeatureOpen132('+(i+3)+')'])];
 function heroFeatureOpen132(i){
  if(!Number.isInteger(i)||i<0||i>=heroSlidesR4.length)return;
  if(i===1){go('explorer118Page');return}if(i===2){go('contact');return}
