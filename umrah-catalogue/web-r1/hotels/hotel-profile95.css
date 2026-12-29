@@ -44,3 +44,6 @@
 .ha-card124 .ha-price-label124{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:1px}
 
 .hotelSaveToolbar128{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.hotelSaveToolbar128 .status{flex:1 1 220px;margin:0}.hotelSave128{margin-top:9px}.hotelSave128[aria-pressed=true],#hotelSavedOnly128[aria-pressed=true]{border-color:#896326;color:#795a2c;background:#f5ead2}.hotelSave128:disabled{opacity:.6;cursor:not-allowed}.hotelSavedUnavailable128{flex:1 1 100%}.hotelSavedMissingRow128{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+
+/* Hotel official source URLs remain readable without moving RTL mobile viewport. */
+.facts .source,.facts .hotelSource116{overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
