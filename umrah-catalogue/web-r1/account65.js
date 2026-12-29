@@ -24,20 +24,25 @@ const key=(u,s)=>PRE+u.uid+':'+s,validUser=u=>!!u&&u.emailVerified===true&&u.pro
 // The dedicated rule and doc are staged separately; absent/denied/offline remains hidden.
 const OWNER_INLINE_ENABLED81=true;
 let ownerGranted81=false,ownerMode81=false,ownerToggle81=null,ownerScanQueued81=false,ownerProbe81=0;
+let previewGrant148=false,previewToggle148=null,preview148=null,previewCheckAt148=0;
 const ownerValidId81=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
 function ownerSession81(){return OWNER_INLINE_ENABLED81&&!NATIVE&&ready&&!!user&&validUser(auth?.currentUser)&&auth.currentUser.uid===user.uid}
 function ownerCurrentOffer81(id){return ownerValidId81(id)&&typeof activeBooking112==='function'&&!!activeBooking112(id)}
 function ownerClearGear81(){D.querySelectorAll('[data-owner-gear81]').forEach(n=>n.remove())}
-function ownerRevoke81(){ownerProbe81++;ownerGranted81=false;ownerMode81=false;ownerToggle81?.remove();ownerToggle81=null;ownerClearGear81()}
+function ownerRevoke81(){ownerProbe81++;ownerGranted81=false;ownerMode81=false;ownerToggle81?.remove();ownerToggle81=null;ownerClearGear81();previewGrant148=false;previewCheckAt148=0;previewToggle148?.remove();previewToggle148=null;preview148?.dispose()}
 function ownerGate81(){return ownerGranted81&&ownerSession81()&&navigator.onLine!==false}
 async function ownerCheck81(){
  const check=++ownerProbe81,ticket=serial;
  if(!ownerSession81()||navigator.onLine===false){ownerRevoke81();return false}
- let allowed=false;
- try{const snap=await F.getDocFromServer(F.doc(db,'controlCapabilities','owner'));const value=snap.exists()?snap.data():null;allowed=!!value&&snap.metadata?.fromCache===false&&Object.keys(value).length===1&&value.enabled===true}catch(_){}
+ let cap=null;
+ try{const snap=await F.getDocFromServer(F.doc(db,'controlCapabilities','owner'));const value=snap.exists()?snap.data():null;if(value&&snap.metadata?.fromCache===false&&Object.keys(value).length===1&&typeof value.enabled==='boolean')cap=value.enabled}catch(_){}
  if(check!==ownerProbe81||ticket!==serial||!ownerSession81())return false;
- if(!allowed){ownerRevoke81();return false}
- ownerGranted81=true;ownerScan81();return true
+ if(cap===null){ownerRevoke81();return false}
+ // Owner-only read of this exact capability is the visual PREVIEW gate; the separately
+ // permissioned edit path still requires enabled===true. No write or private directory read.
+ previewGrant148=true;previewCheckAt148=Date.now();
+ ownerGranted81=cap===true;if(!ownerGranted81){ownerMode81=false;ownerToggle81?.remove();ownerToggle81=null;ownerClearGear81()}
+ ownerScan81();return ownerGranted81
 }
 function ownerEditURL81(id){return ownerCurrentOffer81(id)?'https://safir-accounts.web.app/admin-directory/?edit='+encodeURIComponent(id):''}
 async function ownerEdit81(id,button){
@@ -52,7 +57,7 @@ function ownerGear81(target,id){
  button.setAttribute('aria-label','تعديل البرنامج في لوحة الإدارة الآمنة');button.addEventListener('click',()=>ownerEdit81(id,button));target.append(button)
 }
 function ownerScan81(){
- ownerScanQueued81=false;if(!ownerGate81()){ownerClearGear81();return}
+ ownerScanQueued81=false;previewScan148();if(!ownerGate81()){ownerClearGear81();return}
  const actions=D.querySelector('.personal63-top-actions');
  if(actions&&!ownerToggle81?.isConnected){ownerToggle81=el('button','account65-login','وضع الإدارة');ownerToggle81.type='button';ownerToggle81.setAttribute('aria-pressed','false');ownerToggle81.addEventListener('click',async()=>{
   if(!ownerGate81()){ownerRevoke81();return}if(ownerMode81){ownerMode81=false;ownerToggle81.setAttribute('aria-pressed','false');ownerToggle81.textContent='وضع الإدارة';ownerClearGear81();return}
@@ -66,6 +71,53 @@ function ownerScan81(){
   if(id)ownerGear81(card,id)
  }
 }
+// Visual preview only. No data(), render(), storage, account state or supplier data writes.
+// The published capability document is still fetched from the server using the existing owner session.
+// Its false value authorizes only showing this local preview; the old edit gate remains true-only.
+function previewGate148(){return previewGrant148&&ownerSession81()&&!D.hidden&&navigator.onLine!==false&&Date.now()-previewCheckAt148<=30000&&window.SafirControl81?.fresh()===true}
+async function previewVerify148(){const expected=ownerProbe81+1,start=Date.now();await ownerCheck81();return ownerProbe81===expected&&previewCheckAt148>=start&&previewGate148()}
+function previewScan148(){
+ if(preview148){preview148.refresh();return}
+ if(!previewGrant148||!ownerSession81()||D.hidden||navigator.onLine===false){previewToggle148?.remove();previewToggle148=null;return}
+ const actions=D.querySelector('.personal63-top-actions');if(!actions||previewToggle148?.isConnected)return;
+ previewToggle148=el('button','account65-login','معاينة التحكم بالموقع');previewToggle148.type='button';previewToggle148.setAttribute('aria-label','معاينة التحكم بالموقع، لا نشر');
+ const launch=previewToggle148;launch.addEventListener('click',async()=>{launch.disabled=true;try{if(!await previewVerify148()||launch!==previewToggle148||preview148)return;openVisual148()}finally{if(launch.isConnected)launch.disabled=false}});
+ actions.append(launch)
+}
+function openVisual148(){
+ if(!previewGate148()||preview148)return;
+ const view=D.body.dataset.view,id=view==='details'&&typeof detail==='string'&&ownerValidId81(detail)?detail:null;
+ const baseline=window.SafirControl81.getFeed();const initial=id&&typeof data==='function'?data().find(o=>o.id===id):null;
+ let alive=true,order=null,original=null,homeInfo=null,baseTitle=initial?.title||'',draftTitle=null,titleEl=null,applying=false,renewing=false;
+ const priorInert=new Map(),keys={companies:['.logoBandR4','شركات السياحة'],shelves:['#homeShelf73','أقسام العروض والفنادق'],tools:['.webToolPair34','أدوات الاختيار'],services:['#serviceStrip139','خدمات سفير الحرمين'],account:['.account60Banner','حسابات سفير']};
+ const box=el('aside','',undefined);box.id='visualDraft148';box.setAttribute('aria-label','معاينة التحكم بالموقع، لا نشر');
+ Object.assign(box.style,{position:'fixed',insetInline:'12px',bottom:'8px',zIndex:'99999',background:'#fffaf0',color:'#22272b',border:'2px solid #896326',borderRadius:'12px',padding:'8px',boxShadow:'0 2px 12px #0002',maxHeight:'48vh',overflow:'auto',font:'inherit',direction:'rtl'});
+ const status=el('p','','معاينة محلية للمالك فقط • أي تغيير هنا مؤقت، ولا يوجد حفظ أو نشر');status.setAttribute('role','status');box.append(status);
+ const note=el('p','','');note.setAttribute('aria-live','polite');
+ const valid=()=>alive&&previewGate148()&&window.SafirControl81.getFeed()===baseline&&D.body.dataset.view===view&&(!id||detail===id);
+ function lock(){for(const n of [...D.body.children]){if(n===box||n.matches('script,style,link,meta'))continue;if(!priorInert.has(n))priorInert.set(n,n.inert);n.inert=true}}
+ function unlock(){for(const [n,v] of priorInert){if(n.isConnected)n.inert=v}priorInert.clear()}
+ function block(e){if(!box.contains(e.target)){e.preventDefault();e.stopImmediatePropagation()}}
+ function identify(){const parent=D.querySelector('#homeSecondary73');if(!parent)return null;const nodes=Object.fromEntries(Object.entries(keys).map(([k,[sel]])=>[k,parent.querySelector(':scope > '+sel)]));if(Object.values(nodes).some(n=>!n))return null;const actual=[...parent.children].map(n=>Object.keys(nodes).find(k=>nodes[k]===n)).filter(Boolean);return actual.length===5?{parent,nodes,actual}:null}
+ function reorder(info,target){if(!info||!target||target.every((k,i)=>k===info.actual[i]))return;const placeholders=info.actual.map(k=>{const marker=D.createComment('visual section position');info.nodes[k].before(marker);return marker});for(let i=0;i<target.length;i++)placeholders[i].replaceWith(info.nodes[target[i]])}
+ function sameHome(h){return !!h&&!!homeInfo&&h.parent===homeInfo.parent&&Object.keys(keys).every(k=>h.nodes[k]===homeInfo.nodes[k])}
+ function restore(){const h=identify();if(view==='home'&&original&&sameHome(h))reorder(h,original);if(view==='details'&&titleEl?.isConnected&&draftTitle!==null&&titleEl.textContent===draftTitle)titleEl.textContent=baseTitle}
+ function dispose(){if(!alive)return;alive=false;clearInterval(timer);restore();for(const type of ['click','submit','change','input','keydown','auxclick','contextmenu','dragstart'])D.removeEventListener(type,block,true);unlock();box.remove();if(preview148===controller)preview148=null;previewToggle148?.focus({preventScroll:true})}
+ function button(t,fn){const b=el('button','minor',t);b.type='button';b.style.margin='3px';b.onclick=async()=>{if(!valid()){dispose();return}b.disabled=true;try{if(await previewVerify148()&&valid())fn();else dispose()}finally{if(b.isConnected)b.disabled=false}};return b}
+ const close=el('button','minor','إنهاء المعاينة');close.type='button';close.onclick=dispose;box.append(close);
+ const reset=button('تراجع عن التعديلات',()=>{restore();draftTitle=null;order=original?.slice()||null;if(titleInput)titleInput.value=baseTitle;if(section)drawOptions(section.value);note.textContent='تم الرجوع للعرض الأصلي.'});box.append(reset);
+ let section=null,titleInput=null;
+ function drawOptions(selected){if(!section||!order)return;section.replaceChildren(...order.map(k=>{const op=el('option','',keys[k][1]);op.value=k;return op}));section.value=selected||order[0]}
+ if(view==='home'){homeInfo=identify();if(homeInfo){original=homeInfo.actual.slice();order=original.slice();section=el('select','');section.setAttribute('aria-label','اختر قسمًا لترتيبه في المعاينة');drawOptions();const move=d=>{const i=order.indexOf(section.value),j=i+d;if(i<0||j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];reorder(identify(),order);drawOptions(order[j]);note.textContent='الترتيب تغيّر في المعاينة فقط.'};box.append(section,button('تحريك لأعلى',()=>move(-1)),button('تحريك لأسفل',()=>move(1)))}}
+ if(view==='details'&&initial&&typeof baseTitle==='string'){titleEl=D.querySelector('#page .top h2');if(titleEl&&titleEl.textContent===baseTitle){titleInput=el('input','');titleInput.maxLength=160;titleInput.value=baseTitle;titleInput.setAttribute('aria-label','اسم البرنامج في المعاينة');box.append(el('label','','اسم البرنامج في المعاينة'),titleInput,button('معاينة اسم الرحلة',()=>{const v=titleInput.value.trim();if(!v||v.length>160)return;draftTitle=v;titleEl.textContent=v;note.textContent='اسم الرحلة تغيّر محليًا للمعاينة فقط.'}));}}
+ if((view==='home'&&!homeInfo)||(view==='details'&&!titleInput)||!['home','details'].includes(view))note.textContent='افتح الرئيسية أو تفاصيل رحلة ثم اضغط المعاينة لتجربة التحريك أو تعديل الاسم.';
+ box.append(note);D.body.append(box);lock();for(const type of ['click','submit','change','input','keydown','auxclick','contextmenu','dragstart'])D.addEventListener(type,block,true);
+ function refresh(){if(applying||!alive)return;if(!valid()){dispose();return}applying=true;try{lock();if(view==='home'&&homeInfo){const next=identify();if(!sameHome(next)){dispose();return}reorder(next,order)}if(view==='details'&&titleInput){const next=D.querySelector('#page .top h2');if(!next||next!==titleEl){dispose();return}if(draftTitle!==null&&titleEl.textContent===baseTitle)titleEl.textContent=draftTitle}}finally{applying=false}}
+ const controller={refresh,dispose};preview148=controller;
+ const timer=setInterval(async()=>{if(!valid()){dispose();return}if(renewing)return;renewing=true;try{if(!await previewVerify148()||!valid())dispose()}catch(_){dispose()}finally{renewing=false}},15000);
+ close.focus({preventScroll:true})
+}
+
 function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAnimationFrame(ownerScan81)}}
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
 function buttons(){
