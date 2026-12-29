@@ -1,0 +1,27 @@
+/* Safir service navigation: scoped to the enhanced service header and switcher. */
+.serviceHeader37.safirShell151 .primaryNav37{
+  grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:5px
+}
+.serviceHeader37.safirShell151 .primaryNav37 a{font-size:clamp(12px,1.15vw,17px);min-width:0;overflow-wrap:anywhere}
+.safirServiceSwitch151{
+  direction:rtl;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;
+  width:min(calc(100% - 32px),1450px);margin:12px auto 0;padding:9px 10px;
+  background:#fffdf8;border:1px solid #e1cfac;border-radius:14px;box-sizing:border-box
+}
+.safirServiceSwitch151 a{
+  display:inline-flex;align-items:center;justify-content:center;text-decoration:none;white-space:nowrap;
+  font-weight:700;font-size:14px;line-height:1.5;min-height:42px;padding:7px 13px;
+  background:#fff;border:1px solid #e1cfac;border-radius:10px;color:#594629;flex:0 0 auto
+}
+.safirServiceSwitch151 a:hover,.safirServiceSwitch151 a[aria-current="page"]{
+  background:#f4e9d2;border-color:#c7a25d;color:#77501c
+}
+.safirServiceSwitch151 a.safirSwitchInPrimary151{display:none}
+html.safirService43 .safirServiceSwitch151{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain}
+html.safirService43 .safirServiceSwitch151 a.safirSwitchInPrimary151{display:inline-flex}
+@media(max-width:800px){
+  .serviceHeader37.safirShell151 .primaryNav37{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%}
+  .serviceHeader37.safirShell151 .primaryNav37 a{font-size:11px;min-height:39px;padding:5px 2px}
+  .safirServiceSwitch151{width:calc(100% - 22px);margin-top:9px;padding:7px;gap:5px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
+  .safirServiceSwitch151 a{font-size:12px;min-height:39px;padding:5px 10px}
+}
