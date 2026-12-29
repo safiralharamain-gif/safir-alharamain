@@ -178,6 +178,7 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
   if(!still())return;
   if(!downloads){note.textContent='تعذر بدء حفظ الصورة. احفظها بالضغط المطوّل أو جرّب مرة تانية؛ لن نفتح واتساب من غير خطوة حفظ.';return}p.manualAllowed=true;const href=bookingReadyWA112(b,text);if(!href)return;
   ready.href=href;ready.textContent='افتح واتساب مع '+contact.label+' وأرفق الصورة';share.hidden=true;share.style.display='none';widget.append(manual);manual.classList.remove('primary','bookingWa126');manual.classList.add('minor');show(ready);
+  if(share69Desktop())photoShare116.desktopOptions(p.files.map(f=>f.file).filter(Boolean),text,still,widget,note,false);
   note.textContent=(downloads?'بدأ طلب حفظ الصورة؛ تأكد من حفظها على جهازك. ':'احفظ الصورة بالضغط المطوّل عليها. ')+(copied?'تم نسخ نص الرسالة. ':'انسخ النص المحدد يدويًا. ')+'واتساب لا يرفق الصورة تلقائيًا. أرفق الصورة قبل الضغط على إرسال إلى '+target+'. لم تُرسل أي رسالة.';
  });
  share.addEventListener('click',async()=>{
@@ -191,7 +192,7 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  Promise.resolve().then(()=>bookingImages126(b)).then(async files=>{
   if(!still()||!files?.length)return;p.files=files;
   for(const f of files){const u=URL.createObjectURL(f.blob);p.urls.push(u);const img=document.createElement('img');img.src=u;img.alt=b.id?'بطاقة الرحلة طبقًا للاختيار الحالي':'بطاقة معلومات للاستفسار';img.loading='eager';widget.insertBefore(img,manual)}
-  try{p.web=!share69Native()&&files.every(f=>f.file)&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({title:'سفير الحرمين',text,files:files.map(f=>f.file)})}catch(_){p.web=false}
+  try{p.web=!share69Native()&&!share69Desktop()&&files.every(f=>f.file)&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({title:'سفير الحرمين',text,files:files.map(f=>f.file)})}catch(_){p.web=false}
   if(b.id&&share69PhotoNative44()&&files.length<=3){try{p.encoded=await Promise.all(files.map(f=>window.SafirNativePhoto44.encode(f.blob)));p.native=p.encoded.length===files.length}catch(_){p.native=false}}
   if(!still())return;p.ready=true;review.disabled=false;review.hidden=true;review.style.setProperty('display','none','important');show(manual);if(p.web||p.native){share.textContent='شارك الصورة والرسالة · اختار '+contact.label;show(share)}else{manual.classList.remove('minor');manual.classList.add('primary','bookingWa126');manual.textContent='احفظ الصورة وانسخ رسالة '+contact.label;footer.insertBefore(manual,ready)}
   note.textContent='الصورة والرسالة جاهزين. '+(p.web||p.native?'في المشاركة اختار بنفسك '+target+'. ':'')+'أو احفظ الصورة وانسخ النص ثم افتح المحادثة وأرفقها يدويًا. لم تُرسل أي رسالة.';
