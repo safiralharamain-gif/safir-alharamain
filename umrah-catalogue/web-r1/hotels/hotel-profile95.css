@@ -42,3 +42,5 @@
 .ha-reasons124 li{margin:4px 0}.ha-card124 .outline{display:block;text-decoration:none;text-align:center;min-height:44px}
 .ha124 .ha-card124 .price{white-space:normal;overflow-wrap:anywhere}.ha124 .ha-card124 p{overflow-wrap:anywhere}
 .ha-card124 .ha-price-label124{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:1px}
+
+.hotelSaveToolbar128{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.hotelSaveToolbar128 .status{flex:1 1 220px;margin:0}.hotelSave128{margin-top:9px}.hotelSave128[aria-pressed=true],#hotelSavedOnly128[aria-pressed=true]{border-color:#896326;color:#795a2c;background:#f5ead2}.hotelSave128:disabled{opacity:.6;cursor:not-allowed}.hotelSavedUnavailable128{flex:1 1 100%}.hotelSavedMissingRow128{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}

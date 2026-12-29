@@ -6,7 +6,7 @@
   try{let u=new URL(location.href);const o=active==='details'?activeBooking112(detail):null;
    if(active==='details'&&!o)return; // retain the missing-trip URL, not a different trip
    if(active==='liveResults82'){const link=filterURL82(liveFilterSnapshot82());if(link)u=new URL(link);else return}
-   else if(active==='sharedCatalog79'){u.searchParams.set('catalog',sharedCatalogSnapshot79().ids.join(','));for(const k of ['section','trip','compare','diff','results',...liveFilterKeys82,...trip72Keys])u.searchParams.delete(k)}
+   else if(active==='sharedCatalog79'){u.searchParams.set('catalog',sharedCatalogSnapshot79().ids.join(','));for(const k of ['section','trip','compare','diff','results',...liveFilterKeys82,...trip72Keys])u.searchParams.delete(k);u.searchParams.set('room',String(sharedCatalogSnapshot79().r??0))}
    else if(o){if(u.searchParams.has('results'))for(const k of ['results',...liveFilterKeys82])u.searchParams.delete(k);u.searchParams.delete('catalog');u.searchParams.set('trip',o.id);u.searchParams.delete('section');trip72Canonical(u,o)}
    else if(u.searchParams.has('trip')||u.searchParams.has('catalog')||u.searchParams.has('results')){if(u.searchParams.has('results'))for(const k of ['results',...liveFilterKeys82])u.searchParams.delete(k);u.searchParams.delete('trip');u.searchParams.delete('catalog');for(const k of trip72Keys)u.searchParams.delete(k)}else return;
    if(u.href!==location.href)history.replaceState(history.state,'',u.href);

@@ -80,7 +80,7 @@ let reader=null,release=null,rows=[],revision='',serial=0,controller=null,ready=
 const isDirectory=!!D.body.dataset.directory,p=new URLSearchParams(location.search);
 $('room').value=/^[012]$/.test(p.get('room')||'')?p.get('room'):'0';
 if(!isDirectory)$('cost').value=['all','full','partial'].includes(p.get('cost'))?p.get('cost'):'all';
-function syncURL(){const u=new URL(location.href);u.search='';if(DYNAMIC)u.searchParams.set('hotel',TARGET);u.searchParams.set('room',$('room').value);if(!isDirectory){if($('company').value)u.searchParams.set('company',$('company').value);if($('cost').value!=='all')u.searchParams.set('cost',$('cost').value)}else{if($('duration').value)u.searchParams.set('days',$('duration').value);if($('hotel-city').value)u.searchParams.set('city',$('hotel-city').value);if($('hotel-search').value.trim())u.searchParams.set('q',$('hotel-search').value.trim().slice(0,80));}adviserQuery124(u);history.replaceState(null,'',u)}
+function syncURL(){const u=new URL(location.href);u.search='';if(DYNAMIC)u.searchParams.set('hotel',TARGET);u.searchParams.set('room',$('room').value);if(!isDirectory){if($('company').value)u.searchParams.set('company',$('company').value);if($('cost').value!=='all')u.searchParams.set('cost',$('cost').value)}else{if($('duration').value)u.searchParams.set('days',$('duration').value);if($('hotel-city').value)u.searchParams.set('city',$('hotel-city').value);if($('hotel-search').value.trim())u.searchParams.set('q',$('hotel-search').value.trim().slice(0,80));}adviserQuery124(u);history.replaceState(isDirectory?{...history.state,hotelSavedOnly128}:null,'',u)}
 function live(){return ready&&reader?.state().fresh&&Date.now()-lastRead<=POLL+30000&&navigator.onLine}
 function ambiguousHotel(m){return !!m&&(m.group||m.conditional||key(m.original)!==key(m.label))}
 function sameDurationPrice(rows,r,days,id){const eligible=rows.filter(x=>!ambiguousHotel(x.matches.find(m=>m.identity===id))&&g.eligiblePrice95(x.o,r)&&g.DurationPrice119.duration(x.o)===days);return eligible.length?money(Math.min(...eligible.map(x=>x.o.prices[r])))+' / للفرد':'لا يوجد سعر موثق بنفس المدة والتسكين'}
@@ -241,10 +241,34 @@ function adviserInit124(){
  $('ha-form').addEventListener('submit',e=>{e.preventDefault();const v=adviserBudget124();if(Number.isNaN(v)){adviserSubmitted124=false;$('ha-results').replaceChildren(el('p','notice','اكتب ميزانية صحيحة للفرد من جنيه إلى 50 مليون أو سيبها فاضية.'));$('ha-budget').focus();return}adviserSubmitted124=true;syncURL();adviserRender124()})
 }
 
+// Saved hotels are local-device records, distinct from saved itineraries; never promise alerts.
+const HOTEL_SAVE128='safir-hotel-favorites128-v1',hotelId128=id=>typeof id==='string'&&/^(hotel|madina):[\p{L}\p{N} ]{1,160}$/u.test(id)&&!/^[^:]+:مجموعه\s/u.test(id);
+let hotelSavedOnly128=history.state?.hotelSavedOnly128===true,hotelSaveStatus128=null,hotelSaveToolbar128=null;
+function savedHotels128(){try{const a=JSON.parse(localStorage.getItem(HOTEL_SAVE128)||'[]');return Array.isArray(a)?new Set(a.slice(0,200).filter(hotelId128)):new Set()}catch(_){return null}}
+function canSaveHotel128(id,staticKnown=false){if(!hotelId128(id))return false;const hits=rows.flatMap(r=>r.matches).filter(h=>h.identity===id);return hits.length?hits.some(h=>!h.group):staticKnown}
+function hotelSavedFeedback128(t){if(hotelSaveStatus128)hotelSaveStatus128.textContent=t}
+function toggleHotel128(id,known){
+ const saved=savedHotels128();if(!saved){hotelSavedFeedback128('الحفظ غير متاح على الجهاز ده.');return}
+ if(saved.has(id))saved.delete(id);else{if(!live()||!canSaveHotel128(id,known)){hotelSavedFeedback128('الاسم يحتاج مراجعة؛ لا يمكن حفظه كفندق محدد.');return}if(saved.size>=200){hotelSavedFeedback128('وصلت إلى حد الفنادق المحفوظة. احذف اسمًا أولًا.');return}saved.add(id)}
+ try{localStorage.setItem(HOTEL_SAVE128,JSON.stringify([...saved]))}catch(_){hotelSavedFeedback128('لم يتم الحفظ؛ مساحة أو إعدادات الجهاز لا تسمح.');return}
+ hotelSavedFeedback128(saved.has(id)?'تم حفظ الفندق على الجهاز للرجوع إليه. لا توجد إشعارات تلقائية.':'تم إزالة الفندق من المحفوظات.');
+ if(isDirectory)renderDirectory();else hotelSaveProfile128()
+}
+function hotelSaveButton128(id,known=false){const b=el('button','outline hotelSave128');b.type='button';b.dataset.hotelSave=id;b.addEventListener('click',()=>toggleHotel128(id,known));refreshHotelSave128(b,id,known);return b}
+function refreshHotelSave128(b,id,known=false){const saved=savedHotels128(),yes=!!saved?.has(id);b.textContent=yes?'♥ محفوظ للمتابعة · إزالة':'♡ احفظ الفندق للمتابعة';b.setAttribute('aria-pressed',String(yes));b.disabled=!saved||(!yes&&(!live()||!canSaveHotel128(id,known)))}
+function hotelSaveInit128(){
+ if(isDirectory){const nav=$('hotel-list');if(!nav)return;hotelSaveToolbar128=el('section','hotelSaveToolbar128');const toggle=el('button','outline','الفنادق المحفوظة');toggle.type='button';toggle.id='hotelSavedOnly128';toggle.setAttribute('aria-pressed','false');toggle.onclick=()=>{hotelSavedOnly128=!hotelSavedOnly128;history.replaceState({...history.state,hotelSavedOnly128},'',location.href);renderDirectory()};hotelSaveStatus128=el('p','status','الحفظ على جهازك فقط؛ لا توجد إشعارات تلقائية.');hotelSaveStatus128.setAttribute('role','status');const missing=el('div','hotelSavedUnavailable128');missing.id='hotelSavedMissing128';hotelSaveToolbar128.append(toggle,hotelSaveStatus128,missing);nav.before(hotelSaveToolbar128)}
+ else {const a=$('share');if(!a||!hotelId128(TARGET))return;hotelSaveToolbar128=el('div','hotelSaveToolbar128');hotelSaveStatus128=el('p','status','الحفظ على جهازك فقط؛ لا توجد إشعارات تلقائية.');hotelSaveStatus128.setAttribute('role','status');hotelSaveToolbar128.append(hotelSaveButton128(TARGET,!DYNAMIC),hotelSaveStatus128);a.after(hotelSaveToolbar128)}
+ window.addEventListener('storage',e=>{if(e.key===HOTEL_SAVE128||e.key===null){if(isDirectory)renderDirectory();else hotelSaveProfile128()}})
+}
+function hotelSaveProfile128(){const b=hotelSaveToolbar128?.querySelector('.hotelSave128');if(b)refreshHotelSave128(b,TARGET,!DYNAMIC)}
+function hotelSaveDirectory128(){if(!hotelSaveToolbar128)return;const saved=savedHotels128(),toggle=$('hotelSavedOnly128');toggle.textContent=(hotelSavedOnly128?'عرض كل الفنادق':'الفنادق المحفوظة')+' ('+(saved?.size||0).toLocaleString('ar-EG')+')';toggle.setAttribute('aria-pressed',String(hotelSavedOnly128));toggle.disabled=!saved;const cards=[...D.querySelectorAll('.hotel-directory-item')];for(const c of cards){const id=c.dataset.id,known=c.dataset.dynamic!=='1';if(!hotelId128(id)||(!canSaveHotel128(id,known)&&!saved?.has(id)))continue;let b=c.querySelector('.hotelSave128');if(!b){b=hotelSaveButton128(id,known);c.append(b)}refreshHotelSave128(b,id,known)}
+ const missing=$('hotelSavedMissing128');missing.replaceChildren();if(hotelSavedOnly128&&saved){const present=new Set(cards.map(c=>c.dataset.id));for(const id of saved)if(!present.has(id)){const row=el('div','hotelSavedMissingRow128'),a=el('a','outline',id.split(':').slice(1).join(':')+' · لا يوجد برنامج نشط الآن'),u=new URL('hotels/',ROOT);u.searchParams.set('hotel',id);u.searchParams.set('room',$('room').value);a.href=u.href;const b=hotelSaveButton128(id);row.append(a,b);missing.append(row)}}}
+
 function renderDirectory(){
- ensureDirectoryRows();
+ ensureDirectoryRows();hotelSaveDirectory128();
  const q=key($('hotel-search').value),city=$('hotel-city').value,r=Number($('room').value),days=Number($('duration').value);let shown=0;
- for(const c of D.querySelectorAll('.hotel-directory-item')){c.hidden=!!(city&&c.dataset.city!==city||q&&!key(c.dataset.name).includes(q));if(!c.hidden)shown++;
+ for(const c of D.querySelectorAll('.hotel-directory-item')){c.hidden=!!(city&&c.dataset.city!==city||q&&!key(c.dataset.name).includes(q)||hotelSavedOnly128&&!savedHotels128()?.has(c.dataset.id));if(!c.hidden)shown++;
  const a=c.querySelector('a.trip-link'),u=new URL(a.href);u.searchParams.set('room',String(r));a.href=u.href;
  const api=g.SafirHotelPhoto115;if(api?.hasMedia()){c.querySelector('.hotelPhoto115')?.remove();api.appendMarkup(c,api.profileCoverMarkup(c.dataset.id,r,'directory'),'afterbegin')}const info=c.querySelector('.live-hotel-count');if(!live())info.textContent='برامج الفندق: البيانات الحالية غير متاحة.';
  else {const a=rows.filter(x=>x.matches.some(h=>h.identity===c.dataset.id));const companies=new Set(a.map(x=>x.firm.key));info.textContent=a.length? a.length.toLocaleString('ar-EG')+' برنامج مرتبط • '+companies.size.toLocaleString('ar-EG')+' شركة. '+days.toLocaleString('ar-EG')+' يومًا · '+sameDurationPrice(a,r,days,c.dataset.id):'لا يوجد برنامج مرتبط حاليًا';}
@@ -266,7 +290,7 @@ function hotelInquiry122(o,r,m,url,firm){
 function render(){
  if(isDirectory){renderDirectory();return}
  if(!live()){fail();return}
- dynamicInfo();g.SafirHotelShare116?.reset();g.SafirHotelShare116?.prepare();const r=Number($('room').value),c=$('company').value,basis=$('cost').value,list=rows.filter(x=>(!c||x.firm.key===c)&&(basis==='all'||(basis==='partial'?!g.eligiblePrice95(x.o,r):g.eligiblePrice95(x.o,r))));
+ dynamicInfo();hotelSaveProfile128();g.SafirHotelShare116?.reset();g.SafirHotelShare116?.prepare();const r=Number($('room').value),c=$('company').value,basis=$('cost').value,list=rows.filter(x=>(!c||x.firm.key===c)&&(basis==='all'||(basis==='partial'?!g.eligiblePrice95(x.o,r):g.eligiblePrice95(x.o,r))));
  const firms=new Set(rows.map(x=>x.firm.key)),conditional=rows.filter(x=>ambiguousHotel(x.matches.find(m=>m.identity===TARGET))).length;$('summary').textContent=list.length.toLocaleString('ar-EG')+' من '+rows.length.toLocaleString('ar-EG')+' برنامج مرتبط بالفندق • '+firms.size.toLocaleString('ar-EG')+' شركة • '+ROOMS[r]+(conditional?' · '+conditional.toLocaleString('ar-EG')+' من الأسماء البديلة أو المتقاربة':'');
  const frag=D.createDocumentFragment();
  for(const row of list){const {o,firm,matches}=row,m=matches.find(h=>h.identity===TARGET),card=el('article','program-card');card.dataset.id=o.id;card.append(el('span','company-name',firm.label),el('h3','',safe(o.title)||'برنامج عمرة'));if(g.SafirHotelPhoto115?.hasMedia())g.SafirHotelPhoto115.appendMarkup(card,g.SafirHotelPhoto115.offerCover(o,r,'profile',TARGET,matches.map(x=>({...x,conditional:ambiguousHotel(x)}))));
@@ -279,7 +303,7 @@ function render(){
  if(!list.length)frag.append(el('p','notice','لا توجد برامج مطابقة للاختيارات دي حاليًا. جرّب تغيير الشركة أو نوع السعر.'));
  $('list').replaceChildren(frag);
 }
-function clear(){ready=false;rows=[];if(isDirectory){renderDirectory();return}$('list').replaceChildren();$('summary').textContent='';$('controls').hidden=true}
+function clear(){ready=false;rows=[];hotelSaveProfile128();if(isDirectory){renderDirectory();return}$('list').replaceChildren();$('summary').textContent='';$('controls').hidden=true}
 function fail(){clear();if(!isDirectory)$('failure').hidden=false;$('state').textContent='تعذر الوصول لبيانات البرامج الحالية. لن نعرض أسعارًا قديمة.'}
 function suspend(){serial++;controller?.abort();reader?.disconnect();clear();busy=false;clearTimeout(timer);if($('refresh'))$('refresh').disabled=false;$('state').textContent='سيتم تحديث البيانات عند العودة للصفحة أو الاتصال بالإنترنت.'}
 function schedule(){clearTimeout(timer);if(!D.hidden&&navigator.onLine)timer=setTimeout(()=>load(false),pollDelay+Math.round(Math.random()*15000))}
@@ -301,7 +325,7 @@ async function load(force=true){
  ready=true;$('state').textContent='تم تحديث البرامج من الكتالوج الحالي؛ السعر والتوفر النهائي حسب تأكيد الشركة.';render();
  }catch(_){if(n===serial){fail();pollDelay=Math.min(3600000,pollDelay*2)}}finally{clearTimeout(timeout);if(n===serial){busy=false;$('refresh').disabled=false;schedule()}}
 }
-$('refresh').addEventListener('click',load);
+hotelSaveInit128();$('refresh').addEventListener('click',load);
 if(isDirectory){
  if(['مكة المكرمة','المدينة المنورة'].includes(p.get('city')))$('hotel-city').value=p.get('city');$('hotel-search').value=(p.get('q')||'').slice(0,80);
  if(/^\d{1,2}$/.test(p.get('days')||'')&&+p.get('days')>0){$('duration').append(new Option((+p.get('days')).toLocaleString('ar-EG')+' يومًا',p.get('days')));$('duration').value=p.get('days')};for(const id of ['room','hotel-city','hotel-search','duration'])$(id).addEventListener(id==='hotel-search'?'input':'change',()=>{adviserInvalidate124();syncURL();renderDirectory()});
@@ -319,7 +343,7 @@ setInterval(()=>{if(ready&&!live()){fail();return}if(ready){const now=Date.now()
 // Shared exact-property photo registry: no effect when no approved local media.
 function loadHotelMedia115(){
  const loadScript=name=>new Promise((ok,no)=>{const x=D.createElement('script');x.src=new URL(name,ROOT).href;x.onload=ok;x.onerror=no;D.head.append(x)});
- loadScript('hotel-media115.js?site=hotel-info122').then(()=>loadScript('hotel-photo115.js?site=hotel-info122')).then(()=>loadScript('hotel-share116.js?site=hotel-info122')).then(()=>{
+ loadScript('hotel-media115.js?site=hotel-info122').then(()=>loadScript('hotel-photo115.js?site=hotel-info122')).then(()=>loadScript('hotel-share116.js?site=hotel-save128')).then(()=>{
   const api=g.SafirHotelPhoto115;if(!api)return;
   const css=D.createElement('link');css.rel='stylesheet';css.href=new URL('hotel-photo115.css?site=r116',ROOT).href;D.head.append(css);
   if(TARGET){const anchor=D.querySelector('.facts')||D.getElementById('programmes');if(anchor)api.appendMarkup(anchor,api.profileGallery(TARGET),'beforebegin');const loc=D.querySelector('.official');if(loc)api.appendMarkup(loc,api.locationMarkup(TARGET))}

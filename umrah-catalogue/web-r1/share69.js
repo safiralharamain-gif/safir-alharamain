@@ -8,6 +8,7 @@ function share69URL(o){return trip72Share(o)}
 function share69Image(o){return share69IDS.has(o.id)&&(!window.SafirControl81||window.SafirControl81.allowImage(o))?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r95':''}
 function share69PhotoAvailable(o){return !!o&&!!activeBooking112(o.id)&&trip81CanAct(o.id)}
 function share69Caption(o){if(window.safirRevisionPending50?.())return '';
+ if(window.SafirProgramShare129){try{if(!o||!activeBooking112(o.id)||!trip81CanAct(o.id))return '';return window.SafirProgramShare129.model(o,trip72State(o),'selection').caption}catch(_){return ''}}
  if(!o||!activeBooking112(o.id)||!trip81CanAct(o.id))return '';
  const safe=s=>safePublicText100(String(s||'')),t=safe(o.title),hotel=safe(o.hotel),madina=safe(o.madina),title=isAslBrand105(o.company)&&o.installments===true?'عمرة بالتقسيط'+(hotel?' | '+hotel:''):/\d|[٠-٩]/.test(t)?'عمرة'+(hotel?' | '+hotel:''):t||'عمرة';
  const start=share69Date(o.start),end=share69Date(o.returnDate||o.end),period=start?start+(end?' إلى '+end:'')+(o.days?' | '+o.days+' يوم':''):safe(o.period);
@@ -39,45 +40,7 @@ function share69Status(id,status){
  const o=activeBooking112(id);document.querySelectorAll('[data-share-photo69]').forEach(b=>{if(b.dataset.sharePhoto69!==id)return;b.disabled=!trip81CanAct(id);b.textContent='شارك الصورة والكابشن'});document.querySelectorAll('[data-share-status69]').forEach(n=>{if(n.dataset.shareStatus69===id)n.textContent=!trip81CanAct(id)?'راجع بيانات المسافرين أولًا.':status==='unsupported'?'تعذر تجهيز الصورة، اضغط مشاركة للمحاولة من جديد.':status==='loading'?'بنجهز الصورة حسب اختيارك.':'الصورة والكابشن حسب اختيارك الحالي.'})
 }
 function share69Fetch(src){return fetch(src,{credentials:'same-origin',redirect:'error'}).then(r=>{if(!r.ok||!/^image\/jpeg(?:;|$)/i.test(r.headers.get('content-type')||''))throw Error('image');return r.blob()}).then(b=>{if(b.size<=0||b.size>300000)throw Error('size');return b})}
-async function share69SelectedImage(o,selection){
- selection=trip81Norm(selection);const family=trip81Family(o,selection);const c=document.createElement('canvas');c.width=1200;const warnings=priceCaution95(o);const cautionLines=warnings?warnings.match(/[^.]+(?:\.|$)/g).map(x=>x.trim()).filter(Boolean):[];const occupancy=trip72Occupancy114(selection);if(occupancy)cautionLines.push(occupancy);c.height=630+Math.max(0,cautionLines.length-1)*34;const x=c.getContext('2d');if(!x||typeof c.toBlob!=='function')throw Error('canvas');
- try{await Promise.all([document.fonts?.load('bold 34px Shamel'),document.fonts?.load('30px Shamel')])}catch(_){}
- x.fillStyle='#fcfaf5';x.fillRect(0,0,1200,c.height);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(25,25,1150,c.height-50);x.fillStyle='#292e33';x.fillRect(48,48,1104,116);
- function line(t,y,size=30,bold=false,color='#292e33',max=1034){t=String(t||'');x.direction='rtl';x.textAlign='right';x.textBaseline='middle';x.fillStyle=color;let n=size;do{x.font=(bold?'bold ':'')+n+'px Shamel, Arial, sans-serif';if(x.measureText(t).width<=max||n<=18)break;n--}while(true);x.fillText(t,1110,y,max)}
- line('سفير الحرمين | برامج العمرة',87,36,true,'#f2e4cb',830);line('اختيار المسافرين حسب السعر المعلن',135,24,false,'#ffffff',830);
- try{if(!share69Logo){const img=new Image;img.src='logowide.png';await img.decode();share69Logo=img}const img=share69Logo,k=Math.min(190/img.naturalWidth,90/img.naturalHeight);x.fillStyle='#fff';x.fillRect(60,60,212,92);x.drawImage(img,71,60+(92-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k)}catch(_){}
- const safe=v=>safePublicText100(String(v||'')),hotel=safe(o.hotel),madina=safe(o.madina),brand=isAslBrand105(o.company),n=trip72Price(o,selection.r),date=share69Date(o.start)||safe(o.period);
- line(travelDate116(o)+(o.days?' · '+o.days+' يوم':''),205,30,true);line(brand?'التسويق والمتابعة: سفير الحرمين':safe(companyName(o)),253,30,true);
- line('مكة: '+(hotel||'الفندق غير معلن'),301,30);line('المدينة: '+(madina||'الفندق غير معلن'),344,28);
- x.fillStyle='#eadcc0';x.fillRect(62,379,1075,111);
- if(selection.c||selection.i){
- line(trip81CountText(selection)+' | '+(n!==null?roomPriceLabel114(selection.r)+': '+priceDisplay106(o,selection.r):'سعر الفرد غير معلن'),401,25,true);
- line(['البالغون: '+(family.adult===null?'غير معلن':fmt(family.adult)),family.ck?'الأطفال: '+fmt(family.childTotal):'',family.ik?'الرضّع: '+fmt(family.infantTotal):''].filter(Boolean).join(' · '),435,24,true);
- line(family.total!==null?'إجمالي الخدمات المعلنة للأسرة: '+fmt(family.total):'إجمالي البالغين فقط؛ تكاليف صغار لم تُحتسب',470,25,true);
- }else{line(trip77Adults(selection.a)+' | '+(n!==null?roomPriceLabel114(selection.r)+': '+priceDisplay106(o,selection.r):'سعر الفرد غير معلن'),413,29,true);
- line(n!==null?(partialCost106(o)||family.variable?'إجمالي الخدمات المعلنة (قد يتغير): ':'إجمالي سعر البالغين المعلن: ')+fmt(n*selection.a):'اطلب سعر التسكين المطلوب',458,30,true)}
- const caution=cautionLines.length?cautionLines:[selection.pay==='installment'?'التقسيط مطلوب للاستفسار حسب المتاح':'السعر النهائي حسب تأكيد الشركة'];
- caution.forEach((t,j)=>line(t,518+j*34,23,true,'#87492f'));line('السعر والتوفر النهائي حسب وقت الحجز · سفير الحرمين',568+Math.max(0,caution.length-1)*34,24);
- const encode=canvas=>new Promise((resolve,reject)=>canvas.toBlob(b=>b&&b.size>0&&b.size<=300000?resolve(b):reject(Error('encode')),'image/jpeg',0.90));
- const original=await encode(c),ref=window.SafirHotelPhoto115?.shareCover(o,selection.r);
- if(!ref)return original; // Keep original generated artwork, all prices/cautions and source flyer unchanged.
- try{
-  const p=ref.p,img=new Image;img.src='/umrah-catalogue/web-r1/'+p.thumb;
-  await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('photo timeout')),2500))]);
-  if(img.naturalWidth!==p.thumbWidth||img.naturalHeight!==p.thumbHeight)return original;
-  const out=document.createElement('canvas');out.width=1200;out.height=c.height+258;const y=out.getContext('2d');if(!y)return original;
-  y.fillStyle='#fcfaf5';y.fillRect(0,0,out.width,out.height);y.drawImage(c,0,0);
-  y.strokeStyle='#ba9959';y.lineWidth=2;y.strokeRect(25,c.height+5,1150,235);
-  const k=Math.min(218/img.naturalWidth,205/img.naturalHeight);y.drawImage(img,45+(218-img.naturalWidth*k)/2,c.height+19+(205-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);
-  function credit(t,dy,rtl=true,size=20,bold=false){t=String(t||'');y.direction=rtl?'rtl':'ltr';y.textAlign=rtl?'right':'left';y.textBaseline='middle';y.fillStyle='#292e33';let n=size;do{y.font=(bold?'bold ':'')+n+'px Shamel, Arial, sans-serif';if(y.measureText(t).width<=850||n<=12)break;n--}while(true);if(y.measureText(t).width>850)throw Error('attribution');y.fillText(t,rtl?1130:280,c.height+dy)}
-  credit(ref.entry.name+' · '+window.SafirHotelPhoto115.role(p),37,true,25,true);credit(p.coverCaption||p.caption,70,true,20);
-  credit(p.author+' · '+p.license,103,true,17,true);credit(p.shareCredit||p.modifications||'',132,true,17);
-  // Complete visible attribution and licence URLs. Split long source on a path boundary without truncation.
-  const source=String(p.source||''),chunks=source.match(/.{1,95}/g)||[];
-  if(chunks.length>2)return original;chunks.forEach((t,i)=>credit(t,162+i*21,false,14));
-  credit(p.licenseUrl||'',209,false,14);return await encode(out)
- }catch(_){return original}
-}
+async function share69SelectedImage(o,selection){if(!window.SafirProgramShare129)throw Error('QR generator unavailable');return window.SafirProgramShare129.render(o,selection,'selection','info')}
 function share69Prepare(){
  if(typeof active==='undefined'||active!=='details')return;
  const o=activeBooking112(detail),src=o&&share69Image(o);if(!o||!share69PhotoAvailable(o)||!trip81CanAct(o.id))return;
@@ -94,29 +57,16 @@ function share69Prepare(){
 function share69Verified(o,reviewedCaption=null){const base=share69Caption(o),msg=reviewedCaption===null?base:String(reviewedCaption);return base&&msg&&msg.endsWith(base)&&msg.length<=base.length+250?msg:''}
 function share69Report(id,msg,scope){const nodes=scope?[scope.querySelector('[data-share-status69]')]:[...document.querySelectorAll('[data-share-status69]')];nodes.filter(n=>n&&n.dataset.shareStatus69===id).forEach(n=>n.textContent=msg);notice(msg)}
 function share69Download(id,scope=null){if(window.safirRevisionPending50?.())return false;
- const o=activeBooking112(id);if(!o||!trip81CanAct(id))return false;if(!share69Native()&&share69Pending===share69Key(o))return false;const src=share69Ready(o)&&share69BlobURL?share69BlobURL:share69Image(o);if(!src)return false;
+ const o=activeBooking112(id);if(!o||!trip81CanAct(id))return false;if(!share69Native()&&share69Pending===share69Key(o))return false;const src=share69Ready(o)&&share69BlobURL?share69BlobURL:'';if(!src)return false;
  const all=!share69Ready(o)||share69AllRooms;if(share69Native()){share69Report(id,'افتح صورة الرحلة من زر فتح الصورة. التطبيق الحالي لا يضمن الحفظ المباشر.',scope);return false}
  const a=document.createElement('a');a.href=src;a.download=all?'برنامج-العمرة-كل-الغرف.jpg':'برنامج-العمرة-اختيارك.jpg';a.style.display='none';document.body.append(a);try{a.click();return {all}}catch(_){return false}finally{a.remove()}
 }
-function share69Save(id,scope=null){if(window.safirRevisionPending50?.())return false;const saved=share69Download(id,scope);if(saved)share69Report(id,saved.all?'بدأ طلب حفظ صورة كل الغرف.':'بدأ طلب حفظ صورة اختيارك.',scope);else if(!share69Native())share69Report(id,'تعذر بدء حفظ الصورة، جرّب مرة تانية.',scope);return !!saved}
+function share69Save(id,scope=null){return share69Photo(id,null,scope)}
 function share69StillCurrent(o,msg,scope){const now=activeBooking112(o.id);return !!(now&&share69Verified(now,msg)&&(!scope||!scope.querySelector('pre')||scope.querySelector('pre').textContent===msg))}
 function share69CopyStart(o,msg,scope){const key=share69Key(o);try{if(!navigator.clipboard?.writeText)throw Error('clipboard');return Promise.resolve(navigator.clipboard.writeText(msg)).then(()=>{const now=activeBooking112(o.id);return !!(now&&share69Key(now)===key&&(!scope||!scope.querySelector('pre')||scope.querySelector('pre').textContent===msg))},()=>false)}catch(_){return Promise.resolve(false)}}
 function share69ManualText(msg,scope){const c=scope||document.querySelector('.share69Actions');if(!c)return;let t=c.querySelector('textarea[data-share-copy77]');if(!t){t=document.createElement('textarea');t.dataset.shareCopy77='1';t.readOnly=true;t.setAttribute('aria-label','الكابشن والرابط');c.append(t)}t.value=msg;t.focus();t.select()}
-async function share69Manual(id,reviewedCaption=null,scope=null){if(window.safirRevisionPending50?.())return false;
- const o=activeBooking112(id);const msg=o&&share69Verified(o,reviewedCaption);if(!msg)return notice('العرض غير متاح حاليًا للمشاركة');
- // Both requests are initiated synchronously before any await, on the actual button click.
- const copied=share69CopyStart(o,msg,scope),saved=share69Download(id,scope);const ok=await copied;
- if(!share69StillCurrent(o,msg,scope)){share69Report(id,'الاختيار اتغير أثناء التجهيز؛ راجع الاختيار الحالي واضغط تاني. قد تكون الصورة أو النسخة السابقة اتجهزت.',scope);return false}
- if(!ok)share69ManualText(msg,scope);
- const text=[saved?(saved.all?'بدأ طلب حفظ صورة كل الغرف.':'بدأ طلب حفظ صورة اختيارك.'):window.SafirControl81?.hasChanged(o)&&!share69Image(o)?'الصورة المحدثة لم تتجهز؛ استخدم النص والرابط فقط.':share69Native()?'افتح الصورة من الرابط المخصص.':'تعذر بدء حفظ الصورة، جرّب زر حفظ الصورة منفصلًا.',ok?'تم نسخ الكابشن الحالي والرابط.':'النسخ الآلي لم يتأكد؛ حدد النص وانسخه أو جرّب مرة تانية.'].join(' ');
- share69Report(id,text,scope);return false
-}
-async function share69Photo(id,reviewedCaption=null,scope=null){if(window.safirRevisionPending50?.())return false;
- const o=activeBooking112(id),msg=o&&share69Verified(o,reviewedCaption);if(!msg)return notice('العرض غير متاح حاليًا للمشاركة');
- const selection=trip81Norm(trip72State(o)),key=share69Key(o),still=()=>{const now=activeBooking112(id);return active==='details'&&detail===id&&!!now&&share69Key(now)===key&&share69StillCurrent(o,msg,scope)};
- const cached=share69Ready(o)&&!share69AllRooms?share69File:null;
- photoShare116.open('شارك الرحلة بالصورة',msg,async()=>[cached||new File([await share69SelectedImage(o,selection)],'برنامج-العمرة-اختيارك.jpg',{type:'image/jpeg'})],still);return false
-}
+async function share69Manual(id,reviewedCaption=null,scope=null){return share69Photo(id,reviewedCaption,scope)}
+async function share69Photo(id,reviewedCaption=null,scope=null){if(window.safirRevisionPending50?.())return false;const o=activeBooking112(id);if(!o||!trip81CanAct(id)||!window.SafirProgramShare129)return notice('العرض أو تجهيز الصورة غير متاح حاليًا للمشاركة');window.SafirProgramShare129.open(o,trip81Norm(trip72State(o)));return false}
 async function share69Copy(id,reviewedCaption=null,scope=null){if(window.safirRevisionPending50?.())return false;
  const o=activeBooking112(id),msg=o&&share69Verified(o,reviewedCaption);if(!msg)return notice('العرض غير متاح حاليًا للمشاركة');
  const ok=await share69CopyStart(o,msg,scope);if(!share69StillCurrent(o,msg,scope)){share69Report(id,'الاختيار اتغير أثناء النسخ؛ انسخ الكابشن الحالي من جديد.',scope);return false}if(ok)share69Report(id,'تم نسخ الكابشن الحالي والرابط',scope);else{share69ManualText(msg,scope);share69Report(id,'النسخ الآلي لم يتأكد؛ حدد النص وانسخه يدويًا.',scope)}return ok
