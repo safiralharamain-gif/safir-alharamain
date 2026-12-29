@@ -69,25 +69,49 @@ function coverMarkup(ref,kind='card'){
  return '<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+'" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'" data-hotel-cover-open116="'+esc(e.identity)+'">'+image(p)+'<figcaption><b>'+esc(e.name)+' · '+esc(city(e.identity))+'</b><small>'+esc(txt(p.coverCaption,180)||role(p))+(conditional?' · بديل معلن، الفندق النهائي يحتاج تأكيدًا':p.coverCaption?'':' · صورة استرشادية وليست تأكيدًا للغرفة المتعاقد عليها')+'</small>'+credit(p)+'</figcaption></figure>'
 }
 function offerCover(o,r,kind='card',selected=null,provided=null){return coverMarkup(selectCover(o,r,selected,provided),kind)}
-/* Program card: two small city-specific slots only when at least one exact-property photo is present.
-   One alternative may be pictured only with its explicit provisional label. Multiple possible hotels
-   never select one as the promised lodging. Context/view images never fill a hotel photo slot. */
+/* Compact two-city lodging summary: eligible exact-property illustrations; separate alternatives,
+   no guessed hotel or distance. Full source and expanded gallery remain inside Safir. */
+function compactHotelLink157(h,r,label){
+ const url=hotelUrl(h.identity,r);
+ return url?'<a class="hotelNameLink116" data-hotel-internal116 href="'+esc(url)+'">'+esc(label)+'</a>':esc(label)
+}
+function compactDistance157(o,field,h){
+ const value=String(o?.distance||'').trim();
+ return field==='hotel'&&h&&!h.conditional&&!h.group&&/^\s*[0-9٠-٩۰-۹]+(?:[.٫][0-9٠-٩۰-۹]+)?\s*(?:متر|م|كم|كيلومتر|m|km)\s*$/i.test(value)?value:''
+}
 function offerLodgingTiles120(o,r,makkah,madina){
  const all=allRecords(o),cities=[['hotel','مكة',makkah],['madina','المدينة',madina]];
  const slots=cities.map(([field,label,name])=>{
-  const matches=all.filter(h=>h.city===field),h=matches.length===1&&!matches[0].group?matches[0]:null,entry=h&&get(h.identity);
-  const p=entry&&coverFor(entry,r),photo=p&&p.rights?.exactProperty===true&&p.rights?.display===true&&['exterior','lobby','restaurant'].includes(p.role)?p:null;
-  return {field,label,name,h,entry,photo};
+  const matches=all.filter(h=>h.city===field),single=matches.length===1?matches[0]:null;
+  const h=single&&!single.group&&!single.conditional?single:null,entry=h&&get(h.identity),p=entry&&coverFor(entry,r);
+  const photo=p&&p.rights?.exactProperty===true&&p.rights?.display===true&&['exterior','lobby','restaurant'].includes(p.role)?p:null;
+  return {field,label,name:String(name||'غير محدد'),matches,single,h,entry,photo};
  });
- if(!slots.some(s=>s.photo))return '';
- return '<div class="program106lodging hotelLodgingTiles120" aria-label="فنادق مكة والمدينة">'+slots.map(s=>{
-  const {field,label,name,h,entry,photo:p}=s,url=h&&hotelUrl(h.identity,r);
-  const photoLabel=p?(entry.identity==='madina:منازل التقوي'&&p.role==='exterior'?'واجهة تاريخية · أبريل 2023، ليست الغرفة':entry.identity==='hotel:انجم مكه'&&p.role==='exterior'&&p.coverCaption?p.coverCaption:role(p)+' · صورة استرشادية، ليست الغرفة'):'';
-  const empty='<span class="hotelTileMissing120"'+(p?' hidden':'')+'>لا توجد صورة موثقة</span>';
-  const media=p?'<a class="hotelTileMedia120" data-hotel-internal116 href="'+esc(url)+'" aria-label="صور '+esc(entry.name)+' داخل سفير" title="'+esc(p.caption)+'">'+image(p,'hotelTileImage120')+empty+'</a>':'<div class="hotelTileMedia120">'+empty+'</div>';
-  const lodging=h?internalLink(h,r,name):esc(name);
-  return '<div class="hotelTile120" data-hotel-city120="'+field+'"'+(h?' data-hotel-identity120="'+esc(h.identity)+'"':'')+'><small class="hotelTileCity120">'+label+'</small>'+media+'<b class="hotelTileName120">'+lodging+'</b>'+(p?'<div class="hotelTileAttribution120"><small class="hotelTileRole120">'+esc(photoLabel)+'</small>'+credit(p)+'</div>':'')+(h?.conditional?'<small class="hotelTileConditional120">فندق من البدائل؛ التسكين النهائي غير مؤكد</small>':'')+'</div>';
- }).join('')+'</div>';
+ const hasPhoto=slots.some(s=>s.photo);
+ return '<div class="program106lodging hotelLodgingTiles120 hotelLodging157'+(hasPhoto?' hotelLodgingHasPhoto157':'')+'" aria-label="فنادق مكة والمدينة">'+slots.map(s=>{
+  const {field,label,name,matches,single,h,entry,photo:p}=s,url=h&&hotelUrl(h.identity,r);
+  const safeName=txt(name,280)||'غير محدد';
+  const conditional=matches.some(v=>v.conditional)||matches.length>1;
+  const group=matches.some(v=>v.group);
+  const lodging=matches.length>1?matches.map(v=>compactHotelLink157(v,r,v.label)).join('<span class="hotelNameSeparator157" aria-hidden="true"> / </span>'):
+   single?compactHotelLink157(single,r,conditional?single.label:safeName):esc(safeName);
+  const qualification=group?'مجموعة فنادق · الفندق النهائي يحتاج تأكيدًا':conditional?(matches.length>1?'بدائل معلنة · التسكين يحتاج تأكيدًا':'الفندق أو ما يماثله · يحتاج تأكيدًا'):'';
+  const year=p&&String(p.coverCaption||p.caption).match(/20\d{2}/)?.[0];
+  const compactAuthor=p?String(p.author).split(/(?:[،·]\s*Wikimedia Commons)/i)[0].trim():'';
+  const tileCredit=p?'<span class="hotelPhotoCredit115" title="'+esc(p.author)+'">'+esc(compactAuthor||p.author)+' · '+esc(p.license)+'</span>':'';
+  const photoLabel=p?((entry.identity==='madina:منازل التقوي'||entry.identity==='hotel:انجم مكه')&&year?'واجهة تاريخية · '+year:role(p))+' · ليست الغرفة':'';
+  const empty='<span class="hotelTileMissing120"'+(p?' hidden':'')+'>الصورة غير متاحة</span>';
+  const media=hasPhoto?(p?'<a class="hotelTileMedia120" data-hotel-internal116 href="'+esc(url)+'" aria-label="صور '+esc(entry.name)+' داخل سفير" title="'+esc(p.caption)+'">'+image(p,'hotelTileImage120')+empty+'</a>':'<div class="hotelTileMedia120">'+empty+'</div>'):'';
+  const distance=compactDistance157(o,field,h);
+  return '<div class="hotelTile120" data-hotel-city120="'+field+'"'+(single?' data-hotel-identity120="'+esc(single.identity)+'"':'')+'><small class="hotelTileCity120">'+label+'</small>'+media+'<b class="hotelTileName120" title="'+esc(safeName)+'">'+lodging+'</b>'+
+   (distance?'<small class="hotelTileDistance157">المسافة المعلنة: '+esc(distance)+'</small>':'')+
+   (qualification?'<small class="hotelTileConditional120">'+esc(qualification)+'</small>':'')+
+   (p?'<div class="hotelTileAttribution120"><small class="hotelTileRole120">'+esc(photoLabel)+'</small>'+tileCredit+'</div>':'')+'</div>';
+ }).join('')+(!hasPhoto&&all.length?'<small class="hotelTileNoPhoto157">صور الفنادق غير متاحة حاليًا</small>':'')+'</div>';
+}
+function offerGalleryDetails157(o,r){
+ const gallery=offerGallery(o,r);
+ return gallery?'<details class="hotelTripGallery157"><summary>صور الفنادق ومصادرها</summary>'+gallery+'</details>':'';
 }
 function profileCoverMarkup(id,r,kind='card'){return coverMarkup(profileCover(id,r),kind)}
 function galleryGroup(e,conditional=false,r=null){
@@ -133,5 +157,5 @@ D.addEventListener('click',e=>{
 D.addEventListener('keydown',e=>{if(e.target.closest?.('[data-hotel-internal116]'))e.stopPropagation()},true);
 D.addEventListener('change',e=>{const sel=e.target.closest?.('[data-hotel-choice115]');if(!sel)return;const host=sel.closest('.hotelAlternative115');host.querySelectorAll('[data-hotel-alternative115]').forEach(p=>{p.hidden=p.dataset.hotelAlternative115!==sel.value})});
 D.addEventListener('error',e=>{const tile=e.target.closest?.('.hotelTileImage120');if(tile){tile.hidden=true;const host=tile.closest('.hotelTile120');host?.querySelector('.hotelTileMissing120')?.removeAttribute('hidden');const attribution=host?.querySelector('.hotelTileAttribution120');if(attribution)attribution.hidden=true;return}const f=e.target.closest?.('.hotelPhoto115');if(f){f.hidden=true;const group=f.closest('.hotelGalleryGroup115');if(group&&![...group.querySelectorAll('figure')].some(x=>!x.hidden))group.hidden=true;const gallery=group?.closest('.hotelMedia115');if(gallery&&![...gallery.querySelectorAll('.hotelGalleryGroup115')].some(x=>!x.hidden))gallery.hidden=true}},true);
-W.SafirHotelPhoto115=Object.freeze({hasMedia,get,selectCover,profileCoverMarkup,offerCover,offerLodgingTiles120,offerGallery,profileGallery,shareCover,appendMarkup,role,hotelUrl,allRecords,hotelLabelMarkup,hotelLinksMarkup,locationMarkup,locationFor:id=>{const q=locations.get(id);return q&&!q.needsReview?q:null}});
+W.SafirHotelPhoto115=Object.freeze({hasMedia,get,selectCover,profileCoverMarkup,offerCover,offerLodgingTiles120,offerGallery,offerGalleryDetails157,profileGallery,shareCover,appendMarkup,role,hotelUrl,allRecords,hotelLabelMarkup,hotelLinksMarkup,locationMarkup,locationFor:id=>{const q=locations.get(id);return q&&!q.needsReview?q:null}});
 })();

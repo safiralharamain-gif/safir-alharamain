@@ -71,3 +71,30 @@ body.darkType .hotelPhoto115,body.darkType .hotelMedia115{border-color:#62686c}
 body.darkType .programCard106 .hotelTileMedia120{background:#303b46!important;border-color:#62686c!important}
 body.darkType .programCard106 .hotelTileMissing120{color:#f7e3b6}
 body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelTileRole120,body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelPhotoCredit115,body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelTileConditional120{font-size:13px}
+
+/* Same compact hotel strip everywhere (home, details, grouped hotel search). */
+.hotelLodging157{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;align-items:stretch!important}
+.hotelLodging157 .hotelTile120{display:flex!important;flex-direction:column;align-items:stretch;min-width:0;gap:4px!important;padding:8px 6px;border:1px solid #e2d6c1;border-radius:10px;background:#fffaf1b5;text-align:center}
+.hotelLodging157 .hotelTile120>.hotelTileCity120{font-weight:700!important;margin:0!important;color:#80612c!important;font-size:12px!important;line-height:1.25!important}
+.hotelLodging157 .hotelTile120>.hotelTileName120{font-weight:700!important;margin:1px 0!important;font-size:14px!important;line-height:1.45!important;overflow-wrap:anywhere}
+.offerVisual.programCard106 .hotelLodging157 .hotelTileName120{font-size:15px!important}
+.hotelLodging157 .hotelTileName120 a{font-weight:700!important;font-size:inherit!important;line-height:inherit!important;white-space:normal!important;text-decoration:underline!important;text-underline-offset:3px}
+.hotelLodging157 .hotelTileMedia120{display:grid!important;place-items:center;width:100%!important;height:clamp(64px,9vw,90px)!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid #dfd4c2!important;border-radius:7px!important;background:#f4efe5!important;box-shadow:none!important;overflow:hidden}
+.hotelLodging157 .hotelTileMedia120 .hotelTileImage120{display:block;width:100%;height:100%;max-height:100%!important;object-fit:contain;object-position:center;margin:0!important;border-radius:0!important}
+.hotelLodging157 .hotelTileMissing120,.hotelLodging157 .hotelTileNoPhoto157{font-size:10px!important;line-height:1.35!important;font-weight:400!important;text-align:center;color:#756850!important;margin:0!important}
+.hotelLodging157 .hotelTileNoPhoto157{grid-column:1/-1}
+.hotelLodging157 [hidden]{display:none!important}
+.hotelLodging157 .hotelTileAttribution120{display:grid;gap:2px;text-align:center;margin:0!important}
+.hotelLodging157 .hotelTileRole120,.hotelLodging157 .hotelPhotoCredit115{font-size:10px!important;line-height:1.3!important;overflow-wrap:anywhere;white-space:normal!important;margin:0!important}
+.hotelLodging157 .hotelTileConditional120,.hotelLodging157 .hotelTileDistance157{font-size:11px!important;line-height:1.4!important;color:#79511b!important;font-weight:700!important;margin:0!important}
+.hotelLodging157 .hotelTileMedia120:focus-visible,.hotelLodging157 .hotelTileName120 a:focus-visible{outline:2px solid #8e632e;outline-offset:2px}
+.hotelNameSeparator157{display:inline;font-weight:400;white-space:normal}
+.hotelTripGallery157{margin:7px 0 9px;border:1px solid #e2d6c1;border-radius:9px;padding:6px 9px}
+.hotelTripGallery157>summary{font-weight:700;cursor:pointer;min-height:32px;display:list-item}
+.hotelTripGallery157 .hotelMedia115{margin:7px 0 0;padding:8px}
+body.darkType .hotelLodging157 .hotelTile120,body.darkType .hotelTripGallery157{background:#303b46!important;border-color:#62686c!important}
+body.darkType .hotelLodging157 .hotelTileCity120,body.darkType .hotelLodging157 .hotelTileConditional120,body.darkType .hotelLodging157 .hotelTileDistance157{color:#f2d695!important}
+body.darkType .hotelLodging157 .hotelTileMissing120,body.darkType .hotelLodging157 .hotelTileNoPhoto157{color:#f0e3c7!important}
+body.largeType .hotelLodging157 .hotelTileName120{font-size:17px!important}
+body.largeType .hotelLodging157 .hotelTileCity120,body.largeType .hotelLodging157 .hotelTileConditional120,body.largeType .hotelLodging157 .hotelTileDistance157,body.largeType .hotelLodging157 .hotelTileRole120,body.largeType .hotelLodging157 .hotelPhotoCredit115,body.largeType .hotelLodging157 .hotelTileNoPhoto157{font-size:13px!important}
+@media(max-width:360px){.hotelLodging157{gap:4px!important}.hotelLodging157 .hotelTile120{padding:5px 4px}.hotelLodging157 .hotelTileName120{font-size:12px!important}}
