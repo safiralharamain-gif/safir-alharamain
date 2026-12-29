@@ -1,0 +1,26 @@
+/* Scoped layout for existing domestic search and comparison; preserve the original offer data. */
+#dx-current .dx-quick-search152{display:grid;gap:10px}
+#dx-current .dx-quick-search152>label{margin:0}
+#dx-current .dx-quick-fields152{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#dx-current .dx-quick-fields152 label{min-width:0;margin:0}
+#dx-current .dxExtra152{border:1px solid #c4ddd8;border-radius:12px;background:#f7fbfa;padding:10px 12px;margin:12px 0}
+#dx-current .dxExtra152 summary{cursor:pointer;font-weight:700;color:#114f54;min-height:32px}
+#dx-extra-count-152{color:#77501c;font-size:.85em}
+#dx-current .dxBudget152{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:10px;align-items:center}
+#dx-current .dxBudget152 p{font-size:.9em;margin:0}
+#dx-current .dxQuickActions152,.dxResultHeader152{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#dx-current .dxQuickActions152 .btn,.dxResultHeader152 .btn{font-size:.86em;min-height:42px;margin:0;padding:6px 10px}
+.dxResultHeader152{justify-content:space-between;padding:9px 0}
+.dxResultHeader152 p{margin:0;flex:1 1 240px;font-weight:700}
+#dx-count[hidden],#dx-matrix-152[hidden]{display:none!important}
+#dx-selection.dxMatrixActive152 #dx-selection-rows{display:none}
+.dxMatrixScroll152{overflow-x:auto;max-width:100%;border:1px solid #c4ddd8;border-radius:12px;overscroll-behavior-x:contain}
+.dxMatrix152 table{border-collapse:collapse;width:100%;min-width:580px;text-align:right;font-size:.89em;background:#fff}
+.dxMatrix152 caption{padding:10px;font-weight:700;color:#114f54;text-align:right}
+.dxMatrix152 td,.dxMatrix152 th{padding:10px;border:1px solid #e0ebe8;vertical-align:top;min-width:155px}
+.dxMatrix152 thead th{background:#e4f2ed;color:#114f54}
+.dxMatrix152 tbody th{background:#f5f7f1;color:#315c57;min-width:105px;position:sticky;right:0}
+.dxMatrix152 .btn{font-size:.85em;min-height:40px;padding:6px 9px}
+#dx-matrix-152{margin:8px 0 14px}
+@media(max-width:780px){#dx-current .dx-quick-fields152{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){#dx-current .dx-quick-fields152 label{font-size:12px}#dx-current .dx-quick-fields152 select{font-size:12px;min-height:42px;padding:5px}#dx-current .dxBudget152{grid-template-columns:1fr}#dx-current .dxQuickActions152 .btn{flex:1 1 40%} #dx-current .dxResultHeader152 .btn{width:100%}.dxMatrix152 table{font-size:12px}.dxMatrix152 th,.dxMatrix152 td{padding:8px;min-width:140px}.dxMatrix152 tbody th{min-width:95px}}

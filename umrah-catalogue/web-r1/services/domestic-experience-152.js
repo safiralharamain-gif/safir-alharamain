@@ -1,0 +1,70 @@
+/* Presentational enhancement only: reuse the existing domestic filters, selections and inquiry buttons. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const extra = $('dx-extra-filters-152'), matrix = $('dx-matrix-152'), selection = $('dx-selection');
+  if (!extra || !matrix || !selection) return;
+  const cards = [...document.querySelectorAll('[data-dx-card]')];
+  const filterIds = ['dx-budget','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport'];
+  function filterStatus() {
+    const n = filterIds.filter(id => $(id)?.value).length;
+    $('dx-extra-count-152').textContent = n ? ' (' + n + ' مفعّلة)' : '';
+  }
+  $('dx-clear-all-152').addEventListener('click', () => {
+    // These two handlers already implement the complete reset. No writes to saved trips here.
+    $('dx-reset').click();
+    $('dx-region-reset').click();
+    extra.open = false;
+    filterStatus();
+  });
+  for (const id of filterIds) $(id)?.addEventListener('input', filterStatus);
+  new MutationObserver(filterStatus).observe($('dx-region-result'), {childList:true,subtree:true});
+  const node=(tag,text,cls) => {const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+  const clean=e=>e?.textContent.trim()||'غير مذكور';
+  const field=(card, label) => {
+    const entry=[...card.querySelectorAll('dl div')].find(row=>clean(row.querySelector('dt')).startsWith(label));
+    return entry ? clean(entry.querySelector('dd')) : 'غير مذكور';
+  };
+  const rateLabel={single:'فردي',double:'ثنائي',triple:'ثلاثي'};
+  function compare() {
+    const selected=cards.filter(card=>card.querySelector('[data-cmp]')?.getAttribute('aria-pressed')==='true');
+    $('dx-compare-shortcut-152').textContent='المقارنة المختارة'+(selected.length?' ('+selected.length+')':'');
+    matrix.replaceChildren();
+    matrix.hidden=selected.length<2;
+    selection.classList.toggle('dxMatrixActive152',!matrix.hidden);
+    if(matrix.hidden)return;
+    const tier=$('dx-budget-tier').value, label=rateLabel[tier]||'';
+    const table=node('table'), caption=node('caption','مقارنة التفاصيل المنشورة — '+label);
+    table.append(caption);
+    const thead=node('thead'), header=node('tr');
+    const first=node('th','وجه المقارنة');first.scope='col';header.append(first);
+    for(const c of selected){const th=node('th',clean(c.querySelector('h3')));th.scope='col';header.append(th)}
+    thead.append(header);table.append(thead);
+    const tbody=node('tbody');
+    function row(title, value) {
+      const tr=node('tr'), th=node('th',title);th.scope='row';tr.append(th);
+      for(const c of selected){const td=node('td');const v=value(c);if(typeof v==='string')td.textContent=v;else td.append(v);tr.append(td)}
+      tbody.append(tr);
+    }
+    row('الإقامة',c=>clean(c.querySelector('.dx-property')));
+    row('الشركة',c=>clean(c.querySelector('.dx-property')?.nextElementSibling));
+    row('الانطلاق',c=>field(c,'الانطلاق'));
+    row('تاريخ الإقامة',c=>field(c,'الإقامة'));
+    row('المدة المعلنة',c=>{const v=field(c,'المدة المعلنة');const dt=[...c.querySelectorAll('dt')].find(x=>clean(x).startsWith('المدة المعلنة'));return clean(dt).includes('للإقامة')?v+' (مدة الإقامة)':v});
+    row('النقل',c=>field(c,'النقل'));
+    row('الوجبات',c=>field(c,'الوجبات'));
+    row('سعر الفرد للرحلة',c=>{
+      const item=[...c.querySelectorAll('.dx-rates li')].find(li=>label&&clean(li.querySelector('span')).startsWith(label));
+      return item ? clean(item.querySelector('span'))+' · '+clean(item.querySelector('strong')) : 'غير مذكور';
+    });
+    row('ما يحتاج تأكيدًا',c=>clean(c.querySelector('.dx-warning')));
+    row('الاستفسار',c=>{
+      const b=node('button','استفسر عن البرنامج','btn light');b.type='button';
+      b.addEventListener('click',()=>c.querySelector('[data-dx-request]')?.click());return b
+    });
+    table.append(tbody);const wrap=node('div','','dxMatrixScroll152');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label','جدول مقارنة يمكن تمريره أفقيًا');wrap.append(table);
+    matrix.append(node('p','راجع نفس التسكين والفروق في النقل والإقامة؛ الأسعار والتوافر تحتاج تأكيد الشركة.'),wrap);
+  }
+  new MutationObserver(compare).observe($('dx-selection-count'),{childList:true,subtree:true});
+  filterStatus();compare();
+})();
