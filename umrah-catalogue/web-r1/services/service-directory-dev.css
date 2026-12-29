@@ -1,0 +1,32 @@
+/* Scoped additions: shared Safir typography and champagne palette remain unchanged. */
+.safir-service-directory [hidden]{display:none!important}
+.serviceDirectoryTools{border:1px solid var(--line);padding:clamp(14px,2vw,22px);background:var(--paper);border-radius:18px;margin:0 0 20px}
+.serviceDirectoryTools label{font-weight:700;margin-bottom:7px}
+.serviceSearchRow{display:flex;gap:9px;align-items:center}
+.serviceSearchRow input{flex:1;min-width:0;min-height:48px}
+.serviceSearchRow button{white-space:nowrap}
+.serviceFilters,.guideJump{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.serviceFilters button,.guideJump a{background:#fff;border:1px solid var(--line);border-radius:99px;min-height:44px;padding:7px 15px;color:#624719;cursor:pointer;font:inherit;font-size:14px;text-decoration:none}
+.serviceFilters button[aria-pressed="true"]{background:#6c4e20;color:#fff;border-color:#6c4e20;font-weight:700}
+.serviceCount{font-size:14px;color:#645337;margin:12px 0 0}
+.serviceGroup{margin:30px 0 36px}
+.serviceGroupTitle{font-size:clamp(20px,2.2vw,28px);border-inline-start:4px solid var(--gold);padding-inline-start:11px;margin-bottom:16px}
+.serviceGroup .card{display:flex;flex-direction:column;align-items:flex-start}
+.serviceGroup .card img.ill{width:100%;flex-shrink:0}
+.serviceGroup .card .btn{margin-top:auto}
+.servicePreviewLabel{display:inline-block;color:#654a22;background:#fff3d6;border:1px solid #e1cfac;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;margin-bottom:7px}
+.guideBack{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;margin-bottom:14px;color:#705831}
+.guideBack a{text-decoration:underline;text-underline-offset:3px}
+.safir-guide-section .guideHero{min-height:240px}
+.safir-guide-section .guideHero img{object-fit:cover;max-height:250px}
+.guideJump{margin:20px 0}
+.guideBlock{margin:30px 0;scroll-margin-top:115px}
+.guideLinks,.previewGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:13px}
+.guideLinks a,.previewGrid article{position:relative;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid var(--line);background:#fff;border-radius:16px;padding:20px;min-height:110px;text-decoration:none;color:var(--ink)}
+.guideLinks a{padding-inline-end:40px}
+.guideLinks a:hover{border-color:var(--gold);background:#fffaf0}
+.guideLinks a span{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);color:var(--gold);font-size:28px}
+.guideLinks a small,.previewGrid p{font-size:15px;color:#65553e}
+.guidePreview{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--paper)}
+.guidePreview .btn{margin-top:14px}
+@media(max-width:650px){.serviceSearchRow{align-items:stretch;flex-wrap:wrap}.serviceSearchRow input{flex-basis:100%}.serviceSearchRow button{min-height:44px}.serviceGroup{margin:22px 0}.serviceFilters button,.guideJump a{font-size:13px;padding:6px 11px}.guideBlock{scroll-margin-top:55px}.safir-guide-section .guideHero img{height:175px}}
