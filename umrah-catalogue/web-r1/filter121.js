@@ -22,12 +22,56 @@ function openFilter121(){if(sheet121)return true;if(active!=='home'||!window.mat
  $('close121').onclick=()=>closeFilter121();d.addEventListener('cancel',e=>{e.preventDefault();closeFilter121()});d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeFilter121();return}if(e.key==='Tab'){let f=[...d.querySelectorAll('button,input,select')].filter(n=>!n.disabled);if(f.length&&e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(f.length&&!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}}});
  let grip=d.querySelector('.sheetGrip121'),start=null;grip.addEventListener('pointerdown',e=>{start=[e.clientX,e.clientY];try{grip.setPointerCapture(e.pointerId)}catch(e){}});grip.addEventListener('pointerup',e=>{if(start&&e.clientY-start[1]>55&&Math.abs(e.clientX-start[0])<40)closeFilter121();start=null});grip.addEventListener('pointercancel',()=>start=null);budgetSlider121();$('close121').focus();return true
 }
-function toggleState121(id,heart){
- let a=heart?fav:pair,had=a.includes(id);if(!data().some(o=>o.id===id)&&!had)return;
- if((!heart||window.safirAccountStore65?.active())&&!had&&a.length>=(heart?500:50))return notice(heart?'المفضلة وصلت للحد الحالي، امسح اختيار قديم الأول.':'المقارنة وصلت لـ ٥٠ برنامج، شيل برنامج الأول.');
- let old=a.slice(),next=had?old.filter(x=>x!==id):old.concat(id),key=heart?'fav':cartKey(),saved=JSON.stringify(next);
+const MAX_COMPARE156=4;
+let compareLimit156=null;
+function closeCompareLimit156(restore=true){
+ const x=compareLimit156;if(!x)return false;compareLimit156=null;
+ window.removeEventListener('keydown',x.keys,true);
+ try{if(x.dialog.open)x.dialog.close()}catch(_){}x.dialog.remove();
+ if(restore){let el=x.opener?.isConnected?x.opener:x.openerId?document.getElementById(x.openerId):null;if(!el&&x.action)el=[...document.querySelectorAll('button[onclick]')].find(b=>b.getAttribute('onclick')===x.action);el?.focus({preventScroll:true})}return true
+}
+window.addEventListener('popstate',()=>closeCompareLimit156(false));
+function commitToggle156(a,next,id,heart,had,message,focusOverride=null){
+ const old=a.slice();
+ // Ordinary additions and explicit replacements never increase the basket beyond four.
+ // Older larger baskets can still be read, shared or reduced without silently dropping IDs.
+ if(!heart&&next.some(x=>!old.includes(x))&&next.length>MAX_COMPARE156)return false;
+ const key=heart?'fav':cartKey(),saved=JSON.stringify(next);
  try{save(key,next);if(JSON.stringify(read(key,[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+key)!==saved))throw Error();if(!heart){save('pair',next);if(JSON.stringify(read('pair',[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+'pair')!==saved))throw Error()}}
- catch(e){try{save(key,old);if(!heart)save('pair',old)}catch(_){}notice('تعذر حفظ التغيير؛ جرّب تاني');return}
- a.splice(0,a.length,...next);if(heart)window.SafirFavorites128?.onToggle(id,had);if(!heart&&!had)compareFromTrip122(id);let focus=document.activeElement?.getAttribute('onclick');render();notice(heart?(had?'اتشال من المفضلة':'اتضاف للمفضلة'):(had?'اتشال من السلة':'اتضاف لسلة المقارنة'));let target=[...document.querySelectorAll('button[onclick]')].find(b=>b.getAttribute('onclick')===focus);if(target){target.focus({preventScroll:true});if(motionAllowed121())target.animate?.([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:220})}}
+ catch(e){try{save(key,old);if(!heart)save('pair',old)}catch(_){}notice('تعذر حفظ التغيير؛ جرّب تاني');return false}
+ a.splice(0,a.length,...next);if(heart)window.SafirFavorites128?.onToggle(id,had);if(!heart&&!had)compareFromTrip122(id);
+ const focus=focusOverride||document.activeElement?.getAttribute('onclick');const y=scrollY,v=$('viewport'),vy=v?.scrollTop||0;render();
+ if(message){if(typeof renderStories121==='function'&&$('stories121Overlay'))renderStories121();if(v)v.scrollTop=vy;window.scrollTo(0,y)}
+ notice(message||(heart?(had?'اتشال من المفضلة':'اتضاف للمفضلة'):(had?'اتشال من السلة':'اتضاف لسلة المقارنة')));
+ const target=focus?[...document.querySelectorAll('button[onclick]')].find(b=>b.getAttribute('onclick')===focus):null;if(target){target.focus({preventScroll:true});if(motionAllowed121())target.animate?.([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:220})}return true
+}
+function openCompareLimit156(id){
+ if(compareLimit156)return;const hit=data().find(o=>o.id===id);if(!hit||pair.includes(id)||pair.length<MAX_COMPARE156)return;
+ const old=pair.slice(),ref=pair,key=cartKey(),account=!!window.safirAccountStore65?.active(),route=active,trip=detail,story=typeof stories121Offer==='function'?stories121Offer()?.id:null,required=old.length-MAX_COMPARE156+1,opener=document.activeElement;
+ const dialog=document.createElement('dialog');dialog.className='compareLimit156';dialog.dir='rtl';dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','compareLimitTitle156');
+ const el=(tag,t,cls)=>{const n=document.createElement(tag);if(t)n.textContent=t;if(cls)n.className=cls;return n};
+ const title=el('h2','يمكنك مقارنة 4 برامج في المرة الواحدة.');title.id='compareLimitTitle156';dialog.append(title,el('p',old.length>4?'سلتك فيها '+old.length+' برامج محفوظة سابقًا. اختار '+required+' برامج لإزالتها وإضافة البرنامج الجديد.':'اختار البرنامج اللي تحب تستبدله.'));dialog.append(el('p','البرنامج الجديد: '+hit.title+' · '+companyName(hit),'compareLimitNew156'));
+ const list=el('fieldset');list.append(el('legend',required===1?'البرنامج اللي هيتشال':'البرامج اللي هتتشال'));const controls=[];
+ old.forEach((oid,i)=>{const o=data().find(t=>t.id===oid),label=el('label'),input=el('input');input.type=required===1?'radio':'checkbox';input.name='compareLimitChoice156';input.value=String(i);const text=el('span');text.append(el('strong',o?o.title:'برنامج محفوظ مش ظاهر حاليًا ('+(i+1)+')'));if(o)text.append(el('small',companyName(o)+' · '+(o.period||'موعد السفر يحتاج تأكيدًا')));label.append(input,text);list.append(label);controls.push(input)});dialog.append(list);
+ const status=el('p','');status.setAttribute('role','status');status.setAttribute('aria-live','polite');dialog.append(status);const actions=el('div',null,'actions'),cancel=el('button','إلغاء','minor'),confirmBtn=el('button','استبدل وأضف البرنامج','primary');cancel.type=confirmBtn.type='button';confirmBtn.disabled=true;actions.append(cancel,confirmBtn);dialog.append(actions);
+ const chosen=()=>controls.flatMap((c,i)=>c.checked?[i]:[]),update=()=>{const n=chosen().length;confirmBtn.disabled=n!==required;status.textContent='تم اختيار '+n+' من '+required+' للإزالة. لن يتغير شيء قبل التأكيد.'};list.addEventListener('change',update);update();
+ const keys=e=>{if(compareLimit156?.dialog!==dialog)return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeCompareLimit156();return}if(['Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))e.stopPropagation()};
+ const state={dialog,keys,opener,openerId:opener?.id,action:opener?.getAttribute('onclick')};
+ cancel.onclick=()=>closeCompareLimit156();dialog.addEventListener('cancel',e=>{e.preventDefault();closeCompareLimit156()});
+ confirmBtn.onclick=()=>{const picks=chosen();if(picks.length!==required)return;
+  if(pair!==ref||JSON.stringify(pair)!==JSON.stringify(old)||cartKey()!==key||!!window.safirAccountStore65?.active()!==account||active!==route||detail!==trip||(story&&stories121Offer()?.id!==story)||!data().some(o=>o.id===id)){closeCompareLimit156();return notice('اختياراتك أو البرنامج اتغيروا، افتح المقارنة مرة تانية.')}
+  const removed=new Set(picks),first=picks[0],next=old.flatMap((oid,i)=>removed.has(i)?(i===first?[id]:[]):[oid]);if(next.length!==MAX_COMPARE156)return;
+  // Commit the whole choice once (both existing storage keys). No intermediate remove/add.
+  if(commitToggle156(pair,next,id,false,false,'تم الاستبدال وإضافة البرنامج للمقارنة',state.action)){closeCompareLimit156(false);if(state.openerId)document.getElementById(state.openerId)?.focus({preventScroll:true});else if(state.action)[...document.querySelectorAll('button[onclick]')].find(b=>b.getAttribute('onclick')===state.action)?.focus({preventScroll:true})}else status.textContent='تعذر حفظ الاستبدال. اختياراتك القديمة ما زالت محفوظة.'
+ };
+ if(!document.getElementById('compareLimitStyle156')){const css=el('style');css.id='compareLimitStyle156';css.textContent='.compareLimit156{width:min(540px,calc(100% - 24px));max-height:85vh;max-height:85dvh;overflow:auto;box-sizing:border-box;margin:auto;padding:18px;border:1px solid #c6a15b;border-radius:16px;background:var(--card,#fff);color:var(--text,#22272b);font:inherit}.compareLimit156::backdrop{background:#22272b93}.compareLimit156 h2{font-size:1.15em;margin:0 0 10px}.compareLimit156 p{margin:8px 0}.compareLimit156 fieldset{border:0;padding:0;margin:12px 0;min-width:0}.compareLimit156 legend{font-weight:bold;margin-bottom:8px}.compareLimit156 label{display:flex;gap:10px;align-items:flex-start;border:1px solid #c6a15b66;border-radius:9px;padding:10px;margin:5px 0;cursor:pointer}.compareLimit156 label input{flex:none;width:20px;height:20px;margin:4px 0;accent-color:#a68142}.compareLimit156 label span{min-width:0;overflow-wrap:anywhere;display:block}.compareLimit156 label small{display:block;font-size:.85em}.compareLimit156 .actions{display:flex;gap:8px;flex-wrap:wrap;position:sticky;bottom:0;background:var(--card,#fff);padding:8px 0 2px}.compareLimit156 .actions button{flex:1;min-height:44px}.compareLimit156 .compareLimitNew156{font-weight:600}.compareLimit156 button:disabled{opacity:.6}';document.head.append(css)}
+ document.body.append(dialog);compareLimit156=state;window.addEventListener('keydown',keys,true);try{dialog.showModal();cancel.focus({preventScroll:true})}catch(_){closeCompareLimit156();notice('يمكنك مقارنة 4 برامج في المرة الواحدة. شيل برنامج من السلة الأول.')}
+}
+function toggleState121(id,heart){
+ const a=heart?fav:pair,had=a.includes(id);if(!data().some(o=>o.id===id)&&!had)return;
+ if(heart&&window.safirAccountStore65?.active()&&!had&&a.length>=500)return notice('المفضلة وصلت للحد الحالي، امسح اختيار قديم الأول.');
+ if(!heart&&!had&&a.length>=MAX_COMPARE156)return openCompareLimit156(id);
+ const next=had?a.filter(x=>x!==id):a.concat(id);return commitToggle156(a,next,id,heart,had)
+}
 function roomTransition121(n){let changed=room!==n;room=n;return changed}
 function priceMotion121(changed){if(!changed||!motionAllowed121())return;document.querySelectorAll('.program106amount').forEach(n=>{if(/\d|[٠-٩]/.test(n.textContent))n.animate?.([{opacity:.65,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180})})}
