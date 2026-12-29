@@ -19,7 +19,7 @@ function publicOfferFirmCount107(){return publicFirms105().filter(g=>g.offers.le
 function availableCart105(){const ids=new Set(data().map(o=>o.id));return pair.filter(id=>ids.has(id))}
 function unavailableSaved105(ids,rows){const have=new Set(rows.map(o=>o.id));return ids.filter(id=>!have.has(id)).length}
 function savedUnavailableNotice105(n){return n?'<p class="notice">'+n+' اختيار محفوظ غير معروض حاليًا لعدم اكتمال شروط النشر أو انتهاء العرض. لم يُحذف من جهازك وسيظهر تلقائيًا عند توفره.</p>':''}
-function favoritePage105(a){const rows=a.filter(o=>fav.includes(o.id));return head('المفضلة')+savedUnavailableNotice105(unavailableSaved105(fav,a))+(rows.map(card).join('')||'<div class="card empty">اضغط على ♡ لحفظ برنامج متاح هنا</div>')}
+function favoritePage105(a){if(window.SafirFavorites128)return window.SafirFavorites128.page(a);const rows=a.filter(o=>fav.includes(o.id));return head('المفضلة')+savedUnavailableNotice105(unavailableSaved105(fav,a))+(rows.map(card).join('')||'<div class="card empty">اضغط على ♡ لحفظ برنامج متاح هنا</div>')}
 function firmCount105(){return publicFirms105().length}
 function partialFlight105(o){return !!(o?.flightExcluded105||/تذكرة الطيران غير مشمول|غير شامل[ة]? (?:تذكرة )?الطيران|بدون (?:تذكرة )?طيران/.test(String(o?.excluded||'')+' '+String(o?.title||'')))}
 function airfareUnclear106(o){return !!(o?.airfareUnknown108||(/الشركة والمطار غير مذكورين/.test(String(o?.flight||''))&&!/تذكرة الطيران|يشمل الطيران|شامل الطيران/.test(String(o?.included||''))))}
