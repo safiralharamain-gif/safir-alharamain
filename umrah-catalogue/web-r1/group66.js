@@ -35,7 +35,7 @@ function groups(rows){
 function checkbox(){
  return '<label class="group66toggle"><input type="checkbox" '+(enabled?'checked':'')+' onchange="group66Set(this.checked)"> تجميع مواعيد وفنادق البرنامج المرتبطة بنفس المصدر</label>';
 }
-function eligibleHome(){return !viewLocal&&!isDemo()&&!q&&!area&&!airport&&!limit&&!region&&chip==='الكل'&&!dateFrom&&!dateTo&&!durationMin&&!durationMax&&!searchCompany&&sortMode==='default'}
+function eligibleHome(){return !viewLocal&&!isDemo()&&!q&&!area&&!airport&&!limit&&!region&&chip==='الكل'&&payment154==='all'&&!dateFrom&&!dateTo&&!durationMin&&!durationMax&&!searchCompany&&sortMode==='default'}
 function canGroup(){return enabled&&(active==='firm'||(active==='home'&&eligibleHome()))}
 function label(o){return [o.period||o.start,o.hotel,o.madina,rooms[room]+' '+priceDisplay106(o,room)].filter(Boolean).join(' · ')}
 function renderGroup(g){

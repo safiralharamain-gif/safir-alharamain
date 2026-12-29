@@ -1,12 +1,12 @@
 let sheet121=null,opener121=null,source121=null;
 const motionAllowed121=()=>!webMotionQuery108().matches;
 function budgetEligible121(o,r){return eligiblePrice95(o,r)}
-function filterDraft121(){let v=id=>$(id)?.value||'';return {region:v('governorate'),chip:v('season'),room:rooms.indexOf(v('kind')),limit:v('maxCost'),area:v('zone'),airport:v('port'),dateFrom:v('dateFrom'),dateTo:v('dateTo'),durationMin:v('durationMin'),durationMax:v('durationMax'),searchCompany:v('companyFilter')}}
+function filterDraft121(){let v=id=>$(id)?.value||'';return {region:v('governorate'),chip:v('season'),payment154:paymentValue154(v('paymentFilter154')),room:rooms.indexOf(v('kind')),limit:v('maxCost'),area:v('zone'),airport:v('port'),dateFrom:v('dateFrom'),dateTo:v('dateTo'),durationMin:v('durationMin'),durationMax:v('durationMax'),searchCompany:v('companyFilter')}}
 function countDraft121(x){
  if(x.room<0||x.limit!==''&&(!Number.isFinite(+x.limit)||+x.limit<0)||x.dateFrom&&x.dateTo&&x.dateFrom>x.dateTo||x.durationMin&&x.durationMax&&+x.durationMin>+x.durationMax)return null;
- let old=[region,chip,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119];
- try{({region,chip,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany}=x);let count=filteredOffers100().length;return {count,days:sortMode==='price'||sortMode==='dayPrice'?priceDuration119:0}}
- finally{[region,chip,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119]=old}
+ let old=[region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119];
+ try{({region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany}=x);let count=filteredOffers100().length;return {count,days:sortMode==='price'||sortMode==='dayPrice'?priceDuration119:0}}
+ finally{[region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119]=old}
 }
 function budgetSlider121(){
  const cost=$('maxCost');if(!cost||$('budgetRange121'))return;

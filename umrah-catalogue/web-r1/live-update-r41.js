@@ -33,7 +33,7 @@
    const s={v,path:location.pathname,y:number(scrollY,0,1000000),z:number(document.getElementById('viewport')?.scrollTop||0,0,1000000),at:Date.now()};
    if(isMain()){
     const nav=window.safirCaptureReload121?.();if(nav)s.nav121=nav;
-    Object.assign(s,{route:active,id:bounded(detail,128),firm:typeof chosenFirm==='string'?bounded(chosenFirm,160):'',q:bounded(q),chip:bounded(chip,40),room:number(room,0,2),limit:bounded(String(limit||''),12),area:bounded(area),airport:bounded(airport),region:bounded(region),sortMode:typeof sortMode==='string'?bounded(sortMode,40):'',shopPage:typeof shopPage110==='number'?number(shopPage110,1,20):1});
+    Object.assign(s,{route:active,id:bounded(detail,128),firm:typeof chosenFirm==='string'?bounded(chosenFirm,160):'',q:bounded(q),chip:bounded(chip,40),payment154,room:number(room,0,2),limit:bounded(String(limit||''),12),area:bounded(area),airport:bounded(airport),region:bounded(region),sortMode:typeof sortMode==='string'?bounded(sortMode,40):'',shopPage:typeof shopPage110==='number'?number(shopPage110,1,20):1});
     if(typeof resultCostFilter82==='string')s.resultCost=resultCostFilter82;if(typeof priceDuration119==='number')s.priceDays=priceDuration119;if(active==='sharedCatalog79'&&typeof sharedCatalogSnapshot79==='function')s.shared=sharedCatalogSnapshot79();if(active==='liveResults82'&&typeof liveFilterSnapshot82==='function')s.live=liveFilterSnapshot82();if(typeof dateFrom==='string')s.dateFrom=bounded(dateFrom,20);if(typeof dateTo==='string')s.dateTo=bounded(dateTo,20);
     if(typeof durationMin!=='undefined')s.durationMin=bounded(String(durationMin||''),5);if(typeof durationMax!=='undefined')s.durationMax=bounded(String(durationMax||''),5);
     if(typeof searchCompany==='string')s.searchCompany=bounded(searchCompany,160);if(typeof national46Snapshot==='function')s.national46=national46Snapshot();
@@ -46,7 +46,7 @@
    if(!s||s.path!==location.pathname||Date.now()-s.at>120000||s.v!==new URL(location.href).searchParams.get('live'))return;
    if(isMain()&&routes.has(s.route)){
      window.safirPrepareReload121?.(s.nav121);
-     q=bounded(s.q);chip=bounded(s.chip,40)||'الكل';room=number(s.room,0,2);limit=bounded(s.limit,12);area=bounded(s.area);airport=bounded(s.airport);region=bounded(s.region);
+     q=bounded(s.q);setSeasonPayment154(bounded(s.chip,40)||'الكل',s.payment154);room=number(s.room,0,2);limit=bounded(s.limit,12);area=bounded(s.area);airport=bounded(s.airport);region=bounded(s.region);
      if(typeof sortMode==='string')sortMode=['default','price','date','duration','dayPrice','days','latest60'].includes(s.sortMode)?s.sortMode:'default';
      if(typeof resultCostFilter82==='string'&&resultCostKeys82.includes(s.resultCost))resultCostFilter82=s.resultCost;if(typeof priceDuration119==='number')priceDuration119=number(s.priceDays,0,365);if(typeof dateFrom==='string')dateFrom=bounded(s.dateFrom,20);if(typeof dateTo==='string')dateTo=bounded(s.dateTo,20);
      if(typeof durationMin!=='undefined')durationMin=bounded(s.durationMin,5);if(typeof durationMax!=='undefined')durationMax=bounded(s.durationMax,5);
