@@ -16,7 +16,7 @@
     else localStorage.removeItem(CONSENT);
     checkbox.checked=allowed();
     // Revocation removes only the random session token; preserve counted marker to avoid recounting.
-    if(!checkbox.checked)try{sessionStorage.removeItem(SESSION)}catch(_){}
+    if(!checkbox.checked)try{sessionStorage.removeItem(SESSION);sessionStorage.removeItem('safir-attribution130:session')}catch(_){}
     if(note)note.textContent=checkbox.checked?'تم حفظ موافقتك. يمكنك إلغاؤها في أي وقت.':'تم إيقاف تسجيل الجلسات الجديدة من جهازك.';
    }catch(_){checkbox.checked=allowed();if(note)note.textContent='تعذر حفظ الاختيار على هذا الجهاز؛ لن نحتسب الزيارة دون موافقة محفوظة.'}
   });

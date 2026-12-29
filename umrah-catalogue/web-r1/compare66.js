@@ -37,7 +37,7 @@ function tradeoffs(rows,r){
 window.webCompareTableR2=rows=>table(rows,room,onlyDifferences102);
 function link(rows,r,diffs=false,adults=count66(compareCount)){
  if(rows.length<2||rows.length>50||!validRoom(r))return '';
- const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('compare',rows.map(o=>o.id).join(','));u.searchParams.set('room',String(r));u.searchParams.set('adults',String(adults));if(diffs)u.searchParams.set('diff','1');return u.href
+ const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('compare',rows.map(o=>o.id).join(','));u.searchParams.set('room',String(r));u.searchParams.set('adults',String(adults));if(diffs)u.searchParams.set('diff','1');return window.SafirAttribution130?.decorate(u.href)||u.href
 }
 function sharedTripLink66(o,r,adults=count66(compareCount)){const raw=publicTripURL49(o);if(!raw||!validRoom(r))return '';const u=new URL(raw);u.searchParams.set('room',String(r));u.searchParams.set('adults',String(adults));return u.href}
 function sharePanel(rows,r,missing=0,diffs=false,adults=count66(compareCount)){

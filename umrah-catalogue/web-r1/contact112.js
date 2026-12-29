@@ -50,7 +50,7 @@ function referenceURL113(o){
 }
 function publicTripURL49(o){
  if(!o||viewLocal||isDemo()||!/^[A-Za-z0-9_-]{1,120}$/.test(String(o.id||''))||!activeBooking112(o.id))return '';
- return 'https://safiralharamain.com/umrah-catalogue/web-r1/?trip='+encodeURIComponent(o.id);
+ const u='https://safiralharamain.com/umrah-catalogue/web-r1/?trip='+encodeURIComponent(o.id);return window.SafirAttribution130?.decorate(u)||u;
 }
 function bookingText113(o,index=room,selection=null){if(!o)return 'السلام عليكم، عايز أتواصل مع سفير الحرمين.';return trip77InquiryText(o,selection||{...trip72State(o),r:index})}
 function bookingPrefix69(text){const value=String(text||'').trim().replace(/^📩 الرسالة دي جاية من (?:موقع|تطبيق) سفير\s*/,'');return '📩 الرسالة دي جاية من '+(typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42?'تطبيق':'موقع')+' سفير\n\n'+value;}

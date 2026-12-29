@@ -3,7 +3,7 @@
  const ROOT='/umrah-catalogue/web-r1/',ORIGIN='https://safiralharamain.com',fields=new Set(['trip','room','adults','quote','children','ca','cb','infants','ia','pay']);
  function validate(value){if(typeof value!=='string'||value.length<30||value.length>2000)return null;try{const u=new URL(value);if(u.origin!==ORIGIN||u.protocol!=='https:'||u.hash||u.username||u.password||!/^https:\/\/safiralharamain\.com\//.test(value))return null;
  const staticTrip=new RegExp('^'+ROOT+'trip/([A-Za-z0-9_-]{1,120})/$').exec(u.pathname),id=staticTrip?.[1]||u.pathname===ROOT&&u.searchParams.get('trip');if(!id||!/^[A-Za-z0-9_-]{1,120}$/.test(id))return null;
- const seen=new Set();for(const [k,v] of u.searchParams){if(!fields.has(k)||seen.has(k)||!v||!/^[-,A-Za-z0-9_]+$/.test(v)||v.length>300)return null;seen.add(k);if(staticTrip&&k==='trip')return null;
+ const seen=new Set();for(const [k,v] of u.searchParams){if(window.SafirAttribution130?.keys.includes(k)){if(seen.has(k)||window.SafirAttribution130.field(k,v)!==v)return null;seen.add(k);continue}if(!fields.has(k)||seen.has(k)||!v||!/^[-,A-Za-z0-9_]+$/.test(v)||v.length>300)return null;seen.add(k);if(staticTrip&&k==='trip')return null;
  if(k==='room'&&!/^[0-2]$/.test(v)||['adults','children','infants','quote'].includes(k)&&!/^\d{1,10}$/.test(v)||k==='pay'&&!/^(cash|installment|ask)$/.test(v)||['ca','ia'].includes(k)&&!/^([0-9]{1,2}|x)(,([0-9]{1,2}|x))*$/.test(v)||k==='cb'&&!/^(no|yes|x)(,(no|yes|x))*$/.test(v))return null;}
  return u.href===value?value:null;
  }catch(_){return null}}

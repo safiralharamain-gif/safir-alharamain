@@ -97,7 +97,7 @@ function sharedCatalogResolve79(ids=sharedCatalogState79.ids){
 }
 function sharedCatalogURL79(ids=sharedCatalogState79.ids,r=ids===sharedCatalogState79.ids?sharedCatalogState79.r:room){
  const rows=sharedCatalogResolve79(ids);if(!rows.length)return '';
- const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('catalog',rows.map(o=>o.id).join(','));u.searchParams.set('room',String([0,1,2].includes(r)?r:0));return u.href
+ const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('catalog',rows.map(o=>o.id).join(','));u.searchParams.set('room',String([0,1,2].includes(r)?r:0));return window.SafirAttribution130?.decorate(u.href)||u.href
 }
 function openSelectedCatalog79(ids){
  const rows=sharedCatalogResolve79(Array.isArray(ids)?ids:[]);if(!rows.length)return notice('اختار برامج متاحة لإنشاء الكتالوج.');
@@ -144,7 +144,7 @@ function validFilter82(raw){
  return Object.fromEntries(Object.keys(emptyFilter82()).map(k=>[k,f[k]]))
 }
 const liveFilterKeys82=Object.keys(emptyFilter82());
-function filterURL82(raw){const f=validFilter82(raw);if(!f)return '';const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('results','1');const e=emptyFilter82();for(const k of liveFilterKeys82)if(f[k]!==e[k])u.searchParams.set(k,String(f[k]));return u.href}
+function filterURL82(raw){const f=validFilter82(raw);if(!f)return '';const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('results','1');const e=emptyFilter82();for(const k of liveFilterKeys82)if(f[k]!==e[k])u.searchParams.set(k,String(f[k]));return window.SafirAttribution130?.decorate(u.href)||u.href}
 function readLiveFilter82(p){
  if(p.getAll('results').length!==1||p.get('results')!=='1'||p.toString().length>2400){liveResultsState82=null;return}
  const f=emptyFilter82();for(const k of liveFilterKeys82){const v=p.getAll(k);if(v.length>1){liveResultsState82=null;return}if(v.length===1)f[k]=['room','priceDays'].includes(k)?(/^\d{1,3}$/.test(v[0])?Number(v[0]):NaN):v[0]}
