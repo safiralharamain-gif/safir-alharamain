@@ -1,4 +1,6 @@
 'use strict';
+/* Resolve the initial URL before wrapping go(): direct links replace their first history record, never push a phantom home route. */
+let initialRoute37Ready=false;
 (()=>{const fixed={programs:()=>goProgramsWebR2(),companies:()=>go('national46'),compare:()=>go('compare'),favorites:()=>go('fav'),tools:()=>openPortal47()};
  const mark=()=>{if(typeof active==='undefined')return; const selected=['companies','firm','national46','nationalCompany46'].includes(active)?'companies':active==='home'?'home':'';document.querySelectorAll('[data-section37]').forEach(e=>{const yes=e.dataset.section37===selected;if(yes)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')})};
  const tripId=()=>new URLSearchParams(location.search).get('trip');
@@ -12,7 +14,7 @@
    if(u.href!==location.href)history.replaceState(history.state,'',u.href);
   }catch(_){}
  }
- let once=false;function start(){if(document.documentElement.hasAttribute('data-start29')||document.getElementById('portalBootR27')||typeof go!=='function'){return false}if(!once){once=true;const p=new URLSearchParams(location.search),section=p.get('section');if(p.has('trip')){const id=tripId();const target=p.getAll('trip').length===1&&/^[A-Za-z0-9_-]{1,120}$/.test(id||'')?id:'';if(active!=='details'||detail!==target)go('details',target)}else if(p.has('catalog')&&!p.has('compare')){if(active!=='sharedCatalog79'){readCatalog79(p);go('sharedCatalog79')}}else if(p.has('results')&&!p.has('compare')){readLiveFilter82(p);if(active!=='liveResults82')go('liveResults82');else render()}else if(Object.prototype.hasOwnProperty.call(fixed,section))fixed[section]();mark();canonicalRoute49();new MutationObserver(()=>{mark();canonicalRoute49()}).observe(document.body,{attributes:true,attributeFilter:['data-view']})}return true}
+ let once=false;function start(){if(document.documentElement.hasAttribute('data-start29')||document.getElementById('portalBootR27')||typeof go!=='function'){return false}if(!once){once=true;const p=new URLSearchParams(location.search),section=p.get('section');if(p.has('trip')){const id=tripId();const target=p.getAll('trip').length===1&&/^[A-Za-z0-9_-]{1,120}$/.test(id||'')?id:'';if(active!=='details'||detail!==target)go('details',target)}else if(p.has('catalog')&&!p.has('compare')){if(active!=='sharedCatalog79'){readCatalog79(p);go('sharedCatalog79')}}else if(p.has('results')&&!p.has('compare')){readLiveFilter82(p);if(active!=='liveResults82')go('liveResults82');else render()}else if(Object.prototype.hasOwnProperty.call(fixed,section))fixed[section]();mark();canonicalRoute49();new MutationObserver(()=>{mark();canonicalRoute49()}).observe(document.body,{attributes:true,attributeFilter:['data-view']});initialRoute37Ready=true;window.dispatchEvent(new Event('safirInitialRoute37Ready'))}return true}
  let count=0;function retry(){if(start()||++count>=80)return;setTimeout(retry,100)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',retry,{once:true});else retry();
 })();
 
@@ -58,7 +60,7 @@ const actual={...capture(index),y:s.y,z:s.z};write(actual);applyScroll(actual);r
 function modalOpen(){return !!document.querySelector('#portal47[open],.filterSheet121[open],#bookingOverlay112,#stories121Overlay,#artworkOverlay119,#flyerOverlayR23,[aria-modal="true"]:not([hidden])')}
 window.safirCommitHistory122=()=>saveCurrent();
 function saveCurrent(){if(!installed||restoring||pending||!validRoot())return;write(capture(index))}
-function init(){if(installed)return true;if(!validRoot()||typeof window.go!=='function'||typeof window.goBack!=='function'||typeof active==='undefined'||!document.getElementById('page')?.childElementCount||document.getElementById('portalBootR27')||document.documentElement.hasAttribute('data-start29'))return false;
+function init(){if(installed)return true;if(!initialRoute37Ready||!validRoot()||typeof window.go!=='function'||typeof window.goBack!=='function'||typeof active==='undefined'||!document.getElementById('page')?.childElementCount||document.getElementById('portalBootR27')||document.documentElement.hasAttribute('data-start29'))return false;
 installed=true;baseGo=window.go;baseBack=window.goBack;const prior=reloadRecord||readState(),nav=performance.getEntriesByType('navigation')[0]?.type;try{history.scrollRestoration='manual'}catch(_){}
 if(prior){index=prior.i;trail.set(index,prior);searchOrigin=origin118(prior);if(searchOrigin)trail.set(searchOrigin.i,searchOrigin);if(reloadRecord){write(capture(index));reloadRecord=null}else if(nav==='back_forward'||nav==='reload')restore(prior);else write(capture(index))}else{index=0;write(capture(index))}
 window.go=function(t,id){if(restoring||!installed)return baseGo.apply(this,arguments);if(!hasRoute(t))return baseGo.apply(this,arguments);invalidateRestore();const before=capture(index);write(before);if(t==='details'&&id!==before.detail||t==='details'&&before.r!=='details')searchOrigin=cleanOrigin121(before);else if(t!=='details'){searchOrigin=null;reloadedSearch122=false}const result=baseGo.apply(this,arguments),after=capture(index);if(k(before)!==k(after)){const next={...after,i:index+1};if(write(next,true)){index=next.i}else write(after)}else write(after);return result};
@@ -68,7 +70,7 @@ window.addEventListener('pagehide',saveCurrent);document.addEventListener('visib
 document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a){try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)saveCurrent()}catch(_){}}},true);
 for(const event of ['pointerdown','touchstart','wheel','keydown'])document.addEventListener(event,()=>{if(!restoring)invalidateRestore()},{passive:true,capture:true});
 document.addEventListener('scroll',()=>{if(restoring||pending)return;clearTimeout(scrollTimer);scrollTimer=setTimeout(saveCurrent,500)},{capture:true,passive:true});return true}
-function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTimeout(later,60)}setTimeout(later,0)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
+function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTimeout(later,60)}setTimeout(later,0)}window.addEventListener('safirInitialRoute37Ready',()=>{if(!installed)init()},{once:true});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',launch,{once:true});else launch();
 })();
 
 
