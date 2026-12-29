@@ -91,14 +91,17 @@ function readState(storage){
  return {state:p,error:false}
  }catch(e){return {state:empty(),error:true}}
 }
-function writeState(storage,p){try{storage.setItem(KEY,JSON.stringify(p));return true}catch(e){return false}}
+function writeState(storage,p){try{const raw=JSON.stringify(p);storage.setItem(KEY,raw);return storage.getItem(KEY)===raw}catch(e){return false}}
+function baselineWatch134(opts,c){const out=Object.create(null),basis=Object.create(null);for(const r of rows(opts).filter(r=>match({...c,paused:false},r))){const k='offer:'+r.id+':'+r.room;out[k]=r.price;basis[k]=r.identity||''}return{out,basis}}
+function setBaselineWatch134(state,opts,c){const x=baselineWatch134(opts,c);state.seen[c.id]=x.out;if(!obj(state.watchBasis134))state.watchBasis134={};state.watchBasis134[c.id]=x.basis;if(Array.isArray(state.watchAlerts134))state.watchAlerts134=state.watchAlerts134.filter(a=>a.watchId!==c.id)}
 function changeWatch(opts,input,id){
+ if(g.SafirControl81&&(!g.SafirControl81.fresh()||g.safirRevisionPending50?.()))return false;
  const {state,error}=readState(opts.storage);if(error)return false;
- if(id&&state.watches.some(c=>c.id===id)){const prior=state.watches.find(c=>c.id===id),next=criterion(input,id);if(!next)return false;state.watches=state.watches.map(c=>c.id===id?next:c);if(JSON.stringify({...prior,paused:false})!==JSON.stringify({...next,paused:false}))delete state.seen[id];return writeState(opts.storage,state)}
- if(state.watches.length>=20)return false;let fresh='watch_'+nowOf(opts).toString(36)+'_'+Math.random().toString(36).slice(2,9);while(state.watches.some(c=>c.id===fresh))fresh+='x';const c=criterion(input,fresh);if(!c)return false;state.watches.push(c);return writeState(opts.storage,state)
+ if(id&&state.watches.some(c=>c.id===id)){const prior=state.watches.find(c=>c.id===id),next=criterion(input,id);if(!next)return false;state.watches=state.watches.map(c=>c.id===id?next:c);if(JSON.stringify({...prior,paused:false})!==JSON.stringify({...next,paused:false}))setBaselineWatch134(state,opts,next);return writeState(opts.storage,state)}
+ let fresh='watch_'+nowOf(opts).toString(36)+'_'+Math.random().toString(36).slice(2,9);while(state.watches.some(c=>c.id===fresh))fresh+='x';const c=criterion(input,fresh);if(!c)return false;const fields=x=>JSON.stringify({...x,id:'',paused:false}),prior=state.watches.find(x=>fields(x)===fields(c));if(prior){if(prior.paused&&!c.paused){prior.paused=false;setBaselineWatch134(state,opts,prior);return writeState(opts.storage,state)}return true}if(state.watches.length>=20)return false;state.watches.push(c);setBaselineWatch134(state,opts,c);return writeState(opts.storage,state)
 }
-function removeWatch(opts,id){const {state,error}=readState(opts.storage);if(error)return false;state.watches=state.watches.filter(c=>c.id!==id);delete state.seen[id];return writeState(opts.storage,state)}
-function pauseWatch(opts,id){const {state,error}=readState(opts.storage);if(error)return false;const c=state.watches.find(c=>c.id===id);if(!c)return false;c.paused=!c.paused;return writeState(opts.storage,state)}
+function removeWatch(opts,id){const {state,error}=readState(opts.storage);if(error)return false;state.watches=state.watches.filter(c=>c.id!==id);delete state.seen[id];if(obj(state.watchBasis134))delete state.watchBasis134[id];if(Array.isArray(state.watchAlerts134))state.watchAlerts134=state.watchAlerts134.filter(a=>a.watchId!==id);return writeState(opts.storage,state)}
+function pauseWatch(opts,id){const {state,error}=readState(opts.storage);if(error)return false;const c=state.watches.find(c=>c.id===id);if(!c)return false;c.paused=!c.paused;if(!c.paused){if(g.SafirControl81&&(!g.SafirControl81.fresh()||g.safirRevisionPending50?.()))return false;setBaselineWatch134(state,opts,c)}else if(Array.isArray(state.watchAlerts134))state.watchAlerts134=state.watchAlerts134.filter(a=>a.watchId!==id);return writeState(opts.storage,state)}
 // Local price-change history: compare exact unchanged offer identity, only complete active fares.
 // Keep the latest real catalogue change on the device; first view creates a baseline without claiming changes.
 const PRICE_KEY66='safir-market-prices66-v1';
@@ -125,20 +128,24 @@ function calendar66(group,month){
  for(const r of group.rows){if(!day(r.start)||!r.start.startsWith(month+'-'))continue;let a=by.get(r.start);if(!a)by.set(r.start,a=[]);a.push(r)}
  return [...by].sort((a,b)=>a[0].localeCompare(b[0])).map(([date,rows])=>({date,rows:rows.sort((a,b)=>a.price-b.price||a.id.localeCompare(b.id)),min:Math.min(...rows.map(r=>r.price))}));
 }
+function ackWatch134(opts,watchId){const {state,error}=readState(opts.storage);if(error)return false;const all=Array.isArray(state.watchAlerts134)?state.watchAlerts134:[],ack=new Set(all.filter(a=>a.watchId===watchId).map(a=>a.offerId+'|'+a.room));state.watchAlerts134=all.filter(a=>!ack.has(a.offerId+'|'+a.room));return writeState(opts.storage,state)}
 function scan(opts){
- if(g.SafirControl81&&!g.SafirControl81.fresh())return {alerts:[],matches:[],changes:[],storageError:false,stale:true};
+ if(g.SafirControl81&&(!g.SafirControl81.fresh()||g.safirRevisionPending50?.()))return {alerts:[],matches:[],changes:[],storageError:false,stale:true};
  const rs=rows(opts),changes=priceChanges66(opts,rs),{state,error}=readState(opts.storage);if(error)return {alerts:[],matches:[],storageError:true};
- const alerts=[],matches=[];let changed=false;
- for(const c of state.watches){if(c.paused)continue;const seen=obj(state.seen[c.id])?state.seen[c.id]:Object.create(null);
-  const hits=rs.filter(r=>match(c,r)).sort((a,b)=>a.price-b.price||a.id.localeCompare(b.id));matches.push({criterion:c,rows:hits});
-  for(const r of hits){const k='offer:'+r.id+':'+r.room,prior=Object.prototype.hasOwnProperty.call(seen,k)?seen[k]:null;
-   if(!isPrice(prior)||r.price<prior){alerts.push({watchId:c.id,offer:r});seen[k]=r.price;changed=true}
+ const before=JSON.stringify(state),matches=[],current=new Map();if(!obj(state.watchBasis134))state.watchBasis134={};
+ let stored=Array.isArray(state.watchAlerts134)?state.watchAlerts134.filter(a=>obj(a)&&validID(a.watchId)&&validID(a.offerId)&&Number.isInteger(a.room)&&a.room>=0&&a.room<3&&isPrice(a.price)&&typeof a.identity==='string'&&a.identity.length<=1500).slice(-100):[];
+ for(const c of state.watches){if(c.paused)continue;const hits=rs.filter(r=>match(c,r)).sort((a,b)=>a.price-b.price||a.id.localeCompare(b.id));matches.push({criterion:c,rows:hits});
+  const hadBaseline=obj(state.seen[c.id])&&obj(state.watchBasis134[c.id]),seen=hadBaseline?state.seen[c.id]:Object.create(null),basis=hadBaseline?state.watchBasis134[c.id]:Object.create(null);
+  for(const r of hits){const k='offer:'+r.id+':'+r.room,ck=c.id+'|'+k;current.set(ck,r);const prior=Object.prototype.hasOwnProperty.call(seen,k)?seen[k]:null,oldBasis=basis[k];
+   if(hadBaseline&&(!isPrice(prior)||oldBasis===r.identity&&r.price<prior)){stored=stored.filter(a=>!(a.watchId===c.id&&a.offerId===r.id&&a.room===r.room));stored.push({watchId:c.id,offerId:r.id,room:r.room,price:r.price,identity:r.identity||'',from:isPrice(prior)?prior:null})}
+   seen[k]=r.price;basis[k]=r.identity||'';
   }
-  // Keep bounded dedup storage; refuse rather than forget and re-alert when over capacity.
-  if(Object.keys(seen).length>2500)return {alerts:[],matches,storageError:true};
-  state.seen[c.id]=seen;
+  if(Object.keys(seen).length>2500||Object.keys(basis).length>2500)return {alerts:[],matches,storageError:true};
+  state.seen[c.id]=seen;state.watchBasis134[c.id]=basis;
  }
- if(changed&&!writeState(opts.storage,state))return {alerts:[],matches,storageError:true};
+ state.watchAlerts134=stored.filter(a=>{const r=current.get(a.watchId+'|offer:'+a.offerId+':'+a.room);return r&&r.price===a.price&&(r.identity||'')===a.identity}).slice(-100);
+ if(JSON.stringify(state)!==before&&!writeState(opts.storage,state))return {alerts:[],matches,storageError:true};
+ const seen=new Set(),alerts=state.watchAlerts134.flatMap(a=>{const r=current.get(a.watchId+'|offer:'+a.offerId+':'+a.room),key=a.offerId+':'+a.room;if(!r||seen.has(key))return [];seen.add(key);return [{watchId:a.watchId,offer:r,from:a.from}]});
  return {alerts,matches,changes,storageError:false}
 }
 function history(opts,group){
@@ -220,7 +227,7 @@ function mount(root,opts){
    const hit=result.matches.find(m=>m.criterion.id===c.id)?.rows||[];
    item.append(elem('p',c.paused?'البحث متوقف':hit.length+' عرض مطابق حاليًا'));
    for(const r of hit.slice(0,6)){const line=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency));if(typeof opts.openOffer==='function')line.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id,r.room)));item.append(line)}
-   item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);budgetValue=String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
+   if((s.state.watchAlerts134||[]).some(a=>a.watchId===c.id))item.append(makeBtn('تمت مراجعة التنبيهات',()=>{msg=ackWatch134(opts,c.id)?'تمت مراجعة التنبيهات المحلية.':'تعذر الحفظ.';render()}));item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);budgetValue=String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
   }
   root.append(watch);
   if(g.ArabicMarketSearch117&&typeof g.ArabicMarketSearch117.mount==='function'){
@@ -231,6 +238,6 @@ function mount(root,opts){
  if(g.SafirControl81)root.addEventListener('click',e=>{if(!g.SafirControl81.fresh()&&e.target?.closest?.('button')){e.preventDefault();e.stopImmediatePropagation();if(!root.querySelector('[data-market-control-stale]'))root.prepend(elem('p',g.SafirControl81.staleNote(),{class:'notice',role:'status','data-market-control-stale':''}))}},true);
  root.setAttribute('dir','rtl');root.classList.add('market117');render();return {refresh:render}
 }
-g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,scan,history,mount});
+g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,ackWatch134,scan,history,mount});
 if(typeof module==='object'&&module.exports)module.exports=g.UmrahMarket117;
 })(typeof window==='object'?window:globalThis);
