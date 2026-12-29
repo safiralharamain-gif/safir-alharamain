@@ -63,7 +63,7 @@ async function image(rows,table,r,i,total,mode){
   y+=l.h
  }
  g.font=font(24);g.fillStyle='#3c3020';g.fillText('إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.',W-28,y+14);g.fillText('الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات مهم.',W-28,y+54);
- return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(Error('encode')),'image/jpeg',0.92))
+ return window.SafirImageQuality140.encode(c,Math.floor(900000/Math.max(total,2)),.85)
 }
 async function prepare(rows,fields,r,mode){
  const token=++sequence,display=modal.querySelector('.compare71Images'),status=modal.querySelector('.compare71Status'),share=modal.querySelector('[data-compare-file71]');

@@ -140,16 +140,16 @@ async function bookingImages126(b){
  let logo=null;try{logo=new Image;logo.src='/umrah-catalogue/web-r1/logowide.png';await Promise.race([logo.decode(),new Promise((_,no)=>setTimeout(()=>no(Error('logo')),1500))])}catch(_){logo=null}
  const files=[];
  for(let i=0;i<chunks.length;i++){
-  const c=document.createElement('canvas');c.width=1200;c.height=250+chunks[i].length*42;const x=c.getContext('2d');if(!x||typeof c.toBlob!=='function')throw Error('canvas');
-  x.fillStyle='#fcfaf5';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(24,24,c.width-48,c.height-48);
+  const c=document.createElement('canvas'),W=1200,H=250+chunks[i].length*42,scale=1.2;c.width=Math.round(W*scale);c.height=Math.round(H*scale);const x=c.getContext('2d');if(!x||typeof c.toBlob!=='function')throw Error('canvas');x.setTransform(scale,0,0,scale,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  x.fillStyle='#fcfaf5';x.fillRect(0,0,W,H);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(24,24,W-48,H-48);
   x.fillStyle='#292e33';x.fillRect(48,48,1104,116);x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
   const line=(t,y,n=29,bold=false,color='#292e33')=>{x.font=font(n,bold);x.fillStyle=color;x.fillText(String(t),1110,y,1040)};
   line('سفير الحرمين · '+(o?'اختيار الرحلة الحالي':'بطاقة استفسار'),85,34,true,'#f2e4cb');
   line('بيانات معلنة للمراجعة · '+(i+1)+' / '+chunks.length,132,24,false,'#fff');
   if(logo?.naturalWidth){const k=Math.min(180/logo.naturalWidth,85/logo.naturalHeight);x.fillStyle='#fff';x.fillRect(60,61,200,89);x.drawImage(logo,70,63+(85-logo.naturalHeight*k)/2,logo.naturalWidth*k,logo.naturalHeight*k)}
   chunks[i].forEach((r,j)=>line(r.text,198+j*42,29,r.price||r.caution,r.caution?'#87492f':r.price?'#795a2c':'#292e33'));
-  line('رحلة تليق بمقامك · راجع التفاصيل والسعر والتوفر قبل الحجز',c.height-35,22,false,'#795a2c');
-  let blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.9));if(blob?.size>450000)blob=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.78));if(!blob?.size||blob.size>450000)throw Error('encode');
+  line('رحلة تليق بمقامك · راجع التفاصيل والسعر والتوفر قبل الحجز',H-35,22,false,'#795a2c');
+  const blob=await window.SafirImageQuality140.encode(c,Math.floor(900000/Math.max(2,chunks.length)),1/scale);
   const name='Safir-'+(o?o.id:'Inquiry')+'-'+(i+1)+'.jpg';files.push({blob,name,file:typeof File==='function'?new File([blob],name,{type:'image/jpeg'}):null})
  }
  return files
@@ -183,7 +183,7 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  share.addEventListener('click',async()=>{
   if(!still()||!p.ready)return;
   try{
-   if(p.native&&window.SafirNativePhoto44.launch(p.encoded,text,still)){note.textContent='اختر '+target+' في شاشة المشاركة؛ لم نتحقق من الإرسال.';return}
+   if(p.native&&window.SafirNativePhoto44.pending?.()){note.textContent='لحظة… بنجهز نافذة مشاركة أندرويد.';return}if(p.native&&window.SafirNativePhoto44.launch(p.encoded,text,still,ok=>{if(still())note.textContent=ok?'الصورة والرسالة جاهزين لنافذة المشاركة. اختر '+target+'؛ لم نتحقق من الإرسال.':'تعذر تجهيز نافذة المشاركة. جرّب تاني أو احفظ الصورة وانسخ النص.'})){note.textContent='بنجهز نافذة مشاركة أندرويد…';return}
    if(p.web){await navigator.share({title:'سفير الحرمين',text,files:p.files.map(x=>x.file)});if(still())note.textContent='تم فتح المشاركة. اختار '+target+'؛ لم نتحقق من إرسال الرسالة.';return}
   }catch(e){if(!still())return;if(e?.name==='AbortError'){note.textContent='المشاركة اتلغت؛ لم تُرسل الرسالة.';return}}
   if(still())note.textContent='تعذرت المشاركة المباشرة. احفظ الصورة وانسخ الرسالة وأرفقها يدويًا لـ '+target+'.';
