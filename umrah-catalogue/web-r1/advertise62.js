@@ -12,7 +12,7 @@
     return !!((typeof q!=='undefined'&&String(q).trim())||
       (typeof area!=='undefined'&&area)||(typeof airport!=='undefined'&&airport)||
       (typeof limit!=='undefined'&&limit)||(typeof region!=='undefined'&&region)||
-      (typeof chip!=='undefined'&&chip&&chip!=='الكل')||(typeof room!=='undefined'&&room!==0)||
+      (typeof chip!=='undefined'&&chip&&chip!=='الكل')||(typeof payment154!=='undefined'&&payment154!=='all')||(typeof room!=='undefined'&&room!==0)||
       (typeof dateFrom!=='undefined'&&dateFrom)||(typeof dateTo!=='undefined'&&dateTo)||
       (typeof durationMin!=='undefined'&&durationMin)||(typeof durationMax!=='undefined'&&durationMax)||
       (typeof searchCompany!=='undefined'&&searchCompany));
