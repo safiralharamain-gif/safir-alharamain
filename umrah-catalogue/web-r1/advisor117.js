@@ -10,6 +10,7 @@ const costReview=(o,partial)=>partial(o)||(/الشركة والمطار غير �
 const seasons=['رجب','شعبان','رمضان','العشر الأواخر','شوال'];
 function validate(x){
  if(!['فرد','أسرة','أصدقاء','مجموعة'].includes(x.party)||![x.adults,x.kids,x.babies].every((n,i)=>Number.isInteger(n)&&n>=(i===0?1:0)&&n<=50)||x.adults+x.kids+x.babies>100||![0,1,2].includes(x.room))return 'راجع أعداد المسافرين والتسكين.';
+ if(!validRoom139(x.room,x.adults))return trip72Occupancy114({r:x.room,a:x.adults});
  if(x.duration!==undefined&&(!Number.isInteger(x.duration)||x.duration<0||x.duration>365))return 'راجع مدة الرحلة.';if(!['person','total'].includes(x.basis)||x.budget!==''&&(!Number.isSafeInteger(+x.budget)||!pos(+x.budget)||+x.budget>100000000))return 'اكتب ميزانية صحيحة بالجنيه.';
  if(x.from&&!date(x.from)||x.to&&!date(x.to)||x.from&&x.to&&x.from>x.to)return 'راجع تاريخ بداية ونهاية السفر.';
  if(x.season&&!seasons.includes(x.season)||!['','borg','cairo'].includes(x.airport)||!['price','short','early','near'].includes(x.priority))return 'راجع اختياراتك.';
@@ -45,13 +46,13 @@ function match(rows,x,opts={}){
  if(x.priority==='price'){let ds=[...new Set(chosen.map(r=>r.o.days))];let target=ds.includes(15)?15:ds[0];let same=chosen.filter(r=>r.o.days===target);return {matches:same.slice(0,3),count:same.length,alternatives:alt}}return {matches:chosen.slice(0,3),count:chosen.length,alternatives:alt};
 }
 const option=(v,n,cur)=>'<option value="'+esc(v)+'" '+(String(cur)===String(v)?'selected':'')+'>'+esc(n)+'</option>';
-const select=(label,k,items)=>'<label>'+label+'<select onchange="advisor117.set(&quot;'+k+'&quot;,this.value)">'+items.map(([v,n])=>option(v,n,p[k])).join('')+'</select></label>';
+const select=(label,k,items)=>'<label>'+label+'<select id="adv82-'+k+'" onchange="advisor117.set(&quot;'+k+'&quot;,this.value)">'+items.map(([v,n])=>option(v,n,p[k])).join('')+'</select></label>';
 const input=(label,k,type='number',extra='')=>'<label>'+label+'<input id="adv82-'+k+'" '+extra+' type="'+type+'" value="'+esc(p[k])+'" oninput="advisor117.set(&quot;'+k+'&quot;,this.value)"></label>';
 const check=(label,k)=>'<label class="advCheck117"><input type="checkbox" '+(p[k]?'checked':'')+' onchange="advisor117.set(&quot;'+k+'&quot;,this.checked)">'+label+'</label>';
 const rules=()=>({partial:partialCost106,eligible:o=>!viewLocal&&publicEligibleOffer105(o),hidden:isHidden102});
 const result=()=>match(data(),p,rules());
 const start=()=>{p=blank();step=0;draft=null;go('advisor117Page')};
-function set(k,v){if(!(k in p))return;p[k]=['room','adults','kids','babies','duration'].includes(k)?Number(v):v;draft=null;if(k==='party'&&v==='فرد'){p.adults=1;render()}}
+function set(k,v){if(!(k in p))return;p[k]=['room','adults','kids','babies','duration'].includes(k)?Number(v):v;draft=null;if(k==='room'||k==='adults'){const info=document.getElementById('advRoom139');if(info)info.textContent=trip72Occupancy114({r:p.room,a:p.adults});roomLabels139(document.getElementById('adv82-room'),p.adults)}if(k==='party'&&v==='فرد'){p.adults=1;render()}}
 const partyLine=()=>p.party+' · '+trip77Adults(p.adults)+(p.kids?' · '+p.kids+' طفل':'')+(p.babies?' · '+p.babies+' رضيع':'')+' · تسكين '+rooms[p.room];
 const needLine=()=>[partyLine(),p.budget!==''?'ميزانية '+fmt(+p.budget)+' '+(p.basis==='total'?'إجمالي المجموعة':'للبالغ'):null,p.season,p.from||p.to?'السفر '+(p.from||'أي بداية')+' حتى '+(p.to||'أي نهاية'):null,p.airport?'مطار '+(p.airport==='borg'?'برج العرب':'القاهرة'):null,p.install?'تقسيط معلن فقط':null,p.duration?p.duration+' يومًا':null,['السعر','أقصر مدة','أقرب موعد','القرب المعلن'][['price','short','early','near'].indexOf(p.priority)],p.mobility?'أحتاج تأكيد سهولة الوصول':null].filter(Boolean).join(' · ');
 const validateStep=()=>validate(p);
@@ -86,7 +87,7 @@ function reasons(r,alternative=false){
 }
 function page(){
  let content='';
- if(step===0)content=select('مين مسافر معاك؟','party',[['فرد','لوحدي'],['أسرة','مع الأسرة'],['أصدقاء','مع أصحاب'],['مجموعة','مجموعة']])+ '<div class="pair">'+input('عدد البالغين','adults','number','min="1" max="50"')+select('تسكين مفضل','room',rooms.map((r,i)=>[i,r]))+'</div><div class="pair">'+input('أطفال (إن وجد)','kids','number','min="0" max="50"')+input('رضّع (إن وجد)','babies','number','min="0" max="50"')+'</div><small>هنحسب الأسعار المعلنة لكل شخص؛ توزيع الغرف والخصوصية وأعمار الأطفال تحتاج اتفاقًا مع المكتب.</small>';
+ if(step===0)content=select('مين مسافر معاك؟','party',[['فرد','لوحدي'],['أسرة','مع الأسرة'],['أصدقاء','مع أصحاب'],['مجموعة','مجموعة']])+ '<div class="pair">'+input('عدد البالغين','adults','number','min="1" max="50"')+select('تسكين مفضل','room',rooms.map((r,i)=>[i,r+(validRoom139(i,p.adults)?'':' · غير مناسب للعدد')]))+'</div><p id="advRoom139" role="status">'+esc(trip72Occupancy114({r:p.room,a:p.adults}))+'</p><div class="pair">'+input('أطفال (إن وجد)','kids','number','min="0" max="50"')+input('رضّع (إن وجد)','babies','number','min="0" max="50"')+'</div><small>هنحسب الأسعار المعلنة لكل شخص؛ توزيع الغرف والخصوصية وأعمار الأطفال تحتاج اتفاقًا مع المكتب.</small>';
  if(step===1)content=select('الميزانية','basis',[['person','للبالغ الواحد'],['total','إجمالي المجموعة']])+input('الحد الأقصى بالجنيه (اختياري)','budget','number','min="1" max="100000000" inputmode="numeric"')
  if(step===1)content+=check('تقسيط معلن فقط (إن وجد)','install')+'<small>هنفصل البدائل اللي ناقصها تأكيد عن الترشيحات؛ السعر المعلن مش فاتورة نهائية.</small>';
  if(step===2)content=select('الموسم (حسب المُعلن)','season',[['','أي موسم'],...seasons.map(s=>[s,s])])+'<div class="pair">'+input('السفر من','from','date')+input('السفر حتى','to','date')+'</div>'+select('مطار السفر','airport',[['','أي مطار'],['borg','برج العرب فقط'],['cairo','القاهرة فقط']])+select('مدة الرحلة','duration',[[0,'أي مدة · كل مدة لوحدها'],...[...new Set(data().filter(o=>rules().eligible(o)&&!rules().hidden(o)).map(o=>DurationPrice119.duration(o)).filter(Boolean))].sort((a,b)=>a-b).map(n=>[n,n+' يومًا'])])+select('الأولوية','priority',[['price','الأوفر لنفس المدة (15 يوم لو موجود)'],['short','أقصر مدة معلنة'],['early','أقرب موعد محدد'],['near','أقرب مسافة معلنة']])+check('سهـولة وصول مؤكدة شرط أساسي','mobility')+'<small>أي شرط غير موثق يستبعد العرض؛ لا نفترض مسافة أو سهولة وصول أو تقسيط.</small>';

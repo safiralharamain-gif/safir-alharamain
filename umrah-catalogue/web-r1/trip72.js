@@ -1,29 +1,60 @@
 /* Public trip share selection; URL is untrusted input, prices always resolved from current programme. */
 'use strict';
-const trip72States=new Map(),trip72Keys=['room','adults','quote','pay','children','infants','ca','cb','ia'];
+const trip72States=new Map(),trip72Keys=['room','adults','quote','pay','children','infants','ca','cb','ia','fifth'];
 function trip77Adults(n){return n===1?'بالغ واحد':n===2?'بالغان':n>=3&&n<=10?n+' بالغين':n+' بالغًا'}
 function roomPriceLabel114(r){return 'سعر الفرد في الغرفة '+(['الرباعية','الثلاثية','الثنائية'][r]||'المختارة')}
-function trip72Occupancy114(s){return s.a%[4,3,2][s.r]!==0?'عدد البالغين لا يُكمل الغرفة المختارة؛ السرير والتوزيع والسعر النهائي حسب تأكيد الشركة، وليس حجز غرفة خاصة.':''}
+function validRoom139(r,a){
+ return Number.isInteger(a)&&a>0&&(r===0||r===1&&a%3===0||r===2&&a%2===0)
+}
+function fifth139(s){return s?.r===0&&s.a===5&&s.fifth===true}
+function quoteRoom139(s){return validRoom139(s.r,s.a)}
+function trip72Occupancy114(s){
+ if(!Number.isInteger(s.a)||s.a<1)return 'اكتب عددًا صحيحًا من البالغين أكبر من صفر.';
+ if(s.r===0){
+  if(fifth139(s))return 'نرغب في الإقامة معًا في غرفة واحدة. يمكن إضافة سرير خامس للغرفة الرباعية بنفس سعر الفرد الرباعي، حسب إمكانية الفندق والتوافر وقت الحجز. الطلب لا يؤكد التوافر. في حالة عدم توافر الغرفة الخماسية يكون التوزيع المعتاد 4 أفراد في غرفة رباعية والفرد الخامس في غرفة رباعية أخرى بالمشاركة. يظل الإجمالي المالي ثابتًا في الحالتين.';
+  return 'التسكين الرباعي متاح بالمشاركة مع معتمرين آخرين، الرجال مع الرجال والسيدات مع السيدات، وفقًا للتوافر.'+(s.a===5?' التوزيع الافتراضي 4 في غرفة والخامس في غرفة رباعية أخرى بالمشاركة.':'')
+ }
+ if(validRoom139(s.r,s.a))return '';
+ return (s.r===1?'التسكين الثلاثي يتطلب 3 أفراد لكل غرفة.':'التسكين الثنائي يتطلب فردين لكل غرفة.')+' يمكنك تعديل العدد أو اختيار التسكين الرباعي بالمشاركة.'+(s.r===1&&s.a%2===0?' العدد مناسب للثنائي أيضًا.':s.r===2&&s.a%3===0?' العدد مناسب للثلاثي أيضًا.':'')
+}
+function special139(s,o){
+ if(fifth139(s)&&o?.fifthBedAvailable===false)return 'السرير الخامس غير متاح للبرنامج ده. التوزيع 4 في غرفة والخامس بالمشاركة بنفس السعر.';
+ return validRoom139(s.r,s.a)?'':trip72Occupancy114(s)+' أستفسر عن توزيع خاص للغرف بدون تأكيد حجز.'
+}
+function fifthBox139(o,s,review=false){
+ if(s.r!==0||s.a!==5)return '';
+ if(o.fifthBedAvailable===false&&!s.fifth)return '<small>السرير الخامس غير متاح في البرنامج ده.</small>';
+ return '<label style="display:flex;gap:8px;align-items:center;padding:10px 0"><input type="checkbox" style="width:22px;min-width:22px;height:22px" '+(review?'data-field66':'data-family81')+'="fifth" '+(s.fifth?'checked':'')+'>نرغب في الإقامة معًا في غرفة واحدة</label>'
+}
+function roomLabels139(select,n){
+ if(!select)return;
+ for(const option of select.options){
+  const r=Number(option.value),valid=validRoom139(r,n);
+  option.textContent=rooms[r]+(valid?'':' · غير مناسب للعدد');
+  option.title=valid?'':trip72Occupancy114({r,a:n})
+ }
+}
+
 function trip72RefreshThumb114(o,s){const a=document.querySelector('#page .offerVisual.programCard106');if(a)a.outerHTML=thumbMarkup(o,true,s.r)}
 const trip72Pays={ask:'استفسار عن السداد',cash:'كاش',installment:'تقسيط حسب المتاح'};
 function trip72Int(v,min,max){return /^\d{1,3}$/.test(String(v??''))&&Number.isInteger(+v)&&+v>=min&&+v<=max?+v:null}
 function trip72Quote(v){return /^\d{1,9}(?:\.\d{1,2})?$/.test(String(v??''))&&Number.isFinite(+v)&&+v>0?+v:null}
 function trip72Price(o,r){const n=o?.prices?.[r];return typeof n==='number'&&Number.isFinite(n)&&n>0?n:null}
-function trip81Norm(s){const c=trip72Int(s?.c??0,0,20)??0,i=trip72Int(s?.i??0,0,20)??0;const arr=(v,n,check)=>Array.from({length:n},(_,k)=>check(Array.isArray(v)?v[k]:null));return {...s,c,i,ca:arr(s?.ca,c,v=>trip72Int(v,0,17)),cb:arr(s?.cb,c,v=>['no','yes'].includes(v)?v:''),ia:arr(s?.ia,i,v=>trip72Int(v,0,23))}}
+function trip81Norm(s){const c=trip72Int(s?.c??0,0,20)??0,i=trip72Int(s?.i??0,0,20)??0;const arr=(v,n,check)=>Array.from({length:n},(_,k)=>check(Array.isArray(v)?v[k]:null));return {...s,fifth:fifth139(s),c,i,ca:arr(s?.ca,c,v=>trip72Int(v,0,17)),cb:arr(s?.cb,c,v=>['no','yes'].includes(v)?v:''),ia:arr(s?.ia,i,v=>trip72Int(v,0,23))}}
 function trip72State(o){const old=trip72States.get(o.id);if(old)return trip81Norm(old);const r=trip72Int(room,0,2)??0,a=1;return trip81Norm({r,a,pay:'ask',quote:null,fromLink:false})}
 function trip81ParseList(raw,n,parse){if(!raw||raw.length>200)return [];const vals=raw.split(',');return vals.length===n?vals.map(parse):[]}
 function trip72Read(id,p){if(typeof id!=='string'||!/^[A-Za-z0-9_-]{1,120}$/.test(id))return;const val=k=>p.getAll(k).length===1?p.get(k):null;
  const r=trip72Int(val('room'),0,2)??0,a=trip72Int(val('adults'),1,100)??1,pay=Object.hasOwn(trip72Pays,val('pay'))?val('pay'):'ask';
  let c=trip72Int(val('children'),0,20)??0,i=trip72Int(val('infants'),0,20)??0;if(a+c+i>100){c=0;i=0}
- if(trip72Keys.some(k=>p.has(k))){const st=trip81Norm({r,a,pay,quote:trip72Quote(val('quote')),fromLink:true,c,i,ca:trip81ParseList(val('ca'),c,v=>trip72Int(v,0,17)),cb:trip81ParseList(val('cb'),c,v=>['no','yes'].includes(v)?v:''),ia:trip81ParseList(val('ia'),i,v=>trip72Int(v,0,23))});trip72States.set(id,st);room=r;persons=a;kids=c;babies=i;}
+ if(trip72Keys.some(k=>p.has(k))){const st=trip81Norm({r,a,pay,fifth:val('fifth')==='1',quote:trip72Quote(val('quote')),fromLink:true,c,i,ca:trip81ParseList(val('ca'),c,v=>trip72Int(v,0,17)),cb:trip81ParseList(val('cb'),c,v=>['no','yes'].includes(v)?v:''),ia:trip81ParseList(val('ia'),i,v=>trip72Int(v,0,23))});trip72States.set(id,st);room=r;persons=a;kids=c;babies=i;}
 }
-function trip81Params(s,u){s=trip81Norm(s);if(s.c){u.searchParams.set('children',String(s.c));if(s.ca.some(v=>v!==null))u.searchParams.set('ca',s.ca.map(v=>v??'x').join(','));if(s.cb.some(Boolean))u.searchParams.set('cb',s.cb.map(v=>v||'x').join(','))}if(s.i){u.searchParams.set('infants',String(s.i));if(s.ia.some(v=>v!==null))u.searchParams.set('ia',s.ia.map(v=>v??'x').join(','))}}
+function trip81Params(s,u){if(fifth139(s))u.searchParams.set('fifth','1');else u.searchParams.delete('fifth');s=trip81Norm(s);if(s.c){u.searchParams.set('children',String(s.c));if(s.ca.some(v=>v!==null))u.searchParams.set('ca',s.ca.map(v=>v??'x').join(','));if(s.cb.some(Boolean))u.searchParams.set('cb',s.cb.map(v=>v||'x').join(','))}if(s.i){u.searchParams.set('infants',String(s.i));if(s.ia.some(v=>v!==null))u.searchParams.set('ia',s.ia.map(v=>v??'x').join(','))}}
 function trip72Canonical(u,o){for(const k of trip72Keys)u.searchParams.delete(k);const s=trip72States.get(o.id);if(!s)return;u.searchParams.set('room',String(s.r));u.searchParams.set('adults',String(s.a));if(s.quote!==null)u.searchParams.set('quote',String(s.quote));if(s.pay!=='ask')u.searchParams.set('pay',s.pay);trip81Params(s,u)}
 function trip72Params(o,s,u){u.searchParams.set('room',String(s.r));u.searchParams.set('adults',String(s.a));const price=trip72Price(o,s.r);if(price!==null)u.searchParams.set('quote',String(price));if(s.pay!=='ask')u.searchParams.set('pay',s.pay);trip81Params(s,u);return window.SafirAttribution130?.decorate(u.href)||u.href}
 function trip72Direct(o,s=trip72State(o)){const raw=publicTripURL49(o);return raw?trip72Params(o,s,new URL(raw)):''}
-function trip72Share(o,s=trip72State(o)){const raw=share69IDS.has(o.id)&&(!window.SafirControl81||window.SafirControl81.allowImage(o))?share69Base+'trip/'+encodeURIComponent(o.id)+'/':publicTripURL49(o);return raw?trip72Params(o,s,new URL(raw)):''}
+function trip72Share(o,s=trip72State(o)){const raw=!fifth139(s)&&share69IDS.has(o.id)&&(!window.SafirControl81||window.SafirControl81.allowImage(o))?share69Base+'trip/'+encodeURIComponent(o.id)+'/':publicTripURL49(o);return raw?trip72Params(o,s,new URL(raw)):''}
 // Only the exact owner-supplied Jan21 advertisement names the child's age/bed condition.
-function trip81Family(o,s){s=trip81Norm(s);const n=trip72Price(o,s.r),adult=n===null?null:n*s.a,exact=o.id==='asl1448_13_jan21'&&o.kid===33500&&o.baby===18500&&String(o.notes||'').includes('الطفل من سنتين إلى 12 سنة بدون سرير');
+function trip81Family(o,s){s=trip81Norm(s);const n=trip72Price(o,s.r),adult=n===null||!quoteRoom139(s)?null:n*s.a,exact=o.id==='asl1448_13_jan21'&&o.kid===33500&&o.baby===18500&&String(o.notes||'').includes('الطفل من سنتين إلى 12 سنة بدون سرير');
  const child=s.ca.map((age,k)=>exact&&age!==null&&age>=2&&age<12&&s.cb[k]==='no'?o.kid:null),infant=s.ia.map(age=>exact&&age!==null&&age<24?o.baby:null);
  const ck=child.filter(v=>v!==null),ik=infant.filter(v=>v!==null),pending=child.length-ck.length+infant.length-ik.length,minor=ck.reduce((x,y)=>x+y,0)+ik.reduce((x,y)=>x+y,0);
  return {n,adult,child,infant,ck:ck.length,ik:ik.length,childTotal:ck.reduce((x,y)=>x+y,0),infantTotal:ik.reduce((x,y)=>x+y,0),pending,total:adult!==null&&!pending?adult+minor:null,minor,partial:partialCost106(o),variable:!!(fareRisk95(o).air||fareRisk95(o).fx||startPrice95(o))}
@@ -32,24 +63,24 @@ function trip81MinorLabel126(n,kind){const v=kind==='child'?['طفل واحد','
 function trip81AgeLabel126(n,months=false){if(n===null)return 'عمر غير محدد';if(n===0)return months?'أقل من شهر':'أقل من سنة';if(n===1)return months?'شهر واحد':'سنة واحدة';if(n===2)return months?'شهران':'سنتان';return n+' '+(months?(n<=10?'شهور':'شهرًا'):(n<=10?'سنوات':'سنةً'))}
 function trip81CostLines(o,s){
  s=trip81Norm(s);const f=trip81Family(o,s),out=[];
- if(f.adult!==null)out.push((s.c||s.i||f.partial?'إجمالي البالغين فقط: ':f.variable?'إجمالي البالغين بالسعر المعلن (قد يتغير): ':'الإجمالي للبالغين: ')+fmt(f.adult));
+ if(!quoteRoom139(s))out.push(special139(s,o));else if(f.adult!==null)out.push((s.c||s.i||f.partial?'إجمالي البالغين فقط: ':f.variable?'إجمالي البالغين بالسعر المعلن (قد يتغير): ':'الإجمالي للبالغين: ')+fmt(f.adult));
  else out.push('لم يُعلن سعر البالغين للتسكين المطلوب؛ لا يمكن حساب إجمالي البالغين.');
  if(f.ck)out.push('تكلفة الأطفال بشروط الإعلان ('+trip81MinorLabel126(f.ck,'child')+'): '+fmt(f.childTotal));
  if(f.ik)out.push('تكلفة الرضّع بشروط الإعلان ('+trip81MinorLabel126(f.ik,'infant')+'): '+fmt(f.infantTotal));
- if(s.c||s.i){if(f.total!==null)out.push((f.partial||f.variable?'إجمالي الخدمات المعلنة للأسرة: ':'إجمالي الأسرة حسب الأسعار المعلنة: ')+fmt(f.total));if(s.c>f.ck)out.push('تكلفة غير محتسبة للأطفال ('+trip81MinorLabel126(s.c-f.ck,'child')+'): تحتاج تأكيد العمر أو السرير أو السعر.');if(s.i>f.ik)out.push('تكلفة غير محتسبة للرضّع ('+trip81MinorLabel126(s.i-f.ik,'infant')+'): تحتاج تأكيد العمر أو السعر.');if(f.total===null)out.push('إجمالي الأسرة يحتاج تأكيدًا؛ المبلغ المعلن أعلاه لا يشمل البنود غير المحتسبة.')}
- const occupancy=trip72Occupancy114(s);if(occupancy)out.push(occupancy);return out
+ if(s.c||s.i){if(f.total!==null)out.push((f.partial||f.variable?'إجمالي الخدمات المعلنة للأسرة: ':'إجمالي الأسرة حسب الأسعار المعلنة: ')+fmt(f.total));if(s.c>f.ck)out.push('تكلفة غير محتسبة للأطفال ('+trip81MinorLabel126(s.c-f.ck,'child')+'): تحتاج تأكيد العمر أو السرير أو السعر.');if(s.i>f.ik)out.push('تكلفة غير محتسبة للرضّع ('+trip81MinorLabel126(s.i-f.ik,'infant')+'): تحتاج تأكيد العمر أو السعر.');if(f.total===null&&quoteRoom139(s))out.push('إجمالي الأسرة يحتاج تأكيدًا؛ المبلغ المعلن أعلاه لا يشمل البنود غير المحتسبة.')}
+ const occupancy=special139(s,o)||trip72Occupancy114(s);if(occupancy&&quoteRoom139(s))out.push(occupancy);return out
 }
 function trip81CountText(s){s=trip81Norm(s);return trip77Adults(s.a)+(s.c?' · '+trip81MinorLabel126(s.c,'child'):'')+(s.i?' · '+trip81MinorLabel126(s.i,'infant'):'')}
 function trip81AgeText(s){s=trip81Norm(s);const child=s.ca.map((v,k)=>(s.c===1?'الطفل':'طفل '+(k+1))+': '+trip81AgeLabel126(v)+'، '+(s.cb[k]==='no'?'بدون سرير':s.cb[k]==='yes'?'بسرير':'السرير غير محدد'));const infant=s.ia.map((v,k)=>(s.i===1?'الرضيع':'رضيع '+(k+1))+': '+trip81AgeLabel126(v,true));return [...child,...infant].join('؛ ')}
 function trip72PriceMarkup(o,s){const f=trip81Family(o,s),changed=(s.fromLink||!!window.SafirControl81)&&s.quote!==null&&s.quote!==f.n;return '<div id="trip72Price" class="trip72Price" aria-live="polite"><b>'+esc(roomPriceLabel114(s.r))+'</b><strong>'+esc(f.n!==null?priceDisplay106(o,s.r):'غير معلن للتسكين ده')+'</strong>'+trip81CostLines(o,s).map(v=>'<span>'+esc(v)+'</span>').join('')+(changed?'<p class="notice">السعر المذكور في الرابط مختلف عن السعر المعلن حاليًا. نعتمد السعر الحالي أعلاه.</p>':'')+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+installmentMarkup137(o,s)+'</div>'}
 function trip81MinorMarkup(s){s=trip81Norm(s);let h='';for(let k=0;k<s.c;k++)h+='<div class="trip72Fields"><label>عمر الطفل '+(k+1)+' وقت السفر (سنوات)<input type="number" min="0" max="17" step="1" inputmode="numeric" data-family81="ca" data-index81="'+k+'" aria-label="عمر الطفل '+(k+1)+'" value="'+(s.ca[k]??'')+'" placeholder="اختياري"></label><label>سرير الطفل '+(k+1)+'<select data-family81="cb" data-index81="'+k+'"><option value="">غير محدد</option><option value="no" '+(s.cb[k]==='no'?'selected':'')+'>بدون سرير</option><option value="yes" '+(s.cb[k]==='yes'?'selected':'')+'>بسرير</option></select></label></div>';for(let k=0;k<s.i;k++)h+='<label>عمر الرضيع '+(k+1)+' وقت السفر (شهور)<input type="number" min="0" max="23" step="1" inputmode="numeric" data-family81="ia" data-index81="'+k+'" aria-label="عمر الرضيع '+(k+1)+'" value="'+(s.ia[k]??'')+'" placeholder="اختياري"></label>';return h}
 function trip81Fields(s){s=trip81Norm(s);return '<div class="pair"><label>عدد الأطفال<input type="number" min="0" max="20" step="1" inputmode="numeric" data-family81="c" aria-label="عدد الأطفال" value="'+s.c+'"></label><label>عدد الرضّع<input type="number" min="0" max="20" step="1" inputmode="numeric" data-family81="i" aria-label="عدد الرضع" value="'+s.i+'"></label></div><div data-minors81>'+trip81MinorMarkup(s)+'</div>'}
-function trip81PanelFields(s){return '<div class="trip72Fields"><label>نوع الغرفة<select id="trip72Room" aria-label="نوع الغرفة">'+rooms.map((v,i)=>'<option value="'+i+'" '+(s.r===i?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label>عدد البالغين<input id="trip72Adults" aria-label="عدد البالغين" type="number" min="1" max="100" step="1" inputmode="numeric" value="'+s.a+'"></label><label>طريقة السداد المطلوبة<select id="trip72Pay" aria-label="طريقة السداد المطلوبة">'+Object.entries(trip72Pays).map(([k,v])=>'<option value="'+k+'" '+(s.pay===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div>'+trip81Fields(s)}
-function trip72Panel(o){const s=trip72State(o);return '<section class="card trip72Panel" data-trip114="'+esc(o.id)+'" aria-label="اختيار التسكين والمسافرين"><h3>اختار التسكين وعدد المسافرين</h3>'+trip81PanelFields(s)+trip72PriceMarkup(o,s)+'<small>أسعار الأطفال والرضّع حسب شروط الإعلان والعمر وقت السفر. اختيار التقسيط للاستفسار، وليس موافقة على التقسيط.</small></section>'}
+function trip81PanelFields(s,o=activeBooking112(detail)){return '<div class="trip72Fields"><label>نوع الغرفة<select id="trip72Room" aria-label="نوع الغرفة">'+rooms.map((v,i)=>'<option value="'+i+'" '+(s.r===i?'selected':'')+'>'+esc(v)+(validRoom139(i,s.a)?'':' · غير مناسب للعدد')+'</option>').join('')+'</select></label><label>عدد البالغين<input id="trip72Adults" aria-label="عدد البالغين" type="number" min="1" max="100" step="1" inputmode="numeric" value="'+s.a+'"></label><label>طريقة السداد المطلوبة<select id="trip72Pay" aria-label="طريقة السداد المطلوبة">'+Object.entries(trip72Pays).map(([k,v])=>'<option value="'+k+'" '+(s.pay===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label></div><div data-bed139>'+fifthBox139(o,s)+'</div>'+trip81Fields(s)}
+function trip72Panel(o){const s=trip72State(o);return '<section class="card trip72Panel" data-trip114="'+esc(o.id)+'" aria-label="اختيار التسكين والمسافرين"><h3>اختار التسكين وعدد المسافرين</h3>'+trip81PanelFields(s,o)+trip72PriceMarkup(o,s)+'<small>أسعار الأطفال والرضّع حسب شروط الإعلان والعمر وقت السفر. اختيار التقسيط للاستفسار، وليس موافقة على التقسيط.</small></section>'}
 function trip81Commit(o,s){s=trip81Norm(s);s.quote=trip72Price(o,s.r);s.fromLink=false;trip72States.set(o.id,s);room=s.r;persons=s.a;kids=s.c;babies=s.i;const u=new URL(location.href);if(u.searchParams.get('trip')===o.id){trip72Canonical(u,o);history.replaceState(history.state,'',u.href)}window.safirCommitHistory122?.();return s}
 function trip81CanAct(id){return (!window.SafirControl81||window.SafirControl81.fresh())&&!(detail===id&&['details','calc'].includes(active)&&document.querySelector('#page .trip72Panel [aria-invalid=true]'))}
 function trip81Field(s,key,val,k,badInput=false){let v,msg='',out=trip81Norm(s);
- if(key==='r'){v=trip72Int(val,0,2);if(v===null)msg='اختار نوع غرفة صحيح.';else{out.r=v}}
+ if(key==='fifth')out.fifth=val===true;else if(key==='r'){v=trip72Int(val,0,2);if(v===null)msg='اختار نوع غرفة صحيح.';else{out.r=v}}
  else if(key==='a'||key==='c'||key==='i'){v=trip72Int(val,key==='a'?1:0,key==='a'?100:20);if(v===null)msg=key==='a'?'اكتب عدد البالغين الصحيح من 1 إلى 100.':key==='c'?'اكتب عدد الأطفال عددًا صحيحًا من 0 إلى 20.':'اكتب عدد الرضع عددًا صحيحًا من 0 إلى 20.';else out[key]=v}
  else if(key==='pay'){if(!Object.hasOwn(trip72Pays,val))msg='اختار طريقة السداد.';else out.pay=val}
  else if(key==='ca'||key==='ia'){v=val===''?null:trip72Int(val,0,key==='ca'?17:23);if(badInput||val!==''&&v===null)msg=key==='ca'?'عمر الطفل بالسنوات من 0 إلى 17 أو سيبه غير محدد.':'عمر الرضيع بالشهور من 0 إلى 23 أو سيبه غير محدد.';else out[key][k]=v}
@@ -68,9 +99,10 @@ function trip81ResizePreview126(t){if(!t||t.hidden)return;t.style.height='auto';
 function trip81FocusError126(panel){const bad=panel?.querySelector('[aria-invalid=true]');if(bad){bad.focus({preventScroll:true});bad.scrollIntoView({block:'nearest',behavior:'auto'});return true}return false}
 function trip81ApplyField(el,key,k=null){
  const o=activeBooking112(detail);if(!o||!['details','calc'].includes(active))return;const panel=el.closest('.trip72Panel');if(!panel||panel.dataset.trip114!==o.id)return;
- const before=trip72State(o),res=trip81Field(before,key,el.value,k,!!el.validity?.badInput);document.querySelectorAll('#page .share69Actions textarea[data-share-copy77]').forEach(t=>t.remove());
+ const before=trip72State(o),res=trip81Field(before,key,key==='fifth'?el.checked:el.value,k,!!el.validity?.badInput);document.querySelectorAll('#page .share69Actions textarea[data-share-copy77]').forEach(t=>t.remove());
  const box=active==='calc'?$('total'):$('trip72Price');if(res.msg){trip81Error126(el,res.msg);if(box){box.hidden=true;box.style.setProperty('display','none','important')}document.querySelectorAll('#page .share69Actions [data-share-status69]').forEach(n=>n.textContent='');trip81ActionState();return}
  trip81Error126(el,'');const s=trip81Commit(o,res.s);if((key==='c'||key==='i')&&before[key]!==s[key])panel.querySelector('[data-minors81]').innerHTML=trip81MinorMarkup(s);
+ if(key==='a'||key==='r'){panel.querySelector('[data-bed139]').innerHTML=fifthBox139(o,s);roomLabels139(panel.querySelector('#trip72Room'),s.a)}
  if(key==='r'&&$('trip72Adults')){if($('trip72Adults').getAttribute('aria-invalid')!=='true')$('trip72Adults').value=s.a;if(active==='details')trip72RefreshThumb114(o,s)}
  if(!panel.querySelector('[aria-invalid=true]')){if(box){box.hidden=false;box.style.removeProperty('display')}const t=$('trip72Price');if(t)t.outerHTML=trip72PriceMarkup(o,s);if(active==='calc')total();trip81ActionState();if(active==='details'){if(typeof share69Prepare==='function')share69Prepare();window.SafirDetail122?.refresh(o,s)}}else{if(box){box.hidden=true;box.style.setProperty('display','none','important')}trip81ActionState()}
 }

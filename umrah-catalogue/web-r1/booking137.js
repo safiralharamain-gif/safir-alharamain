@@ -1,6 +1,6 @@
 /* Phase 7A: fast text enquiry is explicit and independent of detailed photo booking. */
 function installmentTerms137(o,s){
- s=trip81Norm(s);const strict=paymentTerms102(o,s.r,s.a);
+ s=trip81Norm(s);if(!quoteRoom139(s))return null;const strict=paymentTerms102(o,s.r,s.a);
  if(strict)return {...strict,advertised:false};
  if(!['asl1448_02','asl1448_07','asl1448_13_jan21'].includes(o.id)||!fullMatch115(o)||o.installments!==true||o.deposit!==60||o.months!==5||o.plan!=='60% قبل السفر + 40% بعد العودة على 5 أشهر'||fareRisk95(o).air||fareRisk95(o).fx||startPrice95(o))return null;
  const f=trip81Family(o,s);if(f.adult===null||f.adult<=0)return null;
@@ -8,11 +8,11 @@ function installmentTerms137(o,s){
 }
 function installmentLines137(o,s){
  const t=installmentTerms137(o,s);
- if(!t)return [o.installments===true?'التقسيط معلن لكن المقدم أو القسط يحتاج تأكيدًا.':'التقسيط غير معلن لهذا البرنامج؛ استفسار فقط.'];
+ if(!quoteRoom139(s))return ['تأكيد توزيع الغرف والسعر مطلوب قبل حساب الأقساط.'];if(!t)return [o.installments===true?'التقسيط معلن لكن المقدم أو القسط يحتاج تأكيدًا.':'التقسيط غير معلن لهذا البرنامج؛ استفسار فقط.'];
  return ['حساب التقسيط للبالغين فقط '+(t.advertised?'حسب الشرط المعلن للمراجعة':'حسب شروط السداد المراجعة')+': المقدم '+(t.advertised?'قبل السفر ':'')+fmt(t.down)+'، المتبقي '+(t.advertised?'بعد العودة ':'')+fmt(t.left)+'، '+t.months+' أقساط شهرية × '+fmt(t.regular)+(t.last!==t.regular?' (الأخير '+fmt(t.last)+')':'')+'.','الحساب لا يشمل أقساط الأطفال أو الرضّع أو أي رسوم غير معلنة، ولا يعني الموافقة على التقسيط.']
 }
 function installmentMarkup137(o,s){
- if(s.pay!=='installment')return '';
+ if(s.pay!=='installment'||!quoteRoom139(s))return '';
  const t=installmentTerms137(o,s);
  if(!t)return '<p class="notice">'+esc(installmentLines137(o,s)[0])+'</p>';
  const box=(label,n)=>'<div>'+label+'<b>'+esc(fmt(n))+'</b></div>';
@@ -22,7 +22,7 @@ function fastInquiry137(o,s){
  s=trip81Norm(s);const f=trip81Family(o,s),safe=x=>safePublicText100(String(x||'')),raw=trip72Direct(o,s),at=window.SafirAttribution130?.inquiry(raw,o.id)||{url:raw,code:''},owner=isAslBrand105(o.company)&&!o.license;
  const t=s.pay==='installment'&&installmentTerms137(o,s);
  const pay=t?'تقسيط البالغين مبدئيًا: مقدم '+fmt(t.down)+'، باقي '+fmt(t.left)+'، '+t.months+' × '+fmt(t.regular)+(t.last!==t.regular?'، الأخير '+fmt(t.last):'')+((s.c||s.i)?'، بدون أقساط الأطفال والرضّع':''):s.pay==='installment'?'طلب تقسيط · '+installmentLines137(o,s)[0]:s.pay==='cash'?'كاش':'ما طرق السداد؟';
- const costs=trip81CostLines(o,s).filter(x=>!/^تكلفة (الأطفال|الرضّع) بشروط/.test(x)&&!(f.total!==null&&(s.c||s.i)&&x.startsWith('إجمالي البالغين'))).map(x=>x.replace(/^إجمالي (الخدمات المعلنة للأسرة|الأسرة حسب الأسعار المعلنة)/,'إجمالي الأسرة المبدئي'));
+ const costs=trip81CostLines(o,s).map(x=>x===trip72Occupancy114(s)&&s.r===0?(fifth139(s)?'نرغب في الإقامة معًا في غرفة واحدة بإضافة سرير خامس بنفس سعر الفرد الرباعي إن أمكن. برجاء تأكيد التوافر.':s.a===5?'4 في غرفة والخامس بالمشاركة.':'رباعي بالمشاركة حسب التوافر.'):x).filter(x=>!/^تكلفة (الأطفال|الرضّع) بشروط/.test(x)&&!(f.total!==null&&(s.c||s.i)&&x.startsWith('إجمالي البالغين'))).map(x=>x.replace(/^إجمالي (الخدمات المعلنة للأسرة|الأسرة حسب الأسعار المعلنة)/,'إجمالي الأسرة المبدئي'));
  return ['السلام عليكم، ممكن تأكيد السعر والتوفر؟',safe(o.title)+' · '+travelDate116(o),owner?'أصل المقام · مين الشركة المنفذة؟':safe(companyName(o)),roomPriceLabel114(s.r).replace('سعر الفرد في ','')+' · '+trip81CountText(s),trip81AgeText(s),...costs,pay,o.excluded?'غير مشمول: '+safe(o.excluded):'',priceCaution95(o),at.code,at.url||safe(o.id)].filter(Boolean).join('\n')
 }
 function fastBookingURL137(b,text){

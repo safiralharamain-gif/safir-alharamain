@@ -18,10 +18,10 @@ function plan(o,r,n){
 window.total=function(){
  const t=D.getElementById('total');if(!t)return;const o=activeBooking112(detail);if(!o){t.textContent='البرنامج مش متاح حاليًا.';return}if(!trip81CanAct(detail))return;
  const s=trip72State(o),f=trip81Family(o,s);let html='<section class="cost66-box"><h3>تفاصيل الحساب</h3>'+trip72PriceMarkup(o,s);
- const payment=!f.partial&&!s.c&&!s.i?plan(o,s.r,s.a):null;
+ const payment=quoteRoom139(s)&&!f.partial&&!s.c&&!s.i?plan(o,s.r,s.a):null;
  if(payment)html+='<details class="cost66-plan" open><summary>المقدم والأقساط</summary>'+row(o,'المقدم',payment.down)+row(o,'المتبقي',payment.left)+row(o,'عدد الأقساط',String(payment.months))+row(o,'القسط المنتظم',payment.regular)+(payment.last!==payment.regular?row(o,'القسط الأخير',payment.last):'')+'<small>'+esc(payment.label)+'</small></details>';
  else if(o.installments===true)html+='<p class="sub">تقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.</p>';
- if(!f.partial&&!s.c&&!s.i&&s.a>=2&&typeof roomAlternatives127==='function'){const choices=roomAlternatives127(o.prices,s.a);if(choices.length)html+='<details class="cost66-plan"><summary>بدائل توزيع الغرف (حسابيًا)</summary><small>دي بدائل حسابية فقط؛ توفر الغرف يحتاج مراجعة مع الشركة.</small>'+choices.map(x=>row(o,[x.quad&&x.quad+' رباعي',x.triple&&x.triple+' ثلاثي',x.double&&x.double+' ثنائي'].filter(Boolean).join(' + '),x.total)).join('')+'</details>'}
+ if(quoteRoom139(s)&&!f.partial&&!s.c&&!s.i&&s.a>=2&&typeof roomAlternatives127==='function'){const choices=roomAlternatives127(o.prices,s.a);if(choices.length)html+='<details class="cost66-plan"><summary>بدائل توزيع الغرف (حسابيًا)</summary><small>دي بدائل حسابية فقط؛ توفر الغرف يحتاج مراجعة مع الشركة.</small>'+choices.map(x=>row(o,[x.quad&&x.quad+' رباعي',x.triple&&x.triple+' ثلاثي',x.double&&x.double+' ثنائي'].filter(Boolean).join(' + '),x.total)).join('')+'</details>'}
  html+=services122(o)+'<p class="sub">الأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.</p>'+(!f.partial?'<button type="button" class="full minor" onclick="go(&quot;doorPage102&quot;)">احسب المواصلات والمصاريف من باب البيت</button>':'')+'</section>';t.innerHTML=html
 };
 const old=window.publishedLabel122;

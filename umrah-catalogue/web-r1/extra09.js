@@ -53,6 +53,7 @@ function matcher(){
 }
 function matchSearch(e){
  e.preventDefault();const draft=matchDraft121(),num=Number(draft.count),budget=Number(draft.budget);if(!Number.isInteger(num)||num<1||num>50)return window.SafirRequest66.invalid('matchCount','عدد البالغين لازم يكون رقم صحيح من ١ إلى ٥٠.');if(!Number.isInteger(budget)||budget<1||budget>50000000)return window.SafirRequest66.invalid('matchBudget','اكتب ميزانية صحيحة بالجنيه من ١ إلى ٥٠ مليون، من غير كسور.');
+ if(!validRoom139(draft.room,num)){$('matchResults').textContent=trip72Occupancy114({r:draft.room,a:num});return}
  matchSubmitted=true;matchPrefs={...draft,count:num,budget};save('match09',matchPrefs);room=matchPrefs.room;
  const cap=matchPrefs.basis==='person'?budget*num:budget,want=matchPrefs.airport;
  const candidates=visibleOffers102().filter(o=>(!matchPrefs.gov||areaFor(o)===matchPrefs.gov)&&(matchPrefs.season==='الكل'||norm([o.title,o.period,o.season].join(' ')).includes(norm(matchPrefs.season))));
@@ -122,7 +123,7 @@ function compareOriginMarkup122(){
 }
 function restoreCompareCount122(){const n=compareOrigin122?.previous;if(Number.isInteger(n)&&n>=1&&n<=50){compareOrigin122=null;compareCount=n;save('compareCount09',n);render()}}
 function familyCompareRows(rows){let count=Math.max(1,Math.min(50,Math.trunc(Number(compareCount)||1)));
- return '<section class="card"><h3>إجمالي تكلفة البالغين</h3><label>عدد البالغين<input type="number" min="1" max="50" value="'+count+'" onchange="setCompareCount(this.value)"></label><div id="familyCompareTotals77">'+rows.map(o=>line(esc(companyName(o))+' · '+esc(o.title),DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[room])&&o.prices[room]>0?(startPrice95(o)?'يبدأ من ':'')+localFmt(o.prices[room]*count)+(priceCaution95(o)?' · '+priceCaution95(o):''):'غير متاح')).join('')+'</div><small>لا يشمل الأطفال أو رسومًا غير معلنة؛ التسكين النهائي يحتاج تأكيد الشركة.</small>'+(count%[4,3,2][room]!==0?'<p class="notice">عدد البالغين لا يُكمل غرف نوع التسكين المختار؛ راجع التوزيع والسعر مع الشركة.</p>':'')+'</section>'
+ return '<section class="card"><h3>تكلفة البالغين</h3><label>عدد البالغين<input type="number" min="1" max="50" value="'+count+'" onchange="setCompareCount(this.value)"></label><div id="familyCompareTotals77">'+(!validRoom139(room,count)?'':rows.map(o=>line(esc(companyName(o))+' · '+esc(o.title),DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[room])&&o.prices[room]>0?(startPrice95(o)?'يبدأ من ':'')+localFmt(o.prices[room]*count)+(priceCaution95(o)?' · '+priceCaution95(o):''):'غير متاح')).join(''))+'</div><small>لا يشمل الأطفال أو رسومًا غير معلنة؛ التسكين النهائي يحتاج تأكيد الشركة.</small>'+(trip72Occupancy114({r:room,a:count})?'<p class="notice">'+esc(trip72Occupancy114({r:room,a:count}))+'</p>':'')+'</section>'
 }
 function setCompareCount(v){v=Number(v);if(!Number.isInteger(v)||v<1||v>50)return notice('اختار عددًا من 1 إلى 50');compareOrigin122=null;compareCount=v;save('compareCount09',v);render()}
 function recent09(){

@@ -17,7 +17,7 @@
  document.addEventListener('input',recordInput,true);document.addEventListener('change',recordInput,true);
  document.addEventListener('reset',e=>{if(e.target.matches('form[data-service]')||(isService&&e.target.matches('main form')))formDirty=false;for(const t of dirtyNodes)if(e.target.contains(t))dirtyNodes.delete(t)},true);
  function preserved(t){if(!isMain())return false;if(t.matches('.shopSearch110 input')&&typeof q==='string')return t.value===q;
-  if(typeof trip72States!=='undefined'&&active==='details'){const s=trip72States.get(detail);if(s){if(t.id==='trip72Room')return Number(t.value)===s.r;if(t.id==='trip72Adults')return Number(t.value)===s.a;if(t.id==='trip72Pay')return t.value===s.pay;const k=t.dataset.family81;if(k){if(t.getAttribute('aria-invalid')==='true')return false;if(k==='c'||k==='i')return Number(t.value)===s[k];const j=Number(t.dataset.index81);return k==='cb'?t.value===s.cb?.[j]:((t.value===''?null:Number(t.value))===s[k]?.[j])}}}
+  if(typeof trip72States!=='undefined'&&active==='details'){const s=trip72States.get(detail);if(s){if(t.id==='trip72Room')return Number(t.value)===s.r;if(t.id==='trip72Adults')return Number(t.value)===s.a;if(t.id==='trip72Pay')return t.value===s.pay;const k=t.dataset.family81;if(k){if(t.getAttribute('aria-invalid')==='true')return false;if(k==='fifth')return t.checked===!!s.fifth;if(k==='c'||k==='i')return Number(t.value)===s[k];const j=Number(t.dataset.index81);return k==='cb'?t.value===s.cb?.[j]:((t.value===''?null:Number(t.value))===s[k]?.[j])}}}
   return false
  }
  function dirty(){for(const t of dirtyNodes)if(!t.isConnected||preserved(t))dirtyNodes.delete(t);return dirtyNodes.size>0}
@@ -37,7 +37,7 @@
     if(typeof resultCostFilter82==='string')s.resultCost=resultCostFilter82;if(typeof priceDuration119==='number')s.priceDays=priceDuration119;if(active==='sharedCatalog79'&&typeof sharedCatalogSnapshot79==='function')s.shared=sharedCatalogSnapshot79();if(active==='liveResults82'&&typeof liveFilterSnapshot82==='function')s.live=liveFilterSnapshot82();if(typeof dateFrom==='string')s.dateFrom=bounded(dateFrom,20);if(typeof dateTo==='string')s.dateTo=bounded(dateTo,20);
     if(typeof durationMin!=='undefined')s.durationMin=bounded(String(durationMin||''),5);if(typeof durationMax!=='undefined')s.durationMax=bounded(String(durationMax||''),5);
     if(typeof searchCompany==='string')s.searchCompany=bounded(searchCompany,160);if(typeof national46Snapshot==='function')s.national46=national46Snapshot();
-    if(typeof persons==='number')s.adults=number(persons,1,100);if(active==='details'&&typeof trip72States!=='undefined'&&trip72States.has(detail)){const x=trip72States.get(detail);s.trip72={r:x.r,a:x.a,pay:x.pay,quote:x.quote,fromLink:x.fromLink,c:x.c,i:x.i,ca:x.ca,cb:x.cb,ia:x.ia}}
+    if(typeof persons==='number')s.adults=number(persons,1,100);if(active==='details'&&typeof trip72States!=='undefined'&&trip72States.has(detail)){const x=trip72States.get(detail);s.trip72={r:x.r,a:x.a,pay:x.pay,quote:x.quote,fromLink:x.fromLink,c:x.c,i:x.i,ca:x.ca,cb:x.cb,ia:x.ia,fifth:x.fifth===true}}
    }else{const f=document.getElementById('archive-search');if(f)s.archive=bounded(f.value)}
    return s;
  }
@@ -53,7 +53,7 @@
      if(typeof searchCompany==='string')searchCompany=bounded(s.searchCompany,160);
      if(typeof shopPage110==='number')shopPage110=number(s.shopPage,1,20);
      if(s.route==='sharedCatalog79'){restoreSharedCatalog79(s.shared);go(s.route)}else if(s.route==='liveResults82'){restoreLiveFilter82(s.live);go(s.route)}else if(['national46','nationalCompany46'].includes(s.route)){national46Restore(s.national46);national46State.restoreY=s.y;go(s.route)}else if(s.route==='details'){
-      if(typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(s.id)){if(s.trip72&&typeof trip72States!=='undefined'){const r=trip72Int(s.trip72.r,0,2),a=trip72Int(s.trip72.a,1,100);if(r!==null&&a!==null){const x=trip81Norm({r,a,pay:Object.hasOwn(trip72Pays,s.trip72.pay)?s.trip72.pay:'ask',quote:trip72Quote(s.trip72.quote),fromLink:true,c:s.trip72.c,i:s.trip72.i,ca:s.trip72.ca,cb:s.trip72.cb,ia:s.trip72.ia});if(a+x.c+x.i<=100){room=r;persons=a;kids=x.c;babies=x.i;trip72States.set(s.id,x)}}}else if(typeof persons==='number'&&Number.isInteger(s.adults))persons=number(s.adults,1,100);go('details',s.id)}
+      if(typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(s.id)){if(s.trip72&&typeof trip72States!=='undefined'){const r=trip72Int(s.trip72.r,0,2),a=trip72Int(s.trip72.a,1,100);if(r!==null&&a!==null){const x=trip81Norm({r,a,pay:Object.hasOwn(trip72Pays,s.trip72.pay)?s.trip72.pay:'ask',quote:trip72Quote(s.trip72.quote),fromLink:true,c:s.trip72.c,i:s.trip72.i,ca:s.trip72.ca,cb:s.trip72.cb,ia:s.trip72.ia,fifth:s.trip72.fifth===true});if(a+x.c+x.i<=100){room=r;persons=a;kids=x.c;babies=x.i;trip72States.set(s.id,x)}}}else if(typeof persons==='number'&&Number.isInteger(s.adults))persons=number(s.adults,1,100);go('details',s.id)}
       else go('details','');
      }else if(s.route==='firm'){
       if(typeof chosenFirm==='string'&&publicFirms105().some(o=>o.key===s.firm)){chosenFirm=s.firm;go('firm')}else go('companies')
