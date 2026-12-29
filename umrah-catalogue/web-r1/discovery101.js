@@ -107,7 +107,86 @@ for(const [label,canonical,names] of [["قصر الأنصار جولدن تول�
 const generic=new Set('فندق|فنادق|مكة|مكة المكرمة|المدينة|المدينة المنورة|الحرم|شركة|عمرة|رمضان|شعبان|رجب|شوال|برج العرب|القاهرة|الإسكندرية|تقسيط|برج|الكل'.split('|').map(key));
 const unknown=/^(?:غير (?:معلن|محدد|معروف)|الفندق لم يعلن|لم يعلن|بدون مبيت|المنطقه المركزيه|المنطقه الغربيه|المنطقه الشماليه|فندق غير محدد)$/u;
 function hotelRecords(o){const out=[],seen=new Set;for(const city of["hotel","madina"]){const original=String(o?.[city]??"").trim();if(!original)continue;const flagged=/أو ما يماثله|او ما يماثله|راجع التسكين/u.test(original);const reduced=original.replace(/\(\s*راجع التسكين\s*\)/g,"").replace(/\s+(?:أو|او)\s+ما يماثله\s*$/,"").trim();const bits=reduced.split(/\s*\/\s*|\s+(?:أو|او)\s+/u).map(s=>s.trim()).filter(Boolean);for(const name of bits){const own=key(name);if(!own||unknown.test(own))continue;const alias=aliasMaps[city].get(own),identity=city+":"+(alias?.canonical||own);if(seen.has(identity))continue;seen.add(identity);const group=/^مجموعه\s/u.test(own);out.push({identity,city,label:alias?.label||name.replace(/^(?:فندق|فنادق)\s+/,"").trim(),terms:[own,...(alias?.aliases||[]).map(key)],conditional:flagged||bits.length>1,group,original})}}return out}
-function hotelMatches(o,s){const needle=key(s);if(needle.length<3||generic.has(needle))return[];return hotelRecords(o).filter(h=>h.terms.some(v=>v.includes(needle)))}
+/* R152: city/country phrases qualify the hotel name, not its identity.
+   Keep literal names and existing aliases unchanged; never fuzzy-match a real result. */
+const broadHotelWords=new Set(['ابراج','برج','قصر','فندق','فنادق','مجموعه','نزل','مكه','المدينه','الحرم','السعوديه','ال','من','في']);
+function hotelQueryParts(s){
+ const literal=key(s);
+ let needle=literal,city='',conflict=false,qualified=false;
+ const names=[['hotel','(?:مكه(?: المكرمه)?)'],['madina','(?:المدينه(?: المنوره)?)']];
+ const country='(?:المملكه العربيه السعوديه|السعوديه)';
+ const describe=(next)=>{if(next&&city&&next!==city)conflict=true;if(next)city=next;qualified=true};
+ // Allow only boundary qualifiers. Never drop arbitrary words, such as room,
+ // date, company, or a hotel number, or implicitly match another city.
+ for(let i=0;i<6&&needle;i++){
+  const before=needle;
+  needle=needle.replace(/^(?:فندق|فنادق)\s+|\s+(?:فندق|فنادق)$/g,'').trim();
+  for(const [c,p] of [...names,['',country]]){
+   const prefixes=new RegExp('^(?:(?:في|ب) )?(?:ب)?'+p+'(?: |$)');
+   const suffixes=new RegExp('(?:^| )(?:(?:في|ب) )?(?:ب)?'+p+'$');
+   if(prefixes.test(needle)){needle=needle.replace(prefixes,'').trim();describe(c)}
+   if(suffixes.test(needle)){needle=needle.replace(suffixes,'').trim();describe(c)}
+  }
+  if(before===needle)break
+ }
+ return {literal,needle,city,qualified,conflict}
+}
+function hotelRecordMatch(h,p,anyCity=false){
+ if(!p.literal||p.literal.length<3||generic.has(p.literal)||p.conflict||!anyCity&&p.city&&h.city!==p.city)return false;
+ if(h.terms.some(v=>v.includes(p.literal)))return true;
+ if(!p.qualified||!p.needle||p.needle.length<3||generic.has(p.needle)||broadHotelWords.has(p.needle))return false;
+ return h.terms.some(v=>v.includes(p.needle))
+}
+function hotelMatches(o,s,p=hotelQueryParts(s)){if(p.literal.length<3||generic.has(p.literal)||p.conflict)return[];return hotelRecords(o).filter(h=>hotelRecordMatch(h,p))}
+function hotelAwareMatch(o,s,p){
+ if(!p.qualified||!p.city||p.literal.length<3||generic.has(p.literal))return plainMatches(o,s)||hotelMatches(o,s,p).length>0;
+ const records=hotelRecords(o);
+ if(records.some(h=>hotelRecordMatch(h,p)))return true;
+ if(records.some(h=>hotelRecordMatch(h,p,true)))return false;
+ return plainMatches(o,s)
+}
+function hotelSuggestionDistance(a,b){
+ // Optimal string alignment: substitutions, insert/delete, adjacent transposition.
+ const x=[...a],y=[...b],d=Array.from({length:x.length+1},()=>new Array(y.length+1).fill(0));
+ for(let i=0;i<=x.length;i++)d[i][0]=i;for(let j=0;j<=y.length;j++)d[0][j]=j;
+ for(let i=1;i<=x.length;i++)for(let j=1;j<=y.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(x[i-1]===y[j-1]?0:1));
+  if(i>1&&j>1&&x[i-1]===y[j-2]&&x[i-2]===y[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)
+ }
+ return d[x.length][y.length]
+}
+function hotelSuggestions(rows,s,max=6){
+ const p=hotelQueryParts(s),want=p.qualified?p.needle:p.literal;
+ if(!want||want.length<3||generic.has(want)||broadHotelWords.has(want)||p.conflict)return[];
+ const seen=new Map,exact=[],near=[];
+ for(const o of rows)for(const h of hotelRecords(o))if(!seen.has(h.identity)&&(!p.city||p.city===h.city))seen.set(h.identity,h);
+ const numeric=v=>(v.match(/\d+/g)||[]).join(',');
+ const compact=v=>v.replace(/\s+/g,'');
+ const target=compact(want);
+ for(const h of seen.values()){
+  const city=h.city==='hotel'?'مكة المكرمة':'المدينة المنورة';
+  const label=h.label;
+  if(!label||label.length>60||/[<>@]|https?:|www\.|(?:[0-9٠-٩۰-۹][\s().-]*){7,}/i.test(label))continue;
+  // Keep the geographic choice when a qualified suggestion is selected.
+  const labelHasCity=hotelQueryParts(label).city===h.city;
+  const name=p.city&&!labelHasCity?label+' '+city:label;
+  if(name.length>60)continue;
+  if(hotelRecordMatch(h,p)){const match=h.terms.some(v=>v===p.literal||v===want);exact.push({name,score:match?0:1});continue}
+  if(target.length<5)continue;
+  let score=Infinity;
+  for(const t of h.terms){
+   if(numeric(t)!==numeric(want))continue;
+   const term=compact(t),limit=target.length>=9?2:1;
+   if(Math.abs(term.length-target.length)>limit)continue;
+   const v=hotelSuggestionDistance(target,term);
+   if(v<=limit&&v/Math.max(target.length,term.length)<=.22)score=Math.min(score,v)
+  }
+  if(Number.isFinite(score))near.push({name,score})
+ }
+ // Close spelling guesses are explicit suggestions, never applied as results.
+ const choices=(exact.length?exact:near).sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name,'ar'));
+ return [...new Set(choices.map(x=>x.name))].slice(0,max)
+}
 function plainMatches(o,s){const preset=normalize(s);if(preset===normalize('المدينة أولًا'))return /^(?:المدينه|المدينه اولا|المدينه مباشره)$/.test(normalize(o.first));if(preset===normalize('طيران مباشر'))return /(?:^| )مباشر(?:ه|ا)?(?: |$)/.test(normalize(o.flight))&&!/غير مباشر|ليس مباشر/.test(normalize(o.flight));if(preset===normalize('أسبوع قصير')){const days=Number(o.days);return Number.isInteger(days)&&days>=6&&days<=8}const values=[areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(" ");return norm(values).includes(norm(s))||normalize(values).includes(normalize(s))}
 const make=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!==undefined)x.textContent=txt;return x};
 function publicText(v){try{return safePublicText100(v)||''}catch(_){return String(v??'')}}
@@ -147,8 +226,8 @@ function addStyle(){const s=make('style');s.id='r25HotelCSS';s.textContent=`
 .darkType .r25HotelPrice:not(.selected) b{color:#d4b273}
 @media(max-width:360px){.r25HotelIntro,.r25HotelRecord{padding:8px}.r25HotelTrip{padding:7px}.r25HotelActions{grid-template-columns:1fr 1fr}.r25HotelActions .primary{grid-column:1/-1}}
 `;document.head.append(s)}
-window.HotelSearch135=Object.freeze({normalize:key,records:hotelRecords,matches:hotelMatches});
-function install(){if(typeof filteredOffers100!=="function"||typeof showResults!=="function")return;addStyle();const previousFilter=window.filteredOffers100;window.filteredOffers100=function(){const query=String(q||"");if(!query.trim()||/^\d+$/.test(normalize091(query)))return previousFilter.apply(this,arguments);const oldQ=q,oldSort=sortMode,duration=oldSort==="price"||oldSort==="dayPrice";let rows;try{q="";if(duration)sortMode="default";rows=previousFilter.apply(this,arguments)}finally{q=oldQ;sortMode=oldSort}rows=rows.filter(o=>plainMatches(o,query)||hotelMatches(o,query).length);return duration?(["all","complete"].includes(resultCostFilter82)?durationRows119(rows):rows.filter(o=>DurationPrice119.duration(o)===priceDuration119||DurationPrice119.duration(o)===null)):rows};const previousResults=window.showResults;window.showResults=function(){const result=previousResults.apply(this,arguments);if(active==="home"&&String(q||"").trim()){const root=document.getElementById("results");if(root){const rows=window.filteredOffers100();groupResults(root,rows,q);position()}}else position();return result};let pending=false;const queue=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;position()})}};const page=document.getElementById("page");if(page)new MutationObserver(queue).observe(page,{childList:true,subtree:true});const metrics=document.querySelector(".statsR4");if(metrics&&active==="home"&&typeof homeMetricsMarkup135==="function"&&metrics.outerHTML!==homeMetricsMarkup135())metrics.outerHTML=homeMetricsMarkup135();if(active==="home"&&String(q||"").trim())window.showResults()}
+window.HotelSearch135=Object.freeze({normalize:key,records:hotelRecords,matches:hotelMatches,suggest:hotelSuggestions});
+function install(){if(typeof filteredOffers100!=="function"||typeof showResults!=="function")return;addStyle();const previousFilter=window.filteredOffers100;window.filteredOffers100=function(){const query=String(q||"");if(!query.trim()||/^\d+$/.test(normalize091(query)))return previousFilter.apply(this,arguments);const oldQ=q,oldSort=sortMode,duration=oldSort==="price"||oldSort==="dayPrice";let rows;try{q="";if(duration)sortMode="default";rows=previousFilter.apply(this,arguments)}finally{q=oldQ;sortMode=oldSort}const parts=hotelQueryParts(query);rows=rows.filter(o=>hotelAwareMatch(o,query,parts));return duration?(["all","complete"].includes(resultCostFilter82)?durationRows119(rows):rows.filter(o=>DurationPrice119.duration(o)===priceDuration119||DurationPrice119.duration(o)===null)):rows};const previousResults=window.showResults;window.showResults=function(){const result=previousResults.apply(this,arguments);if(active==="home"&&String(q||"").trim()){const root=document.getElementById("results");if(root){const rows=window.filteredOffers100();groupResults(root,rows,q);position()}}else position();return result};let pending=false;const queue=()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;position()})}};const page=document.getElementById("page");if(page)new MutationObserver(queue).observe(page,{childList:true,subtree:true});const metrics=document.querySelector(".statsR4");if(metrics&&active==="home"&&typeof homeMetricsMarkup135==="function"&&metrics.outerHTML!==homeMetricsMarkup135())metrics.outerHTML=homeMetricsMarkup135();if(active==="home"&&String(q||"").trim())window.showResults()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install()
 })();
 
