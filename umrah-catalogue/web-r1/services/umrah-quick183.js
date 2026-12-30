@@ -14,7 +14,11 @@
  const q=new URLSearchParams(location.search.length<=4000?location.search:''),one=k=>q.getAll(k).length===1?q.get(k):'';
  const id=one('trip'),ref=/^[A-Za-z0-9_-]{1,120}$/.test(id)&&!/^\d{7,}$/.test(id)?id:'';
  const prefill=(key,field,min,max)=>{const val=one(key);const el=get(field);if(el&&validCount(val,min,max)&&!el.value)el.value=val};
- if(ref&&!program.value){program.value=('رقم البرنامج: '+ref).length<=120?'رقم البرنامج: '+ref:ref;refNote.textContent='مرجع البرنامج من الرابط: '+ref+' · اسم العرض والتوفر والسعر يحتاجون تأكيدًا.';refNote.hidden=false}
+ const linkedProgram=ref?(('رقم البرنامج: '+ref).length<=120?'رقم البرنامج: '+ref:ref):'';
+  if(ref&&!program.value)program.value=linkedProgram;
+  function currentRef(){return ref&&safeText(program.value)===linkedProgram?ref:''}
+  function updateRefNote(){const r=currentRef();refNote.hidden=!r;refNote.textContent=r?'مرجع البرنامج من الرابط: '+r+' · اسم العرض والتوفر والسعر يحتاجون تأكيدًا.':''}
+  updateRefNote();
  prefill('adults','عدد الكبار',1,100);prefill('children','عدد الأطفال',0,20);prefill('infants','عدد الرضع',0,20);
  const room=one('room');if(/^[012]$/.test(room)&&!get('نوع الغرفة').value)get('نوع الغرفة').value=['رباعي','ثلاثي','ثنائي'][Number(room)];
  const pay=one('pay');if(['cash','installment'].includes(pay)&&!get('طريقة الدفع').value)get('طريقة الدفع').value=pay==='cash'?'كاش':'تقسيط حسب العرض';
@@ -27,7 +31,7 @@
  function snapshot(){
   const fullName=safeText(name.value),mobile=safePhone(phone.value),want=safeText(program.value),people=mark(adults.value);
   if(!fullName||fullName.length>120||!mobile||!want||want.length>120||!validCount(people,1,100))return null;
-  return {fullName,mobile,want,people:Number(people),ref}
+  return {fullName,mobile,want,people:Number(people),ref:currentRef()}
  }
  function text(s){
   const url=s.ref?new URL('/umrah-catalogue/web-r1/',location.origin):null;
@@ -50,8 +54,8 @@
   name.setCustomValidity(safeText(name.value)?'':'اكتب اسمك بالكامل.');
   program.setCustomValidity(safeText(program.value)?'':'اكتب البرنامج المطلوب أو رقم العرض.');
  }
- form.addEventListener('input',()=>{requiredTrim();clear()});
- form.addEventListener('change',clear);form.addEventListener('reset',()=>{clear();name.setCustomValidity('');program.setCustomValidity('')});
+ form.addEventListener('input',()=>{requiredTrim();updateRefNote();clear()});
+ form.addEventListener('change',()=>{updateRefNote();clear()});form.addEventListener('reset',()=>{clear();name.setCustomValidity('');program.setCustomValidity('');queueMicrotask(updateRefNote)});
  form.addEventListener('invalid',clear,true);
  form.addEventListener('submit',event=>{
   if(event.submitter===by('quick-detailed183')){clear();return} // existing detailed photo flow unchanged
