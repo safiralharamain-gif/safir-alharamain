@@ -70,7 +70,7 @@
       if(typeof s.id==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(s.id)){if(s.trip72&&typeof trip72States!=='undefined'){const r=trip72Int(s.trip72.r,0,2),a=trip72Int(s.trip72.a,1,100);if(r!==null&&a!==null){const x=trip81Norm({r,a,pay:Object.hasOwn(trip72Pays,s.trip72.pay)?s.trip72.pay:'ask',quote:trip72Quote(s.trip72.quote),fromLink:true,c:s.trip72.c,i:s.trip72.i,ca:s.trip72.ca,cb:s.trip72.cb,ia:s.trip72.ia,fifth:s.trip72.fifth===true});if(a+x.c+x.i<=100){room=r;persons=a;kids=x.c;babies=x.i;trip72States.set(s.id,x)}}}else if(typeof persons==='number'&&Number.isInteger(s.adults))persons=number(s.adults,1,100);go('details',s.id)}
       else go('details','');
      }else if(s.route==='firm'){
-      if(typeof chosenFirm==='string'&&publicFirms105().some(o=>o.key===s.firm)){chosenFirm=s.firm;go('firm')}else go('companies')
+      if(typeof chosenFirm==='string'&&(publicFirms105().some(o=>o.key===s.firm)||window.SafirCompanyPage200?.byKey(s.firm))){chosenFirm=s.firm;go('firm')}else go('companies')
      }else go(s.route);
      if(s.nav121&&typeof s.nav121.prev==='string'&&PUBLIC_ROUTES.has(s.nav121.prev)){prev=s.nav121.prev;drawTabs() }
    }else if(s.archive){const input=document.getElementById('archive-search');if(input){input.value=bounded(s.archive);input.dispatchEvent(new Event('input',{bubbles:true}))}}

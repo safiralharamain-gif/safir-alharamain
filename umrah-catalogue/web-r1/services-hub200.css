@@ -41,3 +41,8 @@ body.p47Open #r24BackTop{display:none!important}
 /* Keep the main logo/navigation; the directory's account card replaces duplicate greeting on this screen only.
    Existing owner controls remain present on their original home/detail views. */
 body[data-view=more] .personal63:not(:has(button[aria-pressed])){display:none}
+
+/* Fill incomplete rows using the real service cards rather than dummy destinations. */
+@media(min-width:768px){.safirServicesHub .hub200-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.safirServicesHub .hub200-grid>.hub200-card{grid-column:span 2}.safirServicesHub .hub200-grid>.hub200-card:last-child:nth-child(3n+1){grid-column:1/-1}.safirServicesHub .hub200-grid>.hub200-card:nth-last-child(2):nth-child(3n+1),.safirServicesHub .hub200-grid>.hub200-card:last-child:nth-child(3n+2){grid-column:span 3}}
+@media(min-width:351px) and (max-width:767px){.safirServicesHub .hub200-grid>.hub200-card:last-child:nth-child(odd){grid-column:1/-1}}
+.largeType .safirServicesHub .hub200-grid,.largeType #portal47 .safirServicesHub .hub200-grid{grid-template-columns:minmax(0,1fr)}.largeType .safirServicesHub .hub200-grid>.hub200-card,.largeType #portal47 .safirServicesHub .hub200-grid>.hub200-card{grid-column:1/-1}

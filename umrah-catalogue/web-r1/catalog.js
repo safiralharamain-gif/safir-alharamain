@@ -32,9 +32,9 @@ function companyLink(o){
  return `<button class="brandLink" data-key="${esc(groupKey(companyName(o)))}" onclick="openFirm(this)">${esc(companyName(o))}${tripBadge115(o)}${areaFor(o)?' · '+esc(areaFor(o)):''} ‹</button>`
 }
 function firm(){
- const g=publicFirms105().find(x=>x.key===chosenFirm)
+ const g=publicFirms105().find(x=>x.key===chosenFirm)||window.SafirCompanyPage200?.byKey(chosenFirm)
  if(!g)return head('الشركة غير متاحة')+navigate('companies','كل الشركات','primary')
- return head(esc(g.name))+btn(isFavoriteFirm100(g.key)?'♥ محفوظة في مفضلة الشركات':'♡ احفظ الشركة','companyFavToggle(chosenFirm)','full')+profileCard(g)+'<div class="row space"><b>عدد البرامج · '+g.offers.length+'</b>'+btn('كل الشركات','allCompanies()','minor')+'</div>'+roomSelect('render()')+(g.offers.length?btn('معاينة كتالوج الشركة','openFirmCatalog100()','full minor'):'') +group66Summary(g)+group66Checkbox()+'<div class="space">'+(group66Rows(g.offers)||'<p>لم نتحقق من عرض منشور حديثًا لهذه الشركة؛ لا يعني ذلك عدم وجود رحلات.</p>')+'</div>'
+ return head(esc(g.name))+btn(isFavoriteFirm100(g.key)?'♥ محفوظة في مفضلة الشركات':'♡ احفظ الشركة','companyFavToggle(chosenFirm)','full')+profileCard(g)+'<div class="row space"><b>عدد البرامج · '+g.offers.length+'</b>'+btn('كل الشركات','allCompanies()','minor')+'</div>'+roomSelect('render()')+(g.offers.length?btn('معاينة كتالوج الشركة','openFirmCatalog100()','full minor'):'') +(window.SafirCompanyPage200?.markup(g)||'')+group66Summary(g)+group66Checkbox()+'<div class="space">'+(group66Rows(g.offers)||'<p>لم نتحقق من عرض منشور حديثًا لهذه الشركة؛ لا يعني ذلك عدم وجود رحلات.</p>')+'</div>'
 }
 const mainTabs=['home','companies','compare','fav','more']
 const labels=['البرامج','الشركات','المقارنة','المفضلة','خدماتك']

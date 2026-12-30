@@ -17,11 +17,13 @@ async function memberSession(x){
  if(!u?.emailVerified||!u.providerData?.some(p=>p.providerId==='google.com'))return null;
  return {u,auth,db:x.F.getFirestore(app)};
 }
-export const makePublicApi=()=>({enabled:true,async list(s){
+export const makePublicApi=()=>({enabled:true,async listPage(s,cursor=null){
  const x=await setup(),{F,guestDb:db}=x;
- const res=await F.getDocsFromServer(F.query(F.collection(db,'commentThreads199',s,'published'),F.orderBy('createdAt','desc'),F.limit(30)));
- return res.docs.map(d=>d.data());
-},async submit(s,text,id){
+ const constraints=[F.orderBy('createdAt','desc'),F.orderBy(F.documentId(),'desc')];
+ if(cursor)constraints.push(F.startAfter(cursor));
+ const res=await F.getDocsFromServer(F.query(F.collection(db,'commentThreads199',s,'published'),...constraints,F.limit(30)));
+ return {comments:res.docs.map(d=>d.data()),next:res.docs.length===30?res.docs[res.docs.length-1]:null};
+},async list(s){return (await this.listPage(s)).comments},async submit(s,text,id){
  const x=await setup(),{A,F,guestAuth,guestDb}=x;const registered=await F.getDocFromServer(F.doc(guestDb,'commentSubjects199',s));if(!registered.exists()||registered.data().enabled!==true)throw Error('subject unavailable');let m=await memberSession(x),u=m?.u,db=m?.db,auth=m?.auth;
  if(!u){auth=guestAuth;db=guestDb;if(auth.authStateReady)await auth.authStateReady();u=auth.currentUser;if(!u)u=(await A.signInAnonymously(auth)).user;if(!u.isAnonymous)throw Error('guest auth')}
  if(auth.currentUser?.uid!==u.uid||db.app.name!==auth.app.name)throw Error('identity mismatch');

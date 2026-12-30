@@ -6,4 +6,8 @@
 .safir-comments199 button{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;margin:5px 0;cursor:pointer}
 .safir-comments199 article{padding:10px 0;border-bottom:1px solid currentColor}
 .safir-comments199 article p{white-space:pre-wrap;margin:0}
-.commentEntry199{max-width:100%;margin:12px 0;text-align:start;border:1px solid var(--line,#bcaa86);border-radius:12px;padding:8px 12px;background:transparent;color:inherit}.commentEntry199>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}.commentEntry199 .safir-comments199{margin:6px 0;border:0}
+.commentEntry199{max-width:100%;margin:16px 0;text-align:start;border:1px solid var(--line,#bcaa86);border-radius:12px;padding:12px;background:transparent;color:inherit}
+.commentEntry199 .safir-comments199{margin:0;border:0;padding:0}
+.safir-comments199 h3{margin:22px 0 8px;font-size:1.05rem}
+.safir-comments199 button[hidden]{display:none!important}
+.safir-comments199 .sc199-list article:last-child{border-bottom:0}
