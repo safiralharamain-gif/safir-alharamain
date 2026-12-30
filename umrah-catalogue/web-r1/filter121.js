@@ -13,6 +13,14 @@ let group180=null;
 function currentGroup180(){
  return group180 && group180.limit===limit && group180.room===room ? group180 : null;
 }
+// An explicit group budget seeds an unopened trip; never replace previously saved traveler choices.
+function groupTripSelection185(id){
+ if(active!=='home'||trip72States.has(id))return;
+ const g=currentGroup180();
+ if(!g||!validRoom139(g.room,g.count))return;
+ const o=activeBooking112(id);if(!o)return;
+ trip72States.set(id,trip81Norm({r:g.room,a:g.count,pay:'ask',quote:trip72Price(o,g.room),fromLink:false}));
+}
 function readBudget180(){
  const total=$('maxCost').value, r=rooms.indexOf($('kind').value);
  if($('basis180')?.value!=='total'||total==='')return {limit:total};

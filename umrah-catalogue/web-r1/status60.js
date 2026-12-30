@@ -15,7 +15,7 @@
   return [...map.values()].sort((a,b)=>String(b.start).localeCompare(String(a.start)));
  }
  const E=(tag,cl,txt)=>{let e=document.createElement(tag);if(cl)e.className=cl;if(txt!=null)e.textContent=txt;return e};
- function button(label,cl,pressed,fn,count){let b=E('button',cl);b.type='button';b.setAttribute('aria-pressed',String(pressed));if(count===0){b.style.opacity='.62';b.setAttribute('title','لا توجد برامج مطابقة للاختيارات الحالية؛ تقدر تغيّر الموعد.')}b.append(E('b','',label));if(count!=null)b.append(E('small','',String(count)+' برنامج'));b.addEventListener('click',fn);return b}
+ function button(label,cl,pressed,fn,count){let b=E('button',cl);b.type='button';b.setAttribute('aria-pressed',String(pressed));if(count===0){b.style.opacity='.62';b.setAttribute('title','لا توجد برامج مطابقة للاختيارات الحالية؛ تقدر تغيّر الموعد.')}b.append(E('b','',label));if(count!=null)b.append(E('small','',programsLabel122(count)));b.addEventListener('click',fn);return b}
  function dateBounds(m){const [y,v]=m.split('-').map(Number);return [m+'-01',m+'-'+String(new Date(Date.UTC(y,v,0)).getUTCDate()).padStart(2,'0')]}
  function selectedMonth(){if(!dateFrom&&!dateTo)return '';if(validDate(dateFrom)){let m=dateFrom.slice(0,7),x=dateBounds(m);if(x[0]===dateFrom&&x[1]===dateTo)return m}return null}
  function setMonth(m){const x=m?dateBounds(m):['',''];dateFrom=x[0];dateTo=x[1];shopPage110=1;showResults()}

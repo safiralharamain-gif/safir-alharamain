@@ -73,7 +73,7 @@ function openBooking112(id='',custom='',context126='',fast137=false){
  if(id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const o=activeBooking112(id);
  if(id&&(!o||!trip81CanAct(id))){if(!trip81FocusError126(document.querySelector('#page .trip72Panel')))notice('راجع بيانات المسافرين وتوفر العرض.');return}
- closeBooking112(false);bookingFocus112=document.activeElement;
+ closeBooking112(false);bookingFocus112=document.activeElement;if(o)groupTripSelection185(id);
  const selection=o?{...trip72State(o)}:null;booking112={id,fast137:fast137===true&&!!o,channel:fast137&&o?'wa':'',number:fast137&&o?officeBusiness168.international:'',text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
  drawBooking112();
 }

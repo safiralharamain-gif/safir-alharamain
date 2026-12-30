@@ -1,7 +1,7 @@
 /* R95 hotel preview – official source facts, shared Control core, exact R94 public REST transport, live fail-closed pricing. */
 (()=>{'use strict';
 const D=document,$=id=>D.getElementById(id),ROOT=new URL('../',D.currentScript.src);
-const qp=new URLSearchParams(location.search),dynamicId=qp.getAll('hotel').length===1&&/^(hotel|madina):[\p{L}\p{N} ]{1,160}$/u.test(qp.get('hotel'))?qp.get('hotel'):'',DYNAMIC=!!D.body.dataset.directory&&!!dynamicId;
+const qp=new URLSearchParams(location.search),tripContext185=location.search.length<=4000&&qp.getAll('trip').length===1&&/^[A-Za-z0-9_-]{1,120}$/.test(qp.get('trip'))&&!/^\d{7,}$/.test(qp.get('trip'))?qp.get('trip'):'',dynamicId=qp.getAll('hotel').length===1&&/^(hotel|madina):[\p{L}\p{N} ]{1,160}$/u.test(qp.get('hotel'))?qp.get('hotel'):'',DYNAMIC=!!D.body.dataset.directory&&!!dynamicId;
 if(DYNAMIC&&dynamicId==="madina:قصر الانصار جولدن توليب"){
  const main=D.querySelector('main.wrap');if(!main)return;main.replaceChildren();D.title='اختار فندق الأنصار المقصود | سفير الحرمين';
  const nav=D.createElement('nav');nav.className='crumb';const home=D.createElement('a');home.href='./';home.textContent='دليل فنادق الحرمين';nav.append(home);main.append(nav);
@@ -327,21 +327,25 @@ function hotelInquiry122(o,r,m,url,firm){
   details.append(note,draft,contactArea,copy,link,status);
  });return details;
 }
+let contextOpened185=false;
 function render(){
  if(isDirectory){renderDirectory();return}
  if(!live()){fail();return}
  dynamicInfo();hotelSaveProfile128();g.SafirHotelShare116?.reset();g.SafirHotelShare116?.prepare();const r=Number($('room').value),c=$('company').value,basis=$('cost').value,list=rows.filter(x=>(!c||x.firm.key===c)&&(basis==='all'||(basis==='partial'?!g.eligiblePrice95(x.o,r):g.eligiblePrice95(x.o,r))));
  const firms=new Set(rows.map(x=>x.firm.key)),conditional=rows.filter(x=>ambiguousHotel(x.matches.find(m=>m.identity===TARGET))).length;$('summary').textContent=list.length.toLocaleString('ar-EG')+' من '+programCount180(rows.length,true)+' ضمن البرامج المرتبطة بالفندق • '+firmCount180(firms.size)+' • '+ROOMS[r]+(conditional?' · '+conditional.toLocaleString('ar-EG')+' من الأسماء البديلة أو المتقاربة':'');
+ const focused=tripContext185&&list.find(x=>x.o.id===tripContext185&&x.matches.some(m=>m.identity===TARGET&&!ambiguousHotel(m)));
+ if(focused){const i=list.indexOf(focused);if(i>0){list.splice(i,1);list.unshift(focused)}}
  const frag=D.createDocumentFragment();
- for(const row of list){const {o,firm,matches}=row,m=matches.find(h=>h.identity===TARGET),card=el('article','program-card');card.dataset.id=o.id;card.append(el('span','company-name',firm.label),el('h3','',adviserTitle124(o.title)||'برنامج عمرة'));if(g.SafirHotelPhoto115?.hasMedia())g.SafirHotelPhoto115.appendMarkup(card,g.SafirHotelPhoto115.offerCover(o,r,'profile',TARGET,matches.map(x=>({...x,conditional:ambiguousHotel(x)}))));
+ for(const row of list){const {o,firm,matches}=row,m=matches.find(h=>h.identity===TARGET),card=el('article','program-card');card.dataset.id=o.id;if(row===focused){card.dataset.tripContext185='1';card.append(el('span','company-name','البرنامج اللي اخترته'))}card.append(el('span','company-name',firm.label),el('h3','',adviserTitle124(o.title)||'برنامج عمرة'));if(g.SafirHotelPhoto115?.hasMedia())g.SafirHotelPhoto115.appendMarkup(card,g.SafirHotelPhoto115.offerCover(o,r,'profile',TARGET,matches.map(x=>({...x,conditional:ambiguousHotel(x)}))));
  const meta=el('div','program-meta');meta.append(el('p','',iso(o.start)?'السفر '+dateLabel(o.start)+(iso(o.returnDate||o.end)?' · العودة '+dateLabel(o.returnDate||o.end):''):adviserTitle124(o.period)||'الموعد غير معلن'),el('p','',airport(o)),el('p','',Number.isInteger(o.days)&&o.days>0?daysCount180(o.days):'المدة غير معلنة'),el('p','','فندق مكة: '+safe(o.hotel)),el('p','','فندق المدينة: '+safe(o.madina)));card.append(meta);
  const price=positive(o.prices[r])&&String(o.currency||'EGP').toUpperCase()==='EGP'?(risk(o).starting?'يبدأ من ':'')+money(o.prices[r]):'السعر عند الطلب';
  const v=el('div','price',price);if(price!=='السعر عند الطلب')v.append(el('small','',' / للفرد'));card.append(v);
  const warning=note(o);if(warning)card.append(el('p','caution',warning));if(ambiguousHotel(m)&&!m.conditional)card.append(el('p','caution','الاسم في إعلان الرحلة مختلف قليلًا؛ تأكد من أنه الفندق نفسه قبل الحجز.'));if(m?.conditional||[o.hotel,o.madina].some(s=>/\s(?:أو|او)\s|\/|ما يماثله|راجع التسكين/.test(String(s||''))))card.append(el('p','caution','الفندق مذكور ضمن بدائل الإقامة؛ التسكين النهائي حسب تأكيد الشركة.'));
  card.append(el('p','terms',o.installments===true?'تقسيط معلن؛ الشروط حسب التأكيد.':'تقسيط غير معلن'));
- const a=el('a','trip-link','تفاصيل الرحلة');const url=new URL(ROOT);url.searchParams.set('trip',o.id);url.searchParams.set('room',String(r));a.href=url.href;card.append(a,hotelInquiry122(o,r,m,url,firm.label));frag.append(card)}
+ const a=el('a','trip-link','تفاصيل الرحلة');const url=new URL(ROOT);url.searchParams.set('trip',o.id);url.searchParams.set('room',String(r));a.href=url.href;const inquiry=hotelInquiry122(o,r,m,url,firm.label);card.append(a,inquiry);frag.append(card)}
  if(!list.length)frag.append(el('p','notice','لا توجد برامج مطابقة للاختيارات دي حاليًا. جرّب تغيير الشركة أو نوع السعر.'));
  $('list').replaceChildren(frag);
+ if(focused&&!contextOpened185){const inquiry=$('list').querySelector('[data-trip-context185="1"] .hotelInquiry122');if(inquiry){contextOpened185=true;inquiry.open=true}}
 }
 function clear(){ready=false;rows=[];hotelSaveProfile128();if(isDirectory){renderDirectory();return}$('list').replaceChildren();$('summary').textContent='';$('controls').hidden=true}
 function fail(){clear();if(!isDirectory)$('failure').hidden=false;$('state').textContent='تعذر الوصول لبيانات البرامج الحالية. لن نعرض أسعارًا قديمة.'}
@@ -437,7 +441,7 @@ function hotelHeroMedia165(api){
 // Shared exact-property photo registry: no effect when no approved local media.
 function loadHotelMedia115(){
  const loadScript=name=>new Promise((ok,no)=>{const x=D.createElement('script');x.src=new URL(name,ROOT).href;x.onload=ok;x.onerror=no;D.head.append(x)});
- loadScript('hotel-media115.js?site=nusk-exterior182').then(()=>loadScript('hotel-photo115.js?site=native-hotel178')).then(()=>loadScript('hotel-share116.js?site=nusk-exterior182')).then(()=>{
+ loadScript('hotel-media115.js?site=nusk-exterior182').then(()=>loadScript('hotel-photo115.js?site=review185')).then(()=>loadScript('hotel-share116.js?site=nusk-exterior182')).then(()=>{
   const api=g.SafirHotelPhoto115;if(!api)return;
   const css=D.createElement('link');css.rel='stylesheet';css.href=new URL('hotel-photo115.css?site=r116',ROOT).href;D.head.append(css);
   if(TARGET){const anchor=D.querySelector('.facts')||D.getElementById('programmes');if(anchor)api.appendMarkup(anchor,api.profileGallery(TARGET),'beforebegin');const loc=D.querySelector('.official');if(loc)api.appendMarkup(loc,api.locationMarkup(TARGET));hotelHeroMedia165(api)}

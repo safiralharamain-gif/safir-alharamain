@@ -21,6 +21,7 @@
     ['الحج', 'hajj.html'],
     ['المتجر', 'store.html'],
     ['الخدمات', 'index.html'],
+    ['المقالات', 'guides.html'],
     ['المدونة', 'blog.html'],
     ['المعرض', 'gallery.html']
   ];

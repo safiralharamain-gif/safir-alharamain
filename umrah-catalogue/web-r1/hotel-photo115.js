@@ -17,14 +17,14 @@ for(const q of Array.isArray(src?.locations)?src.locations:[])if(q&&ID.test(q.id
 const nativeUA115=navigator.userAgent||'',native115=/SafirLiveApp\//.test(nativeUA115),native33HotelSlugs115=new Set(["madinah/al-muna-kareem","madinah/anwar-al-madinah-movenpick","madinah/arkan-al-manar","madinah/emaar-royal","madinah/gewar-al-andalus","madinah/grand-millennium-al-haram","madinah/maysan-rehab-al-mysk","madinah/wafadah-al-zahra","makkah/al-massa-grand","makkah/al-shohada","makkah/emaar-grand","makkah/movenpick-hajar","makkah/saja-makkah"]),native33Known115=nativeUA115.split(/\s+/).includes('SafirLiveApp/40')&&nativeUA115.split(/\s+/).includes('SafirPhotoShare/1');
 const nativeStaticHotel115=slug=>!!slug&&(!native115||native33Known115&&native33HotelSlugs115.has(slug));
 const profileBySlug115=new Map(),ambiguousSlugs115=new Set();for(const [id,slug] of profiles){if(profileBySlug115.has(slug)&&profileBySlug115.get(slug)!==id)ambiguousSlugs115.add(slug);else profileBySlug115.set(slug,id)}
-function hotelUrl(id,r=0){if(!ID.test(id))return '';const slug=profiles.get(id),direct=nativeStaticHotel115(slug),u=new URL(BASE+'hotels/'+(direct?slug+'/':''),location.origin);if(!direct)u.searchParams.set('hotel',id);u.searchParams.set('room',String([0,1,2].includes(r)?r:0));return u.pathname+u.search}
+function hotelUrl(id,r=0,trip=null){if(!ID.test(id))return '';const slug=profiles.get(id),direct=nativeStaticHotel115(slug),u=new URL(BASE+'hotels/'+(direct?slug+'/':''),location.origin);if(!direct)u.searchParams.set('hotel',id);u.searchParams.set('room',String([0,1,2].includes(r)?r:0));if(!native115&&typeof trip==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(trip)&&!/^\d{7,}$/.test(trip))u.searchParams.set('trip',trip);return u.pathname+u.search}
 function rewriteNativeHotelLink115(a){if(!native115||!a?.hasAttribute('href'))return;try{const u=new URL(a.getAttribute('href'),location.href);if(u.origin!==location.origin||u.username||u.password||u.hash)return;const m=/^\/umrah-catalogue\/web-r1\/hotels\/((?:makkah|madinah)\/[a-z0-9-]+)\/(?:index\.html)?$/.exec(u.pathname);if(!m||nativeStaticHotel115(m[1])||ambiguousSlugs115.has(m[1]))return;const id=profileBySlug115.get(m[1]);if(!id)return;u.pathname=BASE+'hotels/';u.searchParams.set('hotel',id);a.href=u.pathname+u.search}catch(_){}}
 function rewriteNativeHotelLinks115(){if(native115)D.querySelectorAll('a[href]').forEach(rewriteNativeHotelLink115)}
 
 function allRecords(o){try{return (W.HotelSearch135?.records(o)||[]).filter(h=>h&&ID.test(h.identity))}catch(_){return[]}}
-function internalLink(h,r,label=h.label){const url=hotelUrl(h.identity,r);return url?'<a class="hotelNameLink116" data-hotel-internal116 href="'+esc(url)+'">'+esc(label)+(h.group?' · مجموعة فنادق':h.conditional?' · بديل معلن':'')+'</a>':''}
-function hotelLabelMarkup(o,field,label,r){const rows=allRecords(o).filter(h=>h.city===field);return rows.length===1?internalLink(rows[0],r,label):''}
-function hotelLinksMarkup(o,r){const a=allRecords(o);return a.length?'<section class="hotelInternalLinks116" aria-label="فنادق البرنامج"><b>صفحات الفنادق داخل سفير</b><div>'+a.map(h=>internalLink(h,r)).join('')+'</div></section>':''}
+function internalLink(h,r,label=h.label,trip=null){const url=hotelUrl(h.identity,r,trip);return url?'<a class="hotelNameLink116" data-hotel-internal116 href="'+esc(url)+'">'+esc(label)+(h.group?' · مجموعة فنادق':h.conditional?' · بديل معلن':'')+'</a>':''}
+function hotelLabelMarkup(o,field,label,r){const rows=allRecords(o).filter(h=>h.city===field);return rows.length===1?internalLink(rows[0],r,label,o.id):''}
+function hotelLinksMarkup(o,r){const a=allRecords(o);return a.length?'<section class="hotelInternalLinks116" aria-label="فنادق البرنامج"><b>صفحات الفنادق داخل سفير</b><div>'+a.map(h=>internalLink(h,r,h.label,o.id)).join('')+'</div></section>':''}
 function locationMarkup(id){
  const q=locations.get(id);if(q?.needsReview)return '<p class="hotelPhotoCaution115">'+esc(q.reviewNote||'عنوان الفندق يحتاج تأكيدًا؛ لا نعرض خريطة غير مؤكدة.')+'</p>';if(!q)return '<p class="hotelPhotoCaution115">الموقع الدقيق والعنوان لم يتم التحقق منهما هنا. لا نعرض مسافة أو خريطة غير مؤكدة.</p>';
  const native=/SafirLiveApp\//.test(navigator.userAgent||'');
@@ -88,8 +88,8 @@ function featuredCard162(o,r){
 function offerCover(o,r,kind='card',selected=null,provided=null){return coverMarkup(selectCover(o,r,selected,provided),kind)}
 /* Compact two-city lodging summary: eligible exact-property illustrations; separate alternatives,
    no guessed hotel or distance. Full source and expanded gallery remain inside Safir. */
-function compactHotelLink157(h,r,label){
- const url=hotelUrl(h.identity,r);
+function compactHotelLink157(h,r,label,trip=null){
+ const url=hotelUrl(h.identity,r,trip);
  return url?'<a class="hotelNameLink116" data-hotel-internal116 href="'+esc(url)+'">'+esc(label)+'</a>':esc(label)
 }
 function compactDistance157(o,field,h){
@@ -106,12 +106,12 @@ function offerLodgingTiles120(o,r,makkah,madina){
  });
  const hasPhoto=slots.some(s=>s.photo);
  return '<div class="program106lodging hotelLodgingTiles120 hotelLodging157'+(hasPhoto?' hotelLodgingHasPhoto157':'')+'" aria-label="فنادق مكة والمدينة">'+slots.map(s=>{
-  const {field,label,name,matches,single,h,entry,photo:p}=s,url=h&&hotelUrl(h.identity,r);
+  const {field,label,name,matches,single,h,entry,photo:p}=s,url=h&&hotelUrl(h.identity,r,o.id);
   const safeName=txt(name,280)||'غير محدد';
   const conditional=matches.some(v=>v.conditional)||matches.length>1;
   const group=matches.some(v=>v.group);
-  const lodging=matches.length>1?matches.map(v=>compactHotelLink157(v,r,v.label)).join('<span class="hotelNameSeparator157" aria-hidden="true"> / </span>'):
-   single?compactHotelLink157(single,r,conditional?single.label:safeName):esc(safeName);
+  const lodging=matches.length>1?matches.map(v=>compactHotelLink157(v,r,v.label,o.id)).join('<span class="hotelNameSeparator157" aria-hidden="true"> / </span>'):
+   single?compactHotelLink157(single,r,conditional?single.label:safeName,o.id):esc(safeName);
   const qualification=group?'مجموعة فنادق · الفندق النهائي يحتاج تأكيدًا':conditional?(matches.length>1?'بدائل معلنة · التسكين يحتاج تأكيدًا':'الفندق أو ما يماثله · يحتاج تأكيدًا'):'';
   const year=p&&String(p.coverCaption||p.caption).match(/20\d{2}/)?.[0];
   const compactAuthor=p?String(p.author).split(/(?:[،·]\s*Wikimedia Commons)/i)[0].trim():'';
