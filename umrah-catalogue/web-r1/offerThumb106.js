@@ -50,7 +50,7 @@
   const m=model(o,index,options),size=large?'offerVisual':'offerMini',ref=root.SafirProgramReference173?.label(o)||'';
   // Never inject o.thumb, sourceUrl, notes, public contacts, branch addresses, or a raw flyer into public markup.
   return '<div class="'+size+' programCard106 programCard106--'+m.theme+'" dir="rtl" aria-label="تصميم ملخص البرنامج">'
-   +(large?'':ribbonMarkup195(o))+'<div class="program106top"><div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>'
+   +(large?'':ribbonMarkup195(o))+'<div class="program106top'+(options?.externalCompany?' program106topNoLogo202':'')+'">'+(options?.externalCompany?'':'<div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>')
    +'<div class="program106head">'+(large?'<small class="program106firm">'+html(m.firm)+'</small>':'')+'<b class="program106title">'+html(m.title)+'</b>'
    +'<div class="program106meta"><span>'+html(large?m.period:(m.date||m.period))+'</span><span>'+html(m.days)+'</span></div>'+(ref?'<small class="program106caption" data-program-ref173>رقم البرنامج: <bdi dir="ltr">'+ref.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</bdi></small>':'')+'</div></div>'
    +((root.SafirHotelPhoto115?.offerLodgingTiles120(o,index,m.makkah,m.madina))||'<div class="program106lodging"><div><small>مكة</small><b>'+(root.SafirHotelPhoto115?.hotelLabelMarkup(o,'hotel',m.makkah,index)||html(m.makkah))+'</b></div><div><small>المدينة</small><b>'+(root.SafirHotelPhoto115?.hotelLabelMarkup(o,'madina',m.madina,index)||html(m.madina))+'</b></div></div>')

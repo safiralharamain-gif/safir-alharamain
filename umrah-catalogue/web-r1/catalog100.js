@@ -105,7 +105,7 @@ function openSelectedCatalog79(ids){
 }
 function selectedOffer128(id,book=false){const o=activeBooking112(id);if(!o)return notice('البرنامج غير متاح حاليًا.');const prior=trip72States.get(id);trip72States.set(id,trip81Norm({...prior,r:sharedCatalogState79.r,a:prior?.a??1,pay:prior?.pay??'ask',quote:null,fromLink:false}));go('details',id);if(book)openBooking112(id)}
 function sharedCatalogCard79(o){const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),r=sharedCatalogState79.r,caution=priceCaution95(o)||'الأسعار والتوفر النهائي عند التواصل.';
- return '<section class="trip card sharedCatalogCard79"><p><b>'+h(companyName(o))+tripBadge115(o)+'</b></p>'+thumbMarkup(o,false,r)+'<small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="selectedOffer128(&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="selectedOffer128(&quot;'+id+'&quot;,true)">' + esc(detailCta122(o,r)) + '</button></div></section>'
+ return '<section class="trip card sharedCatalogCard79">'+cardCompanyIdentity202(o)+' '+thumbMarkup(o,false,r,true)+'<small>'+esc(caution)+'</small><div class="actions"><button class="primary" onclick="selectedOffer128(&quot;'+id+'&quot;)">تفاصيل الرحلة</button><button onclick="selectedOffer128(&quot;'+id+'&quot;,true)">' + esc(detailCta122(o,r)) + '</button></div></section>'
 }
 function sharedCatalog79Screen(){
  const rows=sharedCatalogResolve79(),unavailable=sharedCatalogState79.skipped+sharedCatalogState79.ids.length-rows.length;
@@ -166,8 +166,8 @@ function liveRemoveBudget172(){
 }
 function filteredOffer82(id){if(!liveResultsState82||!activeBooking112(id))return notice('البرنامج غير متاح حاليًا.');const r=liveResultsState82.room;const prior=trip72States.get(id);trip72States.set(id,trip81Norm({...prior,r,a:prior?.a??1,pay:prior?.pay??'ask',quote:null,fromLink:false}));go('details',id)}
 function filteredCard82(o,r){
- const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),artwork=thumbMarkup(o,false,r);
- return '<section class="trip card liveResultCard82"><p>'+h(companyName(o))+tripBadge115(o)+'</p>'+artwork+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
+ const id=esc(o.id),h=x=>esc(safePublicText100(x||'غير معلن')),artwork=thumbMarkup(o,false,r,true);
+ return '<section class="trip card liveResultCard82">'+cardCompanyIdentity202(o)+artwork+(priceCaution95(o)?'<small>'+esc(priceCaution95(o))+'</small>':'')+btn('تفاصيل وحجز الرحلة','filteredOffer82(&quot;'+id+'&quot;)','primary full')+'</section>'
 }
 function liveResults82Screen(){
  const f=liveResultsState82;if(!f)return head('نتائج برامج العمرة')+'<section class="card empty">الرابط غير صالح أو يحتوي على اختيارات لم تعد متاحة.</section>'+btn('كل برامج العمرة','go(&quot;home&quot;)','full');

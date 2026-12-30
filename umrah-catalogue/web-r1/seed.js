@@ -1,3 +1,4 @@
 function effectiveFeed(){return (!feed||(feed.preview===true&&!feed.offers.length))?(window.SafirControl81?.getFeed()||bundledFeed):feed}
 function isBundled(){return effectiveFeed()===bundledFeed}
-function thumbMarkup(o,large=false,r=room){return programThumb106.markup(o,large,r,{logo:verifiedLogo105,format:fmt})}
+function thumbMarkup(o,large=false,r=room,externalCompany=false){return programThumb106.markup(o,large,r,{logo:verifiedLogo105,format:fmt,externalCompany})}
+function cardCompanyIdentity202(o,linked=false){const name=companyName(o),logo=verifiedLogo105(o.company,o.license),art=/^(?:firm\d{1,5}\.png|logowide\.png)$/.test(logo||'')?'<span class="cardCompanyLogo202"><img src="'+esc(logo)+'" alt="" loading="lazy"></span>':'',label='<span class="cardCompanyName202">'+esc(name)+tripBadge115(o)+(linked&&areaFor(o)?'<small>'+esc(areaFor(o))+'</small>':'')+'</span>';return linked?'<button type="button" class="brandLink cardCompanyIdentity202" data-key="'+esc(groupKey(name))+'" onclick="openFirm(this)">'+art+label+'</button>':'<span class="cardCompanyIdentity202">'+art+label+'</span>'}
