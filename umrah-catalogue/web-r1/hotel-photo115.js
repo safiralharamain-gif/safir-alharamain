@@ -68,6 +68,16 @@ function coverMarkup(ref,kind='card'){
  if(!ref)return '';const {entry:e,p,conditional}=ref;
  return '<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+'" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'" data-hotel-cover-open116="'+esc(e.identity)+'">'+image(p)+'<figcaption><b>'+esc(e.name)+' · '+esc(city(e.identity))+'</b><small>'+esc(txt(p.coverCaption,180)||role(p))+(conditional?' · بديل معلن، الفندق النهائي يحتاج تأكيدًا':p.coverCaption?'':' · صورة استرشادية وليست تأكيدًا للغرفة المتعاقد عليها')+'</small>'+credit(p)+'</figcaption></figure>'
 }
+/* Featured rail: the real exact-property image is intentionally compact.
+ The adjacent accessible credit link opens the in-Safir full photo/source gallery. */
+function featuredCard162(o,r){
+ const ref=selectCover(o,r);if(!ref||ref.conditional||ref.p.rights?.exactProperty!==true)return null;
+ const {entry:e,p}=ref,url=hotelUrl(e.identity,r);if(!url)return null;
+ const historical=String(p.coverCaption||'').includes('تاريخية'),year=String(p.coverCaption||p.caption||'').match(/20\d{2}/)?.[0];
+ const label=historical?'واجهة تاريخية'+(year?' · '+year:'')+' · ليست الغرفة':role(p);
+ return {url,credit:[p.author,p.license,p.modifications].filter(Boolean).join(' · '),
+ html:'<span class="featuredImage162" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'">'+image(p,'featuredHotelImg162')+'<small>'+esc(label)+'</small><span class="featuredPhotoMissing162" hidden>الصورة غير متاحة</span></span>'};
+}
 function offerCover(o,r,kind='card',selected=null,provided=null){return coverMarkup(selectCover(o,r,selected,provided),kind)}
 /* Compact two-city lodging summary: eligible exact-property illustrations; separate alternatives,
    no guessed hotel or distance. Full source and expanded gallery remain inside Safir. */
@@ -156,6 +166,6 @@ D.addEventListener('click',e=>{
 },true);
 D.addEventListener('keydown',e=>{if(e.target.closest?.('[data-hotel-internal116]'))e.stopPropagation()},true);
 D.addEventListener('change',e=>{const sel=e.target.closest?.('[data-hotel-choice115]');if(!sel)return;const host=sel.closest('.hotelAlternative115');host.querySelectorAll('[data-hotel-alternative115]').forEach(p=>{p.hidden=p.dataset.hotelAlternative115!==sel.value})});
-D.addEventListener('error',e=>{const tile=e.target.closest?.('.hotelTileImage120');if(tile){tile.hidden=true;const host=tile.closest('.hotelTile120');host?.querySelector('.hotelTileMissing120')?.removeAttribute('hidden');const attribution=host?.querySelector('.hotelTileAttribution120');if(attribution)attribution.hidden=true;return}const f=e.target.closest?.('.hotelPhoto115');if(f){f.hidden=true;const group=f.closest('.hotelGalleryGroup115');if(group&&![...group.querySelectorAll('figure')].some(x=>!x.hidden))group.hidden=true;const gallery=group?.closest('.hotelMedia115');if(gallery&&![...gallery.querySelectorAll('.hotelGalleryGroup115')].some(x=>!x.hidden))gallery.hidden=true}},true);
-W.SafirHotelPhoto115=Object.freeze({hasMedia,get,selectCover,profileCoverMarkup,offerCover,offerLodgingTiles120,offerGallery,offerGalleryDetails157,profileGallery,shareCover,appendMarkup,role,hotelUrl,allRecords,hotelLabelMarkup,hotelLinksMarkup,locationMarkup,locationFor:id=>{const q=locations.get(id);return q&&!q.needsReview?q:null}});
+D.addEventListener('error',e=>{const featured=e.target.closest?.('.featuredHotelImg162');if(featured){featured.hidden=true;const host=featured.closest('.featuredImage162');host?.querySelector('.featuredPhotoMissing162')?.removeAttribute('hidden');return}const tile=e.target.closest?.('.hotelTileImage120');if(tile){tile.hidden=true;const host=tile.closest('.hotelTile120');host?.querySelector('.hotelTileMissing120')?.removeAttribute('hidden');const attribution=host?.querySelector('.hotelTileAttribution120');if(attribution)attribution.hidden=true;return}const f=e.target.closest?.('.hotelPhoto115');if(f){f.hidden=true;const group=f.closest('.hotelGalleryGroup115');if(group&&![...group.querySelectorAll('figure')].some(x=>!x.hidden))group.hidden=true;const gallery=group?.closest('.hotelMedia115');if(gallery&&![...gallery.querySelectorAll('.hotelGalleryGroup115')].some(x=>!x.hidden))gallery.hidden=true}},true);
+W.SafirHotelPhoto115=Object.freeze({hasMedia,get,selectCover,profileCoverMarkup,offerCover,featuredCard162,offerLodgingTiles120,offerGallery,offerGalleryDetails157,profileGallery,shareCover,appendMarkup,role,hotelUrl,allRecords,hotelLabelMarkup,hotelLinksMarkup,locationMarkup,locationFor:id=>{const q=locations.get(id);return q&&!q.needsReview?q:null}});
 })();
