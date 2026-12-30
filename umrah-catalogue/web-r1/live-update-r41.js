@@ -4,7 +4,7 @@
  const ROOT='/umrah-catalogue/web-r1/',KEY='safir-public-reload-r41',PERIOD=30000,SERVICE_RECHECK=120000;
  if(location.pathname.indexOf(ROOT)!==0||window.safirRevisionWatch50)return;window.safirRevisionWatch50=true;
  let probeController=null;let current='',pending='',pendingBuild=0,running=false,changing=false,preparing=false,lastAttempt=0,lastInteraction=Date.now(),formDirty=false;const dirtyNodes=new Set();const build=Number(document.querySelector('meta[name=safir-site-build]')?.content||0);
- const isService=location.pathname.startsWith(ROOT+'services/');let serviceProbeAt=0,serviceProbeRevision='';
+ const isDocument=location.pathname.startsWith(ROOT+'services/')||location.pathname.startsWith(ROOT+'hotels/');let serviceProbeAt=0,serviceProbeRevision='';
  const isMain=()=>typeof active==='string'&&typeof go==='function'&&typeof data==='function';
  const routes=new Set(['home','companies','fav','compare','details','firm','national46','nationalCompany46','sharedCatalog79','liveResults82']);
  const bounded=(s,n=120)=>typeof s==='string'?s.slice(0,n):'';
@@ -13,15 +13,15 @@
  const modal=()=>[...document.querySelectorAll('[aria-modal=true],dialog[open]')].some(e=>!e.hidden&&e.getClientRects().length);
  const interact=()=>{lastInteraction=Date.now()};
  for(const event of ['pointerdown','keydown','touchstart','wheel'])document.addEventListener(event,interact,{capture:true,passive:true});
- function recordInput(e){const t=e.target;if(t.closest('form[data-service]')||(isService&&t.closest('main form')))formDirty=true;else if(t.closest('#page')&&t.matches('input,textarea,select,[contenteditable=true]'))dirtyNodes.add(t)}
+ function recordInput(e){const t=e.target;if(t.closest('form[data-service]')||(isDocument&&t.closest('main form')))formDirty=true;else if((t.closest('#page')||(isDocument&&t.closest('main')))&&t.matches('input,textarea,select,[contenteditable=true]'))dirtyNodes.add(t)}
  document.addEventListener('input',recordInput,true);document.addEventListener('change',recordInput,true);
- document.addEventListener('reset',e=>{if(e.target.matches('form[data-service]')||(isService&&e.target.matches('main form')))formDirty=false;for(const t of dirtyNodes)if(e.target.contains(t))dirtyNodes.delete(t)},true);
- function preserved(t){if(!isMain())return false;if(t.matches('.shopSearch110 input')&&typeof q==='string')return t.value===q;
+ document.addEventListener('reset',e=>{if(e.target.matches('form[data-service]')||(isDocument&&e.target.matches('main form')))formDirty=false;for(const t of dirtyNodes)if(e.target.contains(t))dirtyNodes.delete(t)},true);
+ function preserved(t){if(!isMain())return !!(isDocument&&(t.id==='archive-search'||(t.matches('input:not([type=checkbox]):not([type=radio]),textarea')&&t.value==='')));if(t.matches('.shopSearch110 input')&&typeof q==='string')return t.value===q;
   if(typeof trip72States!=='undefined'&&active==='details'){const s=trip72States.get(detail);if(s){if(t.id==='trip72Room')return Number(t.value)===s.r;if(t.id==='trip72Adults')return Number(t.value)===s.a;if(t.id==='trip72Pay')return t.value===s.pay;const k=t.dataset.family81;if(k){if(t.getAttribute('aria-invalid')==='true')return false;if(k==='fifth')return t.checked===!!s.fifth;if(k==='c'||k==='i')return Number(t.value)===s[k];const j=Number(t.dataset.index81);return k==='cb'?t.value===s.cb?.[j]:((t.value===''?null:Number(t.value))===s[k]?.[j])}}}
   return false
  }
  function dirty(){for(const t of dirtyNodes)if(!t.isConnected||preserved(t))dirtyNodes.delete(t);return dirtyNodes.size>0}
- function editBusy(){return edit()||modal()||formDirty||dirty()||!!(typeof booking112!=='undefined'&&booking112)||!!document.querySelector('#v48Screen iframe')||[...document.querySelectorAll('video,audio')].some(x=>!x.paused&&!x.ended)}
+ function editBusy(){return edit()||modal()||formDirty||dirty()||!!(typeof booking112!=='undefined'&&booking112)||!!document.querySelector('#v48Screen iframe,.anjumTourFrame166')||[...document.querySelectorAll('video,audio')].some(x=>!x.paused&&!x.ended)}
  window.safirEditBusy50=editBusy;window.safirRevisionPending50=()=>!!pending&&pending!==current||!!window.SafirControl81&&!window.SafirControl81.fresh();
  function safe(manual=false){return !document.hidden&&!editBusy()&&(manual||Date.now()-lastInteraction>=2500)&&(!isMain()||routes.has(active))}
  function banner(){let b=document.getElementById('safirUpdatePending50');if(!pending||pending===current){b?.remove();return}
@@ -71,7 +71,7 @@
    try{
     // A published marker alone is insufficient: the HTML itself must be reachable.
     // Refreshing this exact URL also warms the HTTP cache before navigation.
-    const request=isService?new URL(u):u;if(isService)request.hash='';
+    const request=new URL(u);request.hash=''; // fragments never form part of a fetch response URL; keep them for navigation only.
     const response=await fetch(request,{cache:'reload',credentials:'same-origin',redirect:'error',signal:ctrl.signal});
     if(!response.ok||response.url!==request.href||!String(response.headers.get('content-type')||'').includes('text/html'))return;
     const html=await response.text();
@@ -79,7 +79,7 @@
     const m=html.slice(0,8192).match(/<meta\s+name=["']safir-site-build["']\s+content=["'](\d+)["']/i);
     if(!m||!Number.isSafeInteger(Number(m[1]))||Number(m[1])<build)return;
     if(isMain()&&Number(m[1])<targetBuild)return; // CDN still serving the old shell; wait, never navigate to stale HTML.
-    if(isService&&(Number(m[1])<=build||Number(m[1])<targetBuild))return; // same service document, or incomplete CDN propagation
+    if(isDocument&&(Number(m[1])<=build||Number(m[1])<targetBuild))return; // same service document, or incomplete CDN propagation
     if(changing||pending!==target||!safe(manual)||navigator.onLine===false)return;
     try{sessionStorage.setItem(KEY,JSON.stringify(checkpoint(target)))}catch(_){return}
     changing=true;location.replace(u.href);
@@ -115,8 +115,8 @@
     const response=await fetch(u,{cache:'no-store',credentials:'omit',redirect:'error',signal:ctrl.signal});
     if(!response.ok||response.url!==u.href)return;
     const text=await response.text();if(text.length>1024)return;
-    const data=JSON.parse(text);if(data.schema!==1||typeof data.revision!=='string'||!/^[a-f0-9]{64}$/.test(data.revision))return;
-    if(isService){await probeServiceRevision111(data,ctrl);return}
+    const data=JSON.parse(text);if(data.schema!==1||!Number.isSafeInteger(data.build)||data.build<1||typeof data.revision!=='string'||!/^[a-f0-9]{64}$/.test(data.revision))return;
+    if(isDocument){await probeServiceRevision111(data,ctrl);return}
     // Initial visit does not interrupt; subsequent published revision activates safely.
     // A reload target is only a checkpoint; never trust a query as an executable URL.
     if(!current){
@@ -129,7 +129,13 @@
     if(data.revision!==current){if(pending!==data.revision)lastAttempt=0;pending=data.revision;pendingBuild=Number.isSafeInteger(data.build)?data.build:0;apply()}
    }catch(_){}finally{clearTimeout(timeout);if(probeController===ctrl)probeController=null;running=false}
  }
- if(isService){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore()}else window.safirRestoreReload121=restore;
+ function showBuild169(){
+   if(!Number.isSafeInteger(build)||build<1||document.getElementById('safirVisibleBuild169'))return;
+   const label=document.createElement('small');label.id='safirVisibleBuild169';label.setAttribute('aria-label','إصدار الصفحة R'+build);label.textContent='إصدار الصفحة R'+build;label.style.cssText='display:block;text-align:center;padding:5px;font-size:.75rem;opacity:.8';
+   (document.querySelector('footer')||document.body)?.append(label)
+ }
+ if(isDocument){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',restore,{once:true});else restore()}else window.safirRestoreReload121=restore;
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',showBuild169,{once:true});else showBuild169();
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){probe();apply()}});
  window.addEventListener('focus',()=>{probe();apply()});window.addEventListener('pageshow',()=>{probe();apply()});window.addEventListener('offline',()=>probeController?.abort());window.addEventListener('online',()=>{setTimeout(probe,0);apply()});
  probe();setInterval(probe,PERIOD);setInterval(apply,2000);
