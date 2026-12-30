@@ -110,3 +110,10 @@ body.largeType .hotelLodging157 .hotelTileCity120,body.largeType .hotelLodging15
 .hotelCitySection189{margin-block:16px}
 .hotelCitySection189 .cityCover189 img{width:100%;height:clamp(110px,28vw,220px);object-fit:contain}
 .home134-city:is(.home134-makkah,.home134-madina){background-size:contain!important;background-repeat:no-repeat!important}
+
+/* R209 preserve the author and licence visibly; labelled references inside disclosure. */
+.hotelPhotoRights209{display:block;min-width:0;max-width:100%;font-size:11px;line-height:1.4}
+.hotelPhotoRights209>summary{cursor:pointer;min-height:32px;display:list-item;padding:6px 1px;font-weight:700}
+.hotelPhotoRights209>summary:focus-visible,.hotelPhotoRights209 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hotelPhotoRights209>div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;overflow-wrap:anywhere}
+#page .hotelPhotoRights209 a,.hotelMedia115 .hotelPhotoRights209 a{display:inline-flex!important;align-items:center;width:auto!important;min-width:0!important;min-height:32px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;line-height:inherit!important;font-size:inherit!important;color:inherit!important;text-decoration:underline!important}

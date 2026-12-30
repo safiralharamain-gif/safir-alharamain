@@ -54,7 +54,15 @@
   const pin = document.createElement('bdi');
   pin.dir = 'ltr';
   pin.textContent = info.pin;
-  locationCard.append(pin);
+  const locationEvidence = document.createElement('small');
+  locationEvidence.className = 'hotelEvidenceTag209';
+  locationEvidence.append('إحداثيات الموضع المراجع: ',pin);
+  if (!/SafirLiveApp\//.test(navigator.userAgent)) {
+    const map=document.createElement('a');
+    map.className='outline';map.textContent='موقع الفندق على الخريطة';
+    map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(info.pin);
+    map.target='_blank';map.rel='noopener noreferrer';locationCard.append(map);
+  }
   fact('لكبار السن ومستخدمي الكراسي',info.access);
   fact('خدمات الفندق',info.services);
   const note = document.createElement('p');
@@ -77,6 +85,9 @@
   link('موقع الفندق على خرائط جوجل','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(info.pin));
   link('المصدر الرسمي',info.source);
   }
-  panel.append(note,source);
+  const evidence=document.createElement('details'),summary=document.createElement('summary');
+  evidence.className='hotelEvidence209';summary.textContent='تفاصيل التحقق من الموقع';
+  evidence.append(summary,locationEvidence,source);
+  panel.append(note,evidence);
   programs.before(panel);
 })();

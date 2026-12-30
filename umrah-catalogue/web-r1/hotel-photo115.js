@@ -28,7 +28,7 @@ function hotelLinksMarkup(o,r){const a=allRecords(o);return a.length?'<section c
 function locationMarkup(id){
  const q=locations.get(id);if(q?.needsReview)return '<p class="hotelPhotoCaution115">'+esc(q.reviewNote||'عنوان الفندق يحتاج تأكيدًا؛ لا نعرض خريطة غير مؤكدة.')+'</p>';if(!q)return '<p class="hotelPhotoCaution115">الموقع الدقيق والعنوان لم يتم التحقق منهما هنا. لا نعرض مسافة أو خريطة غير مؤكدة.</p>';
  const native=/SafirLiveApp\//.test(navigator.userAgent||'');
- return '<section class="hotelLocation116"><h3>الموقع داخل سفير</h3><p>'+esc(q.address)+'</p><small>إحداثيات الموضع المراجع: '+q.lat.toFixed(6)+'، '+q.lon.toFixed(6)+' · '+esc(q.date||'')+' (ليست قياسًا لمسار المشي)</small>'+(native?'<p class="hotelPhotoCaution115">الموقع موضح بالإحداثيات؛ لا نفتح خريطة خارج التطبيق.</p>':'<button type="button" class="outline" data-hotel-map-open116="'+esc(id)+'">اعرض الخريطة داخل سفير</button><div class="hotelMapFrame116" hidden></div>')+'</section>'
+ return '<section class="hotelLocation116"><h3>الموقع داخل سفير</h3><p>'+esc(q.address)+'</p><details class="hotelEvidence209"><summary>تفاصيل الموقع</summary><small>إحداثيات الموضع المراجع: '+q.lat.toFixed(6)+'، '+q.lon.toFixed(6)+' · '+esc(q.date||'')+' (ليست قياسًا لمسار المشي)</small></details>'+(native?'<p class="hotelPhotoCaution115">الموقع موضح بالإحداثيات؛ لا نفتح خريطة خارج التطبيق.</p>':'<button type="button" class="outline" data-hotel-map-open116="'+esc(id)+'">اعرض الخريطة داخل سفير</button><div class="hotelMapFrame116" hidden></div>')+'</section>'
 }
 function openMap(btn){const q=locations.get(btn.dataset.hotelMapOpen116);if(!q||q.needsReview)return;const host=btn.nextElementSibling;if(!host||host.querySelector('iframe'))return;const f=D.createElement('iframe');f.title='خريطة الموقع داخل سفير';f.setAttribute('sandbox','allow-scripts allow-same-origin');f.referrerPolicy='no-referrer';f.loading='lazy';const u=new URL('https://www.openstreetmap.org/export/embed.html');u.searchParams.set('bbox',[q.lon-.006,q.lat-.004,q.lon+.006,q.lat+.004].join(','));u.searchParams.set('layer','mapnik');u.searchParams.set('marker',[q.lat,q.lon].join(','));f.src=u.href;host.hidden=false;host.append(f);btn.disabled=true;btn.textContent='الخريطة معروضة هنا؛ الإحداثيات من الموضع المراجع';}
 
@@ -76,14 +76,17 @@ function selectCover(o,r,selected=null,provided=null){
 }
 function profileCover(id,r){const e=get(id),p=e&&coverFor(e,r);return p?{entry:e,p,conditional:false}:null}
 function credit(p,links=false){
- const a=esc(p.author),l=esc(p.license),mod=txt(p.modifications,220)?' · '+esc(p.modifications):'';return '<span class="hotelPhotoCredit115">'+a+' · '+l+(links?mod+(p.source?'<small dir="ltr">'+esc(p.source)+'</small>':'')+(p.licenseUrl?'<small dir="ltr">'+esc(p.licenseUrl)+'</small>':''):'')+'</span>'
+ const a=esc(p.author),l=esc(p.license),base='<span class="hotelPhotoCredit115">'+a+' · '+l+'</span>';
+ if(!links)return base;
+ const mod=txt(p.modifications,220)?'<small>'+esc(p.modifications)+'</small>':'',source=p.source?'<a href="'+esc(p.source)+'" target="_blank" rel="noopener noreferrer">الصورة الأصلية</a>':'',license=p.licenseUrl?'<a href="'+esc(p.licenseUrl)+'" target="_blank" rel="noopener noreferrer">شروط الترخيص</a>':'';
+ return base+(mod||source||license?'<details class="hotelPhotoRights209"><summary>حقوق الصورة</summary><div>'+mod+source+license+'</div></details>':'')
 }
 function image(p,cls=''){
  return '<img class="'+cls+'" src="'+BASE+esc(p.thumb)+'" width="'+p.thumbWidth+'" height="'+p.thumbHeight+'" loading="lazy" decoding="async" alt="'+esc(p.caption)+'">'
 }
 function coverMarkup(ref,kind='card'){
  if(!ref)return '';const {entry:e,p,conditional}=ref;
- return '<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+'" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'" data-hotel-cover-open116="'+esc(e.identity)+'">'+image(p)+'<figcaption><b>'+esc(e.name)+' · '+esc(city(e.identity))+'</b><small>'+esc(txt(p.coverCaption,180)||role(p))+(conditional?' · بديل معلن، الفندق النهائي يحتاج تأكيدًا':p.coverCaption?'':' · صورة استرشادية وليست تأكيدًا للغرفة المتعاقد عليها')+'</small>'+credit(p)+'</figcaption></figure>'
+ return '<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+'" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'" data-hotel-cover-open116="'+esc(e.identity)+'">'+image(p)+'<figcaption><b>'+esc(e.name)+' · '+esc(city(e.identity))+'</b><small>'+esc(txt(p.coverCaption,180)||role(p))+(conditional?' · بديل معلن، الفندق النهائي يحتاج تأكيدًا':p.role==='context'||p.rights?.exactProperty!==true?' · صورة مرتبطة بالموقع، ليست واجهة الفندق أو غرفه':p.coverCaption?'':' · صورة استرشادية وليست تأكيدًا للغرفة المتعاقد عليها')+'</small>'+credit(p)+'</figcaption></figure>'
 }
 /* Featured rail: the real exact-property image is intentionally compact.
  The adjacent accessible credit link opens the in-Safir full photo/source gallery. */
@@ -138,9 +141,16 @@ function offerLodgingTiles120(o,r,makkah,madina){
 }
 function offerGalleryDetails157(o,r){
  const gallery=offerGallery(o,r);
- return gallery?'<details class="hotelTripGallery157"><summary>صور الفنادق ومصادرها</summary>'+gallery+'</details>':'';
+ return gallery?'<details class="hotelTripGallery157"><summary>صور الفنادق</summary>'+gallery+'</details>':'';
 }
-function profileCoverMarkup(id,r,kind='card'){const ref=profileCover(id,r);return ref?coverMarkup(ref,kind):cityCover189(cityForIdentity189(id),kind)}
+function profileCoverMarkup(id,r,kind='card'){
+ let ref=profileCover(id,r);
+ if(!ref&&kind==='directory'){
+  const e=get(id),p=e?.photos.find(x=>x.rights?.exactProperty===true)||e?.photos.find(x=>x.role==='context'&&x.rights?.verifiedAssociation===true);
+  if(p)ref={entry:e,p,conditional:false};
+ }
+ return ref?coverMarkup(ref,kind):cityCover189(cityForIdentity189(id),kind)
+}
 function galleryGroup(e,conditional=false,r=null){
  const photos=[...e.photos];if(Number.isInteger(r)){const wanted=roomRole(r);photos.sort((a,b)=>Number(b.role===wanted)-Number(a.role===wanted))}
  return '<div class="hotelGalleryGroup115" data-hotel-id="'+esc(e.identity)+'"><h3>'+esc(e.name)+' · '+esc(city(e.identity))+' <small>('+(e.photos.length===1?'صورة واحدة متاحة':e.photos.length===2?'صورتان متاحتان':e.photos.length+' صور متاحة')+')</small></h3>'+(conditional?'<p class="hotelPhotoCaution115">فندق من البدائل المعلنة؛ المعاينة ليست تأكيدًا للفندق أو التسكين النهائي.</p>':'')+'<p class="hotelPhotoCaution115">صور موثقة مرتبطة بالفندق أو موقعه حسب الوصف؛ نوع الغرفة والخدمات حسب تأكيد الشركة.</p><div class="hotelPhotoRail115">'+photos.map(p=>'<figure class="hotelPhoto115 hotelPhotoGallery115" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'"><a data-hotel-photo-open115 href="'+BASE+esc(p.full)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc('افتح '+role(p)+' بحجم أكبر')+'">'+image(p)+'</a><figcaption><b>'+esc(role(p))+'</b><small>'+esc(p.caption)+'</small>'+credit(p,true)+'</figcaption></figure>').join('')+'</div></div>'

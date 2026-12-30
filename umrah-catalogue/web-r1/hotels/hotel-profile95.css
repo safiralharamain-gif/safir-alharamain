@@ -47,3 +47,17 @@
 
 /* Hotel official source URLs remain readable without moving RTL mobile viewport. */
 .facts .source,.facts .hotelSource116{overflow-wrap:anywhere;word-break:break-word;min-width:0;max-width:100%}
+
+/* R209 customer-facing hotel facts: details open only on request. */
+.hotelEvidence209{display:block;min-width:0;max-width:100%;margin:10px 0 0;padding:0 10px;border:1px solid var(--line,#ded7c6);border-radius:10px;background:var(--panel,#fffdf8);color:inherit;overflow-wrap:anywhere}
+.hotelEvidence209>summary{cursor:pointer;min-height:44px;padding:10px 0;font-size:13px;font-weight:700;color:inherit;line-height:1.5}
+.hotelEvidence209>summary:focus-visible,.hotelEvidenceLink209:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hotelEvidence209[open]{padding-bottom:10px}
+.hotelEvidence209 .source,.hotelEvidence209 .hotelEvidenceTag209{display:block;margin:5px 0 0;font-size:12px;line-height:1.7;color:inherit;overflow-wrap:anywhere;word-break:normal}
+.hotelEvidenceLink209{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.hotel-directory-item>.hotel-media-thumb[hidden]{display:none!important}
+.hotel-directory-item>.hotel-media-thumb{display:grid;grid-template-columns:minmax(74px,30%) minmax(0,1fr);align-items:center;gap:7px;padding:5px;border:1px solid var(--line,#ded7c6);border-radius:10px;margin:5px 0;min-width:0;overflow:hidden}
+.hotel-directory-item>.hotel-media-thumb img{width:100%;height:clamp(70px,9vw,104px);object-fit:contain;aspect-ratio:auto;border-radius:7px}
+.hotel-directory-item>.hotel-media-thumb figcaption{font-size:11px;line-height:1.4;overflow-wrap:anywhere;padding:2px;min-width:0}
+.hotel-directory-item>.hotel-media-thumb .hotelSource116{font-size:10px;line-height:1.4}
+.hotel-directory-item>.hotel-media-thumb .hotelEvidenceLink209{font-size:inherit}
