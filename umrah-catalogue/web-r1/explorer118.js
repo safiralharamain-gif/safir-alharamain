@@ -25,6 +25,49 @@ function aggregate(profiles){let p=sanitize(profiles);if(!p)return null;return {
 function fit(rows,profiles,opts){let a=aggregate(profiles);if(!a||!a.people||a.rooms.some(x=>x.room!==4&&x.remainder))return [];return rows.flatMap(o=>{if((o.currency||'EGP')!=='EGP'||opts.partial(o)||!Array.isArray(o.prices))return []; let total=0;for(let p of profiles){let price=o.prices[rooms.indexOf(p.room)];if(!Number.isFinite(price)||price<=0||price>p.budget)return [];total+=price*p.count}return [{o,total}]}).sort((x,y)=>(opts.duration?.(x.o)||Infinity)-(opts.duration?.(y.o)||Infinity)||(opts.duration?.(x.o)&&opts.duration?.(y.o)?x.total-y.total:0)||x.o.id.localeCompare(y.o.id))}
 function ref(o,opts){let v=opts.reference(o);if(typeof v!=='string')return '';try{let u=new URL(v);if(u.origin==='https://safiralharamain.com'&&u.pathname==='/umrah-catalogue/web-r1/'&&!u.username&&!u.password&&!u.hash&&u.searchParams.getAll('trip').length===1&&u.searchParams.get('trip')===o.id&&[...u.searchParams.keys()].length===1)return u.href;if(u.origin==='https://safiralharamain.com'&&(u.pathname==='/umrah-reference/'||u.pathname==='/umrah-reference/releases/'+u.searchParams.get('v')+'/')&&!u.username&&!u.password&&u.searchParams.get('id')===o.id&&/^\d+\.\d+\.\d+$/.test(u.searchParams.get('v')||'')&&u.searchParams.get('season')==='1448H'&&[...u.searchParams.keys()].every(k=>['v','id','season'].includes(k))&&[...u.searchParams.keys()].length===3&&!u.hash)return u.href}catch(e){}return ''}
 function mapUrl(h){return window.SafirHotelPhoto115?.hotelUrl(h?.key,typeof room==='number'?room:0)||''}
+/* Inline directory only: preserve navigation outside the hotel explorer and the existing group/near tools. */
+const hotelStyle191=`
+#explorer118Root.ex118-hotels191{gap:6px;min-width:0}
+body:has(#explorer118Root.ex118-hotels191) .personal63{display:none!important}
+#explorer118Root.ex118-hotels191 .ex118-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#explorer118Root.ex118-hotels191 .ex118-nav button{min-width:0;width:100%;min-height:44px;height:auto;padding:7px 4px;line-height:1.35;font-size:.8em;border-radius:9px;text-align:center;white-space:normal;overflow-wrap:normal}
+#explorer118Root.ex118-hotels191 .ex191-guide{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px;min-width:0}
+#explorer118Root.ex118-hotels191 .ex191-guide strong{font-size:1.05em;line-height:1.4}
+#explorer118Root.ex118-hotels191 .ex191-guide a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;line-height:1.35;text-decoration:none;text-align:center;font-size:.78em;color:#674816;font-weight:bold;padding:6px 9px;background:#f4ebd8;border-radius:9px;border:1px solid #ded0b0;flex-shrink:0}
+#explorer118Root.ex118-hotels191 .ex191-search{display:grid;gap:4px;padding:5px;min-width:0;border:1px solid #e0cdb0;border-radius:12px;background:#fffcf6}
+#explorer118Root.ex118-hotels191 .ex191-cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#explorer118Root.ex118-hotels191 .ex191-cities button{min-height:44px;padding:5px 4px;width:100%;min-width:0;font-size:.82em;line-height:1.3;white-space:normal;border-radius:9px}
+#explorer118Root.ex118-hotels191 .ex191-search-line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center}
+#explorer118Root.ex118-hotels191 .ex191-search-line input{width:100%;min-width:0;padding:8px 9px;min-height:44px;line-height:1.35;font-size:.88em}
+#explorer118Root.ex118-hotels191 .ex191-search-line button{width:auto;min-width:58px;min-height:44px;padding:7px 9px;display:flex;justify-content:center;align-items:center;gap:5px;font-size:.82em;line-height:1.3;background:#a17d3d;color:#fff}
+#explorer118Root.ex118-hotels191 .ex191-count{font-size:.78em;color:#685a44;margin:0;line-height:1.4}
+#explorer118Root.ex118-hotels191 .ex191-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0;align-items:start}
+#explorer118Root.ex118-hotels191 .ex191-hotel{padding:8px;gap:7px;min-width:0;overflow:hidden}
+#explorer118Root.ex118-hotels191 .ex191-hotel[data-expanded=true]{grid-column:1/-1}
+#explorer118Root.ex118-hotels191 .ex191-row{display:grid;grid-template-columns:minmax(90px,39%) minmax(0,1fr);gap:8px;align-items:start;min-width:0}
+#explorer118Root.ex118-hotels191 .ex191-thumb{min-width:0;align-self:start}
+#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCover115{display:block;margin:0;padding:0;overflow:hidden;border-radius:8px;border:1px solid #e0cdb0;min-width:0}
+#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCover115 img{display:block;width:100%;height:92px;object-fit:contain;background:#eae1ce;border-radius:7px 7px 0 0}
+#explorer118Root.ex118-hotels191 .ex191-thumb .cityCover189 img{object-fit:cover}
+#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCover115 figcaption{display:grid;gap:2px;padding:4px;font-size:.66em;line-height:1.32;text-align:center;overflow-wrap:anywhere}
+#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCover115 figcaption>b{display:none}
+#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCover115 figcaption small,#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCredit115{font-size:inherit;line-height:inherit;display:block}
+#explorer118Root.ex118-hotels191 .ex191-thumb .cityCover189 figcaption small+small{display:none}
+#explorer118Root.ex118-hotels191 .ex191-info{display:grid;gap:3px;min-width:0;align-content:start}
+#explorer118Root.ex118-hotels191 .ex191-name{display:block!important;font-size:1em;font-weight:bold;line-height:1.35;color:#674816;text-decoration:none;overflow-wrap:anywhere;min-height:0;padding:0;border:0;background:none}
+#explorer118Root.ex118-hotels191 .ex191-city{font-size:.78em;color:#6c6251;line-height:1.3}
+#explorer118Root.ex118-hotels191 .ex191-meta{font-size:.78em;line-height:1.35;margin:2px 0}
+#explorer118Root.ex118-hotels191 .ex191-info button{min-height:44px;padding:6px 4px;width:100%;font-size:.8em;line-height:1.35;white-space:normal}
+#explorer118Root.ex118-hotels191 .ex191-hotel .ex118-hotel-group66{min-width:0}
+.darkType #explorer118Root.ex118-hotels191 .ex191-search{background:#2e2b27;border-color:#78684b}
+.darkType #explorer118Root.ex118-hotels191 .ex191-count,.darkType #explorer118Root.ex118-hotels191 .ex191-city{color:#e2d5bd}
+.darkType #explorer118Root.ex118-hotels191 .ex191-name{color:#f2d493}
+.darkType #explorer118Root.ex118-hotels191 .ex191-guide a{background:#483b25;color:#f5dfae;border-color:#a17d3d}
+@media(max-width:1100px){#explorer118Root.ex118-hotels191 .ex191-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){#explorer118Root.ex118-hotels191 .ex191-grid{grid-template-columns:minmax(0,1fr)}#explorer118Root.ex118-hotels191 .ex191-row{grid-template-columns:minmax(86px,38%) minmax(0,1fr)}}
+@media(max-width:360px){#explorer118Root.ex118-hotels191 .ex191-guide strong{font-size:.92em}#explorer118Root.ex118-hotels191 .ex191-guide a{padding:5px 6px}#explorer118Root.ex118-hotels191 .ex191-thumb .hotelPhotoCover115 img{height:78px}}
+`;
+function installHotelStyle191(d){if(!d.getElementById('hotelExplorerStyle191')){const st=d.createElement('style');st.id='hotelExplorerStyle191';st.textContent=hotelStyle191;d.head.append(st)}}
 function mount(root,opts){if(!root||typeof opts.eligible!=='function')return;let d=root.ownerDocument, state=read(opts.storage),p=state.profiles, tab=g.safirExplorerTab66==='group'?'group':'hotels',city='all',q='',limit=14,selected='',msg=state.error?'بيانات التخزين مش مقروءة؛ مش هنستبدلها إلا باختيارك إعادة الضبط.':'';g.safirExplorerTab66='';let editor=-1,daysFilter='',airportFilter='',hotelFilter='',installFilter='',hotelPage=1,nearPage=1;
 function el(tag,text,par,cls){let x=d.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;par.append(x);return x}
 function block(t){return el('div',undefined,t,'ex118-card')}
@@ -34,19 +77,24 @@ function input(t,label,type,value){let l=el('label',label,t),x=el('input',undefi
 function item(t,o,extra){let line=block(t);el('strong',durationCopy122(s(o.title)),line);el('p',[s(o.company),durationCopy122(s(o.period)),extra].filter(Boolean).join(' · '),line);if(o.sourceLabel)el('small','المصدر المعلن: '+s(o.sourceLabel)+(o.verified?' · '+s(o.verified):''),line);btn(line,'تفاصيل البرنامج',()=>{if(current(opts).some(r=>r.id===o.id))opts.openOffer(o.id);else{msg='البرنامج مش ظاهر في آخر نسخة؛ راجع العروض.';draw()}});return line}
 function commit(next){if(state.error){msg='أعد ضبط المخطط الأول بعد مراجعة البيانات.';draw();return false}if(!write(opts.storage,next)){msg='تعذر حفظ المخطط؛ راجع مساحة الجهاز أو البيانات المدخلة.';draw();return false}p=sanitize(next);editor=-1;msg='تم الحفظ على جهازك.';draw();return true}
 function draft(o,box){if(!current(opts).some(r=>r.id===o.id))return;let url=ref(current(opts).find(r=>r.id===o.id),opts);if(!url){el('p','مفيش رابط مرجعي مطابق للنسخة الحالية.',box);return}if(!g.confirm('تجهيز مسودة رابط البرنامج العام فقط؟ مش هنشارك ميزانيات أو أسماء أو أي بيانات للمجموعة.'))return;let x=el('textarea',undefined,box);x.readOnly=true;x.rows=3;x.value='شوفوا تفاصيل البرنامج المنشور ونتناقش فيه:\n'+url+'\nالسعر والتوفر النهائي حسب وقت الحجز.';x.select();if(opts.share)btn(box,'افتح مشاركة المسودة',()=>{if(current(opts).some(r=>r.id===o.id&&ref(r,opts)===url)&&g.confirm('افتح اختيار المشاركة؟ هتراجع المستلم بنفسك.'))opts.share(x.value)});}
-function draw(){root.replaceChildren();root.dir='rtl';root.classList.add('ex118');let rows=current(opts),nav=el('div',undefined,root,'ex118-nav');for(let [id,name] of [['hotels','دليل الفنادق'],['near','رحلات قريبة'],['group','مخطط المجموعة']]){let b=btn(nav,name,()=>{tab=id;msg='';draw()});b.setAttribute('aria-pressed',String(tab===id))}if(msg)el('p',msg,root,'notice');
+function draw(){root.replaceChildren();root.dir='rtl';root.classList.add('ex118');root.classList.toggle('ex118-hotels191',tab==='hotels');installHotelStyle191(d);let rows=current(opts),nav=el('div',undefined,root,'ex118-nav');for(let [id,name] of [['hotels','دليل الفنادق'],['near','رحلات قريبة'],['group','مخطط المجموعة']]){let b=btn(nav,name,()=>{tab=id;msg='';draw()});b.setAttribute('aria-pressed',String(tab===id))}if(msg)el('p',msg,root,'notice');
 if(tab==='hotels'){
- const hotelPaths95={"madina:موفنبيك انوار المدينه":"madinah/anwar-al-madinah-movenpick","hotel:الشهداء":"makkah/al-shohada","madina:اركان المنار":"madinah/arkan-al-manar","hotel:موفنبيك هاجر مكه":"makkah/movenpick-hajar","hotel:الماسه جراند":"makkah/al-massa-grand","hotel:اعمار جراند":"makkah/emaar-grand","madina:اعمار رويال":"madinah/emaar-royal","madina:جوار الاندلس":"madinah/gewar-al-andalus","madina:وفاده الزهراء":"madinah/wafadah-al-zahra","hotel:سجي مكه":"makkah/saja-makkah","madina:المني كريم":"madinah/al-muna-kareem","madina:جراند ميلينيوم الحرم":"madinah/grand-millennium-al-haram","madina:ميسان رحاب المسك":"madinah/maysan-rehab-al-mysk","hotel:الماسه دار الفائزين":"makkah/al-massa-dar-al-faizeen","hotel:بتول اجياد":"makkah/batoul-ajyad","hotel:سنود الريان":"makkah/snood-al-rayyan","madina:جوهره الرشيد":"madinah/jawharat-al-rasheed","hotel:سويس اوتيل المقام":"makkah/swissotel-al-maqam"}; const guide95=el('a','استكشف فنادق الحرمين · دليل مفصل',root,'ex118-card');guide95.href='hotels/';guide95.style.display='block';guide95.style.fontWeight='bold';
- el('p','دليل موحّد لأسماء الفنادق المعلنة، وكل البرامج المرتبطة بيها. المسافة وطريقة الوصول غير مؤكدة ما لم يذكرها العرض صراحة.',root);
- select(root,'المدينة',[['all','الكل'],['مكة المكرمة','مكة المكرمة'],['المدينة المنورة','المدينة المنورة']],city,v=>{city=v;selected='';hotelPage=1;draw()});
- let search=input(root,'ابحث باسم الفندق','search',q);const submit=()=>{q=search.value;selected='';hotelPage=1;draw()};btn(root,'بحث',submit);search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
- let h=hotels(rows).filter(x=>(city==='all'||city===x.city)&&hotelQuery(x,q));el('p','عدد أسماء السكن والاختيارات المنشورة: '+h.length,root);
+ 
+ const searchBox=el('div',undefined,root,'ex191-search'),cities=el('div',undefined,searchBox,'ex191-cities');cities.setAttribute('role','group');cities.setAttribute('aria-label','المدينة');
+ for(const [value,label] of [['all','الكل'],['مكة المكرمة','مكة'],['المدينة المنورة','المدينة']]){const chip=btn(cities,label,()=>{city=value;selected='';hotelPage=1;draw()});chip.setAttribute('aria-pressed',String(city===value));chip.setAttribute('aria-label',value==='all'?'كل المدن':value)}
+ const searchLine=el('div',undefined,searchBox,'ex191-search-line'),search=el('input',undefined,searchLine);search.type='search';search.value=q;search.placeholder='اسم الفندق';search.setAttribute('aria-label','ابحث باسم الفندق');const submit=()=>{q=search.value;selected='';hotelPage=1;draw()};const searchButton=btn(searchLine,'بحث',submit);searchButton.setAttribute('aria-label','بحث');searchButton.insertAdjacentHTML('afterbegin','<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>');search.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit()}});
+ let h=hotels(rows).filter(x=>(city==='all'||city===x.city)&&hotelQuery(x,q));const intro=el('div',undefined,root,'ex191-guide');el('p',h.length+' اسم سكن · المسافات حسب المصدر',intro,'ex191-count');const guide95=el('a','الدليل الكامل',intro);guide95.href='hotels/';guide95.setAttribute('aria-label','استكشف فنادق الحرمين · دليل مفصل');const account191=el('a','حسابي',intro);account191.href='/umrah-catalogue/web-r1/services/account.html';account191.setAttribute('aria-label','حسابي في سفير');
+ if(!h.length)el('p','لم نجد فندقًا مطابقًا للاسم في المدينة المختارة.',root,'notice');
+ const grid=el('div',undefined,root,'ex191-grid');
  for(let x of h.slice(0,hotelPage*20)){
- let b=block(root);b.dataset.hotelKey=x.key;
- const dest=window.SafirHotelPhoto115?.hotelUrl(x.key,typeof room==='number'?room:0);if(dest){const profile95=el('a',x.name+' · '+x.city,b);profile95.href=dest;profile95.style.display='block';profile95.dataset.hotelInternal116='1'}else el('strong',x.name+' · '+x.city,b);
- let grouped=new Map();for(let i of x.offers){const name=typeof companyName==='function'?companyName(i.o):i.o.company||'شركة غير محددة';const key=String(i.o.license||norm(name));if(!grouped.has(key))grouped.set(key,{name,items:[]});grouped.get(key).items.push(i)}
- el('p',companiesLabel175(grouped.size)+' · '+programStateLabel175(x.offers.length,'published')+(x.group?' · مجموعة فنادق، السكن بعينه غير محدد':''),b);
- btn(b,selected===x.key?'إخفاء البرامج':'عرض كل البرامج',()=>{let y=b.getBoundingClientRect().top;selected=selected===x.key?'':x.key;draw();const next=[...root.querySelectorAll('[data-hotel-key]')].find(n=>n.dataset.hotelKey===x.key);if(next)window.scrollBy({top:next.getBoundingClientRect().top-y,behavior:'auto'})});
+ let b=block(grid);b.classList.add('ex191-hotel');b.dataset.hotelKey=x.key;b.dataset.expanded=String(selected===x.key);
+ const row=el('div',undefined,b,'ex191-row'),thumb=el('div',undefined,row,'ex191-thumb'),info=el('div',undefined,row,'ex191-info'),api=window.SafirHotelPhoto115,activeRoom=typeof room==='number'?room:0;
+ const dest=api?.hotelUrl(x.key,activeRoom);const markup=api?.profileCoverMarkup(x.key,activeRoom,'card');if(markup)thumb.innerHTML=markup;
+ const fig=thumb.querySelector('figure');if(fig&&dest){fig.setAttribute('role','link');fig.tabIndex=0;fig.setAttribute('aria-label','افتح تفاصيل '+x.name);fig.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href=dest}});if(!fig.hasAttribute('data-hotel-cover-open116'))fig.addEventListener('click',()=>{location.href=dest})}
+ if(dest){const profile95=el('a',x.name,info,'ex191-name');profile95.href=dest;profile95.dataset.hotelInternal116='1'}else el('strong',x.name,info,'ex191-name');el('small',x.city,info,'ex191-city');
+  let grouped=new Map();for(let i of x.offers){const name=typeof companyName==='function'?companyName(i.o):i.o.company||'شركة غير محددة';const key=String(i.o.license||norm(name));if(!grouped.has(key))grouped.set(key,{name,items:[]});grouped.get(key).items.push(i)}
+ el('p',companiesLabel175(grouped.size)+' · '+programStateLabel175(x.offers.length,'published')+(x.group?' · مجموعة فنادق، السكن بعينه غير محدد':''),info,'ex191-meta');
+ btn(info,selected===x.key?'إخفاء البرامج':'عرض كل البرامج',()=>{let y=b.getBoundingClientRect().top;selected=selected===x.key?'':x.key;draw();const next=[...root.querySelectorAll('[data-hotel-key]')].find(n=>n.dataset.hotelKey===x.key);if(next)window.scrollBy({top:next.getBoundingClientRect().top-y,behavior:'auto'})});
  if(selected===x.key){
  for(const group of grouped.values()){
  let groupBox=el('section',undefined,b,'ex118-hotel-group66');el('h3',group.name+' · '+programsLabel122(group.items.length),groupBox);
