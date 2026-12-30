@@ -14,3 +14,22 @@ html.safirService43 .storeFloatCart57{bottom:calc(78px + env(safe-area-inset-bot
 @keyframes cartBump57{0%,100%{transform:scale(1)}50%{transform:scale(1.075)}}
 @media(max-width:650px){.storeFloatCart57{left:10px;padding:7px 10px;gap:7px;min-height:50px}.storeFloatIcon57{width:33px;height:33px;font-size:19px}.storeFloatCart57 b{font-size:13px}.storeFloatCart57 small{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.storeFloatCart57.bump57{animation:none}}
+
+/* Store price layout; no fabricated former price/discount. */
+.storeProductArt{min-height:142px;padding:14px}
+.storeProductArt svg{width:105px;height:105px}
+.storeProductText{padding:12px;gap:3px}
+.storeProduct h3{margin:3px 0 4px}
+.storePriceBlock205{display:grid;gap:3px;min-width:0;margin:8px 0 0;line-height:1.4}
+.storePriceLabel205{font-size:11px;color:#65513b;font-weight:700}
+.storeCurrent205{font-size:clamp(17px,1.8vw,23px);line-height:1.45;color:#714b13;overflow-wrap:anywhere}
+.storeFormer205{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.storeFormer205 del{font-size:12px;color:#6a6255;text-decoration:line-through;text-decoration-thickness:1.5px}
+.storeDiscount205{font-weight:700;font-size:11px;background:#e8eddc;border:1px solid #b7c3a5;color:#39502d;padding:2px 7px;border-radius:7px;line-height:1.45}
+.storeQuote205{color:#77531d;font-size:14px}
+.storeCartSummary205{display:grid;gap:4px;padding:12px;margin-top:10px;background:#f4ebd6;border:1px solid #d8c49b;border-radius:12px;color:#3c2c15}
+.storeCartSummary205 b{font-size:18px;overflow-wrap:anywhere}
+.storeCartSummary205 small{font-size:12px;line-height:1.5}
+.storeListItem>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.storeProductArt.detail{min-height:140px}
+@media(max-width:650px){.storeProductArt{min-height:100px;padding:10px 6px}.storeProductArt svg{width:78px;height:78px}.storeProductText{padding:8px;gap:2px}.storeCurrent205{font-size:17px}.storeFormer205{gap:4px}.storeQuote205{font-size:12px}.storePriceBlock205{margin-top:6px}.storeProductArt.detail{min-height:130px}}

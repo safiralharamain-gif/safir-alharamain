@@ -121,8 +121,11 @@ function openVisual148(){
 
 function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAnimationFrame(ownerScan81)}}
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
+// R206: expose only the existing local account entry state, never credentials.
+window.SafirEntryState206=()=>NATIVE?'native':validUser(auth?.currentUser)||ready?'account':loading||!btn&&(local.get(FLAG)==='1'||session.get()==='1')?'pending':'guest';
 function buttons(){
  if(!btn)return;
+ window.dispatchEvent(new Event('safir-entry-state206'));
  btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك مجانًا بـ Google';
  if(settings&&!ready)settings.hidden=true;
  if(loginPane)loginPane.hidden=ready;if(sessionMode205){sessionMode205.disabled=loading;sessionMode205.textContent=persistLogin?'جهاز مشترك؟ احفظ الدخول للجلسة دي بس':'خلّي دخولي محفوظ على الجهاز'}if(sessionNote205)sessionNote205.textContent=persistLogin?'دخولك يفضل محفوظ على الجهاز لحد ما تسجّل خروج، طالما الجلسة صالحة.':'دخولك محفوظ في الجلسة دي بس. لو قفلتها هتحتاج تسجّل دخول تاني.';if(ready){btn.setAttribute('aria-expanded',String(!settings.hidden))}else btn.removeAttribute('aria-expanded')

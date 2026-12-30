@@ -45,12 +45,33 @@
   if(d===null)return {kind:'unknown',text:'موعد السفر يحتاج تأكيدًا',title:'لم يتوفر تاريخ سفر ميلادي دقيق منشور.'};
   return {kind:d<=7?'near':'travel',text:d===0?'موعد السفر اليوم':'باقي '+remaining195(d)+' على السفر',title:'العدّ حسب موعد السفر المعلن '+o.start+' بتوقيت القاهرة؛ ليس موعد إغلاق الحجز ولا تأكيدًا لتوفر مقاعد.'};
  }
- function ribbonMarkup195(o){const r=ribbonStatus195(o);return r?'<div class="program195RibbonRow"><small class="program195Ribbon" data-program-ribbon195="'+r.kind+'" title="'+html(r.title)+'">'+html(r.text)+'</small></div>':''}
+ // Promotional labels are derived from known public fields only. No scarcity, ranking or sales claims.
+ let priceRibbonCache205=null;
+ function promoRibbon205(o,index){
+  if(!o||!Number.isInteger(index)||index<0||index>2||o.paused||o.demo)return [];
+  const out=[];
+  try{
+   if(typeof root.publicSource105!=='function'||root.publicSource105(o)!==true)return out;
+   if(o.installments===true)out.push({kind:'installment',text:'تقسيط',title:'طريقة السداد بالتقسيط معلنة في البرنامج؛ راجع شروطها.'});
+   if(root.SafirControl81?.fresh()===true&&typeof root.eligiblePrice95==='function'&&root.eligiblePrice95(o,index)){
+    const feed=root.SafirControl81.getFeed(),today=cairo195(new Date()),key=String(feed?.revision||'')+'|'+today+'|'+index;
+    if(!priceRibbonCache205||priceRibbonCache205.feed!==feed||priceRibbonCache205.key!==key){
+     const eligible=root.data().filter(x=>!root.offerFirmConflict100(x)&&root.eligiblePrice95(x,index));
+     const groups=root.DurationPrice119.groups(eligible,root.priceOpts119(index)).groups,lowest=new Set();
+     for(const g of groups)if(new Set(g.rows.map(x=>String(x.license||x.company))).size>=3)for(const row of g.winners)lowest.add(row.id);
+     priceRibbonCache205={feed,key,lowest};
+    }
+    if(priceRibbonCache205.lowest.has(o.id))out.push({kind:'fair',text:'سعر مناسب',title:'من أقل الأسعار المعلنة القابلة للمقارنة لنفس المدة والتسكين؛ ليس ترتيبًا لسعر غير مكتمل.'});
+   }
+  }catch(_){}
+  return out
+ }
+ function ribbonMarkup195(o,index){const r=ribbonStatus195(o),promos=r&&['past','closed'].includes(r.kind)?[]:promoRibbon205(o,index);const tags=[r,...promos].filter(Boolean);return tags.length?'<div class="program195RibbonRow">'+tags.map(t=>'<small class="program195Ribbon" data-program-ribbon195="'+t.kind+'" title="'+html(t.title)+'">'+html(t.text)+'</small>').join('')+'</div>':''}
  function markup(o,large,index,options){
-  const m=model(o,index,options),size=large?'offerVisual':'offerMini',ref=root.SafirProgramReference173?.label(o)||'';
+  const m=model(o,index,options),size=large?'offerVisual':'offerMini',ref=(root.SafirProgramReference173?.display?.(o)||root.SafirProgramReference173?.label(o))||'';
   // Never inject o.thumb, sourceUrl, notes, public contacts, branch addresses, or a raw flyer into public markup.
   return '<div class="'+size+' programCard106 programCard106--'+m.theme+'" dir="rtl" aria-label="تصميم ملخص البرنامج">'
-   +(large?'':ribbonMarkup195(o))+'<div class="program106top'+(options?.externalCompany?' program106topNoLogo202':'')+'">'+(options?.externalCompany?'':'<div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>')
+   +(large?'':ribbonMarkup195(o,index))+'<div class="program106top'+(options?.externalCompany?' program106topNoLogo202':'')+'">'+(options?.externalCompany?'':'<div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>')
    +'<div class="program106head">'+(large?'<small class="program106firm">'+html(m.firm)+'</small>':'')+'<b class="program106title">'+html(m.title)+'</b>'
    +'<div class="program106meta"><span>'+html(m.date||m.period)+'</span><span>'+html(m.days)+'</span></div>'+(ref?'<small class="program106caption" data-program-ref173>رقم البرنامج: <bdi dir="ltr">'+ref.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</bdi></small>':'')+'</div></div>'
    +((root.SafirHotelPhoto115?.offerLodgingTiles120(o,index,m.makkah,m.madina))||'<div class="program106lodging"><div><small>مكة</small><b>'+(root.SafirHotelPhoto115?.hotelLabelMarkup(o,'hotel',m.makkah,index)||html(m.makkah))+'</b></div><div><small>المدينة</small><b>'+(root.SafirHotelPhoto115?.hotelLabelMarkup(o,'madina',m.madina,index)||html(m.madina))+'</b></div></div>')

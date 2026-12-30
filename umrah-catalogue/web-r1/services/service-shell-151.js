@@ -180,4 +180,7 @@
   update();
 })();
 
-;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=comment205cta';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=comment205cta').catch(()=>{})})();
+;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=comment205auto';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=comment205auto').catch(()=>{})})();
+
+/* R206 independent entry rail: same-origin UI assets only, no campaign or account data. */
+;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=1';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();

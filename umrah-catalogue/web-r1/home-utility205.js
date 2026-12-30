@@ -4,7 +4,7 @@
  const d=document,ZONE='Africa/Cairo';
  const SOURCE='https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf#page=76';
  const clockFmt=new Intl.DateTimeFormat('ar-EG',{timeZone:ZONE,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
- const dateFmt=new Intl.DateTimeFormat('ar-EG',{timeZone:ZONE,day:'numeric',month:'long',year:'numeric'});
+ const dateFmt=new Intl.DateTimeFormat('ar-EG',{timeZone:ZONE,day:'numeric',month:'long',year:'numeric'}),reviewFmt=new Intl.DateTimeFormat('ar-EG',{timeZone:ZONE,day:'numeric',month:'long'});
  const dateKeyFmt=new Intl.DateTimeFormat('en-CA',{timeZone:ZONE,year:'numeric',month:'2-digit',day:'2-digit'});
  const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const validDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v;
@@ -27,7 +27,7 @@
   const old=host.querySelector('.safirDate143'),info=calendar(new Date());if(!info)return;
   const panel=d.createElement('section');panel.className='safirCal205 safirHomeCal205';panel.setAttribute('aria-label','تاريخ القاهرة والتقويم الهجري');panel.innerHTML=calMarkup(info);host.prepend(panel);
   if(old){old.hidden=true;old.setAttribute('aria-hidden','true');old.classList.add('safirDateReplaced205')}
-  const review=d.createElement('section');review.className='safirReview205';review.hidden=true;review.setAttribute('aria-label','آخر مراجعة معلنة للبرامج');review.innerHTML='<small>آخر مراجعة للعروض</small><strong data-safir-review205></strong>';panel.after(review);reviewAt=0;reviewValue='';
+  const review=d.createElement('section');review.className='safirReview205';review.hidden=true;review.setAttribute('aria-label','آخر مراجعة معلنة للبرامج');review.innerHTML='<small>آخر مراجعة</small><strong data-safir-review205></strong>';panel.after(review);reviewAt=0;reviewValue='';
  }
  function text(node,value){if(node&&node.textContent!==value)node.textContent=value}
  function tick(force=false){
@@ -38,7 +38,7 @@
   for(const t of d.querySelectorAll('[data-safir-ramadan205]')){t.hidden=!ram;text(t,ram?ram+' · حسب الرؤية':'')}
   for(const t of d.querySelectorAll('[data-safir-arafa205]')){const n=info.arafa,yes=Number.isInteger(n)&&n>=0;t.hidden=!yes;text(t,yes?(n===0?'عرفة متوقعة اليوم':'عرفة متوقعة بعد '+dayPhrase(n))+' · حسب الرؤية':'')}
   if(window.SafirControl81?.fresh()!==true){reviewValue='';reviewAt=0}if(window.SafirControl81?.fresh()===true&&(!reviewValue||force||Date.now()-reviewAt>=20000)){reviewAt=Date.now();reviewValue=latestReview(now)}
-  const review=d.querySelector('.safirReview205');if(review){review.hidden=!reviewValue;text(review.querySelector('[data-safir-review205]'),reviewValue?dateFmt.format(new Date(reviewValue+'T12:00:00Z')):'');if(reviewValue)review.dataset.reviewDate=reviewValue;else delete review.dataset.reviewDate}
+  const review=d.querySelector('.safirReview205');if(review){review.hidden=!reviewValue;const field=review.querySelector('[data-safir-review205]');if(reviewValue){const at=new Date(reviewValue+'T12:00:00Z'),full=dateFmt.format(at),year=dateKeyFmt.formatToParts(now).find(x=>x.type==='year')?.value;const shown=reviewValue.slice(0,4)===year?reviewFmt.format(at):full;text(field,shown);review.title='آخر مراجعة معلنة للعروض: '+full;review.setAttribute('aria-label',review.title);review.dataset.reviewDate=reviewValue}else{text(field,'');review.removeAttribute('title');delete review.dataset.reviewDate}}
  }
  // A minute-resolution display, without redundant timers on route changes.
  const start=()=>{tick(true);setInterval(()=>tick(false),10000);d.addEventListener('visibilitychange',()=>{if(!d.hidden)tick(true)})};

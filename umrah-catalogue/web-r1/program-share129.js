@@ -19,7 +19,7 @@
   if(!o||!['selection','program'].includes(scope))throw Error('program');const s=trip81Norm(selection),selected=scope==='selection',rows=[],add=(t,k='normal')=>{t=String(t||'').trim();if(t&&!rows.some(r=>r.text===t))rows.push({text:t,kind:k})};
   const link=selected?trip72Share(o,s):programOnlyLink(o);if(!window.SafirQR129?.validate(link))throw Error('public link');
   const title=publicTitle(o),company=isAslBrand105(o.company)?'أصل المقام · سفير الحرمين (التسويق والمتابعة)':known(companyName(o))?'الشركة المعلنة: '+known(companyName(o)):'';
-  add(title,'title');add([share69Date(o.start)?'السفر: '+share69Date(o.start):known(o.period),share69Date(o.returnDate||o.end)?'العودة: '+share69Date(o.returnDate||o.end):'',Number(o.days)>0?daysLabel122(Number(o.days)):''].filter(Boolean).join(' · '),'date');add(company,'company');const ref=window.SafirProgramReference173?.label(o);if(ref)add('رقم البرنامج: '+ref);
+  add(title,'title');add([share69Date(o.start)?'السفر: '+share69Date(o.start):known(o.period),share69Date(o.returnDate||o.end)?'العودة: '+share69Date(o.returnDate||o.end):'',Number(o.days)>0?daysLabel122(Number(o.days)):''].filter(Boolean).join(' · '),'date');add(company,'company');const ref=(window.SafirProgramReference173?.display?.(o)||window.SafirProgramReference173?.label(o));if(ref)add('رقم البرنامج: '+ref);
   // License status and full trip details remain available at the linked offer.
   add([known(o.airport)?'المطار: '+known(o.airport):'',known(o.flight)?'الطيران: '+known(o.flight):''].filter(Boolean).join(' · '));
   if(known(o.hotel)&&hotelStatus95(o.hotel)!=='missing')add('مكة حسب الإعلان: '+known(o.hotel));if(known(o.madina)&&hotelStatus95(o.madina)!=='missing')add('المدينة حسب الإعلان: '+known(o.madina));

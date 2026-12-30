@@ -11,3 +11,16 @@
 body.darkType .programCard106 .program195Ribbon[data-program-ribbon195="unknown"]{background:#4b4035;color:#fff0d8;border-color:#8f7252}
 body.largeType .programCard106 .program195Ribbon,body.largeType .status60ClosedCard .status60ClosedBadge[data-program-ribbon195]{font-size:13px}
 @media(max-width:360px){.programCard106 .program195Ribbon{padding:3px 6px;font-size:10.5px}}
+
+/* R205 catalogue: compact wrapping, never hide the month counts or touch targets. */
+.status60{gap:6px;margin-block:8px 12px}
+.status60Switch{gap:6px;padding:4px}
+.status60Tab,.status60Month{min-height:44px;min-width:0;padding:5px 7px;gap:1px;white-space:normal;overflow-wrap:normal;word-break:normal;font-size:clamp(11px,1.2vw,14px)}
+.status60Months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(102px,100%),1fr));gap:5px;overflow:visible}
+.status60Tab small,.status60Month small{font-size:11px;line-height:1.3}
+.status60Note{line-height:1.4}
+.programCard106 .program195RibbonRow{flex-wrap:wrap;gap:4px}
+.programCard106 .program195Ribbon[data-program-ribbon195="installment"]{background:#745420;color:#fff;border-color:#745420;border-radius:9px 3px 9px 9px}
+.programCard106 .program195Ribbon[data-program-ribbon195="fair"]{background:#31604d;color:#fff;border-color:#31604d;border-radius:9px 3px 9px 9px}
+@media(max-width:355px){.status60Months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.largeType .status60Tab,body.largeType .status60Month{font-size:1em}

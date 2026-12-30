@@ -8,8 +8,8 @@
  #heroR4.hero133[data-slide="1"] .hero131-madina{
  background-color:#2c251f;background-repeat:no-repeat;background-image:linear-gradient(to right,transparent 0%,transparent calc(min(840px, 74vw) - 150px),#2c251f min(840px, 74vw)),url("hero31/madina-original.jpg"),var(--photo-madina);background-size:100% 100%,min(840px, 74vw) auto,min(840px, 74vw) auto;background-position:center,left 54%,left 54%}
  }
- #heroR4.hero132 .hero205-feature{max-width:640px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;background:#f3ebd9;border:1px solid #dfcba4;border-radius:15px}
- #heroR4.hero132 .hero205-frame{width:100%;min-width:0;aspect-ratio:3/2;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;background:#e0d2b5}
+ #heroR4.hero132 .hero205-feature{max-width:640px;width:100%;min-width:0;overflow:hidden;box-sizing:border-box;display:grid!important;grid-template-rows:minmax(0,1fr) auto;aspect-ratio:3/2;max-height:100%;background:#f3ebd9;border:1px solid #dfcba4;border-radius:15px}
+ #heroR4.hero132 .hero205-frame{width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:3px;background:#e0d2b5}
  #heroR4.hero132 .hero205-frame.hero205-double{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #heroR4.hero132 .hero205-frame picture{display:block;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden}
  #heroR4.hero132 .hero205-frame picture img{display:block;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;object-fit:cover!important;image-rendering:auto;background:#f4eddb}
@@ -21,7 +21,7 @@
  #heroR4[data-paused="true"] .hero205-frame picture,.home134-paused #heroR4 .hero205-frame picture{animation:none!important}
  html.safirNative43 #heroR4.hero132 .hero205-feature{display:grid!important;grid-template-rows:minmax(0,1fr) auto;min-height:0!important}
  html.safirNative43 #heroR4.hero132 .hero205-frame{height:100%;min-height:0;aspect-ratio:auto}
- @media(max-width:649px){#heroR4.hero132 .hero205-feature{max-width:100%}#heroR4.hero132 .hero205-feature figcaption{font-size:10px;padding:4px}}
+ @media(max-width:649px){#heroR4.hero132 .hero205-feature{max-width:100%;height:clamp(145px,46vw,205px);aspect-ratio:auto}#heroR4.hero132 .hero205-feature figcaption{font-size:10px;padding:4px}}
  @media(prefers-reduced-motion:reduce){#heroR4 .hero205-frame picture{animation:none!important;transform:none!important;opacity:1!important}}
  `;
  document.head.append(rules);

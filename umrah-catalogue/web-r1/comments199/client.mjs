@@ -7,7 +7,7 @@ export function mountComments(host,subject,api){
  const list=el('div',undefined,'sc199-list'), more=el('button','عرض المزيد من التعليقات'), form=el('form'), label=el('label','تعليقك (من 3 إلى 600 حرف)');
  list.setAttribute('aria-live','polite');more.type='button';more.hidden=true;
  const input=el('textarea');input.required=true;input.minLength=3;input.maxLength=600;input.rows=4;input.placeholder='اكتب رأيك هنا من غير رقم تليفون أو بيانات شخصية';label.append(input);
- const disclosure=el('p',api.identity==='guest'?'بالضغط على نشر التعليق، تعليقك هيظهر للناس باسم زائر بعد المراجعة.':'بالضغط على نشر التعليق، تعليقك واسمك الظاهر (أو زائر) هيظهروا للناس بعد المراجعة.','sc205-disclosure');
+ const disclosure=el('p',api.identity==='guest'?'بالضغط على نشر التعليق، تعليقك هيظهر للناس باسم زائر بعد الفحص التلقائي، وقد يحتاج التعليق لمراجعة الفريق.':'بالضغط على نشر التعليق، تعليقك واسمك الظاهر (أو زائر) هيظهروا للناس بعد الفحص التلقائي، وقد يحتاج التعليق لمراجعة الفريق.','sc205-disclosure');
  const post=el('button','نشر التعليق'), status=el('p'), listStatus=el('p','جارٍ انتظار تحميل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';
  form.append(label,disclosure,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more);host.append(box);
  let active=true,busy=false,listBusy=false,seq=0,receipt=null,cursor=null,observer=null,loaded=false,shown=0,pageShown=true,retryUsed=false,retryTimer=null;

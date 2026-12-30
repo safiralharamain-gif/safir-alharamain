@@ -61,7 +61,7 @@ function fastInquiry137(o,s,topic180='general'){
  if(excluded)lines.push('غير مشمول: '+excluded);
  if(warning||!duration)lines.push('تنبيه: '+[warning,!duration?'المدة تحتاج تأكيدًا':''].filter(Boolean).join(' · ')+'.');
  const topic=inquiryTopic180(topic180);if(topic[1])lines.push('موضوع الاستفسار: '+topic[0],topic[1]);
- lines.push(confirm,'رقم البرنامج: '+(window.SafirProgramReference173?.label(o)||safe(o.id)),at.url||raw||safe(o.id));
+ lines.push(confirm,'رقم البرنامج: '+((window.SafirProgramReference173?.display?.(o)||window.SafirProgramReference173?.label(o))||safe(o.id)),at.url||raw||safe(o.id));
  return lines.filter(Boolean).join('\n')
 }
 

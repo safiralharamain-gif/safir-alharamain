@@ -226,7 +226,7 @@
    prefs.append(explanation,row,saveGov);panel.append(prefs);
    const footer=E('div','loc195Links');
    const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
-   footer.append(privacy,E('small','loc201Note','الخدمة مجانية · التسجيل والتخصيص اختياريان'));panel.append(footer);
+   footer.append(privacy);if(!native){const app=E('a','','حمّل تطبيق سفير');app.href=ROOT+'services/download.html';footer.append(app)}footer.append(E('small','loc201Note','الخدمة مجانية · التسجيل والتخصيص اختياريان'));panel.append(footer);
    const esc=e=>{if(e.key==='Escape'&&panel?.classList.contains('loc201Welcome')){e.preventDefault();guest.click()}};
    panel.addEventListener('keydown',esc);
  }

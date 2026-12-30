@@ -2,7 +2,8 @@
 (()=>{'use strict';
 const caption='رسم توضيحي لنوع الرحلة — ليس صورة مكان الإقامة';
 function kind(destination='',property=''){
- const s=String(destination)+' '+String(property);
+ const area=String(destination||'');if(/سيوة|سيوه/.test(area))return 'oasis';if(/الأقصر وأسوان|الاقصر واسوان/.test(area))return 'nile';if(/أسوان|اسوان/.test(area))return 'nubia';if(/الأقصر|الاقصر/.test(area))return 'temple';
+ const s=area+' '+String(property);
  if(/فيلا|فلل|منازل عطلات/.test(s))return 'villa';
  if(/شاليهات|شقق مصيفية|شاليه|مصيف|مطروح|الساحل|دهب|شرم|الغردقة|مرسى علم|قرى سياحية|منتجعات/.test(s))return 'sea';
  if(/مركب|نايل|كروز|الأقصر وأسوان/.test(s))return 'nile';
@@ -25,8 +26,54 @@ function paint(ctx,k,x,y,w,h){ctx.save();ctx.translate(x,y);ctx.scale(w/400,h/22
  else{poly([[0,126],[80,79],[175,129],[263,56],[400,130],[400,220],[0,220]],'#729c86');poly([[0,150],[125,104],[250,154],[400,107],[400,220],[0,220]],'#aac097');line([[20,213],[150,169],[267,171],[390,125]],'#f5e2a2',15)}
  ctx.restore();
 }
-function figure(destination,property){const el=document.createElement('figure');el.className='dxVisual190';const c=document.createElement('canvas');c.width=400;c.height=220;c.setAttribute('role','img');c.setAttribute('aria-label','رسم توضيحي لنوع الرحلة');const ctx=c.getContext('2d');if(ctx)paint(ctx,kind(destination,property),0,0,c.width,c.height);const label=document.createElement('figcaption');label.textContent=caption;el.append(c,label);return el}
-window.SafirDomesticVisual190=Object.freeze({kind,paint,figure,caption});
+
+const travelPage=location.pathname.endsWith('/services/travel.html');
+const artBase='assets/img/dest206/';
+const art=Object.freeze({
+ oasis:{src:artBase+'oasis.svg',label:'تصور توضيحي مستوحى من سيوة',kind:'oasis'},
+ temple:{src:artBase+'temple.svg',label:'تصور توضيحي مستوحى من الأقصر',kind:'temple'},
+ nile:{src:artBase+'nile.svg',label:'تصور توضيحي لرحلات النيل',kind:'nile'},
+ nubia:{src:artBase+'nubia.svg',label:'تصور توضيحي مستوحى من أسوان',kind:'nubia'},
+ yacht:{src:artBase+'yacht-384.webp',wide:artBase+'yacht-768.webp',label:'صورة توضيحية لرحلات اليخت',kind:'sea'},
+ coast:{src:'../hero31/coast-205-384.webp',wide:'../hero31/coast-205-768.webp',label:'صورة عامة لساحل مطروح',kind:'sea'},
+ africano:{src:'assets/img/inside-trip-imgs/africano.jpg',label:'صورة توضيحية لنشاط الرحلات الترفيهية',kind:'travel'},
+ khan:{src:'assets/img/inside-trip-imgs/khan-1.jpg',label:'صورة توضيحية لنشاط مائي',kind:'sea'},
+ port:{src:'assets/img/inside-trip-imgs/port-said.jpg',label:'صورة عامة توضيحية لوجهة ساحلية',kind:'sea'},
+ villa:{src:'assets/img/inside-trip-imgs/villa.jpg',label:'صورة توضيحية لنوع الإقامة',kind:'villa'}
+});
+function spec(destination,property=''){
+ const d=String(destination||'');if(/اليخت|يخت/.test(d))return art.yacht;
+ if(/أفريكانو|افريكانو/.test(d))return art.africano;
+ if(/خان خديجة/.test(d))return art.khan;
+ if(/بورسعيد/.test(d))return art.port;
+ if(/فلل|فيلا/.test(d))return art.villa;
+ if(/مطروح|الساحل|شاطئ|البحر/.test(d))return art.coast;
+ const k=kind(d,property);return ['oasis','temple','nile','nubia'].includes(k)?art[k]:{kind:k,label:'رسم توضيحي لنوع الرحلة'};
+}
+const disclosure='ليست صورة مكان الإقامة أو الحجز.';
+function canvasFallback(k){const c=document.createElement('canvas');c.width=400;c.height=220;c.setAttribute('role','img');c.setAttribute('aria-label','رسم توضيحي لنوع الرحلة');const ctx=c.getContext('2d');if(ctx)paint(ctx,k,0,0,c.width,c.height);return c}
+function imageNode(a){const img=document.createElement('img');img.src=a.src;img.alt=a.label+' — '+disclosure;img.loading='lazy';img.decoding='async';img.width=800;img.height=480;if(a.wide){img.srcset=a.src+' 384w, '+a.wide+' 768w';img.sizes='(max-width: 600px) 90vw, (max-width: 900px) 70vw, 45vw'}return img}
+function figure(destination,property){const el=document.createElement('figure');el.className='dxVisual190';const a=travelPage?spec(destination,property):{kind:kind(destination,property),label:'رسم توضيحي لنوع الرحلة'};
+ const label=document.createElement('figcaption');label.textContent=a.label+' · '+disclosure;
+ if(a.src){const img=imageNode(a);img.addEventListener('error',()=>{img.replaceWith(canvasFallback(a.kind));label.textContent='رسم توضيحي لنوع الرحلة · '+disclosure},{once:true});el.append(img,label)}else el.append(canvasFallback(a.kind),label);return el
+}
+const pending=new Map();
+async function load(destination,property){const a=spec(destination,property);if(!a.src)return {kind:a.kind,label:a.label,img:null};const src=a.wide||a.src;if(!pending.has(src)){pending.set(src,new Promise(ok=>{const img=new Image();let done=false;const finish=v=>{if(done)return;done=true;clearTimeout(timer);ok(v)};const timer=setTimeout(()=>finish(null),2200);img.onload=()=>finish(img.naturalWidth?img:null);img.onerror=()=>finish(null);img.src=src}).then(v=>{if(!v)pending.delete(src);return v}))}let img=null;try{img=await pending.get(src)}catch(_){}return img?{kind:a.kind,label:a.label,img}:{kind:a.kind,label:'رسم توضيحي لنوع الرحلة',img:null}}
+function draw(ctx,a,x,y,w,h){if(a?.img?.naturalWidth){const im=a.img,ratio=Math.max(w/im.naturalWidth,h/im.naturalHeight);ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(im,x+(w-im.naturalWidth*ratio)/2,y+(h-im.naturalHeight*ratio)/2,im.naturalWidth*ratio,im.naturalHeight*ratio);ctx.restore();return a.label}paint(ctx,a?.kind||'travel',x,y,w,h);return 'رسم توضيحي لنوع الرحلة'}
+function labelExisting(host,img,a){if(!host||!img||!a.src)return;
+ const label=document.createElement('small');label.className='dxArchivePhoto206';label.textContent=a.label+' · '+disclosure;
+ // Only replace with the explicitly allowlisted destination visual. Original linked route/date remain.
+ img.alt=a.label+' — '+disclosure;img.loading='lazy';img.decoding='async';img.src=a.src;if(a.wide){img.srcset=a.src+' 384w, '+a.wide+' 768w';img.sizes='(max-width:560px) 46vw, (max-width:850px) 30vw, 25vw'}
+ img.addEventListener('error',()=>{const fallback=canvasFallback(a.kind);fallback.className=img.className;img.replaceWith(fallback);label.textContent='رسم توضيحي لنوع الرحلة · '+disclosure},{once:true});
+ host.after(label);
+}
+if(travelPage){
+ for(const c of document.querySelectorAll('[data-dx-card]'))if(!c.querySelector('.dxVisual190'))c.prepend(figure(c.dataset.destination,c.querySelector('.dx-property')?.textContent||''));
+ for(const c of document.querySelectorAll('[data-archive-card]')){const link=c.querySelector('.domPicture37');labelExisting(link,link?.querySelector('img'),spec(c.dataset.destination))}
+ for(const card of document.querySelectorAll('.d66destination')){const b=card.querySelector('[data-d66-dest]'),img=b?.querySelector('img');if(b&&img)labelExisting(img,img,spec(b.dataset.d66Dest));}
+ for(const c of document.querySelectorAll('[data-dx-destination206]'))if(!c.querySelector('.dxVisual190')){const host=c.querySelector('.d66destIntro206');if(host)host.prepend(figure(c.dataset.dxDestination206,''))}
+}
+window.SafirDomesticVisual190=Object.freeze({kind,paint,figure,caption,spec,load,draw});
 for(const e of document.querySelectorAll('[data-dx-visual190]'))e.prepend(figure(e.dataset.dxVisual190,''));
 })();
 
