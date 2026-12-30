@@ -23,15 +23,15 @@
  function sync(){
    scheduled=false;
    const dark=isDark();if(toggle.getAttribute('aria-pressed')!==String(dark)||!toggle.firstChild){toggle.setAttribute('aria-pressed',String(dark));toggle.replaceChildren(svg(dark?'sun':'moon'));toggle.setAttribute('aria-label',dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الليلي');toggle.title=toggle.getAttribute('aria-label')}
-   document.body.dataset.appearance121=decor;
+   if(document.body.dataset.appearance121!==decor)document.body.dataset.appearance121=decor;
    picker.value=decor;
    if(active==='settings09'&&!toolbar.isConnected)document.getElementById('page').append(toolbar);toolbar.hidden=active!=='settings09';toggle.hidden=active==='welcome';
    const s=document.querySelector('.shopSearch110 input[type=search]');
    if(s!==searchRef){searchRef=s;hintIndex=0;if(s){s.dataset.appearanceOriginal121=s.placeholder||fonts[0]}}
    const f=document.querySelector('.shopSearch110 button[aria-label="فلاتر البحث"]');
    if(f&&!f.dataset.appearanceIcon121){f.dataset.appearanceIcon121='true';for(const n of f.childNodes)if(n.nodeType===3)n.nodeValue=n.nodeValue.replace(/^\s*☷\s*/,'');f.prepend(svg('filter'))}
-   document.querySelectorAll('#page button').forEach(b=>{if(!b.dataset.appearanceIcon121&&b.childElementCount===0&&b.textContent.trim()==='→ رجوع'){b.dataset.appearanceIcon121='true';b.replaceChildren(svg('back'),document.createTextNode(' رجوع'));b.classList.add('appearanceBack121')}});
-   updateTop()
+   document.querySelectorAll('#page button[onclick="goBack()"]').forEach(b=>{if(!b.dataset.appearanceIcon121&&b.childElementCount===0&&b.textContent.trim()==='→ رجوع'){b.dataset.appearanceIcon121='true';b.replaceChildren(svg('back'),document.createTextNode(' رجوع'));b.classList.add('appearanceBack121')}});
+   updateTop(false)
  }
  function queue(){if(scheduled)return;scheduled=true;(typeof requestAnimationFrame==='function'?requestAnimationFrame:setTimeout)(sync)}
  function restore(){const s=searchRef;if(s&&s.dataset.appearanceOriginal121){s.placeholder=s.dataset.appearanceOriginal121;s.classList.remove('appearanceHint121')}}
@@ -41,10 +41,15 @@
   const r=s.getBoundingClientRect();if(!r.width||r.bottom<=0||r.top>=innerHeight)return;
   hintIndex=(hintIndex+1)%fonts.length;s.placeholder=fonts[hintIndex];s.classList.remove('appearanceHint121');s.classList.add('appearanceHint121')
  }
- function updateTop(){
-  const v=viewport(),scroll=v?.scrollTop||document.scrollingElement?.scrollTop||0;
-  const modal=document.querySelector('[aria-modal="true"]');
-  const hidden=scroll<480||!!modal||typeof active!=='undefined'&&['editor','filter','welcome'].includes(active);
+ let lastTopView188=null,lastTopRoot188=null,lastTopModal188=null;
+ function updateTop(force=true){
+  const modal=!!document.querySelector('[aria-modal="true"]'),view=typeof active==='undefined'?'':active,root=document.getElementById('page')?.firstElementChild;
+  // Scroll/resize listeners still refresh directly. Text mutations and hero frames do
+  // not repeatedly force a layout merely to compute unchanged back-to-top visibility.
+  if(force===false&&view===lastTopView188&&root===lastTopRoot188&&modal===lastTopModal188)return;
+  lastTopView188=view;lastTopRoot188=root;lastTopModal188=modal;
+  const blocked=modal||['editor','filter','welcome'].includes(view),v=viewport(),scroll=blocked?0:(v?.scrollTop||document.scrollingElement?.scrollTop||0);
+  const hidden=blocked||scroll<480;
   if(hidden!==top.hidden){if(hidden&&document.activeElement===top)focusHead();top.hidden=hidden}
  }
  function focusHead(){const h=viewport()?.querySelector('header h1')||document.querySelector('#page h1,#page h2');if(h){if(!h.hasAttribute('tabindex'))h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}

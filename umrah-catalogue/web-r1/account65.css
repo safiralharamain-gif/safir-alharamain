@@ -7,3 +7,21 @@
 .account65-welcomeActions187>a,.account65-welcomeActions187>button{min-height:40px;padding:5px 9px;border-radius:9px;font:inherit;display:inline-flex;align-items:center;justify-content:center}
 body.darkType .account65-welcome187{border-color:#536067;color:#f1e2c4}
 @media(max-width:440px){.account65-welcome187{gap:4px}.account65-welcomeActions187{flex:1 1 100%}.account65-welcomeActions187>*{flex:1 1 auto}.account65-welcome187 p{font-size:12px}}
+
+/* Account welcome is a full-width grid row, never an auto-width sidebar.
+   Native omits account65-box, leaving its implicit grid track vacant. */
+.personal63 > .account65-welcome187{grid-column:1/-1!important;grid-row:auto;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+.personal63 > .account65-welcome187 > p{min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}
+.personal63 .account65-welcomeActions187{min-width:0;max-width:100%;box-sizing:border-box}
+.personal63 .account65-welcomeActions187>*{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word}
+@media(max-width:799px){
+ body .personal63{display:block!important;min-width:0;box-sizing:border-box}
+ body .personal63 > .personal63-row,body .personal63 > .personal63-trust,body .personal63 > .personal63-edit,body .personal63 > .account65-box,body .personal63 > .account65-welcome187{grid-column:1/-1!important;grid-row:auto!important;min-width:0;max-width:100%;box-sizing:border-box}
+ body .personal63 > .personal63-trust{width:100%;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
+ body .personal63 .personal63-words,body .personal63 .personal63-top-actions{min-width:0;max-width:100%;box-sizing:border-box}
+ body .personal63 .personal63-top-actions>*{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal}
+ body .personal63 > .account65-welcome187{display:block;padding-top:5px;margin-top:5px}
+ body .personal63 > .account65-welcome187 > p{margin-block:0 5px}
+ body .personal63 .account65-welcomeActions187{display:flex;gap:5px;flex-wrap:wrap}
+ body .personal63 .account65-welcomeActions187>a,body .personal63 .account65-welcomeActions187>button{flex:1 1 120px;min-height:40px;text-align:center}
+}

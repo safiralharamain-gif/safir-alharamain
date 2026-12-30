@@ -42,6 +42,15 @@
     else primary.append(link);
     if (key(href) === current && !primary.querySelector('[aria-current="page"]')) link.setAttribute('aria-current', 'page');
   });
+  // Align the shared destinations with the catalogue's order without rebuilding
+  // the header: preserve the original link nodes, labels, hrefs, active state,
+  // listeners and any account-specific or service-specific destinations.
+  const extras = [...primary.children].filter(node => !primaryLinks.some(([, route]) => node === find(route)));
+  for (const [, href] of primaryLinks) {
+    const link = find(href);
+    if (link) primary.append(link);
+  }
+  for (const node of extras) primary.append(node);
   header.classList.add('safirShell151');
 
   const switcher = document.createElement('nav');
