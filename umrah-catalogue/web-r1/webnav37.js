@@ -1,7 +1,10 @@
 'use strict';
 /* Resolve the initial URL before wrapping go(): direct links replace their first history record, never push a phantom home route. */
 let initialRoute37Ready=false;
-(()=>{const fixed={programs:()=>goProgramsWebR2(),companies:()=>go('national46'),compare:()=>go('compare'),favorites:()=>go('fav'),tools:()=>openPortal47()};
+(()=>{const fixed={programs:()=>goProgramsWebR2(),companies:()=>{if(active!=='national46')go('national46')},compare:()=>{if(active!=='compare')go('compare')},favorites:()=>{if(active!=='fav')go('fav')},tools:()=>openPortal47()};
+ const firstSection173=Object.freeze({companies:'national46',compare:'compare',favorites:'fav'});
+ // Resolve these direct section links before the first real render; the history IIFE is still untouched.
+ window.safirPrepareDirectSection173=()=>{if(typeof active!=='string'||active!=='home'||!document.getElementById('portalBootR27'))return false;const q=new URLSearchParams(location.search),section=q.get('section');if(q.getAll('section').length!==1||['trip','catalog','results','compare'].some(k=>q.has(k))||!Object.prototype.hasOwnProperty.call(firstSection173,section))return false;const dest=firstSection173[section];if(!PUBLIC_ROUTES.has(dest))return false;active=dest;return true};
  const mark=()=>{if(typeof active==='undefined')return; const selected=['companies','firm','national46','nationalCompany46'].includes(active)?'companies':active==='home'?'home':'';document.querySelectorAll('[data-section37]').forEach(e=>{const yes=e.dataset.section37===selected;if(yes)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')})};
  const tripId=()=>new URLSearchParams(location.search).get('trip');
  function canonicalRoute49(){
