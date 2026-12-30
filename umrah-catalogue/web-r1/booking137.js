@@ -20,7 +20,17 @@ function installmentMarkup137(o,s){
 }
 /* Fast inquiry: concise reviewed text, link for the programme only.
  The user can still explicitly share a link with travellers from the existing sharing dialog. */
-function fastInquiry137(o,s){
+const inquiryTopics180=Object.freeze({
+ general:['استفسار عام',''],
+ hotel:['الفنادق والإقامة','برجاء تأكيد الفنادق الفعلية، موقعها، المسافة ووسيلة الوصول للحرم، والخدمات والتسكين.'],
+ flight:['الطيران والمطار','برجاء تأكيد مطار الذهاب والعودة، شركة الطيران، المواعيد، الترانزيت والأمتعة.'],
+ cost:['السعر والتكاليف','برجاء تأكيد السعر النهائي، المشمول وغير المشمول وأي فروق أو رسوم.'],
+ payment:['السداد والتقسيط','برجاء تأكيد طريقة السداد والمقدم والأقساط وشروطها إن كانت متاحة.'],
+ children:['الأطفال والرضّع','برجاء تأكيد أسعار الأطفال والرضّع، الأعمار وشروط السرير.'],
+ cancel:['التعديل والإلغاء','برجاء تأكيد شروط التعديل والإلغاء والاسترداد قبل الحجز.']
+});
+function inquiryTopic180(key){return Object.prototype.hasOwnProperty.call(inquiryTopics180,key)?inquiryTopics180[key]:inquiryTopics180.general}
+function fastInquiry137(o,s,topic180='general'){
  s=trip81Norm(s);
  const f=trip81Family(o,s),safe=x=>safePublicText100(String(x||'')),raw=publicTripURL49(o),at=window.SafirAttribution130?.inquiry(raw,o.id)||{url:raw},owner=isAslBrand105(o.company)&&!o.license;
  const title=durationCopy122(safe(o.title)),hotel=safe(o.hotel),madina=safe(o.madina),airport=safe(o.airport),flight=safe(o.flight),t=s.pay==='installment'&&installmentTerms137(o,s);
@@ -50,6 +60,7 @@ function fastInquiry137(o,s){
   const warning=cardCaution95(o),excluded=safe(o.excluded),duration=DurationPrice119.duration(o);
  if(excluded)lines.push('غير مشمول: '+excluded);
  if(warning||!duration)lines.push('تنبيه: '+[warning,!duration?'المدة تحتاج تأكيدًا':''].filter(Boolean).join(' · ')+'.');
+ const topic=inquiryTopic180(topic180);if(topic[1])lines.push('موضوع الاستفسار: '+topic[0],topic[1]);
  lines.push(confirm,'رقم البرنامج: '+(window.SafirProgramReference173?.label(o)||safe(o.id)),at.url||raw||safe(o.id));
  return lines.filter(Boolean).join('\n')
 }
@@ -58,15 +69,17 @@ function fastBookingURL137(b,text){
  if(!b?.fast137||booking112!==b||!b.id||b.channel!=='wa'||window.safirRevisionPending50?.()||!trip81CanAct(b.id)||!businessContacts112.some(c=>c.international===b.number))return '';
  const o=activeBooking112(b.id);if(!o||b.snapshot!==snapshot115(o)||!b.selection)return '';
  if(JSON.stringify(trip81Norm(trip72State(o)))!==JSON.stringify(trip81Norm(b.selection)))return '';
- const msg=bookingPrefix69(fastInquiry137(o,b.selection));return msg===text&&msg.length<=3500?bookingLink112(b.number,msg):''
+ const msg=bookingPrefix69(fastInquiry137(o,b.selection,b.topic180));return msg===text&&msg.length<=3500?bookingLink112(b.number,msg):''
 }
 function drawFastWA137(panel,b,o){
  const contact=businessContacts112.find(c=>c.international===b.number);if(!o||!contact){closeBooking112();return}
- const text=bookingPrefix69(fastInquiry137(o,b.selection)),href=fastBookingURL137(b,text);
+ const text=bookingPrefix69(fastInquiry137(o,b.selection,b.topic180)),href=fastBookingURL137(b,text);
+ const topics=Object.entries(inquiryTopics180).map(([k,v])=>'<option value="'+k+'" '+(inquiryTopic180(b.topic180)===v?'selected':'')+'>'+esc(v[0])+'</option>').join('');
  const contacts=businessContacts112.map((c,i)=>'<option value="'+i+'" '+(b.number===c.international?'selected':'')+'>'+esc(c.label)+' · '+esc(c.phone)+'</option>').join('');
- panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112 fastWA137" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">واتساب سريع</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div><div class="bookingBody126"><p class="bookingProgram112"><strong data-travel-date116>'+esc(travelDate116(o))+'</strong><br>'+esc(o.title)+'</p><label>رقم واتساب<select name="contact112" onchange="selectBooking112(Number(this.value))">'+contacts+'</select></label><details><summary>راجع الرسالة قبل الإرسال</summary><p class="sub">الرابط للبرنامج نفسه فقط؛ اختيارات المسافرين موجودة في النص للمراجعة.</p><div class="msg138">'+esc(text)+'</div></details><p role="status" data-fast-status137>'+(href?'':'راجع تحديث العرض أو بيانات المسافرين قبل المتابعة.')+'</p><button type="button" class="minor" data-fast-detail137>تعديل المسافرين والحجز التفصيلي</button></div><footer class="bookingFooter126"><div class="bookingActions112">'+(href?'<a class="primary bookingWa126" data-fast-open137 href="'+esc(href)+'">افتح واتساب مع '+esc(contact.label)+'</a>':'<button class="primary bookingWa126" disabled>راجع الاختيار</button>')+'</div><div class="bookingFooterSecondary126"><button type="button" onclick="copyBooking112()">نسخ الرقم</button><button class="minor" data-fast-copy168 type="button">نسخ الرسالة</button><button class="minor" onclick="closeBooking112()">رجوع</button></div></footer></section>';
+ panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112 fastWA137" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">واتساب سريع</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div><div class="bookingBody126"><p class="bookingProgram112"><strong data-travel-date116>'+esc(travelDate116(o))+'</strong><br>'+esc(o.title)+'</p><label>رقم واتساب<select name="contact112" onchange="selectBooking112(Number(this.value))">'+contacts+'</select></label><label>تحب تستفسر عن إيه؟<select name="topic180" aria-label="موضوع الاستفسار">'+topics+'</select></label><details'+(b.topic180&&b.topic180!=='general'?' open':'')+'><summary>راجع الرسالة قبل الإرسال</summary><p class="sub">الرابط للبرنامج نفسه فقط؛ اختيارات المسافرين موجودة في النص للمراجعة.</p><div class="msg138">'+esc(text)+'</div></details><p role="status" data-fast-status137>'+(href?'':'راجع تحديث العرض أو بيانات المسافرين قبل المتابعة.')+'</p><button type="button" class="minor" data-fast-detail137>تعديل المسافرين والحجز التفصيلي</button></div><footer class="bookingFooter126"><div class="bookingActions112">'+(href?'<a class="primary bookingWa126" data-fast-open137 href="'+esc(href)+'">افتح واتساب مع '+esc(contact.label)+'</a>':'<button class="primary bookingWa126" disabled>راجع الاختيار</button>')+'</div><div class="bookingFooterSecondary126"><button type="button" onclick="copyBooking112()">نسخ الرقم</button><button class="minor" data-fast-copy168 type="button">نسخ الرسالة</button><button class="minor" onclick="closeBooking112()">رجوع</button></div></footer></section>';
+ const topicSelect=panel.querySelector('[name="topic180"]');topicSelect.addEventListener('change',()=>{if(booking112!==b)return;if(!Object.prototype.hasOwnProperty.call(inquiryTopics180,topicSelect.value))return;b.topic180=topicSelect.value;drawBooking112();panel.querySelector('[name="topic180"]')?.focus({preventScroll:true})});
  const a=panel.querySelector('[data-fast-open137]'),status=panel.querySelector('[data-fast-status137]');a?.addEventListener('click',e=>{if(fastBookingURL137(b,text)!==a.getAttribute('href')){e.preventDefault();status.textContent='العرض أو البيانات اتغيرت، افتح الرحلة من جديد.'}});
  panel.querySelector('[data-fast-copy168]').addEventListener('click',async()=>{if(fastBookingURL137(b,text)!==href||!href)return notice('العرض اتغير، راجع الرسالة من جديد.');try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);status.textContent='تم نسخ رسالة الاستفسار.'}catch(_){const detail=panel.querySelector('details');if(detail)detail.open=true;const ta=document.createElement('textarea');ta.value=text;ta.readOnly=true;ta.setAttribute('aria-label','رسالة الاستفسار للنسخ اليدوي');panel.querySelector('.bookingBody126').append(ta);ta.focus();ta.select();status.textContent='انسخ الرسالة المحددة بنفسك.'}});
- panel.querySelector('[data-fast-detail137]').addEventListener('click',()=>{if(booking112!==b)return;openBooking112(b.id);if(booking112&&booking112!==b&&booking112.id===b.id){booking112.channel='wa';booking112.number=b.number;drawBooking112()}});
+ panel.querySelector('[data-fast-detail137]').addEventListener('click',()=>{if(booking112!==b)return;openBooking112(b.id,'',inquiryTopic180(b.topic180)[1]);if(booking112&&booking112!==b&&booking112.id===b.id){booking112.channel='wa';booking112.number=b.number;drawBooking112()}});
  panel.querySelector('section').focus({preventScroll:true});bookingViewport126()
 }
