@@ -31,9 +31,11 @@ function snapshot(){
 }
 const keyOf=s=>JSON.stringify([s.id,s.h,s.rows,s.notices,s.sources,s.maps,s.url,s.photo?.thumb]);
 function currentKey(){try{return keyOf(snapshot())}catch(_){return ''}}
-function wrap(x,s,size,max=1080){x.font=size+'px Shamel,Arial,sans-serif';const out=[];let row='';for(const word of s.split(/\s+/)){const next=row?row+' '+word:word;if(row&&x.measureText(next).width>max){out.push(row);row=word}else row=next}if(row)out.push(row);return out}
-function paint(x,s,y,size=29,bold=false){x.font=(bold?'bold ':'')+size+'px Shamel,Arial,sans-serif';x.direction='rtl';x.textAlign='right';x.textBaseline='middle';x.fillStyle='#22272b';x.fillText(s,1140,y,1080)}
-async function build(s){
+function balancedWords(ctx,text,max){const units=String(text||'').trim().replace(/(\d[\d,٬.]*)(?=\s+(?:جنيه|ج(?:\s|$)|يومًا|أيام|ليالٍ|ليلة))/g,'$1').split(/\s+/).filter(Boolean),out=[];let line='';for(let i=0;i<units.length;i++){let w=units[i];if(/^\d[\d,٬.]*$/.test(w)&&/^(?:جنيه|ج|يومًا|أيام|ليالٍ|ليلة)$/.test(units[i+1]||''))w+=' '+units[++i];const next=line?line+' '+w:w;if(ctx.measureText(next).width<=max){line=next;continue}if(line){out.push(line);line=''}if(ctx.measureText(w).width<=max){line=w;continue}for(const c of Array.from(w)){if(line&&ctx.measureText(line+c).width>max){out.push(line);line=''}line+=c}}if(line)out.push(line);if(out.length>1&&out.at(-1).split(' ').length===1){const p=out.at(-2).split(' '),last=out.at(-1);const take=/^(?:جنيه|ج|يومًا|أيام|ليالٍ|ليلة)$/.test(p.at(-1))&&/^\d[\d,٬.]*$/.test(p.at(-2)||'')?2:1,tail=p.slice(-take).join(' ');if(p.length>take+1&&ctx.measureText(tail+' '+last).width<=max){out[out.length-2]=p.slice(0,-take).join(' ');out[out.length-1]=tail+' '+last}}return out}
+function wrap(x,s,size,max=1080){x.font=size+'px Shamel,Arial,sans-serif';return balancedWords(x,s,max)}
+function paint(x,s,y,size=29,bold=false){x.font=(bold?'bold ':'')+size+'px Shamel,Arial,sans-serif';x.direction='rtl';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#22272b';x.fillText(s,600,y,1080)}
+let contactsJob;function contactsForHotelShare(){if(window.SafirBusinessContacts168)return Promise.resolve(window.SafirBusinessContacts168);if(!contactsJob)contactsJob=new Promise((ok,no)=>{const script=el('script');script.src=BASE+'business-contacts168.js?site=contacts168';script.onload=()=>window.SafirBusinessContacts168?ok(window.SafirBusinessContacts168):no(Error('registry'));script.onerror=()=>no(Error('registry'));D.head.append(script)}).catch(e=>{contactsJob=null;throw e});return wait(contactsJob,4000)}
+async function build(s){await contactsForHotelShare();const registry=window.SafirBusinessContacts168;const contacts=registry?.list||[],primary=[registry?.office,registry?.owner].filter(Boolean),other=contacts.filter(c=>!primary.includes(c)),contactText=a=>a.map(c=>c.label+' '+c.phone).join('  |  ');
  const {id,h,city,photo,rows,notices,sources,maps,address,url}=s;
  let picture=null,cityPicture=false;
  if(photo)try{picture=await image(BASE+photo.thumb)}catch(_){}
@@ -47,7 +49,7 @@ async function build(s){
  const highlightLines=highlights.flatMap(v=>wrap(x,v.label+': '+v.value,27));
  const credit=hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]).flatMap(v=>wrap(x,v,18)):['المعلومات الكاملة والمصادر والرابط في النص المرفق.'];
  const displayHeight=cityPicture?440:330;const picHeight=picture?displayHeight+80:0;
- c.height=390+addressLines.length*43+picHeight+highlightLines.length*37+credit.length*28;
+ c.height=525+addressLines.length*43+picHeight+highlightLines.length*37+credit.length*28;
  x.fillStyle='#faf8f3';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#c6a15b';x.lineWidth=4;x.strokeRect(20,20,c.width-40,c.height-40);
  paint(x,'سفير الحرمين · دليل الفنادق',62,35,true);paint(x,h,129,48,true);paint(x,city,192,34,true);
  let y=248;paint(x,'العنوان / الموقع',y,29,true);y+=38;for(const v of addressLines){paint(x,v,y,32);y+=43}
@@ -55,10 +57,10 @@ async function build(s){
  else{paint(x,'بطاقة معلومات الفندق — لا توجد صورة متاحة',y,28,true);y+=40}
  for(const v of highlightLines){paint(x,v,y,27);y+=37}
  for(const v of credit){paint(x,v,y,18);y+=28}
- if(hasPhoto)paint(x,'التفاصيل الكاملة والمصادر في النص المرفق.',y,23);
+ if(hasPhoto){paint(x,'التفاصيل الكاملة والمصادر في النص المرفق.',y,23);y+=30}paint(x,contactText(primary),y+18,27,true);paint(x,contactText(other.slice(0,3)),y+53,21);paint(x,contactText(other.slice(3)),y+85,21);
  const enc=q=>new Promise(r=>c.toBlob(r,'image/jpeg',q));let blob;for(const q of [.94,.90,.86,.80,.74,.68,.60]){blob=await enc(q);if(blob?.size&&blob.size<=400000)break}if(!blob?.size||blob.size>400000)throw Error('encode');
  const locationLines=maps.length?maps.map(v=>'📍 خريطة الموقع: '+v):[];
- const caption=['🏨 '+h,'📍 '+city,hasPhoto?('الصورة: '+disclosure):cityPicture?disclosure:'بطاقة معلومات الفندق؛ لا توجد صورة للفندق متاحة.',...rows.map(v=>v.label+': '+v.value),...(!address.length?['العنوان الدقيق يحتاج تأكيدًا.']:[]),...locationLines,...notices.map(v=>'تنبيه: '+v),...sources,...(hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]):[]),'🕋 شاهد برامج العمرة المرتبطة بالفندق داخل سفير',url].join('\n');
+ const caption=['🏨 '+h,'📍 '+city,hasPhoto?('الصورة: '+disclosure):cityPicture?disclosure:'بطاقة معلومات الفندق؛ لا توجد صورة للفندق متاحة.',...rows.map(v=>v.label+': '+v.value),...(!address.length?['العنوان الدقيق يحتاج تأكيدًا.']:[]),...locationLines,...notices.map(v=>'تنبيه: '+v),...sources,...(hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]):[]),contactText(primary),'🕋 شاهد برامج العمرة المرتبطة بالفندق داخل سفير','',url].join('\n');
  return {blob,caption,file:new File([blob],hasPhoto?'Safir-hotel.jpg':'Safir-hotel-information.jpg',{type:'image/jpeg'}),url,key:keyOf(s),hasPhoto,cityPicture,displayOnlyPhoto:!photo&&!!window.SafirHotelPhoto115?.get(id)?.photos?.some(p=>p.role==='exterior'&&p.rights?.display===true&&p.rights?.exactProperty===true)};
 }
 let prepared=null,pending=null,sequence=0,preview=null,previewURL=null,previewValue=null;

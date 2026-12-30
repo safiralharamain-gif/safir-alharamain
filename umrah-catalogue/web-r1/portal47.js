@@ -16,7 +16,7 @@ const icon47={
  visa:'M6 3h12v18H6z M9 3v18M13 8a3 3 0 1 0 0 6a3 3 0 1 0 0-6M13 17h3',
  plane:'M2 12h20M10 12 5 4h4l5 8M10 12 5 20h4l5-8M21 12l-3-3M21 12l-3 3',
  bag:'M4 9h16l1 12H3zM8 9V6a4 4 0 0 1 8 0v3',map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
- heart:'M12 21 4 13C-1 6 7 1 12 7c5-6 13-1 8 6z',cart:'M3 3h2l3 12h11l2-8H6M10 20h.1M18 20h.1',
+ compare:'M5 5v14M19 5v14M3 8h8l-3-3m3 3-3 3M21 16h-8l3-3m-3 3 3 3',heart:'M12 21 4 13C-1 6 7 1 12 7c5-6 13-1 8 6z',cart:'M3 3h2l3 12h11l2-8H6M10 20h.1M18 20h.1',
  book:'M3 5h7l2 2 2-2h7v14h-7l-2 2-2-2H3zM12 7v14',play:'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 8l6 4-6 4z',
  shield:'M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6zM9 12l2 2 4-5',
  chat:'M4 5h16v12H9l-5 4zM8 9h8M8 13h6',brief:'M3 7h18v13H3zM8 7V4h8v3M3 12h18',
@@ -56,14 +56,66 @@ function openPortal47(){
  if(typeof booking112!=='undefined'&&booking112)return;
  p47Focus=document.activeElement;
  const d=document.createElement('dialog');d.id='portal47';d.className='p47Drawer';d.setAttribute('aria-labelledby','p47Title');
- d.innerHTML='<div class="p47Panel"><header class="p47Header"><img src="logowide.png" alt="سفير الحرمين"><div><h2 id="p47Title">رحلتك مع سفير</h2><small>رحلة تليق بمقامك</small></div><button type="button" class="p47Close" aria-label="إغلاق القائمة" onclick="closePortal47()">×</button></header><div class="p47Body">'+p47DateCard()+
- '<section class="p47Personal"><div class="p47PersonalTitle"><span>'+p47Icon('heart')+'</span><div><b>مساحتك الخاصة</b><small>احفظ برامجك وخطط لرحلتك على جهازك</small></div></div><div class="p47PersonalButtons"><button type="button" onclick="p47Go(&quot;trip09&quot;)">'+p47Icon('book')+' رحلتي</button><button type="button" onclick="p47Go(&quot;fav&quot;)">'+p47Icon('heart')+' المفضلة</button></div><button type="button" class="p47TextBtn" onclick="p47DraftOpen(&quot;track&quot;)">استفسر عن طلب حجز سابق ‹</button></section>'+
+ d.innerHTML='<div class="p47Panel"><header class="p47Header"><img src="logowide.png" alt="سفير الحرمين"><div><h2 id="p47Title">رحلتك مع سفير</h2><small>رحلة تليق بمقامك</small></div><button type="button" class="p47Close" aria-label="إغلاق القائمة" onclick="closePortal47()">×</button></header><div class="p47Body">'+
+ '<section class="p47Personal"><div class="p47PersonalTitle"><span>'+p47Icon('heart')+'</span><div><b>مساحتك الخاصة</b><small>اختياراتك ومتابعة رحلتك</small></div></div><div class="p47PersonalButtons"><a href="services/account.html" onclick="closePortal47()">'+p47Icon('people')+' حسابي</a><button type="button" onclick="p47Go(&quot;trip09&quot;)">'+p47Icon('book')+' رحلتي</button><button type="button" onclick="p47Go(&quot;fav&quot;)">'+p47Icon('heart')+' المفضلة</button><button type="button" onclick="p47Go(&quot;compare&quot;)">'+p47Icon('compare')+' المقارنة</button></div><button type="button" class="p47TextBtn" onclick="p47DraftOpen(&quot;track&quot;)">'+p47Icon('clock')+' استفسر عن طلب حجز سابق <i aria-hidden="true">‹</i></button></section>'+
  '<h3 class="p47Heading">خدمات السفر</h3><div class="p47Grid">'+p47Route('العمرة','umrah','programs')+p47Link('الحج','hajj','services/hajj.html')+p47Link('الرحلات','map','services/travel.html')+p47Link('المتجر','bag','services/store.html')+p47Link('الفنادق','hotel','services/hotels.html')+p47Link('النقل','bus','services/transport.html')+p47Link('التأشيرات','visa','services/visa.html')+p47Link('الطيران','plane','services/flights.html')+'</div>'+
  '<button type="button" class="p47Promo p47Gold" onclick="p47Go(&quot;custom&quot;)"><span>'+p47Icon('spark')+'</span><span><b>عمرة على ذوقك</b><small>اختار الموعد والفندق والميزانية، وجهّز طلبك</small></span><i>‹</i></button>'+
  '<button type="button" class="p47Promo p47Burgundy" onclick="p47Go(&quot;media47&quot;)"><img src="hero-haram-r4.jpg" loading="lazy" alt="المسجد الحرام"><span><b>شاهد الحرمين الشريفين</b><small>البث من القنوات الرسمية</small></span><i>'+p47Icon('play')+'</i></button>'+
- '<h3 class="p47Heading">اكتشف وخطط</h3><div class="p47List">'+p47RowLink('من نحن','info','services/about.html')+p47RowLink('مدونة سفير','book','services/blog.html')+p47RowLink('أهدي عمرة','info','services/gift.html')+p47RowLink('دليل المناسك','book','services/guides.html')+p47Row('مكتبة الفيديو والبث','play','p47Go(&quot;media47&quot;)')+p47RowLink('الأسئلة الشائعة','chat','services/faq.html')+p47Row('تحقق من شركة أو ترخيص','shield','p47Go(&quot;check47&quot;)')+p47Row('المصادر والتراخيص الرسمية','check','p47Go(&quot;official47&quot;)')+p47Row('الشكاوى والاقتراحات','chat','p47DraftOpen(&quot;feedback&quot;)')+p47Row('الوظائف والتعاون','brief','p47DraftOpen(&quot;jobs&quot;)')+p47RowLink('اربح معنا بالتسويق','people','services/affiliate.html')+p47Row('استفسار عن الشحن والتوصيل','bus','p47DraftOpen(&quot;shipping&quot;)')+p47Row('متابعة طلبك','clock','p47DraftOpen(&quot;track&quot;)')+'</div>'+
- '<h3 class="p47Heading">للشركات والوكلاء</h3><div class="p47List">'+p47RowLink('دخول الشركات','hotel','services/company-login.html')+p47Row('سجّل شركتك وبرامجك','hotel','p47Join()','طلب انضمام للمراجعة')+p47RowLink('حساب العميل','people','services/account.html')+p47Row('دليل شركات مصر','map','p47Go(&quot;national46&quot;)','بحث ومحافظات وتراخيص')+p47Row('كل الأدوات والخدمات','menu','p47Go(&quot;more&quot;)')+p47RowLink('كل خدمات السفر','map','services/')+'</div>'+
+ p47DateCard()+'<h3 class="p47Heading">اكتشف وخطط</h3><div class="p47List">'+p47RowLink('من نحن','info','services/about.html')+p47RowLink('مدونة سفير','book','services/blog.html')+p47RowLink('أهدي عمرة','info','services/gift.html')+p47RowLink('دليل المناسك','book','services/guides.html')+p47Row('مكتبة الفيديو والبث','play','p47Go(&quot;media47&quot;)')+p47RowLink('الأسئلة الشائعة','chat','services/faq.html')+p47Row('تحقق من شركة أو ترخيص','shield','p47Go(&quot;check47&quot;)')+p47Row('المصادر والتراخيص الرسمية','check','p47Go(&quot;official47&quot;)')+p47Row('الشكاوى والاقتراحات','chat','p47DraftOpen(&quot;feedback&quot;)')+p47Row('الوظائف والتعاون','brief','p47DraftOpen(&quot;jobs&quot;)')+p47RowLink('اربح معنا بالتسويق','people','services/affiliate.html')+p47Row('استفسار عن الشحن والتوصيل','bus','p47DraftOpen(&quot;shipping&quot;)')+p47Row('متابعة طلبك','clock','p47DraftOpen(&quot;track&quot;)')+'</div>'+
+ '<h3 class="p47Heading">للشركات والوكلاء</h3><div class="p47List">'+p47RowLink('دخول الشركات','hotel','services/company-login.html')+p47Row('سجّل شركتك وبرامجك','hotel','p47Join()','طلب انضمام للمراجعة')+p47Row('دليل شركات مصر','map','p47Go(&quot;national46&quot;)','بحث ومحافظات وتراخيص')+p47Row('كل الأدوات والخدمات','menu','p47Go(&quot;more&quot;)')+p47RowLink('كل خدمات السفر','map','services/')+'</div>'+
  '<h3 class="p47Heading">تفضيلاتك ومساعدتك</h3><div class="p47List">'+p47Row('تفضيلات السفر','map','closePortal47();window.safirLocationOpen52?.()','المحافظة والمطار')+p47Row('راحة القراءة والمظهر','settings','p47Go(&quot;settings09&quot;)')+p47RowLink('الخصوصية وحفظ البيانات','shield','services/privacy.html')+p47Row('تواصل معانا','chat','p47Contact()')+'</div><p class="p47Foot">سفير الحرمين · رحلة تليق بمقامك</p></div></div>';
+ const drawerStyle=document.createElement('style');drawerStyle.textContent=`/* Scoped to the service drawer; does not affect catalogue or home cards. */
+#portal47{width:min(96vw,430px);border-radius:16px 0 0 16px}
+#portal47 .p47Header{min-height:0;padding:8px 10px;gap:8px;border-bottom-width:2px;box-shadow:none;box-sizing:border-box}
+#portal47 .p47Header>img{width:58px;height:36px;padding:2px;flex:0 0 auto;border-radius:6px}
+#portal47 .p47Header h2{font-size:1rem;line-height:1.35;margin:0}
+#portal47 .p47Header small{font-size:.75rem;line-height:1.3}
+#portal47 .p47Close{min-width:44px!important;width:44px!important;min-height:44px!important;height:44px!important;flex:0 0 44px}
+#portal47 .p47Body{overflow:auto;overflow-x:hidden;min-height:0;padding:8px 10px max(16px,env(safe-area-inset-bottom));scrollbar-width:thin}
+#portal47 .p47Personal{background:#f3f6ef;color:#253b31;border:1px solid #cad8ca;border-radius:12px;padding:8px;margin:0;box-shadow:none}
+#portal47 .p47PersonalTitle{gap:6px}
+#portal47 .p47PersonalTitle>span{width:28px;height:28px;border-radius:8px;background:#dde7db;color:#375444}
+#portal47 .p47PersonalTitle svg{width:17px;height:17px}
+#portal47 .p47PersonalTitle b{font-size:.9rem;line-height:1.3}
+#portal47 .p47PersonalTitle small{font-size:.75rem;color:#506457;line-height:1.35}
+#portal47 .p47PersonalButtons{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px}
+#portal47 .p47PersonalButtons :is(button,a){box-sizing:border-box;min-width:0;min-height:44px;border:1px solid #c2d3c4;border-radius:8px;background:#fff;color:#2e4938;display:flex;justify-content:center;align-items:center;text-decoration:none;gap:4px;padding:4px 5px;font-size:.8rem;line-height:1.3;font-weight:700;white-space:normal;box-shadow:none}
+#portal47 .p47PersonalButtons svg{width:16px;height:16px;flex:0 0 16px}
+#portal47 .p47TextBtn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:flex-start;gap:6px;font-size:.8rem;line-height:1.35;text-align:right;padding:3px 5px;margin:2px 0 0;color:#375444;background:transparent;border:0;box-shadow:none;white-space:normal}
+#portal47 .p47TextBtn svg{width:17px;height:17px;flex:0 0 17px}
+#portal47 .p47TextBtn i{margin-inline-start:auto}
+#portal47 .p47Heading{font-size:.85rem;margin:10px 1px 6px;line-height:1.4}
+#portal47 .p47Grid{gap:5px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#portal47 .p47Tile{min-height:63px;border-radius:9px;gap:3px;padding:5px 2px;box-sizing:border-box;box-shadow:none}
+#portal47 .p47Tile span{width:28px;height:28px;border-radius:7px}
+#portal47 .p47Tile svg{width:18px;height:18px}
+#portal47 .p47Tile b{font-size:.75rem;line-height:1.3;overflow-wrap:anywhere}
+#portal47 .p47Promo{border-radius:9px;min-height:48px;gap:7px;margin:6px 0 0;padding:6px 8px;box-shadow:none}
+#portal47 .p47Promo>span:first-child{width:29px;height:29px;flex:0 0 29px;border-radius:8px}
+#portal47 .p47Promo>img{width:39px;height:32px;flex:0 0 39px;border-radius:6px}
+#portal47 .p47Promo svg{width:18px;height:18px}
+#portal47 .p47Promo b{font-size:.84rem;line-height:1.3}
+#portal47 .p47Promo small{font-size:.72rem;line-height:1.35}
+#portal47 .p47DateCard{margin:8px 0 0;padding:6px 7px;border-radius:9px;gap:6px}
+#portal47 .p47DateText strong{font-size:.8rem}
+#portal47 .p47DateText span{font-size:.7rem}
+#portal47 .p47Countdown{min-height:44px;min-width:42px;padding:4px}
+#portal47 .p47Countdown b{font-size:1.05rem}
+#portal47 .p47Row{min-height:44px;padding:5px 7px;gap:7px;box-sizing:border-box}
+#portal47 .p47RowIcon{width:28px;height:28px;flex:0 0 28px;border-radius:7px}
+#portal47 .p47RowIcon svg{width:16px;height:16px}
+#portal47 .p47Row b{font-size:.85rem;line-height:1.4}
+#portal47 .p47Row small{font-size:.73rem;line-height:1.4}
+#portal47 .p47List{border-radius:10px}
+.darkType #portal47 .p47Personal{background:#283d32;border-color:#526457;color:#fff6e2}
+.darkType #portal47 .p47PersonalTitle small,.darkType #portal47 .p47TextBtn{color:#e2ebdc}
+.darkType #portal47 .p47PersonalButtons :is(button,a){background:#31473b;border-color:#637768;color:#fff6e2}
+@media(min-width:360px){body:not(.largeType):not(.simple79) #portal47 .p47PersonalButtons{grid-template-columns:repeat(4,minmax(0,1fr))}body:not(.largeType):not(.simple79) #portal47 .p47PersonalButtons :is(button,a){flex-direction:column;gap:2px;min-height:46px;padding:4px 2px}}
+body.simple79 #portal47 .p47Grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.simple79 #portal47 .p47Tile b,body.simple79 #portal47 .p47Row b{font-size:1rem}
+@media(max-width:340px){#portal47 .p47Body{padding-inline:7px}#portal47 .p47Header>img{width:48px;height:34px}#portal47 .p47Grid{gap:3px}}
+@media(prefers-reduced-motion:reduce){#portal47{animation:none}}
+`;d.append(drawerStyle);
  document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();closePortal47()});d.addEventListener('click',e=>{if(e.target===d)closePortal47()});
  d.showModal();document.body.classList.add('p47Open');d.querySelector('.p47Close')?.focus({preventScroll:true});
 }
