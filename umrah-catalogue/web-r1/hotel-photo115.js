@@ -47,13 +47,13 @@ if(src?.schema===1&&Array.isArray(src.entries)&&src.entries.length<=500){
 const city=id=>id.startsWith('hotel:')?'مكة المكرمة':'المدينة المنورة';
 // Existing Safir hero city originals, reused in the public UI only at the owner's request.
 // Never registered as hotel photos or eligible for derivative/export sharing.
-const cityVisual189=Object.freeze({hotel:Object.freeze({file:'hero31/makkah-original.jpg',width:1680,height:1050,label:'صورة توضيحية لمكة، وليست صورة الفندق'}),madina:Object.freeze({file:'hero31/madina-original.jpg',width:840,height:500,label:'صورة توضيحية للمدينة، وليست صورة الفندق'})});
+const cityVisual189=Object.freeze({hotel:Object.freeze({file:'hero31/makkah-city-384.webp',large:'hero31/makkah-city-768.webp',width:384,height:240,label:'صورة توضيحية لمكة، وليست صورة الفندق'}),madina:Object.freeze({file:'hero31/madina-city-384.webp',large:'hero31/madina-city-768.webp',width:384,height:229,label:'صورة توضيحية للمدينة، وليست صورة الفندق'})});
 function cityForIdentity189(id){return ID.test(String(id||''))?(String(id).startsWith('hotel:')?'hotel':'madina'):null}
 function cityFields189(o,provided=null){const a=Array.isArray(provided)?provided:allRecords(o);return ['hotel','madina'].filter(field=>a.some(h=>h?.city===field&&cityForIdentity189(h.identity)===field))}
-function cityImage189(field,cls=''){const v=cityVisual189[field];return v?'<img class="'+esc(cls)+' cityVisual189" data-city-illustration189="'+field+'" src="'+BASE+v.file+'" width="'+v.width+'" height="'+v.height+'" loading="lazy" decoding="async" alt="'+esc(v.label)+'">':''}
+function cityImage189(field,cls='',kind='card'){const v=cityVisual189[field],sizes=kind==='featured'?'76px':cls==='hotelTileImage120'?'(max-width: 560px) 180px, (max-width: 1000px) 220px, 250px':'(max-width: 560px) 140px, (max-width: 1000px) 220px, 300px';return v?'<img class="'+esc(cls)+' cityVisual189" data-city-illustration189="'+field+'" src="'+BASE+v.file+'" srcset="'+BASE+v.file+' 384w, '+BASE+v.large+' 768w" sizes="'+sizes+'" width="'+v.width+'" height="'+v.height+'" loading="lazy" decoding="async" alt="'+esc(v.label)+'">':''}
 function cityLabel189(field){return cityVisual189[field]?.label||''}
-function cityCover189(field,kind='card'){const label=cityLabel189(field);return label?'<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+' cityCover189" data-city-card189="'+field+'">'+cityImage189(field)+'<figcaption><small>'+esc(label)+'</small><small>صورة من واجهة سفير الحالية</small></figcaption></figure>':''}
-function cityFeatured189(o){const field=cityFields189(o)[0];return field?'<span class="featuredImage162 featuredNoHotel162 cityFeatured189">'+cityImage189(field)+'<small>'+esc(cityLabel189(field))+'</small></span>':''}
+function cityCover189(field,kind='card'){const label=cityLabel189(field);return label?'<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+' cityCover189" data-city-card189="'+field+'">'+cityImage189(field,'',kind)+'<figcaption><small>'+esc(label)+'</small><small>صورة من واجهة سفير الحالية</small></figcaption></figure>':''}
+function cityFeatured189(o){const field=cityFields189(o)[0];return field?'<span class="featuredImage162 featuredNoHotel162 cityFeatured189">'+cityImage189(field,'','featured')+'<small>'+esc(cityLabel189(field))+'</small></span>':''}
 
 const role=p=>Number.isInteger(p.historicYear)&&p.historicYear>=1900&&p.historicYear<=2100?'واجهة تاريخية · '+p.historicYear:ROLE[p.role]||'صورة الفندق';
 const get=id=>entries.get(id)||null;
