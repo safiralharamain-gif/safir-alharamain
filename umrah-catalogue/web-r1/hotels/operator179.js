@@ -1,0 +1,82 @@
+// Hotel facts only. Match the resolved profile identity, never a search label.
+(() => {
+  'use strict';
+  const profiles = {
+  "madina:موفنبيك انوار المدينه": {
+    "address": "المنطقة المركزية، الخالدية، المدينة 42311",
+    "pin": "24.471719, 39.607736",
+    "source": "https://all.accor.com/hotel/B4M6/index.en.shtml",
+    "access": "دخول مهيأ للكراسي المتحركة. تأكد من توافر غرفة مهيأة ومسار مناسب قبل الحجز.",
+    "services": "مطعم وخدمة غرف وتكييف وواي فاي. الدخول من ٥ مساءً والخروج حتى ١٢ ظهرًا."
+  },
+  "hotel:موفنبيك هاجر مكه": {
+    "address": "مجمع أبراج الساعة، مكة 21955",
+    "pin": "21.419114, 39.824608",
+    "source": "https://all.accor.com/hotel/B4L3/index.en.shtml",
+    "access": "دخول مهيأ للكراسي المتحركة. تأكد من توافر غرفة مهيأة ومسار مناسب قبل الحجز.",
+    "services": "مطعم وخدمة غرف وتكييف وواي فاي. الدخول من ٤ مساءً والخروج حتى ١٢ ظهرًا."
+  },
+  "hotel:سويس اوتيل المقام": {
+    "address": "البرج F، وقف الملك عبدالعزيز، شارع إبراهيم الخليل، مكة 21955",
+    "pin": "21.4193199, 39.82421",
+    "source": "https://all.accor.com/hotel/A7X4/index.en.shtml",
+    "access": "دخول مهيأ للكراسي المتحركة. تأكد من توافر غرفة مهيأة ومسار مناسب قبل الحجز.",
+    "services": "مطعم وخدمة غرف وتكييف وواي فاي. الدخول من ٤ مساءً والخروج حتى ١٢ ظهرًا."
+  },
+  "madina:اركان المنار": {
+    "address": "شارع أم سلمة بنت أبي أميمة، حي بضاعة بالمنطقة المركزية الشمالية، المدينة 42311",
+    "pin": "24.4723797, 39.6071248",
+    "source": "https://htowers.sa/hotel/arkan-al-manar/",
+    "access": "مصاعد ومرافق لذوي الاحتياجات الخاصة. تأكد من ملاءمة الغرفة ومسار الكرسي قبل الحجز.",
+    "services": "٢٥٢ غرفة على ١٤ طابقًا. غرف ثنائية وثلاثية ورباعية، وغلاية وثلاجة صغيرة وحمام خاص ومطعم وتكييف وواي فاي."
+  }
+};
+  const info = profiles[document.body.dataset.identity];
+  const programs = document.getElementById('programmes');
+  if (!info || !programs || document.getElementById('operator179')) return;
+  const panel = document.createElement('section');
+  panel.className = 'facts';
+  panel.id = 'operator179';
+  panel.setAttribute('aria-labelledby','operator-title179');
+  panel.innerHTML = '<h2 id="operator-title179">موقع الفندق وسهولة الوصول</h2><div class="facts-grid"></div>';
+  const grid = panel.querySelector('.facts-grid');
+  function fact(title, value) {
+    const card = document.createElement('article');
+    const h = document.createElement('h3');
+    const p = document.createElement('p');
+    h.textContent = title;
+    p.textContent = value;
+    card.append(h,p);
+    grid.append(card);
+    return card;
+  }
+  const locationCard = fact('عنوان الفندق',info.address);
+  const pin = document.createElement('bdi');
+  pin.dir = 'ltr';
+  pin.textContent = info.pin;
+  locationCard.append(pin);
+  fact('لكبار السن ومستخدمي الكراسي',info.access);
+  fact('خدمات الفندق',info.services);
+  const note = document.createElement('p');
+  note.className = 'notice';
+  note.textContent = 'الإحداثيات لموضع الفندق فقط. تأكد من المدخل ومسار المشي للحرم. راجع الشركة لتأكيد مواعيد المجموعة ونوع الغرفة والوجبات والخدمات المشمولة في السعر.';
+  const source = document.createElement('small');
+  source.className = 'source';
+  source.textContent = 'بيانات المشغّل · مراجعة ٣٠ ديسمبر ٢٠٢٦';
+  function link(label, url) {
+    const a = document.createElement('a');
+    a.textContent = label;
+    a.href = url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    source.append(' · ',a);
+  }
+  if (/SafirLiveApp\//.test(navigator.userAgent)) {
+    source.append(' · '+new URL(info.source).hostname);
+  } else {
+  link('موقع الفندق على خرائط جوجل','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(info.pin));
+  link('المصدر الرسمي',info.source);
+  }
+  panel.append(note,source);
+  programs.before(panel);
+})();
