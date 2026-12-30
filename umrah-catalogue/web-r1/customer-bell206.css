@@ -27,3 +27,5 @@ body.darkType .bell206Trigger,html.darkType .bell206Trigger{color:#ffe4ac!import
 @media(prefers-reduced-motion:reduce){.bell206Dialog,.bell206Trigger,.bell206Dialog *{animation:none!important;transition:none!important}}
 
 .bell206Dialog .bell206Shortcuts{font-size:16px!important;margin:12px 0 3px!important;line-height:1.4!important}
+
+.bell206Dialog .bell207Announcement{white-space:pre-wrap!important;overflow-wrap:anywhere!important;font-size:15px!important;line-height:1.6!important;margin:6px 0!important}
