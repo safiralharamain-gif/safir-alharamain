@@ -29,6 +29,15 @@ const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite
 const cairo=()=>{const a=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Cairo'}).formatToParts(new Date());return ['year','month','day'].map(k=>a.find(s=>s.type===k).value).join('-')};
 const dateLabel=s=>iso(s)?new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z')):'';
 const money=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م';
+// Arabic counts on independently loaded hotel pages (no change to source titles or IDs).
+const count180=(n,one,two,plural,singular=one,oblique=false)=>{
+ n=Number(n);const num=n.toLocaleString('ar-EG'),part=n%100;
+ if(n===1)return one;if(n===2)return two[oblique?1:0];
+ return num+' '+(n===0||part>=3&&part<=10?plural:singular);
+};
+const programCount180=(n,oblique=false)=>count180(n,'برنامج واحد',['برنامجان','برنامجين'],'برامج','برنامجًا',oblique);
+const firmCount180=n=>count180(n,'شركة واحدة',['شركتان','شركتين'],'شركات','شركة');
+const daysCount180=n=>count180(n,'يوم واحد',['يومان','يومين'],'أيام','يومًا');
 const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const partialFlight=o=>!!(o.flightExcluded105||/تذكرة الطيران غير مشمول|غير شامل[ة]? (?:تذكرة )?الطيران|بدون (?:تذكرة )?طيران/.test(String(o.excluded||'')+' '+String(o.title||'')));
 const unclear=o=>!!(o.airfareUnknown108||(/الشركة والمطار غير مذكورين/.test(String(o.flight||''))&&!/تذكرة الطيران|يشمل الطيران|شامل الطيران/.test(String(o.included||''))));
@@ -99,7 +108,7 @@ function compareTable(){
  if(cards.length<2){$('compare-table').replaceChildren();return}
  const day=Number($('duration').value),r=Number($('room').value),table=el('table','hotel-compare'),head=el('thead'),tr=el('tr');tr.append(el('th','','البيان'));cards.forEach(c=>{const th=el('th','',c.dataset.name);g.SafirHotelPhoto115?.appendMarkup(th,g.SafirHotelPhoto115.profileCoverMarkup(c.dataset.id,r,'compare'));tr.append(th)});head.append(tr);table.append(head);const body=el('tbody');
  const fact=(c,k)=>{try{return JSON.parse(c.dataset.facts)[k]||'لم نتحقق'}catch(_){return 'لم نتحقق'}};
- const rowsToShow=[['المدينة',c=>c.dataset.city],['المنطقة',c=>fact(c,'المنطقة')],['التصنيف الرسمي',c=>fact(c,'التصنيف الرسمي')],['المسافة المعلنة (ليست مسار مشي)',c=>fact(c,'المسافة المعلنة')],['الانتقالات',c=>fact(c,'الانتقالات')],['داخل الفندق',c=>fact(c,'داخل الفندق')],['عدد البرامج المرتبطة',c=>live()?hotelRows(c.dataset.id).length.toLocaleString('ar-EG'):'البيانات غير متاحة'],['أقل سعر رحلة موثق · '+day.toLocaleString('ar-EG')+' يومًا · '+ROOMS[r],c=>live()?sameDurationPrice(hotelRows(c.dataset.id),r,day,c.dataset.id):'البيانات غير متاحة']];
+ const rowsToShow=[['المدينة',c=>c.dataset.city],['المنطقة',c=>fact(c,'المنطقة')],['التصنيف الرسمي',c=>fact(c,'التصنيف الرسمي')],['المسافة المعلنة (ليست مسار مشي)',c=>fact(c,'المسافة المعلنة')],['الانتقالات',c=>fact(c,'الانتقالات')],['داخل الفندق',c=>fact(c,'داخل الفندق')],['عدد البرامج المرتبطة',c=>live()?hotelRows(c.dataset.id).length.toLocaleString('ar-EG'):'البيانات غير متاحة'],['أقل سعر رحلة موثق · '+daysCount180(day)+' · '+ROOMS[r],c=>live()?sameDurationPrice(hotelRows(c.dataset.id),r,day,c.dataset.id):'البيانات غير متاحة']];
  for(const [label,fn] of rowsToShow){const vals=cards.map(fn);if($('only-diff').checked&&vals.every(v=>v===vals[0]))continue;const tr=el('tr');tr.append(el('th','',label));vals.forEach(v=>tr.append(el('td','',v)));body.append(tr)}
  table.append(body);$('compare-table').replaceChildren(table)
 }
@@ -125,7 +134,7 @@ function ensureDirectoryRows(){if(!live())return;const cards=new Map([...D.query
 const adviserChoices124={season:['الكل','رجب','شعبان','رمضان','العشر الأواخر','شوال'],priority:['budget','bus','walk','senior'],airport:['','borg','cairo','other']};
 let adviserSubmitted124=false;
 function adviserBudget124(){const raw=digits($('ha-budget')?.value||'').trim();if(!raw)return null;if(!/^\d{1,8}$/.test(raw)&&!/^\d{1,3}(?:[,،٬ ]\d{3}){1,2}$/.test(raw))return NaN;const s=raw.replace(/[,،٬ ]/g,'');return +s>0&&+s<=50000000?+s:NaN}
-function adviserDays124(n){return n===1?'يوم واحد':n===2?'يومان':Number(n).toLocaleString('ar-EG')+(n>=3&&n<=10?' أيام':' يومًا')}
+function adviserDays124(n){return daysCount180(n)}
 function adviserTitle124(v){return safe(v).replace(/(?<![0-9٠-٩])([0-9٠-٩]{1,2})\s*(?:أيام|ايام|يومًا|يوما|يوم)(?![\p{L}])/gu,(_,n)=>adviserDays124(Number(digits(n))))}
 const adviserRoomLabel124=r=>'سعر الفرد في الغرفة '+(['الرباعية','الثلاثية','الثنائية'][r]||'المختارة');
 function adviserState124(){
@@ -183,7 +192,7 @@ function adviserCard124(x,s,kind){
  const c=el('article','program-card ha-card124');c.dataset.hotelId=h.identity;c.dataset.tripId=o.id;c.dataset.kind=kind;
  c.append(el('span','company-name',firm.label),el('h3','',safe(h.label)),el('p','',adviserTitle124(o.title)||'برنامج عمرة'));
  const priceText=price===null?'السعر عند الطلب':(risk(o).starting?'يبدأ من ':'')+money(price);
- c.append(el('p','ha-price-label124',adviserRoomLabel124(s.room)),el('p','price',priceText),el('p','',ROOMS[s.room]+' · '+adviserDays124(s.days)+' · '+port.text+(iso(o.start)?' · '+dateLabel(o.start):safe(o.period)?' · '+safe(o.period):'')));
+ c.append(el('p','ha-price-label124',adviserRoomLabel124(s.room)),el('p','price',priceText),el('p','',ROOMS[s.room]+' · '+adviserDays124(s.days)+' · '+port.text+(iso(o.start)?' · '+dateLabel(o.start):safe(o.period)?' · '+adviserTitle124(o.period):'')));
  const why=el('ul','ha-reasons124');
  why.append(el('li','',s.city?'الفندق في '+s.city:'المدينة: '+(h.city==='hotel'?'مكة المكرمة':'المدينة المنورة')));
  if(s.season!=='الكل')why.append(el('li','','الموسم المطلوب وارد في الإعلان: '+s.season));
@@ -282,30 +291,49 @@ function renderDirectory(){
  for(const c of D.querySelectorAll('.hotel-directory-item')){c.hidden=!!(city&&c.dataset.city!==city||q&&!key(c.dataset.name).includes(q)||hotelSavedOnly128&&!savedHotels128()?.has(c.dataset.id));if(!c.hidden)shown++;
  const a=c.querySelector('a.trip-link'),u=new URL(a.href);u.searchParams.set('room',String(r));a.href=u.href;
  const api=g.SafirHotelPhoto115;if(api?.hasMedia()){c.querySelector('.hotelPhoto115')?.remove();api.appendMarkup(c,api.profileCoverMarkup(c.dataset.id,r,'directory'),'afterbegin')}const info=c.querySelector('.live-hotel-count');if(!live())info.textContent='برامج الفندق: البيانات الحالية غير متاحة.';
- else {const a=rows.filter(x=>x.matches.some(h=>h.identity===c.dataset.id));const companies=new Set(a.map(x=>x.firm.key));info.textContent=a.length? a.length.toLocaleString('ar-EG')+' برنامج مرتبط • '+companies.size.toLocaleString('ar-EG')+' شركة. '+days.toLocaleString('ar-EG')+' يومًا · '+sameDurationPrice(a,r,days,c.dataset.id):'لا يوجد برنامج مرتبط حاليًا';}
+ else {const a=rows.filter(x=>x.matches.some(h=>h.identity===c.dataset.id));const companies=new Set(a.map(x=>x.firm.key));info.textContent=a.length? programCount180(a.length)+' ضمن البرامج المرتبطة • '+firmCount180(companies.size)+'. '+daysCount180(days)+' · '+sameDurationPrice(a,r,days,c.dataset.id):'لا يوجد برنامج مرتبط حاليًا';}
  }
  $('empty').hidden=shown!==0;compareTable();adviserRender124();
 }
-// Local inquiry draft: no network contact, no personal fields and no automatic sending.
+// A reviewed hotel-specific enquiry uses the existing approved public contact registry.
+// No external request or contact is made until the client explicitly opens their chosen WhatsApp link.
+let businessLoading180;
+function hotelContacts180(){
+ if(g.SafirBusinessContacts168)return Promise.resolve(g.SafirBusinessContacts168);
+ if(!businessLoading180)businessLoading180=new Promise((resolve,reject)=>{
+  const script=el('script'),u=new URL('business-contacts168.js?site=contacts168',ROOT);
+  if(u.origin!==location.origin){reject(Error('origin'));return}
+  script.src=u.href;script.onload=()=>g.SafirBusinessContacts168?resolve(g.SafirBusinessContacts168):reject(Error('registry'));script.onerror=()=>reject(Error('registry'));D.head.append(script);
+ }).catch(e=>{businessLoading180=null;throw e});
+ return businessLoading180;
+}
 function hotelInquiry122(o,r,m,url,firm){
  const details=el('details','hotelInquiry122'),summary=el('summary','','اسأل عن تفاصيل الفندق');details.append(summary);
  details.addEventListener('toggle',()=>{if(!details.open||details.querySelector('textarea'))return;
   if(!live()||Number($('room').value)!==r){details.append(el('p','notice','حدّث البرنامج واختيار التسكين قبل تجهيز الاستفسار.'));return}
-  const title=safe(D.querySelector('h1')?.textContent)||safe(m?.label)||'الفندق',draft=el('textarea','hotelInquiryDraft122');draft.readOnly=true;draft.rows=8;draft.setAttribute('aria-label','مسودة استفسار الفندق');
-  const at=g.SafirAttribution130?.inquiry(url.href,o.id)||{url:url.href,code:''};draft.value=['📩 الرسالة دي جاية من موقع سفير','السلام عليكم، عايز أتأكد من تفاصيل الفندق ده قبل الحجز.','🏨 '+title,'🕋 '+safe(o.title)+' · '+firm,'📅 '+(iso(o.start)?dateLabel(o.start):safe(o.period)||'الموعد غير معلن'),'🛏 '+ROOMS[r],m?.conditional?'الفندق من البدائل المعلنة؛ محتاج تأكيد الفندق النهائي.':'محتاج تأكيد التسكين الفعلي في الفندق المذكور.','إيه أقرب بوابة ومسافة ومدة المشي الفعلية وطبيعة الطريق؟ وهل فيه انتقالات للحرم، مصاعد، وخدمات مناسبة لكبار السن؟ ممكن تأكيد تفاصيل الغرفة والخدمات والتصنيف؟',at.code,at.url].filter(Boolean).join('\n');
-  const note=el('p','','راجع المسودة قبل النسخ. لم تُرسل أي رسالة.'),copy=el('button','outline','نسخ الاستفسار'),link=el('a','trip-link','افتح البرنامج للتواصل من سفير'),status=el('p','status','');status.setAttribute('role','status');copy.type='button';link.href=url.href;
+  const title=safe(m?.label)||safe(D.querySelector('h1')?.textContent)||'الفندق',draft=el('textarea','hotelInquiryDraft122');draft.readOnly=true;draft.rows=8;draft.setAttribute('aria-label','مسودة استفسار الفندق');
+  const at=g.SafirAttribution130?.inquiry(url.href,o.id)||{url:url.href,code:''};draft.value=['📩 الرسالة دي جاية من موقع سفير','السلام عليكم، عايز أتأكد من تفاصيل الفندق ده قبل الحجز.','🏨 '+title,'🕋 '+adviserTitle124(o.title)+' · '+firm,'📅 '+(iso(o.start)?dateLabel(o.start):adviserTitle124(o.period)||'الموعد غير معلن'),'🛏 '+ROOMS[r],ambiguousHotel(m)?'الفندق من البدائل أو الأسماء المتقاربة المعلنة؛ محتاج تأكيد الفندق النهائي.':'محتاج تأكيد التسكين الفعلي في الفندق المذكور.','إيه أقرب بوابة ومسافة ومدة المشي الفعلية وطبيعة الطريق؟ وهل فيه انتقالات للحرم، مصاعد، وخدمات مناسبة لكبار السن؟ ممكن تأكيد تفاصيل الغرفة والخدمات والتصنيف؟',at.code,at.url].filter(Boolean).join('\n');
+  const note=el('p','','راجع المسودة واختر جهة التواصل بنفسك. لم تُرسل أي رسالة.'),copy=el('button','outline','نسخ الاستفسار'),link=el('a','trip-link','افتح البرنامج للتواصل من سفير'),status=el('p','status','');status.setAttribute('role','status');copy.type='button';link.href=url.href;
   copy.addEventListener('click',async()=>{if(!live()||Number($('room').value)!==r){status.textContent='حدّث اختياراتك قبل النسخ.';return}try{await navigator.clipboard.writeText(draft.value);status.textContent='تم نسخ المسودة فقط؛ لم تُرسل أي رسالة.'}catch(_){draft.focus();draft.select();status.textContent='حددنا المسودة؛ انسخها يدويًا.'}});
-  details.append(note,draft,copy,link,status);
+  const contactArea=el('div','controls'),contactLabel=el('label','','جهة التواصل على واتساب'),select=el('select'),wa=el('a','gold','افتح واتساب بالاستفسار');contactLabel.append(select);contactArea.append(contactLabel,wa);contactArea.style.gridTemplateColumns='minmax(0,1fr)';contactArea.hidden=true;
+  const valid=()=>details.isConnected&&details.open&&live()&&!g.safirRevisionPending50?.()&&Number($('room').value)===r&&rows.some(x=>x.o===o&&x.matches.some(h=>h.identity===TARGET));
+  const update=registry=>{const c=registry.list.find(x=>x.id===select.value);if(c&&/^201[0125][0-9]{8}$/.test(c.wa))wa.href='https://wa.me/'+c.wa+'?text='+encodeURIComponent(draft.value);else wa.removeAttribute('href')};
+  hotelContacts180().then(registry=>{if(!details.isConnected)return;
+   for(const c of registry.list)select.append(new Option(c.label+' · '+c.phone,c.id));
+   select.value=registry.office.id;update(registry);select.addEventListener('change',()=>update(registry));contactArea.hidden=false;
+  }).catch(()=>{if(details.isConnected)status.textContent='تعذر تحميل جهات التواصل. يمكنك نسخ الاستفسار أو فتح البرنامج للتواصل.'});
+  wa.addEventListener('click',event=>{if(!valid()||!wa.hasAttribute('href')){event.preventDefault();status.textContent='حدّث اختياراتك قبل التواصل.'}});
+  details.append(note,draft,contactArea,copy,link,status);
  });return details;
 }
 function render(){
  if(isDirectory){renderDirectory();return}
  if(!live()){fail();return}
  dynamicInfo();hotelSaveProfile128();g.SafirHotelShare116?.reset();g.SafirHotelShare116?.prepare();const r=Number($('room').value),c=$('company').value,basis=$('cost').value,list=rows.filter(x=>(!c||x.firm.key===c)&&(basis==='all'||(basis==='partial'?!g.eligiblePrice95(x.o,r):g.eligiblePrice95(x.o,r))));
- const firms=new Set(rows.map(x=>x.firm.key)),conditional=rows.filter(x=>ambiguousHotel(x.matches.find(m=>m.identity===TARGET))).length;$('summary').textContent=list.length.toLocaleString('ar-EG')+' من '+rows.length.toLocaleString('ar-EG')+' برنامج مرتبط بالفندق • '+firms.size.toLocaleString('ar-EG')+' شركة • '+ROOMS[r]+(conditional?' · '+conditional.toLocaleString('ar-EG')+' من الأسماء البديلة أو المتقاربة':'');
+ const firms=new Set(rows.map(x=>x.firm.key)),conditional=rows.filter(x=>ambiguousHotel(x.matches.find(m=>m.identity===TARGET))).length;$('summary').textContent=list.length.toLocaleString('ar-EG')+' من '+programCount180(rows.length,true)+' ضمن البرامج المرتبطة بالفندق • '+firmCount180(firms.size)+' • '+ROOMS[r]+(conditional?' · '+conditional.toLocaleString('ar-EG')+' من الأسماء البديلة أو المتقاربة':'');
  const frag=D.createDocumentFragment();
- for(const row of list){const {o,firm,matches}=row,m=matches.find(h=>h.identity===TARGET),card=el('article','program-card');card.dataset.id=o.id;card.append(el('span','company-name',firm.label),el('h3','',safe(o.title)||'برنامج عمرة'));if(g.SafirHotelPhoto115?.hasMedia())g.SafirHotelPhoto115.appendMarkup(card,g.SafirHotelPhoto115.offerCover(o,r,'profile',TARGET,matches.map(x=>({...x,conditional:ambiguousHotel(x)}))));
- const meta=el('div','program-meta');meta.append(el('p','',iso(o.start)?'السفر '+dateLabel(o.start)+(iso(o.returnDate||o.end)?' · العودة '+dateLabel(o.returnDate||o.end):''):safe(o.period)||'الموعد غير معلن'),el('p','',airport(o)),el('p','',Number.isInteger(o.days)&&o.days>0?o.days.toLocaleString('ar-EG')+' يومًا':'المدة غير معلنة'),el('p','','فندق مكة: '+safe(o.hotel)),el('p','','فندق المدينة: '+safe(o.madina)));card.append(meta);
+ for(const row of list){const {o,firm,matches}=row,m=matches.find(h=>h.identity===TARGET),card=el('article','program-card');card.dataset.id=o.id;card.append(el('span','company-name',firm.label),el('h3','',adviserTitle124(o.title)||'برنامج عمرة'));if(g.SafirHotelPhoto115?.hasMedia())g.SafirHotelPhoto115.appendMarkup(card,g.SafirHotelPhoto115.offerCover(o,r,'profile',TARGET,matches.map(x=>({...x,conditional:ambiguousHotel(x)}))));
+ const meta=el('div','program-meta');meta.append(el('p','',iso(o.start)?'السفر '+dateLabel(o.start)+(iso(o.returnDate||o.end)?' · العودة '+dateLabel(o.returnDate||o.end):''):adviserTitle124(o.period)||'الموعد غير معلن'),el('p','',airport(o)),el('p','',Number.isInteger(o.days)&&o.days>0?daysCount180(o.days):'المدة غير معلنة'),el('p','','فندق مكة: '+safe(o.hotel)),el('p','','فندق المدينة: '+safe(o.madina)));card.append(meta);
  const price=positive(o.prices[r])&&String(o.currency||'EGP').toUpperCase()==='EGP'?(risk(o).starting?'يبدأ من ':'')+money(o.prices[r]):'السعر عند الطلب';
  const v=el('div','price',price);if(price!=='السعر عند الطلب')v.append(el('small','',' / للفرد'));card.append(v);
  const warning=note(o);if(warning)card.append(el('p','caution',warning));if(ambiguousHotel(m)&&!m.conditional)card.append(el('p','caution','الاسم في إعلان الرحلة مختلف قليلًا؛ تأكد من أنه الفندق نفسه قبل الحجز.'));if(m?.conditional||[o.hotel,o.madina].some(s=>/\s(?:أو|او)\s|\/|ما يماثله|راجع التسكين/.test(String(s||''))))card.append(el('p','caution','الفندق مذكور ضمن بدائل الإقامة؛ التسكين النهائي حسب تأكيد الشركة.'));
@@ -331,7 +359,7 @@ async function load(force=true){
  const m=await transport.manifest();if(!g.SafirControlCore81.manifest(m)||m.revision<highWater)throw Error('manifest downgrade');highWater=Math.max(highWater,m.revision);
  if(!await next.pull(m)||!next.state().fresh)throw Error('control stale');
  const c=validateManifest(await get('site-live.json',signal,true));if(!sameRelease(b,c)||n!==serial||D.hidden||!navigator.onLine||signal.aborted)throw Error('release changed');
- reader=next;release=c;rows=activeRows(reader.getFeed());if(isDirectory){const want=Number($('duration').value)||15;const durations=[...new Set([15,want,...rows.map(x=>g.DurationPrice119.duration(x.o)).filter(Boolean)])].sort((a,b)=>a-b);$('duration').replaceChildren(...durations.map(d=>new Option(d.toLocaleString('ar-EG')+' يومًا',String(d))));$('duration').value=String(want)}if(!isDirectory)rows=rows.filter(x=>x.matches.some(h=>h.identity===TARGET));revision=c.revision;lastRead=Date.now();pollDelay=POLL;
+ reader=next;release=c;rows=activeRows(reader.getFeed());if(isDirectory){const want=Number($('duration').value)||15;const durations=[...new Set([15,want,...rows.map(x=>g.DurationPrice119.duration(x.o)).filter(Boolean)])].sort((a,b)=>a-b);$('duration').replaceChildren(...durations.map(d=>new Option(daysCount180(d),String(d))));$('duration').value=String(want)}if(!isDirectory)rows=rows.filter(x=>x.matches.some(h=>h.identity===TARGET));revision=c.revision;lastRead=Date.now();pollDelay=POLL;
  if(!isDirectory){const opts=new Map(rows.map(x=>[x.firm.key,x.firm.label]));$('company').replaceChildren(new Option('كل الشركات',''),...[...opts].sort((a,b)=>a[1].localeCompare(b[1],'ar')).map(([k,v])=>new Option(v,k)));if(opts.has(chosen))$('company').value=chosen;else if(chosen){syncURL()}$('controls').hidden=false}
  ready=true;$('state').textContent='تم تحديث البرامج من الكتالوج الحالي؛ السعر والتوفر النهائي حسب تأكيد الشركة.';render();
  }catch(_){if(n===serial){fail();pollDelay=Math.min(3600000,pollDelay*2)}}finally{clearTimeout(timeout);if(n===serial){busy=false;$('refresh').disabled=false;schedule()}}
@@ -339,7 +367,7 @@ async function load(force=true){
 hotelSaveInit128();$('refresh').addEventListener('click',load);
 if(isDirectory){
  if(['مكة المكرمة','المدينة المنورة'].includes(p.get('city')))$('hotel-city').value=p.get('city');$('hotel-search').value=(p.get('q')||'').slice(0,80);
- if(/^\d{1,2}$/.test(p.get('days')||'')&&+p.get('days')>0){$('duration').append(new Option((+p.get('days')).toLocaleString('ar-EG')+' يومًا',p.get('days')));$('duration').value=p.get('days')};for(const id of ['room','hotel-city','hotel-search','duration'])$(id).addEventListener(id==='hotel-search'?'input':'change',()=>{adviserInvalidate124();syncURL();renderDirectory()});
+ if(/^\d{1,2}$/.test(p.get('days')||'')&&+p.get('days')>0){$('duration').append(new Option(daysCount180(+p.get('days')),p.get('days')));$('duration').value=p.get('days')};for(const id of ['room','hotel-city','hotel-search','duration'])$(id).addEventListener(id==='hotel-search'?'input':'change',()=>{adviserInvalidate124();syncURL();renderDirectory()});
  $('hotel-list').addEventListener('change',e=>{const c=e.target;if(!c.matches('.compare-option'))return;if(c.checked&&comparison.size>=3){c.checked=false;$('compare-message').textContent='قارن بين ثلاثة فنادق كحد أقصى.';return}if(c.checked)comparison.add(c.value);else comparison.delete(c.value);$('compare-message').textContent='اخترت '+comparison.size.toLocaleString('ar-EG')+' فندق للمقارنة.';compareTable()});
  $('only-diff').addEventListener('change',compareTable);$('compare-clear').addEventListener('click',()=>{comparison.clear();D.querySelectorAll('.compare-option').forEach(x=>x.checked=false);$('compare-message').textContent='تم مسح الاختيارات.';compareTable()});
  adviserInit124();renderDirectory();

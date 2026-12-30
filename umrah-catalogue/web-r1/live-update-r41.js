@@ -13,6 +13,20 @@
  const modal=()=>[...document.querySelectorAll('[aria-modal=true],dialog[open]')].some(e=>!e.hidden&&e.getClientRects().length);
  const interact=()=>{lastInteraction=Date.now()};
  for(const event of ['pointerdown','keydown','touchstart','wheel'])document.addEventListener(event,interact,{capture:true,passive:true});
+ // Do not replace a pressed control before its click/keyboard activation is delivered.
+ // Data and revision checks continue running; only DOM replacement waits for the gesture.
+ const heldPointers=new Set();let activateUntil=0;
+ const guardActivation=()=>{activateUntil=Date.now()+300};
+ const beginActivation=e=>{heldPointers.add(e.pointerId);guardActivation()};
+ const endActivation=e=>{heldPointers.delete(e.pointerId);guardActivation()};
+ const resetActivation=()=>{heldPointers.clear();guardActivation()};
+ document.addEventListener('pointerdown',beginActivation,{capture:true,passive:true});
+ window.addEventListener('pointerup',endActivation,{capture:true,passive:true});
+ window.addEventListener('pointercancel',endActivation,{capture:true,passive:true});
+ window.addEventListener('blur',resetActivation,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)resetActivation()});
+ for(const event of ['keydown','keyup','click'])document.addEventListener(event,guardActivation,{capture:true,passive:true});
+ const activating=()=>heldPointers.size>0||Date.now()<activateUntil;
  function recordInput(e){const t=e.target;if(t.closest('form[data-service]')||(isDocument&&t.closest('main form')))formDirty=true;else if((t.closest('#page')||(isDocument&&t.closest('main')))&&t.matches('input,textarea,select,[contenteditable=true]'))dirtyNodes.add(t)}
  document.addEventListener('input',recordInput,true);document.addEventListener('change',recordInput,true);
  document.addEventListener('reset',e=>{if(e.target.matches('form[data-service]')||(isDocument&&e.target.matches('main form')))formDirty=false;for(const t of dirtyNodes)if(e.target.contains(t))dirtyNodes.delete(t)},true);
@@ -22,8 +36,8 @@
  }
  function dirty(){for(const t of dirtyNodes)if(!t.isConnected||preserved(t))dirtyNodes.delete(t);return dirtyNodes.size>0}
  function editBusy(){return edit()||modal()||formDirty||dirty()||!!(typeof booking112!=='undefined'&&booking112)||!!document.querySelector('#v48Screen iframe,.anjumTourFrame166')||[...document.querySelectorAll('video,audio')].some(x=>!x.paused&&!x.ended)}
- window.safirEditBusy50=editBusy;window.safirRevisionPending50=()=>!!pending&&pending!==current||!!window.SafirControl81&&!window.SafirControl81.fresh();
- function safe(manual=false){return !document.hidden&&!editBusy()&&(manual||Date.now()-lastInteraction>=2500)&&(!isMain()||routes.has(active))}
+ window.safirEditBusy50=()=>activating()||editBusy();window.safirRevisionPending50=()=>!!pending&&pending!==current||!!window.SafirControl81&&!window.SafirControl81.fresh();
+ function safe(manual=false){return !document.hidden&&!editBusy()&&(manual||!activating()&&Date.now()-lastInteraction>=2500)&&(!isMain()||routes.has(active))}
  function banner(){let b=document.getElementById('safirUpdatePending50');if(!pending||pending===current){b?.remove();return}
   if(!b){b=document.createElement('aside');b.id='safirUpdatePending50';b.className='notice';b.setAttribute('role','status');b.setAttribute('aria-live','polite');const msg=document.createElement('span'),btn=document.createElement('button');btn.type='button';btn.textContent='عرض التحديث الآن';btn.onclick=()=>apply(true);b.append(msg,btn);const target=document.getElementById('viewport')||document.querySelector('main')||document.body.firstElementChild;target?.before(b)}
   const ok=safe(true),txt=ok?'فيه تحديث جديد للبرامج. هنحدّث الصفحة ونحافظ على اختياراتك.':'فيه تحديث جديد. هنستنى لما تخلص الكتابة أو تقفل النافذة علشان ما نضيعش بياناتك. راجع السعر الحالي قبل المتابعة.';

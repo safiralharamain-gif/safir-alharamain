@@ -492,3 +492,31 @@ html:not(.safirNative43) body:not(.largeType) .personal63 .account65-loginPane11
  html:not(.safirNative43) body:not(.largeType) .personal63:has(.account65-loginPane117:not([hidden])) .account65-box{grid-column:1/-1}
  html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>small{font-size:10px}
 }
+
+/* Compact program actions: keep labels accessible while making details and booking full-width. */
+#page .shopTrip110 .shopCardHead110,
+#page .r25HotelTrip .cardHotelHead180{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#page .shopTrip110 .shopCardHead110>:first-child,
+#page .r25HotelTrip .cardHotelHead180>h4{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal;margin:0}
+#page .cardTools180{display:flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
+#page :is(.shopTrip110,.r25HotelTrip) .cardTools180 .cardIcon180{
+ display:inline-grid!important;place-items:center;flex:0 0 44px;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;
+ border:1px solid #b89b6755;border-radius:11px!important;font:700 23px/1 system-ui,sans-serif!important;white-space:nowrap!important;
+ color:inherit;background:transparent;box-sizing:border-box;overflow:hidden;
+}
+#page :is(.shopTrip110,.r25HotelTrip) .cardIcon180[aria-pressed=true]{color:#7b4d13;background:#f4e3b9!important;border-color:#b08a45}
+#page :is(.shopTrip110,.r25HotelTrip) .cardIcon180:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+body.darkType #page :is(.shopTrip110,.r25HotelTrip) .cardIcon180[aria-pressed=true]{color:#f7e5b8;background:#664d23!important;border-color:#d1b171}
+#page .shopTrip110>.cardActions73,#page .r25HotelTrip>.r25HotelActions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important}
+#page .shopTrip110>.cardActions73>button,#page .r25HotelTrip>.r25HotelActions>button{width:100%!important;grid-column:1/-1!important;min-height:44px;line-height:1.25;padding:6px 8px!important;white-space:normal!important}
+#page .shopTrip110>.shopBook112,#page .r25HotelTrip>.r25HotelBook{width:100%;margin:0!important;min-height:46px;line-height:1.25;padding:6px 8px!important;white-space:normal!important}
+#page .r25HotelTripGrid{align-items:stretch}
+#page .r25HotelTripGrid>.r25HotelTrip{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+#page .r25HotelTrip>.r25HotelActions{margin-block-start:auto!important}
+#page .shopGrid110>:is(.wrap138,.group66wrap),#page .shopGrid110>.group66wrap>.group66card{display:flex;flex-direction:column;min-width:0}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110{display:flex;flex:1;flex-direction:column;gap:5px}
+#page .shopGrid110>.group66wrap>.group66card{flex:1}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110>.shopArtwork110{display:flex;flex:1;min-width:0}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110>.shopArtwork110>.programCard106{display:flex;flex-direction:column;flex:1;min-width:0;width:100%}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110 .program106price{margin-top:auto}
+@media(max-width:340px){#page .shopTrip110 .shopCardHead110,#page .r25HotelTrip .cardHotelHead180{flex-wrap:wrap}#page .shopTrip110 .shopCardHead110>:first-child,#page .r25HotelTrip .cardHotelHead180>h4{flex-basis:100%}}
