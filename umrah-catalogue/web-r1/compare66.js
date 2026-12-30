@@ -52,7 +52,7 @@ function tradeoffs(rows,r){
   if(endLine)lines.push(endLine);
  }
  const nights=rows.map(o=>{const m=o.makkahNights,d=o.medinaNights;return Number.isInteger(m)&&Number.isInteger(d)&&m>0&&d>0&&m+d+1===DurationPrice119.duration(o)?{m,d}:null});
- if(nights.every(Boolean)&&new Set(nights.map(x=>x.m+'|'+x.d)).size>1)lines.push('توزيع الليالي المعلن مختلف: '+nights.slice(0,3).map((x,i)=>'البرنامج '+(i+1)+': '+x.m+' مكة و'+x.d+' المدينة').join('؛ ')+'.');
+ if(nights.every(Boolean)&&new Set(nights.map(x=>x.m+'|'+x.d)).size>1)lines.push('توزيع الليالي المعلن مختلف: '+nights.slice(0,3).map((x,i)=>'البرنامج '+(i+1)+': '+nightsLabel175(x.m)+' في مكة و'+nightsLabel175(x.d)+' في المدينة').join('؛ ')+'.');
  return '<section class="card compareTrade66"><h3>الفرق يستاهل؟</h3>'+lines.map(x=>'<p>'+esc(x)+'</p>').join('')+'<small>الفرق في السعر وحده مش معناه إن خدمة معينة هي سبب الزيادة. الأسعار المعلنة والتوفر حسب وقت الحجز.</small></section>';
 }
 window.webCompareTableR2=rows=>table(rows,room,onlyDifferences102);
@@ -62,8 +62,8 @@ function link(rows,r,diffs=false,adults=count66(compareCount)){
 }
 function sharedTripLink66(o,r,adults=count66(compareCount)){const raw=publicTripURL49(o);if(!raw||!validRoom(r))return '';const u=new URL(raw);u.searchParams.set('room',String(r));u.searchParams.set('adults',String(adults));return u.href}
 function sharePanel(rows,r,missing=0,diffs=false,adults=count66(compareCount)){
- const url=link(rows,r,diffs,adults);if(!url)return rows.length>50?'<p class="sub">اختار ٥٠ برنامج أو أقل لمشاركة المقارنة.</p>':'';
- return '<section class="card compareShare66"><h3>شارك المقارنة بالصورة والرابط</h3><p class="sub">نفس البرامج ونفس نوع التسكين وعدد البالغين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' تم استبعاد '+missing+' برنامج غير متاح.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><div class="actions"><button class="primary" data-compare-share66 data-compare-image71>شارك المقارنة بالصورة</button></div></section>'
+ const url=link(rows,r,diffs,adults);if(!url)return rows.length>50?'<p class="sub">اختار 50 برنامجًا أو أقل لمشاركة المقارنة.</p>':'';
+ return '<section class="card compareShare66"><h3>شارك المقارنة بالصورة والرابط</h3><p class="sub">نفس البرامج ونفس نوع التسكين وعدد البالغين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' عدد البرامج المستبعدة لعدم التوفر: '+missing+'.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><div class="actions"><button class="primary" data-compare-share66 data-compare-image71>شارك المقارنة بالصورة</button></div></section>'
 }
 let shared=null;
 const initial=new URL(location.href),p=initial.searchParams;
@@ -75,7 +75,7 @@ const originalSummary=window.summary;
 window.summary=function(a){
  if(!shared)return originalSummary(a);
  const {rows,unavailable}=resolve(shared.ids);
- return head('مقارنة مشتركة')+'<section class="card compareShared66"><p>المقارنة دي جت لك من رابط مشاركة. سلة المقارنة بتاعتك لسه محفوظة زي ما هي.</p>'+(shared.ids.length>4?'<p class="notice">ده رابط مقارنة قديم فيه أكتر من 4 برامج. احتفظنا بكل البرامج المتاحة زي ما وصلت لك؛ الاختيارات الجديدة بحد أقصى 4 برامج.</p>':'')+(unavailable?'<p class="sub">تم استبعاد '+unavailable+' برنامج لم يعد متاحًا أو غير صالح.</p>':'')+'<button data-compare-return66>ارجع لسلتي</button></section>'+
+ return head('مقارنة مشتركة')+'<section class="card compareShared66"><p>المقارنة دي جت لك من رابط مشاركة. سلة المقارنة بتاعتك لسه محفوظة زي ما هي.</p>'+(shared.ids.length>4?'<p class="notice">ده رابط مقارنة قديم فيه أكتر من 4 برامج. احتفظنا بكل البرامج المتاحة زي ما وصلت لك؛ الاختيارات الجديدة بحد أقصى 4 برامج.</p>':'')+(unavailable?'<p class="sub">عدد البرامج المستبعدة لعدم التوفر أو الصلاحية: '+unavailable+'.</p>':'')+'<button data-compare-return66>ارجع لسلتي</button></section>'+
  (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+ '<label>عدد البالغين <input data-compare-adults66 aria-label="عدد البالغين في المقارنة المشتركة" type="number" min="1" max="50" value="'+shared.adults+'"></label><p class="sub">'+esc(occupancy66(shared.r,shared.adults)||'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.')+'</p>'+tradeoffs(rows,shared.r)+table(rows,shared.r,shared.diff,shared.adults)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+tripBadge115(o)+'</b><h3>'+esc(durationCopy122(o.title))+'</h3><a href="'+esc(sharedTripLink66(o,shared.r,shared.adults))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff,shared.adults):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
 };
 let starting=!!shared;

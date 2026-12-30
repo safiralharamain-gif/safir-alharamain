@@ -37,7 +37,7 @@ function checkbox(){
 }
 function eligibleHome(){return !viewLocal&&!isDemo()&&!q&&!area&&!airport&&!limit&&!region&&chip==='الكل'&&payment154==='all'&&!dateFrom&&!dateTo&&!durationMin&&!durationMax&&!searchCompany&&sortMode==='default'}
 function canGroup(){return enabled&&(active==='firm'||(active==='home'&&eligibleHome()))}
-function label(o){return [o.period||o.start,o.hotel,o.madina,rooms[room]+' '+priceDisplay106(o,room)].filter(Boolean).join(' · ')}
+function label(o){return [durationCopy122(o.period||o.start),o.hotel,o.madina,rooms[room]+' '+priceDisplay106(o,room)].filter(Boolean).join(' · ')}
 function renderGroup(g){
  if(g.rows.length===1)return card(g.rows[0]);
  const current=g.rows.find(o=>o.id===selected.get(g.key))||g.rows[0];
@@ -49,7 +49,7 @@ function summary(g){
  const a=g.offers||[],hotels=new Set(a.map(o=>C(o.hotel)).filter(Boolean)),install=a.filter(o=>o.installments===true).length;
  const prices=new Map();for(const o of a){const d=DurationPrice119.duration(o),p=DurationPrice119.price(o,priceOpts119(0));if(d&&p!==null&&!o.estimateOnly106)prices.set(d,Math.min(prices.get(d)||Infinity,p));}
  // Explicitly minimum published quad quote, never a cross-duration cheapest ranking.
- return '<section class="group66stats card" aria-label="ملخص برامج الشركة"><b>ملخص البرامج الحالية</b><div><span>'+a.length+' اختيار حالي</span><span>'+hotels.size+' فندق مكة مذكور</span><span>'+install+' بالتقسيط المعلن</span>'+([...prices].sort((a,b)=>a[0]-b[0]).map(([d,p])=>'<span>'+d+' يوم · رباعي من '+esc(fmt(p))+'</span>').join(''))+'</div><small>الأسعار والتوفر النهائي حسب وقت الحجز.</small>'+navigate('archive108','الأرشيف الموسمي · منفصل عن الحالي','minor')+'</section>';
+ return '<section class="group66stats card" aria-label="ملخص برامج الشركة"><b>ملخص البرامج الحالية</b><div><span>الاختيارات الحالية: '+a.length+'</span><span>فنادق مكة المذكورة: '+hotels.size+'</span><span>بالتقسيط المعلن: '+install+'</span>'+([...prices].sort((a,b)=>a[0]-b[0]).map(([d,p])=>'<span>'+daysLabel122(d)+' · رباعي من '+esc(fmt(p))+'</span>').join(''))+'</div><small>الأسعار والتوفر النهائي حسب وقت الحجز.</small>'+navigate('archive108','الأرشيف الموسمي · منفصل عن الحالي','minor')+'</section>';
 }
 window.group66Set=function(v){enabled=!!v;if(active==='home')showResults();else if(active==='firm')render()};
 window.group66Select=function(el){

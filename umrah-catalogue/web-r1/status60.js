@@ -33,7 +33,7 @@
   for(const [m,n] of [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
    const [y,v]=m.split('-').map(Number);rail.append(button(months[v-1]+' '+y,'status60Month',selected===m,()=>setMonth(m),n));
   }section.append(rail);
-  if(showing==='current'){const missing=rows.filter(x=>!validDate(x.start)).length;if(missing&&!selected)section.append(E('small','status60Note',missing+' برنامج محتاج تأكيد موعد السفر بالميلادي.'))}
+  if(showing==='current'){const missing=rows.filter(x=>!validDate(x.start)).length;if(missing&&!selected)section.append(E('small','status60Note','عدد البرامج التي تحتاج تأكيد موعد السفر بالميلادي: '+missing+'.'))}
   return section;
  }
  function archivedResults(r){

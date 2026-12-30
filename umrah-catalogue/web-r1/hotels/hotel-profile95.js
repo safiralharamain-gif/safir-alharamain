@@ -33,11 +33,12 @@ const money=n=>Number(n).toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.
 const count180=(n,one,two,plural,singular=one,oblique=false)=>{
  n=Number(n);const num=n.toLocaleString('ar-EG'),part=n%100;
  if(n===1)return one;if(n===2)return two[oblique?1:0];
- return num+' '+(n===0||part>=3&&part<=10?plural:singular);
+ return num+' '+(n===0||part>=3&&part<=10?plural:part===0?singular.replace(/[ًٌٍ]$/u,'').replace(/ًا$/u,''):singular);
 };
 const programCount180=(n,oblique=false)=>count180(n,'برنامج واحد',['برنامجان','برنامجين'],'برامج','برنامجًا',oblique);
 const firmCount180=n=>count180(n,'شركة واحدة',['شركتان','شركتين'],'شركات','شركة');
 const daysCount180=n=>count180(n,'يوم واحد',['يومان','يومين'],'أيام','يومًا');
+const nightsCount183=n=>count180(n,'ليلة واحدة',['ليلتان','ليلتين'],'ليالٍ','ليلةً');
 const positive=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
 const partialFlight=o=>!!(o.flightExcluded105||/تذكرة الطيران غير مشمول|غير شامل[ة]? (?:تذكرة )?الطيران|بدون (?:تذكرة )?طيران/.test(String(o.excluded||'')+' '+String(o.title||'')));
 const unclear=o=>!!(o.airfareUnknown108||(/الشركة والمطار غير مذكورين/.test(String(o.flight||''))&&!/تذكرة الطيران|يشمل الطيران|شامل الطيران/.test(String(o.included||''))));
@@ -135,7 +136,7 @@ const adviserChoices124={season:['الكل','رجب','شعبان','رمضان','
 let adviserSubmitted124=false;
 function adviserBudget124(){const raw=digits($('ha-budget')?.value||'').trim();if(!raw)return null;if(!/^\d{1,8}$/.test(raw)&&!/^\d{1,3}(?:[,،٬ ]\d{3}){1,2}$/.test(raw))return NaN;const s=raw.replace(/[,،٬ ]/g,'');return +s>0&&+s<=50000000?+s:NaN}
 function adviserDays124(n){return daysCount180(n)}
-function adviserTitle124(v){return safe(v).replace(/(?<![0-9٠-٩])([0-9٠-٩]{1,2})\s*(?:أيام|ايام|يومًا|يوما|يوم)(?![\p{L}])/gu,(_,n)=>adviserDays124(Number(digits(n))))}
+function adviserTitle124(v){return safe(v).replace(/(^|[^0-9٠-٩۰-۹])([0-9٠-٩۰-۹]{1,3})\s*(?:((?:ليلتان|ليلي|ليالى|ليالي|ليالٍ|ليال|ليلةً|ليلة|ليله))|(?:أيام|ايام|يومان|يومًا|يوماً|يوما|يوم))(?![\p{L}\p{M}])/gu,(_,prefix,n,night)=>prefix+(night?nightsCount183:daysCount180)(Number(digits(n))))}
 const adviserRoomLabel124=r=>'سعر الفرد في الغرفة '+(['الرباعية','الثلاثية','الثنائية'][r]||'المختارة');
 function adviserState124(){
  return {city:$('hotel-city').value,room:Number($('room').value),days:Number($('duration').value),q:key($('hotel-search').value||''),budget:adviserBudget124(),season:$('ha-season').value,airport:$('ha-airport').value,priority:$('ha-priority').value}
