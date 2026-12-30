@@ -8,12 +8,49 @@ function countDraft121(x){
  try{({region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany}=x);let count=filteredOffers100().length;return {count,days:sortMode==='price'||sortMode==='dayPrice'?priceDuration119:0}}
  finally{[region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119]=old}
 }
+// Keep the existing per-person filter contract for saved links and older clients.
+let group180=null;
+function currentGroup180(){
+ return group180 && group180.limit===limit && group180.room===room ? group180 : null;
+}
+function readBudget180(){
+ const total=$('maxCost').value, r=rooms.indexOf($('kind').value);
+ if($('basis180')?.value!=='total'||total==='')return {limit:total};
+ const count=Number($('adults180').value);
+ if(!Number.isInteger(count)||count<1||count>50)return {error:'اكتب عدد البالغين من ١ إلى ٥٠'};
+ if(!validRoom139(r,count))return {error:trip72Occupancy114({r,a:count})+' جرّب التسكين الرباعي أو عدّل العدد.'};
+ if(!Number.isSafeInteger(+total)||+total<=0||+total>50000000)return {error:'اكتب إجمالي الميزانية بالجنيه من ١ إلى ٥٠ مليون'};
+ // Round down to piastres so a fractional share never exceeds the group ceiling.
+ return {count,total,room:r,limit:String(Math.floor(Number(total)*100/count)/100)};
+}
 function budgetSlider121(){
  const cost=$('maxCost');if(!cost||$('budgetRange121'))return;
- let field=document.createElement('div');field.className='budget121';field.innerHTML='<label>حرّك لتحديد أقصى ميزانية للفرد <input id="budgetRange121" type="range" min="0" step="1" aria-label="أقصى ميزانية للفرد بالجنيه"></label><button id="budgetAny121" type="button">أي سعر</button><p id="budgetCount121" role="status" aria-live="polite"></p>';cost.closest('label').after(field);
- let slider=$('budgetRange121'),output=$('budgetCount121'),form=$('filterForm');
- function update(){let draft=filterDraft121(),prices=data().filter(o=>budgetEligible121(o,draft.room)).map(o=>o.prices[draft.room]);let max=Math.max(1,...prices,Number(cost.value)||0);slider.max=String(max);slider.value=cost.value===''?max:cost.value;slider.setAttribute('aria-valuetext',cost.value===''?'أي سعر':(+cost.value===0?'0 جنيه':fmt(+cost.value)));let result=countDraft121(draft);output.textContent=result?'النتائج المطابقة: '+result.count+(result.days?' · '+result.days+' يوم':''):'راجع الميزانية ونطاق المدة والتواريخ';}
- slider.addEventListener('input',()=>{cost.value=slider.value;update()});$('budgetAny121').onclick=()=>{cost.value='';update()};form.addEventListener('input',update);form.addEventListener('change',update);update();
+ const field=document.createElement('div');field.className='budget121';
+ field.innerHTML='<div class="pair"><label>نوع الميزانية<select id="basis180"><option value="person">للفرد</option><option value="total">إجمالي البالغين</option></select></label><label id="party180">عدد البالغين<input id="adults180" inputmode="numeric" type="number" min="1" max="50" step="1" value="2"></label></div><label>حرّك لتحديد الحد الأقصى <input id="budgetRange121" type="range" min="0" step="1" aria-label="حد الميزانية بالجنيه"></label><button id="budgetAny121" type="button">أي سعر</button><p id="budgetCount121" role="status" aria-live="polite"></p>';
+ cost.closest('label').after(field);
+ const slider=$('budgetRange121'),output=$('budgetCount121'),form=$('filterForm'),basis=$('basis180'),adults=$('adults180'),saved=currentGroup180();
+ if(saved){basis.value='total';cost.value=saved.total;adults.value=saved.count}
+ function update(){
+  const group=basis.value==='total',n=group?Number(adults.value):1;
+  $('party180').style.display=group?'grid':'none';
+  adults.disabled=!group;
+  adults.min=cost.value===''?'0':'1';
+  cost.closest('label').firstChild.textContent=group?'إجمالي ميزانية البالغين بالجنيه':'أقصى سعر للفرد بالجنيه';
+  const value=readBudget180(),draft=filterDraft121();
+  draft.limit=value.limit;
+  const prices=data().filter(o=>budgetEligible121(o,draft.room)).map(o=>o.prices[draft.room]);
+  slider.max=String(Math.max(1,Math.max(0,...prices)*(n>=1&&n<=50?n:1),Number(cost.value)||0));
+  slider.value=cost.value===''?slider.max:cost.value;
+  slider.setAttribute('aria-valuetext',cost.value===''?'أي سعر':(+cost.value===0?'0 جنيه':fmt(+cost.value)));
+  cost.setCustomValidity(value.error||'');
+  if(value.error){output.textContent=value.error;return}
+  const result=countDraft121(draft);
+  const hint=group?'للبالغين فقط، من غير تكلفة الأطفال.'+(value.count?' حد الفرد '+Number(value.limit).toLocaleString('ar-EG')+' جنيه. ':' '):'';
+  output.textContent=hint+(result?'النتائج والبدائل: '+result.count+(result.days?' · '+result.days+' يومًا':''):'راجع الميزانية ونطاق المدة والتواريخ');
+ }
+ slider.addEventListener('input',()=>{cost.value=slider.value});
+ $('budgetAny121').onclick=()=>{cost.value='';update()};
+ form.addEventListener('input',update);form.addEventListener('change',update);update();
 }
 function focusFilter121(){(opener121?.isConnected?opener121:document.querySelector('[aria-label="فلاتر البحث"]'))?.focus({preventScroll:true})}
 function closeFilter121(restore=true){if(!sheet121)return false;let d=sheet121;sheet121=null;try{if(d.open&&d.close)d.close()}catch(e){}d.remove();document.body.classList.remove('sheetOpen121');if(source121){source121.forEach(([n,was])=>{if(!was)n.removeAttribute('inert')});source121=null}if(restore)focusFilter121();return true}
