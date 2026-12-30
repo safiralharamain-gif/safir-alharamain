@@ -56,3 +56,33 @@ body.darkType #location52Consent.loc195First :is(.loc53Heading,.loc53Description
 body.darkType #location52Consent.loc195First .loc52Entry select{background:#34434a!important;color:#f7f1e6!important;border-color:#81919a!important}
 body.darkType #location52Consent.loc195First :is(.loc52Primary,.loc52Secondary,.loc195Google){background:#34434a!important;color:#fff3d5!important;border-color:#ae9465!important}
 body.darkType #location52Consent.loc195First .loc195Links a{color:#fff3d5!important}
+
+/* R201: one optional non-modal welcome invitation, aligned with the Safir account entry.
+   Existing privacy settings continue to appear in normal flow. */
+#location52Consent.loc201Welcome{position:fixed!important;display:block!important;inset:auto 18px 22px auto!important;z-index:69!important;width:min(365px,calc(100% - 36px));max-width:365px;max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain;margin:0;padding:18px;border:1px solid #c8ac72;border-radius:18px;box-shadow:0 12px 36px #30261c33;direction:rtl;background:#fffdf7;box-sizing:border-box;min-width:0!important;text-align:right!important}
+#location52Consent.loc201Welcome .loc53Heading{font-size:21px;color:#45351e}
+.loc201Welcome .loc53Description{color:#695233;font-size:14px!important;line-height:1.6!important}
+.loc201Join{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:12px 0}
+.loc201Join :is(a,button){display:flex;align-items:center;justify-content:center;min-height:46px;width:100%;box-sizing:border-box;border:1px solid #88632a;border-radius:11px;padding:9px 8px;white-space:normal;text-align:center;font:inherit;font-weight:700;line-height:1.4;text-decoration:none;cursor:pointer}
+.loc201Join .loc201Google{background:#88632a;color:white}
+.loc201Join .loc201Guest{background:#fff;color:#5a401b}
+.loc201Prefs{border-top:1px solid #dfd4ba;padding-top:8px}
+.loc201Prefs summary{padding:7px 0;min-height:44px;box-sizing:border-box;cursor:pointer;font-weight:700;color:#62471e}
+.loc201Prefs .loc201Explain{font-size:12px!important}
+.loc201Prefs .loc52Primary{display:block;width:100%;min-height:44px}
+.loc201Note{color:#695233;font-size:11px}
+.loc201Welcome .loc195Links{margin-top:8px!important;justify-content:space-between;gap:4px}
+.loc201Welcome :is(a,button,summary,select):focus-visible{outline:3px solid #bf8932;outline-offset:2px}
+@media(max-width:700px){
+#location52Consent.loc201Welcome{inset:auto 10px calc(82px + env(safe-area-inset-bottom)) 10px!important;width:auto;max-width:none;max-height:calc(100dvh - 165px - env(safe-area-inset-top));padding:13px 14px;border-radius:16px;z-index:69!important}
+.loc201Join{grid-template-columns:repeat(2,minmax(0,1fr));margin:8px 0}
+.loc201Join :is(a,button){font-size:13px;min-height:44px}
+#location52Consent.loc201Welcome .loc53Heading{font-size:19px}
+}
+@media(max-width:340px),(max-height:480px){.loc201Join{grid-template-columns:1fr}#location52Consent.loc201Welcome{max-height:calc(100dvh - 110px);padding:10px}}
+body.darkType #location52Consent.loc201Welcome .loc201Google{background:#d4b070!important;color:#30271b!important;border-color:#d4b070!important}
+body.darkType #location52Consent.loc201Welcome .loc201Guest{background:#34434a!important;color:#fff3d5!important;border-color:#ae9465!important}
+body.darkType #location52Consent.loc201Welcome :is(.loc201Note,.loc201Explain,.loc201Prefs summary){color:#f7f1e6!important}
+@media(prefers-reduced-motion:reduce){#location52Consent.loc201Welcome{animation:none!important;transition:none!important}}
+
+#location52Consent.loc201Welcome > :is(.loc53Heading,.loc53Description,.loc201Join,.loc201Prefs,.loc195Links){width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box}

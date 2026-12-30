@@ -1,5 +1,7 @@
 import {subject} from './core.mjs';
-import {mountComments} from './client.mjs?v=inline200';
+import {mountComments} from './client.mjs?v=native1';
+import {makeNativeApi1} from './native-runtime.mjs?v=native1';
+const nativeApi=makeNativeApi1();
 const ROOT='/umrah-catalogue/web-r1/';
 // Other Android WebViews are ordinary browsers. Only the exact Safir engine
 // token identifies the restricted, own-origin-only native WebView.
@@ -12,10 +14,10 @@ const proxy={enabled:true,listPage:async(s,c)=>(await api()).listPage(s,c),submi
 let tripEntry=null;
 function build(id){
  const box=make('section');box.dataset.comments199=id;box.className='commentEntry199';box.dir='rtl';
- if(NATIVE){
+ if(NATIVE&&!nativeApi){
   box.setAttribute('aria-label','تعليقات الصفحة');box.append(make('h2','اترك تعليقك'),make('p','ميزة التعليق مباشرة في نفس الصفحة تحتاج تحديث تطبيق سفير. مش هنفتح لك صفحة تانية.'));return box;
  }
- box.dispose=mountComments(box,id,proxy);return box;
+ box.dispose=mountComments(box,id,NATIVE?nativeApi:proxy);return box;
 }
 function detach(box){if(box){box.dispose?.();box.remove();}}
 function attach(host,id,reuse=null){

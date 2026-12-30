@@ -180,4 +180,4 @@
   update();
 })();
 
-;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=inline200';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=inline200').catch(()=>{})})();
+;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=inline200';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=native1').catch(()=>{})})();

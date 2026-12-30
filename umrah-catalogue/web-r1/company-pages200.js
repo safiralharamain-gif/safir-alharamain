@@ -60,14 +60,14 @@ async function tableImage(g,items,n,total){
  const hotelX=(cols[3]+cols[4])/2,hlines=o.hotel.length+o.madina.length,first=y+o.main/2-(hlines-1)*17;o.hotel.concat(o.madina).forEach((v,j)=>t(v,hotelX,first+j*34,28,true));if(o.warn.length){ctx.fillStyle='#f1e6cd';ctx.fillRect(M,y+o.main,W-2*M,o.h-o.main);o.warn.forEach((v,j)=>t(v,W/2,y+o.main+19+j*32,24,false,'#694a22'))}
  ctx.strokeStyle='#cbb999';ctx.beginPath();ctx.moveTo(M,y+o.h);ctx.lineTo(W-M,y+o.h);ctx.stroke();y+=o.h});
  t('الأسعار للفرد بالجنيه المصري حسب الإعلان | التفاصيل والتوفر في الرابط',W/2,y+30,27,true);
- const registry=window.SafirBusinessContacts168,contacts=registry?.list||[],primary=[registry?.office,registry?.owner].filter(Boolean),other=contacts.filter(x=>!primary.includes(x)),ct=a=>a.map(x=>x.label+' '+x.phone).join('   |   ');
- t(ct(primary),W/2,y+74,29,true);t(ct(other.slice(0,3)),W/2,y+111,24,false);t(ct(other.slice(3)),W/2,y+146,24,false);t('رحلة تليق بمقامك',W/2,y+188,27,true,'#80612d');
+ const registry=window.SafirBusinessContacts168,contacts=registry?.list||[],primary=contacts.slice(0,4),other=contacts.slice(4),ct=a=>a.map(x=>x.phone).join('   |   ');
+ ctx.fillStyle='#f0e5cd';ctx.fillRect(M,y+56,W-2*M,103);font(29,true);ctx.direction='ltr';ctx.fillStyle='#26392e';ctx.fillText(ct(primary),W/2,y+85,W-2*M-32);ctx.fillText(ct(other),W/2,y+126,W-2*M-32);t('رحلة تليق بمقامك',W/2,y+188,27,true,'#80612d');
  const blob=await window.SafirImageQuality140.encode(c,450000);return new File([blob],'Safir-Company-Table-'+String(n).padStart(2,'0')+'.jpg',{type:'image/jpeg'})
 }
 async function images(g,items){const total=Math.ceil(items.length/PAGE),out=[];for(let i=0;i<total;i++)out.push(await tableImage(g,items.slice(i*PAGE,(i+1)*PAGE),i+1,total));return out}
 function share(){
  const g=currentFirm();if(!g)return;const items=selected(g),r=room,link=shareURL(g,items,r);if(!link)return notice('اختار برامج متاحة؛ اختار حتى 30 برنامج أو كل البرامج.');if(!window.SafirControl81?.fresh()||window.safirRevisionPending50?.())return notice(window.SafirControl81?.staleNote()||'راجع الأسعار الحالية أولًا.');
- const all=scope(g,items),caption='أصل المقام · سفير الحرمين\nعروض '+safe(g.name)+'\n'+programStateLabel175(items.length,'published')+' '+(all?'حاليًا':'ضمن اختيارك')+' · الأسعار للفرد حسب الإعلان.\n\n'+(all?'كل عروض الشركة:':'البرامج المختارة:')+'\n'+link,signature=sig(g,items);
+ const all=scope(g,items),caption='أصل المقام · سفير الحرمين\nعروض '+safe(g.name)+'\n'+programStateLabel175(items.length,'published')+' '+(all?'حاليًا':'ضمن اختيارك')+' · الأسعار للفرد حسب الإعلان.\n\n'+(window.SafirBusinessContacts168?.list||[]).map(c=>c.phone).reduce((a,n,i)=>(a+(i===0?'':i===4?'\n':'  |  ')+n),'')+'\n\n'+(all?'كل عروض الشركة:':'البرامج المختارة:')+'\n'+link,signature=sig(g,items);
  const still=()=>{const x=currentFirm();if(!x||x.key!==g.key||room!==r||!window.SafirControl81?.fresh()||window.safirRevisionPending50?.())return false;const now=selected(x);return sig(x,now)===signature&&shareURL(x,now,r)===link};
  photoShare116.open('جدول عروض '+safe(g.name),caption,()=>images(g,items),still,false)
 }

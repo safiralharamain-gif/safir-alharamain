@@ -441,7 +441,7 @@ function hotelHeroMedia165(api){
 // Shared exact-property photo registry: no effect when no approved local media.
 function loadHotelMedia115(){
  const loadScript=name=>new Promise((ok,no)=>{const x=D.createElement('script');x.src=new URL(name,ROOT).href;x.onload=ok;x.onerror=no;D.head.append(x)});
- loadScript('hotel-media115.js?site=nusk-exterior182').then(()=>loadScript('hotel-photo115.js?site=city190')).then(()=>loadScript('hotel-share116.js?site=share193')).then(()=>{
+ loadScript('hotel-media115.js?site=nusk-exterior182').then(()=>loadScript('hotel-photo115.js?site=city190')).then(()=>loadScript('hotel-share116.js?site=share201')).then(()=>{
   const api=g.SafirHotelPhoto115;if(!api)return;
   const css=D.createElement('link');css.rel='stylesheet';css.href=new URL('hotel-photo115.css?site=city189',ROOT).href;D.head.append(css);
   if(TARGET){const anchor=D.querySelector('.facts')||D.getElementById('programmes');if(anchor)api.appendMarkup(anchor,api.profileGallery(TARGET),'beforebegin');const loc=D.querySelector('.official');if(loc)api.appendMarkup(loc,api.locationMarkup(TARGET));hotelHeroMedia165(api)}
@@ -452,4 +452,4 @@ loadHotelMedia115();
 load();
 })();
 
-;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=inline200';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=inline200').catch(()=>{})})();
+;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=inline200';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=native1').catch(()=>{})})();

@@ -21,7 +21,9 @@ const v48Videos=Object.freeze([
 {"key":"ihram","group":"guide","title":"الإحرام للعمرة والأخطاء الشائعة","source":"Heba Omar","id":"srdyLDTALqw","cover":"../hero31/makkah-original.jpg","duration":"11:48"}
 ]);
 const v48=n=>document.getElementById(n);
-const v48Native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');
+const v48UA=(navigator.userAgent||'').split(/\s+/);
+const v48Native=v48UA.includes('SafirLiveApp/40');
+const v48Native2=v48Native&&v48UA.includes('SafirVideo/2');
 const v48Categories={live:'البث الرسمي',own:'قناة سفير الحرمين',guide:'مناسك العمرة',hajj:'مناسك الحج',women:'للمعتمرات',prep:'الاستعداد للرحلة'};
 let v48Selected=v48Videos.find(x=>x.key===new URLSearchParams(location.search).get('v'))||v48Videos[0],v48Group='all',v48Frame=null,v48Timer=0;
 function v48Node(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -33,7 +35,8 @@ function v48Draw(){
  v48('v48Preview').classList.toggle('v48LogoCover',o.cover.endsWith('logowide.png'));
  v48('v48External').href=v48ExternalUrl(o);
  v48('v48Official').hidden=!(o.official||o.channel);v48('v48Broadcaster').hidden=!o.live;if(o.live)v48('v48Broadcaster').href=o.official;if(o.official||o.channel){v48('v48Official').href=o.channel||o.official;v48('v48Official').textContent=o.live?'صفحة بث القناة على يوتيوب ↗':'قائمة التحميلات الأصلية ↗'}
- if(v48Native){v48('v48Play').querySelector('b').textContent=o.live?'شاهد على الأولى':'شاهد على يوتيوب';v48('v48Play').setAttribute('aria-label',o.live?'فتح صفحة بث القناة الرسمية على الأولى':'فتح الفيديو على يوتيوب');v48('v48Status').textContent=o.live?'اضغط لفتح صفحة البث الرسمية على منصة الأولى. التوفر عند القناة نفسها.':'اضغط للمشاهدة على يوتيوب.'}
+ if(v48Native2){v48('v48Play').querySelector('b').textContent='شاهد داخل سفير';v48('v48Play').setAttribute('aria-label','تشغيل الفيديو داخل تطبيق سفير');v48('v48Status').textContent='اضغط تشغيل للمشاهدة داخل سفير من المصدر الرسمي.'}
+ else if(v48Native){v48('v48Play').querySelector('b').textContent=o.live?'شاهد على الأولى':'شاهد على يوتيوب';v48('v48Play').setAttribute('aria-label',o.live?'فتح صفحة بث القناة الرسمية على الأولى':'فتح الفيديو على يوتيوب');v48('v48Status').textContent=o.live?'اضغط لفتح صفحة البث الرسمية على منصة الأولى. التوفر عند القناة نفسها.':'اضغط للمشاهدة على يوتيوب.'}
  else{v48('v48Play').querySelector('b').textContent='شاهد الفيديو';v48('v48Play').setAttribute('aria-label','شاهد الفيديو');v48('v48Status').textContent='اختار الفيديو من القائمة واضغط تشغيل.'}
  v48DrawList()
 }
@@ -52,6 +55,7 @@ function v48AlignPlayer(){const stage=document.querySelector('.v48Stage');if(!st
 function v48FallbackText(o){return o.live?'لو الشاشة سوداء أو الفيديو مش متاح، افتح المصدر الرسمي من الروابط تحت المشغل. حالة البث عند القناة نفسها.':'لو الشاشة سوداء أو الفيديو مش متاح، افتحه من يوتيوب. تحميل مربع المشغل مش تأكيد إن الفيديو بدأ.'}
 function v48Play(){
  const o=v48Selected;
+ if(v48Native2){location.href='../native-video2?key='+encodeURIComponent(o.key);return}
  if(v48Native){location.href=o.live&&o.official?o.official:v48ExternalUrl(o);return}
  if(v48Frame)return;
  if(!/^[A-Za-z0-9_-]{11}$/.test(o.id)||o.playlist&&!/^UU[A-Za-z0-9_-]{22}$/.test(o.playlist))return;
@@ -68,3 +72,4 @@ v48('v48Play').addEventListener('click',v48Play);v48('v48Stop').addEventListener
 for(const b of document.querySelectorAll('.v48Tabs button'))b.addEventListener('click',()=>{if(['all','live','own','guide','hajj','women','prep'].includes(b.dataset.group)){v48Group=b.dataset.group;v48DrawList()}});
 window.addEventListener('pagehide',()=>v48Stop());
 v48Draw();
+

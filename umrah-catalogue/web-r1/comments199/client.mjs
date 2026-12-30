@@ -8,7 +8,7 @@ export function mountComments(host,subject,api){
  list.setAttribute('aria-live','polite');more.type='button';more.hidden=true;
  const input=el('textarea');input.required=true;input.minLength=3;input.maxLength=600;input.rows=4;input.placeholder='اكتب رأيك هنا من غير رقم تليفون أو بيانات شخصية';label.append(input);
  const name=el('p',api.identity==='guest'?'هيظهر تعليقك باسم زائر.':'هيظهر تعليقك باسم زائر، أو باسم حسابك لو كنت مسجل دخول.');
- const consentLabel=el('label'), consent=el('input');consent.type='checkbox';consent.required=true;consentLabel.append(consent,document.createTextNode(' موافق إن تعليقي والاسم الظاهر لحسابي (لو مسجل) يظهروا للناس بعد المراجعة.'));
+ const consentLabel=el('label'), consent=el('input');consent.type='checkbox';consent.required=true;consentLabel.append(consent,document.createTextNode(api.identity==='guest'?' موافق إن تعليقي يظهر باسم زائر للناس بعد المراجعة.':' موافق إن تعليقي والاسم الظاهر لحسابي (لو مسجل) يظهروا للناس بعد المراجعة.'));
  const post=el('button','إرسال التعليق'), status=el('p'), listStatus=el('p','جارٍ انتظار تحميل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';refresh.type='button';
  form.append(label,name,consentLabel,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more,refresh);host.append(box);
  let active=true,busy=false,listBusy=false,seq=0,receipt=null,cursor=null,observer=null,loaded=false,shown=0;

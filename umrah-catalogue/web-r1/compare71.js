@@ -33,7 +33,7 @@ function caption(rows,r,url,diffs,fields,compact=false){
  });
  const warnings=new Map();rows.forEach((o,i)=>{const w=priceCaution95(o);if(w){const a=warnings.get(w)||[];a.push(i+1);warnings.set(w,a)}});for(const [w,ids] of warnings)lines.push('⚠️ '+(ids.length===rows.length?'تنبيه مشترك لجميع البرامج':'البرامج '+ids.join('، '))+': '+w);if(warnings.size)lines.push('');
  if(rows.length>8)lines.push('وباقي '+(rows.length-8)+' برنامج في صورة الجدول والرابط.','');
- lines.push(!validRoom139(r,adults)?'الأسعار للفرد فقط.':'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.','الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات يؤثر على المقارنة.','','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':','',url);
+ lines.push(!validRoom139(r,adults)?'الأسعار للفرد فقط.':'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.','الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات يؤثر على المقارنة.', '',(window.SafirBusinessContacts168?.list||[]).map(c=>c.phone).reduce((a,n,i)=>(a+(i===0?'':i===4?'\n':'  |  ')+n),''),'','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':','',url);
  return lines.join('\n')
 }
 function valid(){if(!state||window.SafirControl81?.fresh()!==true||window.safirRevisionPending50?.())return false;try{if(state.selection&&state.selection()!==state.selectionKey)return false;const current=new Map(data().map(o=>[o.id,o]));return state.rows.every(o=>{const now=current.get(o.id);return now&&snapshot115(now)===state.snapshots.get(o.id)})}catch(_){return false}}
@@ -74,7 +74,7 @@ async function image(rows,table,r,i,total,mode){
   y+=l.h
  }
  g.font=font(24);g.fillStyle='#3c3020';g.fillText('إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.',W/2,y+14);g.fillText('الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات مهم.',W/2,y+54);
- const registry=window.SafirBusinessContacts168;const contacts=registry?.list||[],primary=[registry?.office,registry?.owner].filter(Boolean),other=contacts.filter(c=>!primary.includes(c)),contactText=a=>a.map(c=>c.label+' '+c.phone).join('  |  ');g.font=font(27,true);g.fillText(contactText(primary),W/2,y+96);g.font=font(22);g.fillText(contactText(other.slice(0,3)),W/2,y+133);g.fillText(contactText(other.slice(3)),W/2,y+165);
+ const registry=window.SafirBusinessContacts168;const contacts=registry?.list||[],primary=contacts.slice(0,4),other=contacts.slice(4),contactText=a=>a.map(c=>c.phone).join('  |  ');g.fillStyle='#f1e6cc';g.fillRect(22,y+88,W-44,91);g.direction='ltr';g.textAlign='center';g.fillStyle='#26392e';g.font=font(27,true);g.fillText(contactText(primary),W/2,y+98,W-88);g.fillText(contactText(other),W/2,y+137,W-88);
  return window.SafirImageQuality140.encode(c,Math.floor(900000/Math.max(total,2)),.85)
 }
 async function prepare(rows,fields,r,mode){

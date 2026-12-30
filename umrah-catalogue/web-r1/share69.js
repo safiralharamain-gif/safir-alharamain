@@ -25,7 +25,7 @@ function share69Caption(o){if(window.safirRevisionPending50?.())return '';
  else if(/(?:تذاكر?\s+الطيران|تذكرة\s+الطيران)/.test(String(o.included||'')))result.push('✈️ الطيران مشمول حسب الإعلان.');
  if(o.installments===true)result.push('💳 التقسيط متاح حسب الإعلان'+(o.plan?' · '+safe(o.plan):''));
  result.push('',(isAslBrand105(o.company)?'الشركة المنفذة تُؤكد قبل الحجز. ':'')+'السعر والتوفر النهائي حسب وقت الحجز.','');
- const link=share69URL(o);if(link)result.push('📲 شوف تفاصيل الرحلة وقارن واحجز من سفير الحرمين:',link);
+ const link=share69URL(o);if(link)result.push((window.SafirBusinessContacts168?.list||[]).map(c=>c.phone).reduce((a,n,i)=>(a+(i===0?'':i===4?'\n':'  |  ')+n),''),'','📲 شوف تفاصيل الرحلة وقارن واحجز من سفير الحرمين:',link);
  return result.join('\n').replace(/\n{3,}/g,'\n\n');
 }
 let share69File=null,share69FileID='',share69FileKey='',share69Pending='',share69Failed='',share69Blocked='',share69BlobURL='',share69AllRooms=false,share69Logo=null;
@@ -119,10 +119,10 @@ const photoShare116=(()=>{
   const c=document.createElement('canvas');c.width=1200;const x=c.getContext('2d');if(!x||!c.toBlob)throw Error('canvas');
   try{await document.fonts?.load('bold 34px Shamel')}catch(_){}
   const body=lines.map(v=>String(v||'').replace(/[\u202a-\u202e\u2066-\u2069]/g,'').trim()).filter(Boolean).slice(0,10),wrap=(v,max=1040)=>{x.font='30px Shamel, Arial, sans-serif';return balancedWords(x,v,max).slice(0,3)};
-  const text=body.flatMap(v=>wrap(v)).slice(0,18);const registry=window.SafirBusinessContacts168;const contacts=registry?.list||[],primary=[registry?.office,registry?.owner].filter(Boolean),other=contacts.filter(c=>!primary.includes(c)),contactText=a=>a.map(c=>c.label+' '+c.phone).join('  |  ');c.height=Math.max(620,350+text.length*46);x.fillStyle='#fcfaf5';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(24,24,c.width-48,c.height-48);x.fillStyle='#292e33';x.fillRect(48,48,1104,120);x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
+  const text=body.flatMap(v=>wrap(v)).slice(0,18);const registry=window.SafirBusinessContacts168;const contacts=registry?.list||[],primary=contacts.slice(0,4),other=contacts.slice(4),contactText=a=>a.map(c=>c.phone).join('  |  ');c.height=Math.max(470,350+text.length*46);x.fillStyle='#fcfaf5';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(24,24,c.width-48,c.height-48);x.fillStyle='#292e33';x.fillRect(48,48,1104,120);x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
   function line(v,y,size,bold,color){x.fillStyle=color;x.font=(bold?'bold ':'')+size+'px Shamel, Arial, sans-serif';x.textAlign='center';x.fillText(String(v),600,y,1050)}
   line('سفير الحرمين',84,37,true,'#f2e4cb');line(title,137,29,true,'#fff');
-  text.forEach((v,j)=>line(v,205+j*46,30,j===0,'#292e33'));line(contactText(primary),c.height-126,26,true,'#292e33');line(contactText(other.slice(0,3)),c.height-94,21,false,'#292e33');line(contactText(other.slice(3)),c.height-64,21,false,'#292e33');line('رحلة تليق بمقامك · التفاصيل في الرابط أو النص المرفق',c.height-30,20,false,'#795a2c');
+  text.forEach((v,j)=>line(v,205+j*46,30,j===0,'#292e33'));x.fillStyle='#f1e6cc';x.fillRect(48,c.height-146,1104,85);x.direction='ltr';line(contactText(primary),c.height-124,26,true,'#26392e');line(contactText(other),c.height-88,26,true,'#26392e');x.direction='rtl';line('رحلة تليق بمقامك · التفاصيل في الرابط أو النص المرفق',c.height-43,20,false,'#795a2c');
   const blob=await window.SafirImageQuality140.encode(c);return new File([blob],'Safir-Share.jpg',{type:'image/jpeg'})
  }
  function open(title,text,makeFiles,valid=()=>true,auto=true){
