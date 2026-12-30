@@ -214,7 +214,7 @@ function startOnce(){
 }
 function refresh(){
  if(D.hidden)return;
- let owner=D.querySelector('#heroR4 .hero132-owner-name');if(!owner)return;if(!D.documentElement.classList.contains('safirNative43')){owner.querySelector('.r27Greeting')?.remove();return}
+ let owner=D.querySelector('#heroR4 .hero132-owner-name');if(!owner)return;if(!D.documentElement.classList.contains('safirNative43')||D.querySelector('body>.personal63')){owner.querySelector('.r27Greeting')?.remove();return}
  let chip=owner.querySelector('.r27Greeting'),text=welcome(clock());if(!chip){chip=D.createElement('small');chip.className='r27Greeting';owner.append(chip)}
  if(chip.textContent!==text)chip.textContent=text
 }

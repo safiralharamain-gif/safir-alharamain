@@ -50,7 +50,7 @@ function fastInquiry137(o,s){
   const warning=cardCaution95(o),excluded=safe(o.excluded),duration=DurationPrice119.duration(o);
  if(excluded)lines.push('غير مشمول: '+excluded);
  if(warning||!duration)lines.push('تنبيه: '+[warning,!duration?'المدة تحتاج تأكيدًا':''].filter(Boolean).join(' · ')+'.');
- lines.push(confirm,'كود البرنامج: '+safe(o.id),at.url||raw||safe(o.id));
+ lines.push(confirm,'رقم البرنامج: '+(window.SafirProgramReference173?.label(o)||safe(o.id)),at.url||raw||safe(o.id));
  return lines.filter(Boolean).join('\n')
 }
 

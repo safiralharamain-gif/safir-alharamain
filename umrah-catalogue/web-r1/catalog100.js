@@ -126,7 +126,7 @@ function resultCostBar82(rows,r=room,key=resultCostFilter82,live=false,budgetMix
 function emptyFilter82(){return {q:'',season:'الكل',payment:'all',room:0,budget:'',area:'',airport:'',region:'',from:'',to:'',min:'',max:'',company:'',sort:'default',priceDays:15,cost:'all'}}
 function captureFilter82(){return {q,season:chip,payment:payment154,room,budget:String(limit||''),area,airport:airportChoice77(airport),region,from:dateFrom,to:dateTo,min:String(durationMin||''),max:String(durationMax||''),company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82}}
 function publicFilterQuery82(q){
- const x=String(q||'').trim();if(!x)return '';if(x.length>80||!/^[-\p{L}\p{N}\p{M} .،()/]+$/u.test(x))return null;
+ const x=String(q||'').trim();if(!x)return '';const ref=window.SafirProgramReference173;if(ref?.isQuery(x)){const id=ref.resolve(x);return id&&bundledFeed.offers.some(o=>o.id===id)?x:null}if(x.length>80||!/^[-\p{L}\p{N}\p{M} .،()/]+$/u.test(x))return null;
  const known=bundledFeed.offers||[],nd=digits(x);if(/^\d{1,8}$/.test(nd))return known.some(o=>String(o.license||companyLicense(o.company)||'')===nd)?x:null;
  if(/\d{7,}/.test(nd)||/[\d]+[ -]+[\d]+[ -]+[\d]+/.test(nd))return null;
  return known.some(o=>offerQueryMatch72(o,x)||window.HotelSearch135?.matches?.(o,x)?.length)?x:null
