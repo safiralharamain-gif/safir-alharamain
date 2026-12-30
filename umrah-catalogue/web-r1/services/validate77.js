@@ -13,7 +13,7 @@
  function toggle(el,show){if(!el)return;el.disabled=!show;el.closest('label').hidden=!show;if(!show){el.value='';el.setCustomValidity('')}}
  function sync(){
   const today=cairoToday();day=today;
-  if(kind&&returnDate){const one=kind.value==='ذهاب فقط';toggle(returnDate,!one);toggle(returnTime,!one)}
+  if(kind&&returnDate){const show=flight?kind.value==='ذهاب وعودة':kind.value!=='ذهاب فقط';toggle(returnDate,show);toggle(returnTime,show)}
   for(const el of dates){if(el.disabled)continue;el.min=today;el.setCustomValidity(el.value&&el.value<today?'اختار تاريخ النهارده أو بعده.':'')}
   if(nights)nights.setCustomValidity('');if(to)to.setCustomValidity('');if(returnTime)returnTime.setCustomValidity('');
   if(phone){const raw=phone.value.normalize('NFKC').trim().replace(/[٠-٩۰-۹]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.includes(c)?'٠١٢٣٤٥٦٧٨٩'.indexOf(c):'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));let digits=raw.replace(/[\s().-]/g,'');if(digits.startsWith('00'))digits='+'+digits.slice(2);phone.setCustomValidity((phone.required&&!raw||raw&&!/^\+?\d{7,15}$/.test(digits))?'اكتب رقم موبايل صحيح بالأرقام من 7 إلى 15 رقمًا.':'')}
@@ -32,7 +32,7 @@
  form.addEventListener('input',onChange,true);form.addEventListener('change',onChange,true);
  form.addEventListener('reset',()=>{invalidate();queueMicrotask(sync);setTimeout(sync,0)});
  form.addEventListener('invalid',()=>{invalidate()},true);
- form.addEventListener('submit',e=>{sync();if(!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();invalidate();form.reportValidity()}},true);
+ form.addEventListener('submit',e=>{sync();const quick=page==='umrah-enquiry.html'&&form.hasAttribute('data-umrah-quick183')&&(!e.submitter||e.submitter.id==='quick-prepare183');if(quick)return;if(!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();invalidate();form.reportValidity()}},true);
  form.addEventListener('click',e=>{if(!e.target.closest('#send-wa,#hotel-wa-web72'))return;sync();if(!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();invalidate();form.reportValidity()}},true);
  function rollover(){const now=cairoToday();if(now!==day){sync();if(!form.checkValidity())invalidate()}}
  addEventListener('pageshow',rollover);addEventListener('focus',rollover);document.addEventListener('visibilitychange',rollover);if(dates.length)setInterval(rollover,60000);sync();

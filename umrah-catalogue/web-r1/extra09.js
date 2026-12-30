@@ -167,10 +167,11 @@ function comfort79Resume(on){prefs.resumeHidden79=on!==true;save('prefs09',prefs
  const el=(t,cls,txt)=>{const n=D.createElement(t);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;return n};
  function btn(label,cb,cls='minor'){const b=el('button',cls,label);b.type='button';b.onclick=cb;return b}
  function validRows(){return typeof visibleOffers102==='function'?visibleOffers102().filter(o=>!o.demo&&publicEligibleOffer105(o)):[]}
- function rows(){const current=validRows(),m=new Map(current.map(o=>[o.id,o])),ids=read('r27RecentPublicOfferIds',[]),recent=Array.isArray(ids)?ids.find(id=>typeof id==='string'&&m.has(id)):null,o=recent?m.get(recent):null;
- const hotel=o?window.HotelSearch135?.records(o)?.find(h=>h.city==='hotel'&&!h.conditional&&!h.group&&h.label):null;
- const compared=Array.isArray(pair)?[...new Set(pair)].filter(id=>m.has(id)):[];
+ function rows(){const ids=read('r27RecentPublicOfferIds',[]),recentIds=Array.isArray(ids)?ids.filter(id=>typeof id==='string'):[],comparedIds=Array.isArray(pair)?[...new Set(pair)]:[];
  const saved=read('match09',null),hasBudget=!!saved&&Number.isFinite(+saved.budget)&&+saved.budget>0&&Number.isInteger(+saved.count)&&+saved.count>=1&&+saved.count<=50&&[0,1,2].includes(+saved.room);
+ const m=new Map((recentIds.length||comparedIds.length?validRows():[]).map(o=>[o.id,o])),recent=recentIds.find(id=>m.has(id)),o=recent?m.get(recent):null;
+ const hotel=o?window.HotelSearch135?.records(o)?.find(h=>h.city==='hotel'&&!h.conditional&&!h.group&&h.label):null;
+ const compared=comparedIds.filter(id=>m.has(id));
  return {m,o,hotel,compared,hasBudget}
  }
  function showHotel(id){const o=validRows().find(x=>x.id===id),h=o&&window.HotelSearch135?.records(o)?.find(v=>v.city==='hotel'&&!v.conditional&&!v.group&&v.label);if(!h)return notice('الفندق لم يعد ضمن البرامج الحالية');q=safePublicText100(h.label);limit=area=airport=region='';chip='الكل';clearExtraFilters();shopPage110=1;sortMode='default';go('home');requestAnimationFrame(()=>D.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'}))}
