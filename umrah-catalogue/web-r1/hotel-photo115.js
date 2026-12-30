@@ -38,12 +38,12 @@ if(src?.schema===1&&Array.isArray(src.entries)&&src.entries.length<=500){
  }
 }
 const city=id=>id.startsWith('hotel:')?'مكة المكرمة':'المدينة المنورة';
-const role=p=>ROLE[p.role]||'صورة الفندق';
+const role=p=>Number.isInteger(p.historicYear)&&p.historicYear>=1900&&p.historicYear<=2100?'واجهة تاريخية · '+p.historicYear:ROLE[p.role]||'صورة الفندق';
 const get=id=>entries.get(id)||null;
 const records=(o,provided)=>{try{const a=Array.isArray(provided)?provided:W.HotelSearch135?.records(o);return Array.isArray(a)?a.filter(h=>h&&!h.group&&ID.test(h.identity)):[]}catch(_){return[]}};
 const resolved=(o,selected=null,provided=null)=>{
  const a=records(o,provided);
- if(selected){const h=a.find(x=>x.identity===selected);return h&&get(h.identity)?[{h,entry:get(h.identity),conditional:!!h.conditional}]:[]}
+ if(selected){const h=a.find(x=>x.identity===selected);return h&&get(h.identity)&&!(h.conditional&&get(h.identity).photos.every(p=>p.exactOnly===true))?[{h,entry:get(h.identity),conditional:!!h.conditional}]:[]}
  const result=[];for(const field of ['hotel','madina']){
   const rows=a.filter(h=>h.city===field);if(rows.length!==1||rows[0].conditional)continue;
   const e=get(rows[0].identity);if(e)result.push({h:rows[0],entry:e,conditional:false});
@@ -120,7 +120,7 @@ function galleryGroup(e,conditional=false,r=null){
 }
 function profileGallery(id){const e=get(id);return e?'<section class="hotelMedia115" aria-label="صور الفندق الموثقة"><h2>الصور المتاحة للفندق وموقعه</h2>'+galleryGroup(e)+'</section>':''}
 function offerGallery(o,r,provided=null){
- const exact=resolved(o,null,provided),alternatives=records(o,provided).filter(h=>h.conditional&&get(h.identity));if(!exact.length&&!alternatives.length)return '';
+ const exact=resolved(o,null,provided),alternatives=records(o,provided).filter(h=>h.conditional&&get(h.identity)&&!get(h.identity).photos.every(p=>p.exactOnly===true));if(!exact.length&&!alternatives.length)return '';
  return '<section class="hotelMedia115" aria-label="صور فنادق البرنامج"><h2>صور الفنادق المتاحة</h2>'+exact.map(x=>galleryGroup(x.entry,false,r)).join('')+(alternatives.length?'<div class="hotelAlternative115"><label>اختار فندقًا من البدائل لمعاينة صوره فقط<select data-hotel-choice115><option value="">اختار الفندق للمعاينة (ليس تأكيدًا للحجز)</option>'+alternatives.map(h=>'<option value="'+esc(h.identity)+'">'+esc(get(h.identity).name)+' · '+esc(city(h.identity))+'</option>').join('')+'</select></label>'+alternatives.map(h=>'<div class="hotelAlternativePane115" data-hotel-alternative115="'+esc(h.identity)+'" hidden>'+galleryGroup(get(h.identity),true,r)+'</div>').join('')+'</div>':'')+'</section>'
 }
 function shareCover(o,r){
