@@ -179,3 +179,5 @@
   if(source)new MutationObserver(queue).observe(source,{childList:true,subtree:true,characterData:true});
   update();
 })();
+
+;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs').catch(()=>{})})();
