@@ -36,7 +36,7 @@ function matchDraft121(){
 function matchEnter121(from,entry){
  if(from==='matcher'||entry==='resume121')return;
  if(['borg102','home','liveResults82'].includes(from)){
-  matchPrefs={...matchPrefs,airport:from==='borg102'?'برج العرب':airportChoice77(airport),gov:region||'',room:room,season:from==='liveResults82'&&liveResultsState82?seasonValue154(liveResultsState82.season):seasonValue154(chip),payment:from==='liveResults82'&&liveResultsState82?paymentValue154(liveResultsState82.payment):payment154,...((Number.isInteger(+limit)&&+limit>0)?{budget:+limit,basis:'person'}:{})};
+  matchPrefs={...matchPrefs,airport:from==='borg102'?'برج العرب':airportChoice77(airport),gov:region||'',room:room,season:from==='liveResults82'&&liveResultsState82?seasonValue154(liveResultsState82.season):seasonValue154(chip),payment:from==='liveResults82'&&liveResultsState82?paymentValue154(liveResultsState82.payment):payment154,...(from==='home'&&currentGroup180()?{budget:+group180.total,count:group180.count,basis:'total'}:(Number.isInteger(+limit)&&+limit>0)?{budget:+limit,basis:'person'}:{})};
   matchSubmitted=false;matchResultIds121.clear()
  }
 }
