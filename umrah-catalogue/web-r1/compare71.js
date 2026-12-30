@@ -3,7 +3,19 @@
 'use strict';
 let modal=null,urls=[],files=[],nativeImages44=[],state=null,sequence=0,focus=null,watch=null,timer=0;
 const clean=x=>safePublicText100(String(x??''));
-window.compare71Date=function(o){const period=clean(durationCopy122(o.period));if(period&&/محرم|صفر|ربيع|جمادى|رجب|شعبان|رمضان|شوال|القعدة|الحجة/.test(period))return period;const start=share69Date(o.start),end=share69Date(o.returnDate||o.end);return start?start+(end?' إلى '+end:''):period};
+// Date and duration are independent facts. Never treat a period label containing
+// duration or a Ramadan range as a different confirmed departure date.
+const compareISO166=v=>typeof v==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v?v:'';
+function compareDates166(o){
+ const start=compareISO166(o?.start),a=compareISO166(o?.returnDate),b=compareISO166(o?.end);
+ const end=(a&&b&&a!==b)?'':(a||b);
+ return {start,end:end&&(!start||end>=start)?end:''}
+}
+window.compareDates166=compareDates166;
+window.compare71Date=o=>share69Date(compareDates166(o).start)||'';
+window.compareReturn166=o=>share69Date(compareDates166(o).end)||'';
+window.comparePeriod166=o=>!compareDates166(o).start?clean(durationCopy122(o?.period||'')):'';
+
 const native=()=>typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42;const nativePhoto44=()=>!!window.SafirNativePhoto44?.enabled;
 function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn71(label,action,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',action);return b}
@@ -11,8 +23,10 @@ function caption(rows,r,url,diffs,fields,compact=false){
  const n=Number(new URL(url).searchParams.get('adults')),adults=Number.isInteger(n)&&n>=1&&n<=50?n:[4,3,2][r];const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' · '+programsLabel122(rows.length)+' · '+adultsLabel122(adults),trip72Occupancy114({r,a:adults}),''];
  rows.slice(0,8).forEach((o,i)=>{
   if(diffs||compact){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(durationCopy122(o.title)));for(const [label,values] of fields)if(label!=='تنبيه السعر والفندق'&&label!=='التسكين وعدد البالغين')lines.push(clean(label)+': '+(clean(values[i])||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
-  const period=compare71Date(o),date=period+(o.days&&!/\d+\s*(?:يوم|أيام|ليال)/.test(period)?' | '+daysLabel122(o.days):'');
-  lines.push((i+1)+') '+clean(companyName(o)), '📅 '+(date||'الموعد غير معلن'),'🏨 مكة: '+hotelCompare122(o,'hotel').display+' | المدينة: '+hotelCompare122(o,'madina').display,'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?roomPriceLabel114(r)+': '+priceDisplay106(o,r):'السعر غير معلن'));
+  const date=compare71Date(o),end=compareReturn166(o),days=DurationPrice119.duration(o),period=comparePeriod166(o);
+  lines.push((i+1)+') '+clean(companyName(o)), '📅 موعد السفر: '+(date||'يحتاج تأكيدًا'), 'موعد العودة: '+(end||'يحتاج تأكيدًا'), 'مدة الرحلة: '+(days?daysLabel122(days):'تحتاج تأكيدًا'));
+  if(period)lines.push('الفترة المعلنة (الموعد يحتاج تأكيدًا): '+period);
+  lines.push('🏨 مكة: '+hotelCompare122(o,'hotel').display+' | المدينة: '+hotelCompare122(o,'madina').display,'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?roomPriceLabel114(r)+': '+priceDisplay106(o,r):'السعر غير معلن'));
   if(validRoom139(r,adults)&&DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[r])&&o.prices[r]>0)lines.push('إجمالي أسعار البالغين المعلنة: '+(startPrice95(o)?'يبدأ من ':'')+fmt(o.prices[r]*adults));
   if(o.installments===true)lines.push('💳 تقسيط معلن'+(o.plan?' · '+clean(o.plan):''));
   lines.push('');
@@ -36,7 +50,7 @@ function wrap(ctx,value,width,trusted=false){
 }
 function fields128(fields,mode){
  if(mode!=='compact')return fields;
- return fields.filter(([label])=>label===roomPriceLabel114(state.r)||label.startsWith('إجمالي أسعار ')||['التسكين وعدد البالغين','موعد السفر','مدة الرحلة','مطار السفر','فندق مكة','فندق المدينة','تنبيه السعر والفندق'].includes(label))
+ return fields.filter(([label])=>label===roomPriceLabel114(state.r)||label.startsWith('إجمالي أسعار ')||['التسكين وعدد البالغين','موعد السفر','موعد العودة','مدة الرحلة','الفترة المعلنة (الموعد يحتاج تأكيدًا)','مطار السفر','فندق مكة','فندق المدينة','تنبيه السعر والفندق'].includes(label))
 }
 async function image(rows,table,r,i,total,mode){
  await document.fonts.ready;

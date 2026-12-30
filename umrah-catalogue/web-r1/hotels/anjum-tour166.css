@@ -1,0 +1,13 @@
+/* Same hotel profile style, no external assets. */
+.anjumTour166{margin:20px 0;padding:18px;border:1px solid #e3d6b8;border-radius:14px;background:#fffdf7;color:#312a20}
+.anjumTour166[hidden],.anjumTour166 [hidden]{display:none!important}
+.anjumTour166 h2{margin:0 0 9px;font-size:1.22rem;color:inherit}
+.anjumTour166 .intro{margin:0 0 10px}
+.anjumTourChoices166{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.anjumTourChoices166 button{flex:1 1 220px;min-width:0;white-space:normal}
+.anjumTourFrame166{width:100%;height:clamp(300px,60vw,600px);border:0;display:block;background:#27221b;border-radius:8px}
+.anjumTour166 [data-anjum-player]{margin-top:10px}
+.anjumTour166 [data-anjum-close]{margin-top:10px}
+.anjumTour166 small{display:block;line-height:1.55}
+@media(max-width:480px){.anjumTour166{padding:12px}.anjumTourChoices166 button{flex-basis:100%}.anjumTourFrame166{height:350px}}
+@media(prefers-color-scheme:dark){.anjumTour166{background:#22201d;color:#ede7d8;border-color:#6e5e3f}}
