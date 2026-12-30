@@ -13,3 +13,13 @@
 .safir-comments199 .sc199-list article:last-child{border-bottom:0}
 
 .safir-comments199 .sc205-disclosure{font-size:.875rem;line-height:1.5;margin:0;color:inherit}
+
+/* Detail-only in-flow edge actions: never overlay header, inquiry or bottom nav. */
+.sc205-trip-rail{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin:8px 0 12px;max-width:100%;direction:rtl}
+.sc205-trip-rail button{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;min-width:44px;max-width:100%;font-size:.85rem;line-height:1.4;font-weight:700;padding:7px 12px;border:1px solid #ad8544;border-radius:11px;background:var(--card,#fffdf8);color:var(--ink,#322717);cursor:pointer;text-align:center;white-space:normal}
+.sc205-trip-rail .sc205-share-cta{background:#70511d;color:#fff;border-color:#70511d}
+.sc205-trip-rail button:focus-visible{outline:3px solid #caa159;outline-offset:2px}
+.sc205-trip-rail small{flex:0 0 100%;text-align:end;color:inherit}.sc205-trip-rail small:empty{display:none}
+.commentEntry199{scroll-margin-block-start:110px}
+@media(max-width:380px){.sc205-trip-rail button{font-size:.81rem;padding:7px 9px}.sc205-trip-rail{gap:5px}}
+@media(prefers-reduced-motion:reduce){.sc205-trip-rail button{transition:none!important;animation:none!important;transform:none!important}}

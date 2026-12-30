@@ -452,4 +452,4 @@ loadHotelMedia115();
 load();
 })();
 
-;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=comment205';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=comment205').catch(()=>{})})();
+;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=comment205cta';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=comment205cta').catch(()=>{})})();

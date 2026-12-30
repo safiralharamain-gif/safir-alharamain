@@ -1,5 +1,5 @@
 import {subject} from './core.mjs';
-import {mountComments} from './client.mjs?v=comment205';
+import {mountComments} from './client.mjs?v=comment205cta';
 import {makeNativeApi1} from './native-runtime.mjs?v=comment205';
 const nativeApi=makeNativeApi1();
 const ROOT='/umrah-catalogue/web-r1/';
@@ -12,6 +12,17 @@ const SERVICE=new Set(['travel','hotels','stay-preview','store','flights','visa'
 const make=(t,txt)=>{let e=document.createElement(t);if(txt)e.textContent=txt;return e};
 const proxy={enabled:true,listPage:async(s,c)=>(await api()).listPage(s,c),submit:async(s,t,i)=>(await api()).submit(s,t,i)};
 let tripEntry=null;
+function railFor(page,tripId,entry){
+ let rail=page.querySelector(':scope > .sc205-trip-rail');
+ if(rail?.dataset.tripRail205===tripId)return;
+ rail?.remove();rail=make('aside');rail.className='sc205-trip-rail';rail.dir='rtl';rail.dataset.tripRail205=tripId;rail.setAttribute('aria-label','إجراءات البرنامج');
+ const comment=make('button','اترك تعليقك'),share=make('button','شارك البرنامج'),help=make('small');comment.type=share.type='button';comment.className='sc205-comment-cta';share.className='sc205-share-cta';help.setAttribute('role','status');help.setAttribute('aria-live','polite');
+ const still=()=>{try{return active==='details'&&detail===tripId&&rail.isConnected&&entry.isConnected&&page.querySelector('[data-trip114]')?.dataset.trip114===tripId}catch{return false}};
+ comment.addEventListener('click',()=>{if(!still())return;const target=entry.querySelector('textarea')||entry.querySelector('h2')||entry;if(!target.matches('textarea'))target.tabIndex=-1;try{target.focus({preventScroll:true})}catch{target.focus()};entry.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
+ share.addEventListener('click',()=>{if(!still())return;const original=[...page.querySelectorAll('.share69Actions [data-share-photo69]')].find(b=>b.dataset.sharePhoto69===tripId);if(!original||original.disabled||original.getAttribute('aria-disabled')==='true'){help.textContent='راجع بيانات المسافرين وتوافر البرنامج الأول.';return}help.textContent='';original.click()});
+ rail.append(comment,share,help);const top=page.querySelector(':scope > .top');if(top)top.after(rail);else page.prepend(rail);
+}
+function clearRail(page){page.querySelector(':scope > .sc205-trip-rail')?.remove()}
 function build(id){
  const box=make('section');box.dataset.comments199=id;box.className='commentEntry199';box.dir='rtl';
  if(NATIVE&&!nativeApi){
@@ -37,8 +48,8 @@ function scan(){
    if(tripEntry&&tripEntry.dataset.comments199!==id){detach(tripEntry);tripEntry=null}
    // The catalogue can replace #page during a price/status repaint. Reuse
    // the same comment form privately in memory, rather than losing its draft.
-   tripEntry=attach(page,id,tripEntry);
-  }else{detach(tripEntry);tripEntry=null;const e=page.querySelector(':scope > [data-comments199]');if(e)detach(e)}
+   tripEntry=attach(page,id,tripEntry);railFor(page,detail,tripEntry);
+  }else{clearRail(page);detach(tripEntry);tripEntry=null;const e=page.querySelector(':scope > [data-comments199]');if(e)detach(e)}
   return;
  }
  const hm=/^hotels\/(makkah|madinah)\/([A-Za-z0-9_-]+)\/(?:index\.html)?$/.exec(relative);
