@@ -3,15 +3,25 @@ const el=(tag,text,cls)=>{let x=document.createElement(tag);if(text!==undefined)
 export function mountComments(host,subject,api){
  if(!host||!subject||!api||!api.enabled)return ()=>{};
  const box=el('section',undefined,'safir-comments199');box.dir='rtl';box.setAttribute('aria-label','تعليقات الصفحة');
- const title=el('h2','اترك تعليقك'), intro=el('p','شارك رأيك أو استفسارك عن الخدمة. التعليقات بتظهر بعد مراجعتها، ومش محتاج تسجل حساب.');
+ const title=el('h2','اترك تعليقك'), intro=el('p','شارك رأيك أو اسأل عن الخدمة. مش محتاج تسجل حساب.');
  const list=el('div',undefined,'sc199-list'), refresh=el('button','تحديث التعليقات'), more=el('button','عرض المزيد من التعليقات'), form=el('form'), label=el('label','تعليقك (من 3 إلى 600 حرف)');
  list.setAttribute('aria-live','polite');more.type='button';more.hidden=true;
  const input=el('textarea');input.required=true;input.minLength=3;input.maxLength=600;input.rows=4;input.placeholder='اكتب رأيك هنا من غير رقم تليفون أو بيانات شخصية';label.append(input);
- const name=el('p',api.identity==='guest'?'هيظهر تعليقك باسم زائر.':'هيظهر تعليقك باسم زائر، أو باسم حسابك لو كنت مسجل دخول.');
  const disclosure=el('p',api.identity==='guest'?'بالضغط على نشر التعليق، تعليقك هيظهر للناس باسم زائر بعد المراجعة.':'بالضغط على نشر التعليق، تعليقك واسمك الظاهر (أو زائر) هيظهروا للناس بعد المراجعة.','sc205-disclosure');
  const post=el('button','نشر التعليق'), status=el('p'), listStatus=el('p','جارٍ انتظار تحميل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';refresh.type='button';
- form.append(label,name,disclosure,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more,refresh);host.append(box);
- let active=true,busy=false,listBusy=false,seq=0,receipt=null,cursor=null,observer=null,loaded=false,shown=0;
+ form.append(label,disclosure,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more,refresh);host.append(box);
+ let active=true,busy=false,listBusy=false,seq=0,receipt=null,cursor=null,observer=null,loaded=false,shown=0,pageShown=true;
+ const followups=new Set();
+ function clearFollowups(){for(const t of followups)clearTimeout(t);followups.clear()}
+ function onPageHide(){pageShown=false;clearFollowups()}
+ function onPageShow(){pageShown=true}
+ function scheduleFollowups(){
+  clearFollowups();if(!active||!pageShown||document.visibilityState!=='visible')return;
+  // Only the exact component that saved a comment refreshes its public list.
+  // There is no receipt/private read or polling loop. Hidden/detached pages skip.
+  for(const delay of [45000,90000]){const timer=setTimeout(()=>{followups.delete(timer);if(active&&pageShown&&host.isConnected&&box.isConnected&&document.visibilityState==='visible'&&!listBusy)void reload()},delay);followups.add(timer)}
+ }
+ window.addEventListener('pagehide',onPageHide);window.addEventListener('pageshow',onPageShow);
  async function reload(append=false){
   if(listBusy||append&&!cursor)return;
   const q=++seq;listBusy=true;refresh.disabled=true;more.disabled=true;listStatus.textContent='جارٍ تحميل التعليقات…';
@@ -31,7 +41,7 @@ export function mountComments(host,subject,api){
    if(!receipt)receipt={id:crypto.randomUUID().replace(/-/g,''),text:v.text};
    const result=await api.submit(subject,v.text,receipt.id);if(!active)return;
    if(result!=='saved')throw Error('no receipt');
-   input.value='';receipt=null;status.textContent='تم تسجيل تعليقك، وهو في انتظار مراجعة الإدارة.';
+   input.value='';receipt=null;status.textContent='تم تسجيل تعليقك. شكرًا لمشاركتك!';scheduleFollowups();
  }catch(err){if(active)status.textContent=err?.code==='permission-denied'?'لم يتم التسجيل. حاول بعد دقيقة أو تواصل مع الإدارة.':'لم نتأكد من تسجيل التعليق. حاول تاني؛ لن ننشره مرتين.';if(err?.code==='permission-denied')receipt=null}
  finally{busy=false;if(active){post.disabled=false;input.disabled=false}}};
  // Direct form is visible without a disclosure or navigation. Only the
@@ -39,5 +49,5 @@ export function mountComments(host,subject,api){
  // page of domestic programme cards does not fan out background reads.
  if(typeof IntersectionObserver==='function'){observer=new IntersectionObserver(entries=>{if(entries.some(x=>x.isIntersecting))visibleLoad()},{rootMargin:'120px'});observer.observe(box)}
  else void reload();
- return ()=>{active=false;seq++;observer?.disconnect();box.remove()};
+ return ()=>{active=false;seq++;clearFollowups();window.removeEventListener('pagehide',onPageHide);window.removeEventListener('pageshow',onPageShow);observer?.disconnect();box.remove()};
 }
