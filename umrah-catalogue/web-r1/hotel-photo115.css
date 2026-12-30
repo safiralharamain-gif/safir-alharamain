@@ -98,3 +98,15 @@ body.darkType .hotelLodging157 .hotelTileMissing120,body.darkType .hotelLodging1
 body.largeType .hotelLodging157 .hotelTileName120{font-size:17px!important}
 body.largeType .hotelLodging157 .hotelTileCity120,body.largeType .hotelLodging157 .hotelTileConditional120,body.largeType .hotelLodging157 .hotelTileDistance157,body.largeType .hotelLodging157 .hotelTileRole120,body.largeType .hotelLodging157 .hotelPhotoCredit115,body.largeType .hotelLodging157 .hotelTileNoPhoto157{font-size:13px!important}
 @media(max-width:360px){.hotelLodging157{gap:4px!important}.hotelLodging157 .hotelTile120{padding:5px 4px}.hotelLodging157 .hotelTileName120{font-size:12px!important}}
+
+/* R189 city illustrations are not property imagery. Keep the disclaimer visible. */
+.cityVisual189{object-fit:contain!important;object-position:center!important;max-width:100%;height:auto}
+.cityVisual189[hidden]{display:none!important}
+.cityCover189{cursor:default!important}
+.cityCover189 figcaption>small,.cityLabel189>small,.cityFeatured189>small{white-space:normal!important;overflow-wrap:break-word!important;line-height:1.35!important}
+.cityLabel189{display:block!important;max-width:100%;font-size:11px}
+.cityLabel189>small{display:block;color:inherit}
+.cityFeatured189 .cityVisual189{flex:0 0 auto;object-fit:contain!important}
+.hotelCitySection189{margin-block:16px}
+.hotelCitySection189 .cityCover189 img{width:100%;height:clamp(110px,28vw,220px);object-fit:contain}
+.home134-city:is(.home134-makkah,.home134-madina){background-size:contain!important;background-repeat:no-repeat!important}
