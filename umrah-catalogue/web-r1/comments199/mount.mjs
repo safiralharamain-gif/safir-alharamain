@@ -1,6 +1,6 @@
 import {subject} from './core.mjs';
-import {mountComments} from './client.mjs?v=native1';
-import {makeNativeApi1} from './native-runtime.mjs?v=native1';
+import {mountComments} from './client.mjs?v=comment205';
+import {makeNativeApi1} from './native-runtime.mjs?v=comment205';
 const nativeApi=makeNativeApi1();
 const ROOT='/umrah-catalogue/web-r1/';
 // Other Android WebViews are ordinary browsers. Only the exact Safir engine

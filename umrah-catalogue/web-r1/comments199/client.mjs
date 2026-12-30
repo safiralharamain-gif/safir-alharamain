@@ -8,9 +8,9 @@ export function mountComments(host,subject,api){
  list.setAttribute('aria-live','polite');more.type='button';more.hidden=true;
  const input=el('textarea');input.required=true;input.minLength=3;input.maxLength=600;input.rows=4;input.placeholder='اكتب رأيك هنا من غير رقم تليفون أو بيانات شخصية';label.append(input);
  const name=el('p',api.identity==='guest'?'هيظهر تعليقك باسم زائر.':'هيظهر تعليقك باسم زائر، أو باسم حسابك لو كنت مسجل دخول.');
- const consentLabel=el('label'), consent=el('input');consent.type='checkbox';consent.required=true;consentLabel.append(consent,document.createTextNode(api.identity==='guest'?' موافق إن تعليقي يظهر باسم زائر للناس بعد المراجعة.':' موافق إن تعليقي والاسم الظاهر لحسابي (لو مسجل) يظهروا للناس بعد المراجعة.'));
- const post=el('button','إرسال التعليق'), status=el('p'), listStatus=el('p','جارٍ انتظار تحميل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';refresh.type='button';
- form.append(label,name,consentLabel,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more,refresh);host.append(box);
+ const disclosure=el('p',api.identity==='guest'?'بالضغط على نشر التعليق، تعليقك هيظهر للناس باسم زائر بعد المراجعة.':'بالضغط على نشر التعليق، تعليقك واسمك الظاهر (أو زائر) هيظهروا للناس بعد المراجعة.','sc205-disclosure');
+ const post=el('button','نشر التعليق'), status=el('p'), listStatus=el('p','جارٍ انتظار تحميل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';refresh.type='button';
+ form.append(label,name,disclosure,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more,refresh);host.append(box);
  let active=true,busy=false,listBusy=false,seq=0,receipt=null,cursor=null,observer=null,loaded=false,shown=0;
  async function reload(append=false){
   if(listBusy||append&&!cursor)return;
@@ -27,13 +27,13 @@ export function mountComments(host,subject,api){
  }
  function visibleLoad(){if(observer){observer.disconnect();observer=null}if(!loaded&&!listBusy)void reload()}
  refresh.onclick=()=>{if(observer){observer.disconnect();observer=null}void reload()};more.onclick=()=>void reload(true);
- form.onsubmit=async e=>{e.preventDefault();if(busy||!consent.checked)return;const v=validate(input.value);if(!v.ok){status.textContent='اكتب تعليق بين 3 و600 حرف.';return}if(receipt&&receipt.text!==v.text){status.textContent='اتأكد من نتيجة التعليق السابق قبل ما تغيّره.';return}busy=true;post.disabled=true;input.disabled=true;consent.disabled=true;status.textContent='جارٍ تسجيل التعليق…';try{
+ form.onsubmit=async e=>{e.preventDefault();if(busy)return;const v=validate(input.value);if(!v.ok){status.textContent='اكتب تعليق بين 3 و600 حرف.';return}if(receipt&&receipt.text!==v.text){status.textContent='اتأكد من نتيجة التعليق السابق قبل ما تغيّره.';return}busy=true;post.disabled=true;input.disabled=true;status.textContent='جارٍ تسجيل التعليق…';try{
    if(!receipt)receipt={id:crypto.randomUUID().replace(/-/g,''),text:v.text};
    const result=await api.submit(subject,v.text,receipt.id);if(!active)return;
    if(result!=='saved')throw Error('no receipt');
-   input.value='';consent.checked=false;receipt=null;status.textContent='تم تسجيل تعليقك، وهو في انتظار مراجعة الإدارة.';
+   input.value='';receipt=null;status.textContent='تم تسجيل تعليقك، وهو في انتظار مراجعة الإدارة.';
  }catch(err){if(active)status.textContent=err?.code==='permission-denied'?'لم يتم التسجيل. حاول بعد دقيقة أو تواصل مع الإدارة.':'لم نتأكد من تسجيل التعليق. حاول تاني؛ لن ننشره مرتين.';if(err?.code==='permission-denied')receipt=null}
- finally{busy=false;if(active){post.disabled=false;input.disabled=false;consent.disabled=false}}};
+ finally{busy=false;if(active){post.disabled=false;input.disabled=false}}};
  // Direct form is visible without a disclosure or navigation. Only the
  // approved-list request waits until this section becomes visible, so a
  // page of domestic programme cards does not fan out background reads.
