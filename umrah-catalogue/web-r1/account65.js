@@ -287,7 +287,7 @@ function mount(){
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;loginPane=el('div','account65-loginPane117');loginPane.id='account65-loginPane117';loginPane.hidden=false;const privacy=el('a','account65-privacy193','الخصوصية');privacy.href=ROOT+'services/privacy.html';loginPane.append(privacy);box.append(loginPane,out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
+ settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
  if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}else mountWelcome187(bar);
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

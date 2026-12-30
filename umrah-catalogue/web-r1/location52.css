@@ -86,3 +86,9 @@ body.darkType #location52Consent.loc201Welcome :is(.loc201Note,.loc201Explain,.l
 @media(prefers-reduced-motion:reduce){#location52Consent.loc201Welcome{animation:none!important;transition:none!important}}
 
 #location52Consent.loc201Welcome > :is(.loc53Heading,.loc53Description,.loc201Join,.loc201Prefs,.loc195Links){width:100%!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+
+.loc52Footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px}
+.loc52Footer a.loc52Link{display:inline-flex;align-items:center;text-decoration:underline;min-height:44px;padding-inline:6px;color:inherit}
+.loc53Sources{max-width:100%;font-size:11px}
+.loc53Sources summary{cursor:pointer;min-height:32px;line-height:1.6}
+.loc53Sources a{display:block;margin:4px 0;overflow-wrap:anywhere}

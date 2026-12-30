@@ -45,7 +45,7 @@ async function rpc(op,subject,args){
 function validCursor(c){return c===null||!!c&&typeof c==='object'&&Object.keys(c).length===2&&typeof c.id==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(c.id)&&typeof c.at==='string'&&/^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?Z$/.test(c.at)&&Number.isFinite(Date.parse(c.at))}
 export function makeNativeApi1(){
  if(!validNative)return null;
- return {enabled:true,identity:'guest',async listPage(subject,cursor=null){
+ return {enabled:true,identity:'guest',instant:/(?:^|\s)SafirCommentsInstant\/1(?:\s|$)/.test(navigator.userAgent||''),async listPage(subject,cursor=null){
   if(!validCursor(cursor))throw unavailable();const d=await rpc('list',subject,{cursor});
   if(!d||!Array.isArray(d.comments)||d.comments.length>30||!validCursor(d.next)||d.comments.some(c=>!c||typeof c.name!=='string'||c.name.length>40||typeof c.text!=='string'||c.text.length<3||c.text.length>600))throw unavailable();
   return d;

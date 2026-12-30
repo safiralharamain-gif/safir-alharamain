@@ -22,3 +22,10 @@ export function displayName(raw,member) {
  const n=typeof raw==='string'?raw.normalize('NFC').trim().replace(/\s+/g,' '):'';
  return member&&n.length<=40&&/^[\p{L}\p{M}][\p{L}\p{M} .’'-]*$/u.test(n)&&!reason(n)?n:'زائر';
 }
+
+// R206: obvious contact information only; ordinary numbers/dates and critical
+// opinions remain permitted. This mirrors the narrowly scoped Rules predicate.
+const c206email=/^[\s\S]*[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}[\s\S]*$/;
+const c206egy=/^(?:[\s\S]*[^0-9٠-٩۰-۹])?(?:[0٠۰][1١۱][0125٠١٢٥۰۱۲۵]|(?:[+]?[2٢۲][0٠۰]|[0٠۰][0٠۰][2٢۲][0٠۰])[ .()-]*[1١۱][0125٠١٢٥۰۱۲۵])(?:[ .()-]*[0-9٠-٩۰-۹]){8}(?:[^0-9٠-٩۰-۹][\s\S]*)?$/;
+const c206intl=/^(?:[\s\S]*[^0-9٠-٩۰-۹])?[+][0-9٠-٩۰-۹](?:[ .()-]*[0-9٠-٩۰-۹]){9,14}(?:[^0-9٠-٩۰-۹][\s\S]*)?$/;
+export function publicContact206(text){return typeof text==='string'&&(c206email.test(text)||c206egy.test(text)||c206intl.test(text));}

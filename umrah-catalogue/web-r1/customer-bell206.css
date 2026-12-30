@@ -1,0 +1,29 @@
+/* R206 notification header + compact RTL modal, isolated namespace. */
+.bell206Trigger{position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;align-self:center!important;flex:none!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;box-sizing:border-box!important;border:1px solid #d5c39d!important;border-radius:50%!important;background:#fffdf7!important;color:#765625!important;cursor:pointer;margin:0!important}
+.bell206Trigger svg{width:22px!important;height:22px!important;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bell206Trigger .bell206Badge{position:absolute!important;top:-4px!important;right:-3px!important;min-width:18px;height:18px;padding:0 3px;border-radius:10px;display:grid;place-items:center;background:#a14c32;color:#fff;font:700 11px/1 sans-serif}
+.bell206Trigger .bell206Badge[hidden]{display:none!important}
+.bell206Dialog{direction:rtl!important;width:min(520px,calc(100vw - 22px))!important;max-width:520px!important;max-height:calc(100dvh - 35px)!important;padding:16px!important;border:1px solid #c7ab76!important;border-radius:18px!important;background:#fffdf7!important;color:#263d31!important;overflow:auto!important;box-shadow:0 14px 45px #201b1540!important;box-sizing:border-box!important;text-align:right!important}
+.bell206Dialog::backdrop{background:#221e1966}
+.bell206Dialog .bell206Head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bell206Head h2{font-size:21px!important;margin:0!important;line-height:1.4!important}
+.bell206Dialog .bell206Note{font-size:13px!important;line-height:1.6!important;margin:8px 0!important;color:#5a584b!important}
+.bell206Actions,.bell206Manage,.bell206RowActions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;align-items:center!important}
+.bell206Dialog :is(button,a){font:inherit!important;font-size:13px!important;color:#65491e!important;background:#faf3e3!important;display:inline-flex!important;min-height:44px!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;padding:5px 9px!important;border:1px solid #d7c399!important;border-radius:9px!important;white-space:normal!important;text-decoration:none!important;text-align:center!important}
+.bell206Dialog button:disabled{opacity:.5}
+.bell206List{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px;margin:10px 0}
+.bell206Item{border:1px solid #dfd7c4!important;border-radius:12px!important;padding:9px!important;background:#fff!important;min-width:0!important}
+.bell206Item.bell206Unread{border-inline-start:4px solid #bb8d40!important;background:#fffbef!important}
+.bell206Item :is(.bell206Kind,.bell206Title,.bell206Price){display:block!important;margin:3px 0!important;overflow-wrap:anywhere!important}
+.bell206Kind{font-size:13px!important;color:#795923!important}
+.bell206Title{font-size:15px!important;line-height:1.4!important}
+.bell206Empty{font-size:14px;text-align:center;padding:12px}
+body.darkType :is(.bell206Dialog,.bell206Item),html.darkType :is(.bell206Dialog,.bell206Item){background:#263239!important;color:#fff5df!important;border-color:#7a8079!important}
+body.darkType .bell206Unread,html.darkType .bell206Unread{background:#34434a!important}
+body.darkType :is(.bell206Kind,.bell206Note),html.darkType :is(.bell206Kind,.bell206Note){color:#e4d5b5!important}
+body.darkType .bell206Trigger,html.darkType .bell206Trigger{color:#ffe4ac!important;background:#34434a!important;border-color:#847757!important}
+.bell206Dialog :is(a,button):focus-visible,.bell206Trigger:focus-visible{outline:3px solid #b17f31!important;outline-offset:2px!important}
+@media(max-width:360px){.bell206Dialog{padding:12px!important}.bell206Dialog .bell206Head h2{font-size:18px!important}}
+@media(prefers-reduced-motion:reduce){.bell206Dialog,.bell206Trigger,.bell206Dialog *{animation:none!important;transition:none!important}}
+
+.bell206Dialog .bell206Shortcuts{font-size:16px!important;margin:12px 0 3px!important;line-height:1.4!important}

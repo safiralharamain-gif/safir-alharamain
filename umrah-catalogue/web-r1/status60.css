@@ -24,3 +24,35 @@ body.largeType .programCard106 .program195Ribbon,body.largeType .status60ClosedC
 .programCard106 .program195Ribbon[data-program-ribbon195="fair"]{background:#31604d;color:#fff;border-color:#31604d;border-radius:9px 3px 9px 9px}
 @media(max-width:355px){.status60Months{grid-template-columns:repeat(2,minmax(0,1fr))}}
 body.largeType .status60Tab,body.largeType .status60Month{font-size:1em}
+
+/* Archive cards echo current offer cards, with a clearly historical ribbon and no booking controls. */
+.status60ClosedGrid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.status60ClosedCard{position:relative;overflow:hidden;padding:14px;padding-block-start:60px;display:grid;gap:9px;align-content:start;background:#fffdf9;color:#533f25;border:1px solid #dbc8a6;border-radius:15px;min-width:0}
+.status60ClosedCard .status60RibbonBox207{position:absolute;inset-inline-end:0;top:0;width:108px;height:72px;overflow:hidden;pointer-events:none;z-index:1}
+.status60ClosedCard .status60Ribbon207{position:absolute;inset-inline-end:-35px;top:22px;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;width:150px;min-height:27px;padding:4px 5px;background:#9d272c;color:#fff;line-height:1.25;font-weight:bold;font-size:12px;text-align:center;box-shadow:0 2px 5px #701c2533;pointer-events:none;z-index:1}
+.status60Company207{display:flex;align-items:center;gap:9px;min-width:0}
+.status60CompanyName207{display:grid;gap:1px;min-width:0;line-height:1.4}
+.status60CompanyName207 small{font-size:12px;color:inherit}
+.status60Logo207{width:64px;height:34px;object-fit:contain;background:#fff;border-radius:7px;padding:3px;flex:none}
+.status60Title207{margin:0!important;font-size:17px!important;line-height:1.5;overflow-wrap:anywhere}
+.status60Ref207,.status60PriceLabel207{font-size:12px;color:inherit;font-weight:700;line-height:1.5}
+.status60FactGrid207{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.status60Fact207{display:grid;gap:2px;border:1px solid #e4d8c4;padding:6px;border-radius:8px;min-width:0;background:#fff8eb}
+.status60Fact207 small,.status60Hotel207 small,.status60Prices207 small{font-size:11px;line-height:1.4}
+.status60Fact207 b,.status60Hotel207 strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.status60Hotels207{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:7px}
+.status60Hotel207{min-width:0;display:grid;gap:3px;text-align:center;align-content:start}
+.status60HotelVisual207 img{width:100%;height:72px;object-fit:cover;border-radius:7px}
+.status60HotelVisual207 small{font-size:9px!important;line-height:1.25;overflow-wrap:anywhere;color:inherit}
+.status60Prices207{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(78px,100%),1fr));gap:4px}
+.status60Prices207>div{min-width:0;display:grid;gap:2px;padding:6px 3px;border:1px solid #dac7a8;border-radius:8px;text-align:center;background:#f6ecdb}
+.status60Prices207 strong{font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.status60HistoryNote207{font-size:12px;color:#7b3030;font-weight:bold;line-height:1.5}
+.status60Details207{min-height:44px;border:1px solid #b89a63;color:#654822;background:#fbf1dc;border-radius:9px;white-space:normal;line-height:1.4;font-weight:700}
+.status60Details207:focus-visible{outline:2px solid #8f6327;outline-offset:2px}
+body.darkType .status60ClosedCard{background:#312b24;color:#f5e5ca;border-color:#66543c}
+body.darkType .status60Fact207,body.darkType .status60Prices207>div,body.darkType .status60Details207{background:#43372a;color:#f5e5ca;border-color:#8e7652}
+body.darkType .status60HistoryNote207{color:#ffc9ca}
+body.largeType .status60Fact207 b,body.largeType .status60Hotel207 strong,body.largeType .status60Prices207 strong{font-size:1em}
+body.largeType .status60FactGrid207,body.largeType .status60Prices207{grid-template-columns:minmax(0,1fr)}
+@media(max-width:350px){.status60ClosedCard{padding-inline:10px}.status60FactGrid207{grid-template-columns:repeat(2,minmax(0,1fr))}}

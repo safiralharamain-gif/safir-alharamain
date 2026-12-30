@@ -71,12 +71,11 @@ function open(){edit.hidden=false;toggle.setAttribute('aria-expanded','true');fo
 function close(){edit.hidden=true;toggle.setAttribute('aria-expanded','false');pending=null;status.textContent=''}
 function mountUtility143(){
  if(!location.pathname.startsWith(BASE)||location.pathname.includes('/services/')||!d.getElementById('page')||typeof p47Calendar!=='function')return;
- const box=el('aside','safirUtility143');box.id='safirUtility143';box.setAttribute('aria-label','تاريخ اليوم وتطبيق سفير');box.hidden=d.body.dataset.view!=='home';
+ const box=el('aside','safirUtility143');box.id='safirUtility143';box.setAttribute('aria-label','تاريخ اليوم');box.hidden=d.body.dataset.view!=='home';
  const date=el('div','safirDate143');let dayKey='';const update=()=>{let info;try{info=p47Calendar()}catch{return}if(info.greg===dayKey)return;dayKey=info.greg;date.replaceChildren(el('strong','',info.greg),el('small','','بتوقيت القاهرة · '+info.hijri+' (تقريبي)'));
  if(Number.isInteger(info.ramadan)&&info.ramadan>=0){date.append(el('strong','',info.ramadan===0?'الموعد الفلكي المتوقع لرمضان اليوم':'باقي '+info.ramadan.toLocaleString('ar-EG')+' يوم على رمضان'));const note=el('small','','موعد فلكي متوقع، يُحسم بالرؤية الشرعية · ');const source=el('a','','المصدر');source.href='https://www.nriag.sci.eg/wp-content/uploads/2026/11/arabic2026-Final-WEB.pdf#page=76';source.target='_blank';source.rel='noopener noreferrer';note.append(source);date.append(note)}};
  box.append(date);update();setInterval(update,60000);d.addEventListener('visibilitychange',()=>{if(!d.hidden)update()});
- const native=/SafirLiveApp\/|; wv\)|\bwv\b/i.test(navigator.userAgent||'');let dismissed=false;try{dismissed=localStorage.getItem('safir-download-nudge143')==='1'}catch{}
- if(!native&&!dismissed){const app=el('div','safirDownloadNudge143');app.id='safirDownloadNudge143';const a=el('a','','حمّل تطبيق سفير للموبايل');a.href=BASE+'services/download.html';const close=el('button','','×');close.type='button';close.setAttribute('aria-label','إغلاق رسالة تحميل التطبيق');close.addEventListener('click',()=>{app.hidden=true;try{localStorage.setItem('safir-download-nudge143','1')}catch{}});app.append(a,close);box.append(app)}
+ // App download is provided by the persistent entry rail, not duplicated here.
  bar.after(box);new MutationObserver(()=>{box.hidden=d.body.dataset.view!=='home'}).observe(d.body,{attributes:true,attributeFilter:['data-view']});
 }
 function mount(){

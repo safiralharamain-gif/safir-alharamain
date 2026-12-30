@@ -66,10 +66,10 @@
  }
  function smallFooter(showMap=false){
    const foot=E('div','loc52Small loc53Foot');
-   const skip=button('الضرورية فقط','loc53TextBtn',()=>save('essential'));skip.setAttribute('aria-label','تخطي التخصيص والاكتفاء بالكوكيز الضرورية');
-   const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
+   const skip=button('كمّل من غير تخصيص','loc53TextBtn',()=>save('essential'));skip.setAttribute('aria-label','تصفح جميع الرحلات بدون تخصيص اختياري');
+   const privacy=E('a','','الخصوصية');privacy.href=ROOT+'services/privacy.html';
    foot.append(skip,privacy);if(showMap){
-     const source=E('a','','خرائط geoBoundaries · © OpenStreetMap');source.href='https://www.geoboundaries.org/';source.target='_blank';source.rel='noopener';const ne=E('a','','Natural Earth');ne.href='https://www.naturalearthdata.com/about/terms-of-use/';ne.target='_blank';ne.rel='noopener';foot.append(source,ne)
+     const details=E('details','loc53Sources');details.append(E('summary','','مصادر الخرائط'));const source=E('a','','geoBoundaries · © OpenStreetMap');source.href='https://www.geoboundaries.org/';source.target='_blank';source.rel='noopener';const ne=E('a','','Natural Earth');ne.href='https://www.naturalearthdata.com/about/terms-of-use/';ne.target='_blank';ne.rel='noopener';details.append(source,ne);foot.append(details)
    }panel.append(foot);
  }
  function confirmProvince(g){
@@ -101,7 +101,7 @@
    const actions=E('div','loc52Actions loc53Confirm');
    geoBtn=button('استخدم موقعي التقريبي','loc52Primary',()=>detect(false));
    actions.append(geoBtn,button('اختار بنفسي','loc52Secondary',()=>manual(province)));panel.append(actions);
-   status=E('p','loc52Status','بنستخدم الكوكيز الضرورية للتشغيل، والتخصيص اختياري. موقعك التقريبي على جهازك فقط بعد السماح.');status.setAttribute('role','status');panel.append(status);smallFooter(true)
+   status=E('p','loc52Status','تخصيص العروض اختياري. بنحفظ اسم المحافظة فقط لو اخترته أو وافقت عليه.');status.setAttribute('role','status');panel.append(status);smallFooter(true)
  }
  function pointInRing(x,y,r){let inside=false;for(let i=0,j=r.length-1;i<r.length;j=i++){let a=r[i],b=r[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])inside=!inside}return inside}
  function match(f,x,y){
@@ -144,7 +144,7 @@
  }
  function mountFooter(){
    const f=D.querySelector('footer');if(!f||f.querySelector('.loc52Footer'))return;
-   const p=E('div','loc52Footer');p.append(button('إعدادات الخصوصية والمحافظة','loc52Link',()=>choose()));f.append(p)
+   const p=E('div','loc52Footer'),privacy=E('a','loc52Link','الخصوصية');privacy.href=ROOT+'services/privacy.html';p.append(button('تفضيلات السفر','loc52Link',()=>choose()),privacy);f.append(p)
  }
  function makeSpot(){
    const p=E('section','loc52Spot');p.setAttribute('aria-label','ترشيحات حسب المحافظة');
@@ -216,7 +216,7 @@
      else if(c?.tagName==='A'){e.preventDefault();c.click()}
    });
    const guest=button('كمّل كزائر','loc201Guest',()=>{set(welcomeKey201,'1');save('essential','',null,false)});
-   guest.setAttribute('aria-label','كمّل كزائر · الكوكيز الضرورية فقط');
+   guest.setAttribute('aria-label','كمّل كزائر من غير تخصيص اختياري');
    actions.append(google,guest);panel.append(actions);
    const prefs=E('details','loc201Prefs'),summary=E('summary','','اختار محافظتك (اختياري)');prefs.append(summary);
    const explanation=E('p','loc201Explain','هنحفظ اسم المحافظة فقط على جهازك بعد موافقتك. تقدر تغيّره أو تلغيه في أي وقت.');
@@ -225,14 +225,14 @@
    saveGov.disabled=true;select.addEventListener('change',()=>{saveGov.disabled=!PROVINCES.includes(select.value)});
    prefs.append(explanation,row,saveGov);panel.append(prefs);
    const footer=E('div','loc195Links');
-   const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
+   const privacy=E('a','','الخصوصية');privacy.href=ROOT+'services/privacy.html';
    footer.append(privacy);if(!native){const app=E('a','','حمّل تطبيق سفير');app.href=ROOT+'services/download.html';footer.append(app)}footer.append(E('small','loc201Note','الخدمة مجانية · التسجيل والتخصيص اختياريان'));panel.append(footer);
    const esc=e=>{if(e.key==='Escape'&&panel?.classList.contains('loc201Welcome')){e.preventDefault();guest.click()}};
    panel.addEventListener('keydown',esc);
  }
  window.safirLocationBoot83=()=>firstPrompt195(); // First-home choice only; never automatic geolocation.
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=onboarding201';D.head.append(link)}
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=ui206';D.head.append(link)}
    refresh();firstPrompt195(); // Existing preferences restore; show only for first-home undecided visitors.
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();if(panel?.classList.contains('loc195First')&&typeof active==='string'&&active!=='home')close();else firstPrompt195()})});o.observe(root,{childList:true,subtree:true});
    if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}

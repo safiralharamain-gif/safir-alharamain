@@ -1,16 +1,16 @@
-import {subject} from './core.mjs';
-import {mountComments} from './client.mjs?v=comment205auto';
-import {makeNativeApi1} from './native-runtime.mjs?v=comment205';
+import {subject} from './core.mjs?v=comments206';
+import {mountComments} from './client.mjs?v=comments206';
+import {makeNativeApi1} from './native-runtime.mjs?v=comments206';
 const nativeApi=makeNativeApi1();
 const ROOT='/umrah-catalogue/web-r1/';
 // Other Android WebViews are ordinary browsers. Only the exact Safir engine
 // token identifies the restricted, own-origin-only native WebView.
 const NATIVE=/(?:^|\s)SafirLiveApp\/\d+(?:\s|$)/i.test(navigator.userAgent||'');
 let apiPromise;
-const api=()=>apiPromise||=(import('./runtime.mjs?v=inline200').then(m=>m.makePublicApi()).catch(e=>{apiPromise=null;throw e}));
+const api=()=>apiPromise||=(import('./runtime.mjs?v=comments206').then(m=>m.makePublicApi()).catch(e=>{apiPromise=null;throw e}));
 const SERVICE=new Set(['travel','hotels','stay-preview','store','flights','visa','transport','hajj','advertise','affiliate','haramain-guide','video','gift','barcode']);
 const make=(t,txt)=>{let e=document.createElement(t);if(txt)e.textContent=txt;return e};
-const proxy={enabled:true,listPage:async(s,c)=>(await api()).listPage(s,c),submit:async(s,t,i)=>(await api()).submit(s,t,i)};
+const proxy={enabled:true,instant:true,listPage:async(s,c)=>(await api()).listPage(s,c),submit:async(s,t,i)=>(await api()).submit(s,t,i)};
 let tripEntry=null;
 function railFor(page,tripId,entry){
  let rail=page.querySelector(':scope > .sc205-trip-rail');

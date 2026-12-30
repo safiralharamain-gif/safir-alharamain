@@ -73,9 +73,22 @@ function mountEmpty(){if(!['home','liveResults82'].includes(active))return;const
 function mount(){if(typeof active!=='string'||!$('page'))return;D.querySelectorAll('#page .watch134Detail,#page .watch134List,#page .watch134Home').forEach(e=>e.remove());const st=read(),rows=typeof data==='function'?data():[];
  if(active==='details'){const o=activeBooking112(detail),panel=$('page').querySelector('.trip72Panel');if(o&&panel){const box=el('section','','card watch134Detail'),r=trip72State(o).r,c={kind:'price',offer:o.id,r},on=!!st?.watches.some(w=>keyOf(w)===keyOf(c));box.append(el('h3','تابع السعر والبرامج المشابهة'),el('p',explanation,'sub'));const a=btn(on?'إلغاء تنبيه انخفاض السعر ('+rooms[r]+')':'بلغني عند انخفاض السعر ('+rooms[r]+')',()=>toggle(c),on?'accent':'minor');a.setAttribute('aria-pressed',String(on));a.disabled=!fresh()||!st;box.append(a);if(point(o,r).n===null)box.append(el('small','لن نعتبر السعر المتغير أو غير المكتمل انخفاضًا مؤكدًا.','sub'));const p=point(o,r);box.append(btn('بلغني عند ظهور برنامج مشابه',()=>similarDialog({r,airport:window.UmrahMarket117?.airportOf(o.airport)||'',season:window.UmrahMarket117?.seasonOf(o)||'',budget:p.n,days:DurationPrice119.duration(o)||null})));panel.after(box)}}
  if(active==='fav')$('page').prepend(summary(st,rows));
- if(active==='home'&&st&&fresh()){const count=listAlerts(st,rows).length+marketAlerts;if(count){const n=el('div','','card watch134Home');n.append(el('b','فيه '+count+' تحديث للمتابعات المحلية'),btn('راجع المتابعات',()=>go('fav'),'minor'));$('page').prepend(n)}}mountEmpty()
+ if(active==='home'&&st&&fresh()){const count=listAlerts(st,rows).length+marketAlerts;if(count){const n=el('div','','card watch134Home');n.append(el('b','فيه '+count+' تحديث للمتابعات المحلية'),btn('راجع المتابعات',()=>go('fav'),'minor'));$('page').prepend(n)}}mountEmpty();window.dispatchEvent(new Event('safir-bell-refresh206'))
 }
 D.addEventListener('change',e=>{if(e.target?.id==='trip72Room')queueMicrotask(mount)},true);
 window.addEventListener('storage',e=>{if(e.key===K||e.key===null)mount()});
-window.SafirWatch134=Object.freeze({scan,mount,mountEmpty,coversPrice,openMatch,openAdvisor});
+/* R206 read-only notification presentation over the existing validated watch engine.
+ * No new watch records, no account identifiers or external notifications. */
+function bellSnapshot206(){
+ if(!fresh())return [];
+ const st=read(),rs=typeof data==='function'?data():[],out=[],seen=new Set();
+ if(st)for(const {w,a,o} of listAlerts(st,rs)){const key='price:'+a.id+':'+w.r+':'+a.from+':'+a.to+':'+a.b;seen.add(a.id+':'+w.r);out.push({key,id:o.id,room:w.r,title:String(o.title||''),kind:'price',from:a.from,to:a.to,roomLabel:rooms[w.r],currency:String(o.currency||'EGP')})}
+ try{
+   const M=window.UmrahMarket117,opts=marketOpts117();if(!M?.readState(opts.storage).state.watches.length)return out;
+   for(const a of M.scan(opts).alerts){const o=a.offer;if(!id(o.id)||seen.has(o.id+':'+o.room)||!activeBooking112(o.id))continue;out.push({key:'match:'+a.watchId+':'+o.id+':'+o.room+':'+(a.from??'new')+':'+o.price,id:o.id,room:o.room,title:o.title,kind:a.from==null?'match':'price',from:a.from,to:o.price,roomLabel:rooms[o.room],currency:o.currency})}
+ }catch(_){}
+ return out.slice(0,100)
+}
+function openBellOffer206(idValue,r){const o=activeBooking112(idValue);if(o&&Number.isInteger(r)&&r>=0&&r<=2)openCurrent(o,r);else if(o&&fresh())go('details',idValue)}
+window.SafirWatch134=Object.freeze({scan(rows){const r=scan(rows);window.dispatchEvent(new Event('safir-bell-refresh206'));return r},mount,mountEmpty,coversPrice,openMatch,openAdvisor,bellSnapshot206,openBellOffer206});
 })();

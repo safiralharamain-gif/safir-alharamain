@@ -59,3 +59,29 @@ body.darkType.safirDomestic206 #dx-current :is(.dx-card,.dx-tool,.dxExtra152,.dx
 body.darkType.safirDomestic206 #dx-current :is(h2,h3,h4,.dx-rates strong,.dx-card dt,.dxExtra152 summary,.dxMatrix152 caption){color:#f0d9a7}
 body.darkType.safirDomestic206 #dx-current :is(.dx-private,.dx-chip,.dx-private-warning,.dx-rates li,.dx-compare-row,.dx-region-meta,.dxMatrix152 thead th,.dxMatrix152 tbody th){background:#40392c;color:#f4e2b9}
 body.darkType.safirDomestic206 .dxVisual190 figcaption,body.darkType.safirDomestic206 .dxArchivePhoto206{background:#40392c;color:#f4e2b9}
+
+/* Domestic hub layout; use same familiar controls/brand, scope exclusively to travel. */
+body.safirDomestic206 .dxHero207{gap:24px;align-items:stretch;background:linear-gradient(135deg,#fffcf6,#f4ead6);color:#332b22;padding:clamp(16px,3vw,28px);border:1px solid #e6d8bb;border-radius:20px}
+body.safirDomestic206 .dxHero207 h1{color:#392c1c;font-size:clamp(25px,3vw,42px);line-height:1.4}
+body.safirDomestic206 .dxHero207 p{color:#554737}
+body.safirDomestic206 .dxShortcut207{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+body.safirDomestic206 .dxShortcut207 a{display:flex;justify-content:center;align-items:center;text-align:center;background:#fff;border:1px solid #dfd1b4;border-radius:12px;color:#64481f;padding:9px;min-height:44px;text-decoration:none;font-weight:700}
+body.safirDomestic206 .dxSlides207{position:relative;width:100%;min-width:0;border-radius:15px;overflow:hidden;align-self:center;background:#f2e8d5}
+body.safirDomestic206 .dxSlides207 figure{margin:0;position:relative}
+body.safirDomestic206 .dxSlides207 figure[hidden]{display:none!important}
+body.safirDomestic206 .dxSlides207 img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0}
+body.safirDomestic206 .dxSlides207 figcaption{padding:8px 10px;background:#f9f2e4;color:#4a3a23;text-align:center;font-size:13px}
+body.safirDomestic206 .dxSlideControls207{display:flex;justify-content:center;gap:8px;padding:5px}
+body.safirDomestic206 .dxSlideControls207 button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #dbc6a2;background:#fffdf7;color:#4f361a;font-weight:700}
+body.safirDomestic206 .dxSearchRow207{display:flex;gap:8px;align-items:center;min-width:0}
+body.safirDomestic206 #dx-search{min-width:0;flex:1}
+body.safirDomestic206 #dx-search-go207{min-height:44px;padding:8px 12px;border:1px solid #b69459;border-radius:10px;background:#80602d;color:#fff}
+body.safirDomestic206 .dxPhotoMissing207{display:grid;place-items:center;min-height:80px;aspect-ratio:5/3;background:#eee7d7;color:#654f32;text-align:center;padding:8px}
+body.safirDomestic206 [data-archive-card]{position:relative;overflow:hidden}
+body.safirDomestic206 [data-archive-card] .dxPastRibbon207{position:absolute;right:-46px;top:22px;width:155px;z-index:2;transform:rotate(45deg);display:block;text-align:center;background:#a23235;color:#fff;padding:6px 0;font-weight:700;font-size:12px;border-radius:0;box-shadow:0 1px 4px #0003;pointer-events:none}
+body.safirDomestic206 #dx-photo-credits{margin:20px 0 35px;background:#fbf6ed;padding:12px;border-radius:12px;color:#5a482d;overflow-wrap:anywhere}
+@media(max-width:750px){body.safirDomestic206 .dxHero207{display:flex;flex-direction:column}body.safirDomestic206 .dxShortcut207{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-color-scheme:dark){body.safirDomestic206 .dxHero207{background:#302a22;color:#fbf5e7;border-color:#514432}body.safirDomestic206 .dxHero207 h1,body.safirDomestic206 .dxHero207 p{color:#f4e9d5}body.safirDomestic206 .dxShortcut207 a,body.safirDomestic206 .dxSlides207 figcaption,body.safirDomestic206 #dx-photo-credits{background:#42372a;color:#f8ecd3;border-color:#766247}}
+@media(prefers-reduced-motion:reduce){body.safirDomestic206 .dxSlides207 *,body.safirDomestic206 .dxHero207 *{animation:none!important;transition:none!important}}
+
+body.safirDomestic206 .dxArchiveDetails207{width:100%;text-align:start;background:#fcf8ef;border:1px solid #e3d3b4;border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}body.safirDomestic206 .dxArchiveDetails207 summary{font-weight:bold;color:#6e4e21}body.safirDomestic206 .dxArchiveDetails207 h4{margin:.5rem 0}body.safirDomestic206 .dxArchiveDetails207 .domLine37{display:flex;flex-wrap:wrap;gap:6px}body.safirDomestic206 .dxArchiveDetails207 ul{padding-inline-start:20px}body.safirDomestic206 .dxArchiveDetails207 .note{font-size:.9em}
