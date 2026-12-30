@@ -1,0 +1,30 @@
+/* Homepage hotel rails only; no generic card/nav layout changes. */
+#page :is(#home134Makkah,#home134Madina) .home134-hotel{position:relative;justify-content:flex-start;gap:5px;padding:7px;text-decoration:none;overflow:hidden;min-height:0;align-content:start}
+#page :is(#home134Makkah,#home134Madina) .home134-city{position:relative;flex:0 0 auto;width:100%;height:clamp(82px,25vw,140px);overflow:hidden;border-radius:7px;background-color:#e9dfc9}
+#page :is(#home134Makkah,#home134Madina) .home134-city img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
+#page :is(#home134Makkah,#home134Madina) .home134-city .home134-city-image194{object-fit:cover}
+#page :is(#home134Makkah,#home134Madina) .home134-hotel-name194{font-size:clamp(13px,3.5vw,17px);line-height:1.4;margin:0;overflow-wrap:anywhere;white-space:normal}
+#page :is(#home134Makkah,#home134Madina) .home134-hotel-area194{font-size:clamp(11px,3vw,14px);line-height:1.4;color:#675336;overflow-wrap:anywhere;white-space:normal}
+#page :is(#home134Makkah,#home134Madina) :is(.home134-source194,.home134-illustration194){position:absolute;inset:auto 3px 3px;background:#24211de8;color:#fff!important;font-size:10px;line-height:1.35;text-align:center;border-radius:4px;padding:3px 4px;white-space:normal;overflow-wrap:anywhere}
+#page :is(#home134Makkah,#home134Madina) .home134-source194{inset:auto auto 3px 3px;text-decoration:underline}
+#page .home134-section:has(> :is(#home134Makkah,#home134Madina)) .home134-head small{font-size:12px;line-height:1.5;opacity:1}
+body.darkType #page .home134-section:has(> :is(#home134Makkah,#home134Madina)){background:#292622!important;border-color:#77633f!important;color:#f6ecd5!important}
+body.darkType #page .home134-section:has(> :is(#home134Makkah,#home134Madina)) .home134-head :is(h2,small){color:#f6ecd5!important;opacity:1}
+body.darkType #page :is(#home134Makkah,#home134Madina) .home134-hotel{background:#34312b!important;border-color:#8a714a!important;color:#f7ecd7!important}
+body.darkType #page :is(#home134Makkah,#home134Madina) .home134-hotel-area194{color:#e3cca0!important}
+body.darkType #page :is(#home134Makkah,#home134Madina) .home134-city{background-color:#39342d}
+@media(max-width:600px){#page :is(#home134Makkah,#home134Madina) .home134-hotel{flex-basis:clamp(138px,43vw,190px);padding:6px}}
+/* The native nav's earlier fixed !important ivory background defeated the dark palette. */
+html.safirNative43 body.darkType .webHeaderR2 #nav{background:#29241e!important;border-color:#79613e!important;box-shadow:0 4px 16px #0005!important}
+html.safirNative43 body.darkType .webHeaderR2 #nav button{background:transparent!important;color:#f2e4c8!important;border-color:transparent!important}
+html.safirNative43 body.darkType .webHeaderR2 #nav button.sel{background:#ead19a!important;color:#252019!important;border-color:#ead19a!important}
+@media(max-width:800px){body.darkType .webHeaderR2 #nav{background:#29241e!important;border-color:#79613e!important}body.darkType .webHeaderR2 #nav button:not(.sel){color:#f2e4c8!important}}
+/* The other observed home shelf panels use the same ivory default and inherit light text. */
+body.darkType #page #home134Shelf :is(.home134-section,.home134-note){background:#292622!important;border-color:#77633f!important;color:#f6ecd5!important}
+body.darkType #page #home134Shelf :is(.home134-head h2,.home134-head small,.home134-note p,.home134-note strong){color:#f6ecd5!important;opacity:1}
+body.darkType #page #home134Shelf .home134-icon{color:#f6d18a!important}
+body.darkType #page #home134Shelf .home134-price{color:#f6d18a!important}
+/* Retain verse text, source and movement behavior; change dark colors only. */
+body.darkType .webHeaderR2 .ayah49{background:#2c2720!important;border-color:#746245!important;color:#f7e8c5!important}
+body.darkType .webHeaderR2 .ayah49 :is(.ayahStatic51,.ayahGroup51>span){color:#f7e8c5!important}
+body.darkType .webHeaderR2 .ayah49 .ayahSource54{color:#dcc299!important;opacity:1}

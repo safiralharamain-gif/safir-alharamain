@@ -25,3 +25,6 @@ body.darkType .account65-welcome187{border-color:#536067;color:#f1e2c4}
  body .personal63 .account65-welcomeActions187{display:flex;gap:5px;flex-wrap:wrap}
  body .personal63 .account65-welcomeActions187>a,body .personal63 .account65-welcomeActions187>button{flex:1 1 120px;min-height:40px;text-align:center}
 }
+
+/* R193: remember preference and privacy separated from the explicit Google CTA. */
+.account65-loginPane117{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;min-width:0;line-height:1.45}.account65-loginPane117 label{min-height:30px;cursor:pointer}.account65-privacy193{color:inherit;text-decoration:underline;white-space:normal}.account65-box .account65-status{flex-basis:100%}
