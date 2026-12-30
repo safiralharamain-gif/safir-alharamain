@@ -158,8 +158,8 @@ function priceHistory(o){
 }
 
 /* R79 optional simplified catalogue and compact shortcuts derived solely from existing saved local choices. */
-function motionSettings108(){if(webMotionNative108())return '';return '<label class="checkLine">الحركة <select id="motionPreference108" aria-label="الحركة" onchange="webMotionSet108(this.value)" '+(prefs.simple79===true?'disabled':'')+'>'+[['auto','تلقائي حسب الجهاز'],['on','تشغيل الحركة'],['off','إيقاف الحركة']].map(([v,t])=>'<option value="'+v+'" '+(webMotionPref108()===v?'selected':'')+'>'+t+'</option>').join('')+'</select></label>'}
-function comfort79Settings(){return '<label class="checkLine"><input id="simpleSetting79" type="checkbox" '+(prefs.simple79===true?'checked':'')+' onchange="comfort79Toggle(this.checked)"> تصفح مبسط · خط أكبر، حركة أهدى، واختصارات أقل</label>'+motionSettings108()+'<label class="checkLine"><input id="resumeSetting79" type="checkbox" '+(prefs.resumeHidden79!==true?'checked':'')+' onchange="comfort79Resume(this.checked)"> اعرض اختصار «كمل من مكان ما وقفت»</label><p class="sub">اختيارات الشكل محفوظة على جهازك، وتقدر ترجع للتصفح الكامل في أي وقت. إخفاء الاختصار لا يمسح المفضلة أو المقارنة أو الميزانية.</p>'}
+function motionSettings108(){if(webMotionNative108())return '';return '<label class="checkLine"><input type="checkbox" id="motionPreference108" '+(webMotionPref108()==='off'?'checked':'')+' onchange="webMotionSet108(this.checked?\'off\':\'auto\')" '+(prefs.simple79===true?'disabled':'')+'> تقليل الحركة الإضافية (يحترم إعداد الجهاز)</label>'}
+function comfort79Settings(){return '<label class="checkLine"><input id="simpleSetting79" type="checkbox" '+(prefs.simple79===true?'checked':'')+' onchange="comfort79Toggle(this.checked)"> عرض مريح · خط أكبر، حركة أهدى، واختصارات أقل</label>'+motionSettings108()+'<label class="checkLine"><input id="resumeSetting79" type="checkbox" '+(prefs.resumeHidden79!==true?'checked':'')+' onchange="comfort79Resume(this.checked)"> اعرض اختصار «كمل من مكان ما وقفت»</label><p class="sub">اختيارات الشكل محفوظة على جهازك، وتقدر تعدّلها في أي وقت. إخفاء الاختصار لا يمسح المفضلة أو المقارنة أو الميزانية.</p>'}
 function comfort79Toggle(on){prefs.simple79=on===true;save('prefs09',prefs);applyPrefs();if(typeof hero132SyncMotion==='function')hero132SyncMotion();if(prefs.simple79!==true)window.dispatchEvent(new Event('resize'));window.dispatchEvent(new CustomEvent('safir-comfort79'))}
 function comfort79Resume(on){prefs.resumeHidden79=on!==true;save('prefs09',prefs);window.dispatchEvent(new CustomEvent('safir-comfort79'))}
 ;(()=>{'use strict';
@@ -175,11 +175,10 @@ function comfort79Resume(on){prefs.resumeHidden79=on!==true;save('prefs09',prefs
  return {m,o,hotel,compared,hasBudget}
  }
  function showHotel(id){const o=validRows().find(x=>x.id===id),h=o&&window.HotelSearch135?.records(o)?.find(v=>v.city==='hotel'&&!v.conditional&&!v.group&&v.label);if(!h)return notice('الفندق لم يعد ضمن البرامج الحالية');q=safePublicText100(h.label);limit=area=airport=region='';chip='الكل';clearExtraFilters();shopPage110=1;sortMode='default';go('home');requestAnimationFrame(()=>D.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'}))}
- function sync(){queued=false;const page=D.getElementById('page');if(!page)return;const setting=D.getElementById('simpleSetting79'),resumeSetting=D.getElementById('resumeSetting79');if(setting)setting.checked=prefs.simple79===true;if(resumeSetting)resumeSetting.checked=prefs.resumeHidden79!==true;const motion=D.getElementById('motionPreference108');if(motion){motion.value=webMotionPref108();motion.disabled=prefs.simple79===true}
+ function sync(){queued=false;const page=D.getElementById('page');if(!page)return;const setting=D.getElementById('simpleSetting79'),resumeSetting=D.getElementById('resumeSetting79');if(setting)setting.checked=prefs.simple79===true;if(resumeSetting)resumeSetting.checked=prefs.resumeHidden79!==true;const motion=D.getElementById('motionPreference108');if(motion){motion.checked=webMotionPref108()==='off';motion.disabled=prefs.simple79===true}
  if(active!=='home')return;
  const quick=page.querySelector('.quickR4');if(!quick)return;
- let toggle=quick.querySelector('#simpleToggle79');if(!toggle){toggle=btn('',()=>comfort79Toggle(prefs.simple79!==true),'minor simpleToggle79');toggle.id='simpleToggle79';quick.append(toggle)}
- const label=prefs.simple79===true?'رجوع للتصفح الكامل':'تصفح مبسط';if(toggle.textContent!==label)toggle.textContent=label;toggle.setAttribute('aria-pressed',String(prefs.simple79===true));toggle.title='خط أكبر وحركة أهدى';
+ quick.querySelector('#simpleToggle79')?.remove();
  let shortcuts=page.querySelector('#simpleLinks79');if(!shortcuts){shortcuts=el('div','simpleLinks79');shortcuts.id='simpleLinks79';shortcuts.setAttribute('aria-label','اختصارات التصفح المبسط');shortcuts.append(btn('الشركات',()=>go('companies')),btn('دليل الفنادق',()=>go('explorer118Page')),btn('ساعدني أختار',()=>advisor117.start()));quick.after(shortcuts)}shortcuts.hidden=prefs.simple79!==true;
  const prior=page.querySelector('#'+ID),filtered=String(q||'').trim()||chip!=='الكل'||payment154!=='all'||!!limit||!!area||!!dateFrom||!!dateTo||!!durationMin||!!durationMax||!!searchCompany||sortMode!=='default';
  if(prefs.resumeHidden79===true||filtered){prior?.remove();last='';return}
@@ -224,8 +223,9 @@ body.simple79 #page *,body.simple79 #page *::before,body.simple79 #page *::after
 body.simple79 #page .home134-section,body.simple79 #page .home134-note{opacity:1!important;transform:none!important}
 body.simple79 #page .shopTrip110,body.simple79 #page .shopArtwork110{transform:none!important}
 body.simple79 #nav button{min-height:44px!important}
-@media(max-width:440px){#page .simpleToggle79{grid-column:1/-1}#simpleLinks79:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}body.simple79 #page .cardActions73{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.simple79 #page .shareCard73{grid-column:1/-1}body.simple79 #page .webLayoutR2{min-width:0}body.simple79 #nav button{font-size:11px!important}}
+@media(max-width:440px){#simpleLinks79:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))}body.simple79 #page .cardActions73{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.simple79 #page .shareCard73{grid-column:1/-1}body.simple79 #page .webLayoutR2{min-width:0}body.simple79 #nav button{font-size:11px!important}}
 @media(min-width:900px){body.simple79 #page .shopGrid110{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 `;D.head.append(s);const page=D.getElementById('page');if(page)new MutationObserver(queue).observe(page,{childList:true,subtree:true});window.addEventListener('safir-comfort79',queue);window.addEventListener('safir-motion-pref108',queue);window.addEventListener('storage',queue);window.addEventListener('safir-account-choice65',queue);queue()}
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init()
 })();
+

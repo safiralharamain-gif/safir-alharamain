@@ -22,21 +22,24 @@
  const validCountry=c=>!!c&&typeof c.code==='string'&&/^[A-Z]{2}$/.test(c.code)&&c.code!=='EG'&&typeof c.name==='string'&&c.name.trim().length>0&&c.name.length<=90;
  let country=null;try{const c=JSON.parse(storage(COUNTRY)||'null');if(mode==='personal'&&!province&&validCountry(c))country={code:c.code,name:c.name}}catch(_){}
  if(!mode||mode==='essential'){set(GK,null);set(COUNTRY,null)}
- let panel=null,select,status,geoBtn,loading=false,queued=false,boundaries=null,world=null,stageTicket=0,locationAirport='',pendingAirport=false;
+ let panel=null,select,status,geoBtn,loading=false,queued=false,boundaries=null,world=null,stageTicket=0,pendingSort=false;
+ // Airport evidence and the visitor's province are different from a company's HQ.
+ // Exact source airport labels only; a qualified/unknown label never ranks as a confirmed departure.
  const localBorg=new Set(['الإسكندرية','البحيرة','مطروح','كفر الشيخ']);
- const preferred=()=>province?(localBorg.has(province)?'برج العرب':'القاهرة'):'';
- const air=o=>{let a=String(o?.airport||'').trim();return a==='مطار برج العرب'?'برج العرب':a==='مطار القاهرة'?'القاهرة':a};
- function currentRows(){try{return typeof data==='function'?data():[]}catch(_){return []}}
- function countAirport(a){let rows=currentRows();try{if(typeof visibleOffers102==='function')rows=visibleOffers102()}catch(_){}return rows.filter(o=>typeof airportMatch70==='function'?airportMatch70(o,a):air(o)===a).length}
- function selectRecommendedAirport(scroll=false){
+ const localAirports={
+  'القاهرة':['القاهرة'],'الإسكندرية':['برج العرب'],'البحيرة':['برج العرب'],'مطروح':['مرسى مطروح','العلمين','برج العرب'],'كفر الشيخ':['برج العرب'],
+  'الجيزة':['سفنكس','القاهرة'],'الأقصر':['الأقصر'],'أسوان':['أسوان'],'سوهاج':['سوهاج'],'أسيوط':['أسيوط'],'البحر الأحمر':['الغردقة','مرسى علم'],'جنوب سيناء':['شرم الشيخ','طابا']
+ };
+ const air=o=>String(o?.airport||'').trim().replace(/^مطار\s+/,'');
+ function currentRows(){try{return typeof visibleOffers102==='function'?visibleOffers102():typeof data==='function'?data():[]}catch(_){return []}}
+ function countAirport(a){return currentRows().filter(o=>air(o)===a).length}
+ const preferred=()=>{const aliases=localAirports[province]||(localBorg.has(province)?['برج العرب']:[]);return aliases.find(a=>countAirport(a))||'القاهرة'};
+ const rankingAirport=()=>typeof airport==='string'&&['القاهرة','برج العرب'].includes(airport)?airport:preferred();
+ const govOrder=(list)=>{const first=province||'القاهرة';return [...list].sort((a,b)=>Number(b===first)-Number(a===first))};
+ function rerankHome(scroll=false){
    if(!main||typeof active!=='string'||active!=='home'||typeof airport!=='string'||typeof showResults!=='function'||!D.getElementById('results'))return false;
-   const a=preferred(),n=a?countAirport(a):0;
-   // Apply a real departure airport only; never present ambiguous or missing airports as local departures.
-   if(n){airport=a;locationAirport=a}else{if(locationAirport&&airport===locationAirport)airport='';locationAirport=''}
-   pendingAirport=false;
-   if(window.safirStatus60?.().mode==='closed'){const current=D.querySelector('.status60Switch .status60Tab');if(current)current.click()}
-   shopPage110=1;showResults();
-   const chooser=D.getElementById('r25AirportChooser');if(chooser){for(const b of chooser.querySelectorAll('button[data-airport]'))b.setAttribute('aria-pressed',String(b.dataset.airport===airport));const other=chooser.querySelector('#r25OtherPorts');if(other)other.value=['','برج العرب','القاهرة'].includes(airport)?'':airport}
+   // A preference is only a sorting hint. Never change airport, company governorate, dates, budget or group.
+   pendingSort=false;shopPage110=1;showResults();
    if(scroll){requestAnimationFrame(()=>requestAnimationFrame(()=>{const results=D.getElementById('results');if(active==='home'&&results)results.scrollIntoView({block:'start',behavior:'auto'})}))}
    return true;
  }
@@ -49,9 +52,7 @@
    writeCookie(m);
    close();refresh();
    if(main&&typeof active==='string'){
-    if(active==='home'&&typeof showResults==='function'){
-      if(province){pendingAirport=true;selectRecommendedAirport(true)}else{pendingAirport=false;if(locationAirport&&airport===locationAirport)airport='';locationAirport='';shopPage110=1;showResults()}
-    }else if(province){pendingAirport=true}
+    if(active==='home'&&typeof showResults==='function'){pendingSort=true;rerankHome(true)}else pendingSort=true;
     if(active==='national46'&&typeof national46Draw==='function'){national46State.page=1;national46Draw()}
     if(active==='companies'&&typeof showFirms==='function'){firmPage=1;showFirms()}
    }
@@ -84,9 +85,9 @@
    const row=E('div','loc52Actions loc53Confirm');row.append(button('أيوه','loc52Primary',()=>save('personal','',c)),button('اختار محافظة السفر','loc52Secondary',()=>manual('')));panel.append(row,E('small','loc53Note','هنحفظ اسم البلد بس بعد موافقتك.'));smallFooter(true);
  }
  function manual(prefill='',message=''){
-   clearPanel('أنت من أنهي محافظة؟','اختار محافظتك مباشرة علشان نعرض رحلات أقرب مطار متاح. هنحفظ اسم المحافظة فقط، وتقدر تختار كل المطارات في أي وقت.');
+   clearPanel('أنت من أنهي محافظة؟','اختار محافظتك علشان نرتب رحلات المطار المقترح الأول من غير ما نخفي أي عروض. هنحفظ اسم المحافظة فقط بعد موافقتك.');
    const row=E('div','loc52Entry');const lab=E('label','', 'المحافظة');
-   select=E('select','');select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of PROVINCES)select.append(new Option(g,g));select.value='';
+   select=E('select','');select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of govOrder(PROVINCES))select.append(new Option(g,g));select.value='';
    lab.append(select);row.append(lab);panel.append(row);
    if(message){status=E('p','loc52Status',message);status.setAttribute('role','status');panel.append(status)}
    select.addEventListener('change',()=>{const g=select.value;if(PROVINCES.includes(g))save('personal',g)});
@@ -96,7 +97,7 @@
    if(panel)return;
    if(PROVINCES.includes(prefill))return manual(prefill);
    if(!geoOK())return manual(province,native?'اختار محافظتك يدويًا دلوقتي. التحديد التلقائي داخل التطبيق متوقف مؤقتًا.':'');
-   clearPanel('تفضيلات السفر','اختار المحافظة بنفسك أو اسمح بتحديدها التقريبي، علشان نرشّح لك رحلات أقرب مطار.');
+   clearPanel('تفضيلات السفر','اختار المحافظة بنفسك أو اسمح بتحديدها التقريبي، علشان نرشّح لك مطار السفر من غير ما نخفي باقي الرحلات.');
    const actions=E('div','loc52Actions loc53Confirm');
    geoBtn=button('استخدم موقعي التقريبي','loc52Primary',()=>detect(false));
    actions.append(geoBtn,button('اختار بنفسي','loc52Secondary',()=>manual(province)));panel.append(actions);
@@ -152,34 +153,45 @@
  }
  function refresh(){const content=D.getElementById('page');if(panel&&main&&content&&typeof active==='string'){if(active==='home'&&panel.nextElementSibling!==content)content.before(panel);else if(active!=='home'&&content.nextElementSibling!==panel)content.after(panel)}
    mountFooter();const airportCard=D.getElementById('r25AirportChooser'),onHome=main&&D.body?.dataset?.view==='home';
-   if(onHome&&pendingAirport)selectRecommendedAirport(false);
+   if(onHome&&pendingSort)rerankHome(false);
    if(onHome&&airportCard){
      let spot=airportCard.querySelector('.loc52Spot');if(!province&&!country){spot?.remove();return;}if(!spot){spot=makeSpot();airportCard.prepend(spot)}
      const a=preferred(),n=a?countAirport(a):0;const text=spot.querySelector('strong'),desc=spot.querySelector('small'),ctl=spot.querySelector('button');
-     const heading=province?'محافظتك: '+province:country?'مكانك: '+country.name:'أنت من أنهي محافظة؟',subtitle=province?(n?(locationAirport===a&&typeof airport==='string'&&airport===a?'بنعرض رحلات '+a+' ('+programsLabel122(n)+'). اختار كل المطارات لو تحب.':'نرشح لك '+programsLabel122(n,true)+' من '+a+'، وتقدر تغير المطار في أي وقت.'):'لا توجد رحلات من المطار المقترح منشورة حاليًا؛ شوف كل العروض.'):country?'البرامج الحالية من مصر. اختار مطار السفر المناسب ليك.':'اختار محافظتك علشان نرتب لك رحلات السفر الأنسب.';
+     const heading=province?'محافظتك: '+province:country?'مكانك: '+country.name:'أنت من أنهي محافظة؟',subtitle=province?(n?'ترتيبنا الافتراضي يبدأ برحلات '+a+' ('+programsLabel122(n)+')، وباقي المطارات متاحة.':'رحلات المطار المقترح غير متاحة حاليًا؛ شوف كل العروض.'):country?'البرامج الحالية من مصر. اختار مطار السفر المناسب ليك.':'اختار محافظتك علشان نرتب لك رحلات السفر الأنسب.';
      if(text.textContent!==heading)text.textContent=heading;if(desc.textContent!==subtitle)desc.textContent=subtitle;if(ctl.textContent!==(province||country?'تغيير المكان':'اختار محافظتك'))ctl.textContent=province||country?'تغيير المكان':'اختار محافظتك';
    }else if(!main){let spot=D.getElementById('loc52ServiceSpot');const header=D.querySelector('header');if(!province&&!country){spot?.remove();return;}if(!spot&&header){spot=makeSpot();spot.id='loc52ServiceSpot';header.after(spot)}if(spot){const h=spot.querySelector('strong'),s=spot.querySelector('small'),b=spot.querySelector('button');const ht=province?'محافظتك: '+province:country?'مكانك: '+country.name:'اختار محافظتك',st=province||country?'تفضيلك محفوظ على جهازك.':'اعرف العروض الأنسب لمكانك.';if(h.textContent!==ht)h.textContent=ht;if(s.textContent!==st)s.textContent=st;if(b.textContent!==(province||country?'تغيير المكان':'اختار محافظتك'))b.textContent=province||country?'تغيير المكان':'اختار محافظتك'}}
  }
- window.safirAccountLocation65={enter(g,change){if(!main||native)return;if(!accountLocation65)accountLocation65={guest:province,guestCountry:country,change};else accountLocation65.change=change;province=PROVINCES.includes(g)?g:'';country=null;refresh();if(typeof active==='string'&&active==='home'){if(province){pendingAirport=true;selectRecommendedAirport(false)}else if(locationAirport&&airport===locationAirport){airport='';locationAirport='';showResults()}}},leave(){if(!accountLocation65)return;const a=accountLocation65;accountLocation65=null;province=mode==='personal'?a.guest:'';country=mode==='personal'?a.guestCountry:null;refresh();if(typeof active==='string'&&active==='home'){if(province){pendingAirport=true;selectRecommendedAirport(false)}else if(locationAirport&&airport===locationAirport){airport='';locationAirport='';showResults()}}}};
+ window.safirAccountLocation65={enter(g,change){if(!main||native)return;if(!accountLocation65)accountLocation65={guest:province,guestCountry:country,change};else accountLocation65.change=change;province=PROVINCES.includes(g)?g:'';country=null;pendingSort=true;refresh()},leave(){if(!accountLocation65)return;const a=accountLocation65;accountLocation65=null;province=mode==='personal'?a.guest:'';country=mode==='personal'?a.guestCountry:null;pendingSort=true;refresh();if(typeof active==='string'&&active==='home')rerankHome(false)}};
  window.safirLocationGov52=()=>province;window.safirLocationCountry54=()=>country?.code||'';
- window.safirLocationSortLabel52=()=>province?'رحلات أقرب للمحافظة أولًا':'الإسكندرية أولًا';
+ window.safirLocationGovOrder52=govOrder;
+ window.safirLocationSortLabel52=()=>typeof airport==='string'&&airport&&!['القاهرة','برج العرب'].includes(airport)?'حسب المطار المختار':'رحلات مطار '+rankingAirport()+' أولًا';
  window.safirLocationOpen52=()=>choose();
  if(main&&typeof window.sortOffers==='function'){
    const original=window.sortOffers;
-   window.sortOffers=function(a){const r=original.apply(this,arguments);if(province&&typeof sortMode==='string'&&sortMode==='default'&&Array.isArray(r)){
-     const pref=preferred(),rank=o=>{const airportMatch=Number(air(o)!==pref),hq=Number(areaFor(o)!==province);return airportMatch*2+hq};
-     r.sort((a,b)=>rank(a)-rank(b));
-   }return r}
+   window.sortOffers=function(a){
+     if(typeof sortMode==='string'&&sortMode==='default'&&Array.isArray(a)){
+       if(typeof airport==='string'&&airport&&!['القاهرة','برج العرب'].includes(airport))return a;
+       const pref=rankingAirport(),rank=o=>{const raw=air(o),c=typeof airportClass77==='function'?airportClass77(o?.airport):raw;
+        if(raw===pref)return 0;
+        if(c==='أكثر من مطار'&&['القاهرة','برج العرب'].includes(pref))return 1;
+        return c&&c!=='المطار يحتاج تحقق'?2:3;
+       };
+       // Stable ties stay in source order; company HQ is not evidence of departure.
+       return a.sort((a,b)=>rank(a)-rank(b));
+     }
+     return original.apply(this,arguments);
+   }
  }
  if(main&&typeof window.priority==='function'){
-   const orig=window.priority;window.priority=function(g){return province?g===province?0:g?1:2:orig.call(this,g)}
+   // This is the separate company-HQ directory rank, not the trip airport rank.
+   window.priority=function(g){return g===(province||'القاهرة')?0:g?1:2}
  }
  window.safirLocationBoot83=()=>{}; // No automatic prompt or geolocation; explicit preference action only.
  function init(){
    if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r74';D.head.append(link)}
    refresh(); // Existing preferences still restore; no consent dialogue on landing.
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});o.observe(root,{childList:true,subtree:true});
-   if(main&&province&&typeof active==='string'&&active==='home'){if(!airport){pendingAirport=true;selectRecommendedAirport(false)}else{shopPage110=1;showResults()}}
+   if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}
  }
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init()
 })();

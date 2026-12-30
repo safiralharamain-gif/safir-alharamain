@@ -206,7 +206,7 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
   let downloads=0;for(let i=0;i<p.files.length;i++){try{const a=document.createElement('a');a.href=p.urls[i];a.download=p.files[i].name;document.body.append(a);a.click();a.remove();downloads++}catch(_){}}
   let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(_){if(still()){preview.focus();preview.select()}}
   if(!still())return;
-  if(!downloads){note.textContent='تعذر بدء حفظ الصورة. احفظها بالضغط المطوّل أو جرّب مرة تانية؛ لن نفتح واتساب من غير خطوة حفظ.';return}p.manualAllowed=true;const href=bookingReadyWA112(b,text);if(!href)return;
+  if(!downloads){note.textContent='تعذر بدء حفظ الصورة. احفظها بالضغط المطوّل أو جرّب مرة تانية؛ اختار المسار النصي لو مش عايز ترفق الصورة.';return}p.manualAllowed=true;const href=bookingReadyWA112(b,text);if(!href)return;
   ready.href=href;ready.textContent='افتح واتساب مع '+contact.label+' وأرفق الصورة';share.hidden=true;share.style.display='none';widget.append(manual);manual.classList.remove('primary','bookingWa126');manual.classList.add('minor');show(ready);
   if(share69Desktop())photoShare116.desktopOptions(p.files.map(f=>f.file).filter(Boolean),text,still,widget,note,false);
   note.textContent=(downloads?'بدأ طلب حفظ الصورة؛ تأكد من حفظها على جهازك. ':'احفظ الصورة بالضغط المطوّل عليها. ')+(copied?'تم نسخ نص الرسالة. ':'انسخ النص المحدد يدويًا. ')+'واتساب لا يرفق الصورة تلقائيًا. أرفق الصورة قبل الضغط على إرسال إلى '+target+'. لم تُرسل أي رسالة.';
@@ -227,7 +227,7 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
   if(!still())return;p.ready=true;review.disabled=false;review.hidden=true;review.style.setProperty('display','none','important');show(manual);if(p.web||p.native){share.textContent='شارك الصورة والرسالة · اختار '+contact.label;show(share)}else{manual.classList.remove('minor');manual.classList.add('primary','bookingWa126');manual.textContent='احفظ الصورة وانسخ رسالة '+contact.label;footer.insertBefore(manual,ready)}
   note.textContent='الصورة والرسالة جاهزين. '+(p.web||p.native?'في المشاركة اختار بنفسك '+target+'. ':'')+'أو احفظ الصورة وانسخ النص ثم افتح المحادثة وأرفقها يدويًا. لم تُرسل أي رسالة.';
   requestAnimationFrame(()=>{if(still())widget.scrollIntoView({block:'start',behavior:'auto'})});
- }).catch(()=>{if(still()){review.disabled=false;review.hidden=false;review.style.removeProperty('display');review.textContent='أعد تجهيز الصورة والرسالة';note.textContent='تعذر تجهيز صورة الاختيار الحالي. لم تتم مشاركة النص وحده. اضغط لإعادة المحاولة.'}})
+ }).catch(()=>{if(still()){review.disabled=false;review.hidden=false;review.style.removeProperty('display');review.textContent='أعد تجهيز الصورة والرسالة';note.textContent='تعذر تجهيز صورة الاختيار الحالي. ممكن تفتح واتساب بالنص فقط أو تعيد تجهيز الصورة. لم تُرسل أي رسالة.'}})
 }
 
 function trip72Review(){
@@ -239,8 +239,8 @@ function trip72Review(){
  const copy=document.createElement('button');copy.type='button';copy.textContent='نسخ تفاصيل الرسالة';copy.hidden=true;copy.style.display='none';status.textContent='راجع الرسالة قبل فتح واتساب. لم تُرسل تلقائيًا.';
  panel.append(status,review,text,copy);mount.append(panel);
  const actions=sheet?.querySelector('.bookingActions112'),proceed=actions?.querySelector('button.primary,a.bookingWaReady112'),ready=document.createElement('a');ready.className='primary bookingWaReady112 bookingWa126';ready.textContent='افتح واتساب مع '+(businessContacts112.find(c=>c.international===b.number)?.label||'فريق سفير');ready.hidden=true;ready.style.display='none';if(proceed)proceed.replaceWith(ready);else panel.append(ready);if(actions){review.classList.add('primary','bookingWa126');actions.prepend(review)}
- bookingClearReview126(b);
- review.addEventListener('click',()=>{if(!b.number){status.textContent='اختار رقم واتساب من فريقنا.';return}const msg=bookingPrefix69(b.text);bookingMarkReviewed126(b,msg);const href=bookingCanonicalWA126(b,msg);if(!href){status.textContent='تعذر تجهيز الرسالة؛ راجع الاختيار.';return}text.value=msg;text.hidden=false;text.style.removeProperty('display');trip81ResizePreview126(text);status.textContent='راجع الصورة والرسالة قبل المشاركة.';bookingPhoto126(b,msg,panel,status,ready,copy,review,text)});
+ const textOnly=bookingTextAnchor186(b,actions||panel,()=>text.value);bookingClearReview126(b);
+ review.addEventListener('click',()=>{if(!b.number){status.textContent='اختار رقم واتساب من فريقنا.';return}const msg=bookingPrefix69(b.text);bookingMarkReviewed126(b,msg);const href=bookingCanonicalWA126(b,msg);if(!href){status.textContent='تعذر تجهيز الرسالة؛ راجع الاختيار.';return}text.value=msg;text.hidden=false;text.style.removeProperty('display');trip81ResizePreview126(text);status.textContent='راجع الصورة والرسالة قبل المشاركة.';bookingTextAction186(b,textOnly,msg);bookingPhoto126(b,msg,panel,status,ready,copy,review,text)});
  copy.addEventListener('click',async()=>{if(!bookingReadyWA112(b,text.value))return;try{await navigator.clipboard.writeText(text.value);notice('تم نسخ الرسالة')}catch(_){text.focus();text.select();notice('حدد النص وانسخه يدويًا.')}});
  ready.addEventListener('click',e=>{if(booking112!==b||!bookingCustomWA112(ready))e.preventDefault()});
 

@@ -7,7 +7,7 @@
  const by=id=>D.getElementById(id),get=name=>form.elements.namedItem(name);
  const panel=by('quick-review183'),preview=by('quick-text183'),contact=by('quick-contact183'),link=by('quick-wa183'),copy=by('quick-copy183'),status=by('quick-status183'),refNote=by('quick-reference183'),copyFallback=by('quick-copy-fallback183');
  const program=get('البرنامج المطلوب'),adults=get('عدد الكبار'),name=get('الاسم'),phone=get('رقم الموبايل');
- const mark=(v)=>String(v??'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15)).trim();
+ const mark=(v)=>String(v??'').replace(/[٠-٩۰-۹]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.includes(c)?'٠١٢٣٤٥٦٧٨٩'.indexOf(c):'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).trim();
  const safeText=v=>String(v??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim();
  const validCount=(v,min,max)=>/^\d{1,4}$/.test(v)&&Number(v)>=min&&Number(v)<=max;
  const safePhone=v=>{let val=mark(v).replace(/[\s().-]/g,'');if(val.startsWith('00'))val='+'+val.slice(2);return /^\+?\d{7,15}$/.test(val)?val:''};
@@ -15,9 +15,10 @@
  const id=one('trip'),ref=/^[A-Za-z0-9_-]{1,120}$/.test(id)&&!/^\d{7,}$/.test(id)?id:'';
  const prefill=(key,field,min,max)=>{const val=one(key);const el=get(field);if(el&&validCount(val,min,max)&&!el.value)el.value=val};
  if(ref&&!program.value){program.value=('رقم البرنامج: '+ref).length<=120?'رقم البرنامج: '+ref:ref;refNote.textContent='مرجع البرنامج من الرابط: '+ref+' · اسم العرض والتوفر والسعر يحتاجون تأكيدًا.';refNote.hidden=false}
- prefill('adults','عدد الكبار',1,1000);prefill('children','عدد الأطفال',0,20);prefill('infants','عدد الرضع',0,20);
+ prefill('adults','عدد الكبار',1,100);prefill('children','عدد الأطفال',0,20);prefill('infants','عدد الرضع',0,20);
  const room=one('room');if(/^[012]$/.test(room)&&!get('نوع الغرفة').value)get('نوع الغرفة').value=['رباعي','ثلاثي','ثنائي'][Number(room)];
  const pay=one('pay');if(['cash','installment'].includes(pay)&&!get('طريقة الدفع').value)get('طريقة الدفع').value=pay==='cash'?'كاش':'تقسيط حسب العرض';
+ form.dispatchEvent(new Event('change',{bubbles:true}));
  const contacts=window.SafirBusinessContacts168;
  const list=Array.isArray(contacts?.list)?contacts.list.filter(c=>typeof c.id==='string'&&typeof c.label==='string'&&/^201[0125]\d{8}$/.test(c.wa)):[];
  for(const c of list)contact.add(new Option(c.label+' · '+c.phone,c.id));
@@ -25,13 +26,13 @@
  const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');
  function snapshot(){
   const fullName=safeText(name.value),mobile=safePhone(phone.value),want=safeText(program.value),people=mark(adults.value);
-  if(!fullName||fullName.length>120||!mobile||!want||want.length>120||!validCount(people,1,1000))return null;
+  if(!fullName||fullName.length>120||!mobile||!want||want.length>120||!validCount(people,1,100))return null;
   return {fullName,mobile,want,people:Number(people),ref}
  }
  function text(s){
   const url=s.ref?new URL('/umrah-catalogue/web-r1/',location.origin):null;
   if(url)url.searchParams.set('trip',s.ref);
-  return ['📩 الرسالة دي جاية من '+(native?'تطبيق':'موقع')+' سفير','السلام عليكم، عندي استفسار مبدئي عن حجز عمرة.','الاسم بالكامل: '+s.fullName,'رقم واتساب: '+s.mobile,'البرنامج المطلوب: '+s.want,'عدد البالغين: '+s.people,s.ref?'مرجع عرض من الرابط: '+s.ref+' (يحتاج تأكيدًا)':'',url?url.href:'','برجاء تأكيد السعر والتوفر؛ ده استفسار مش حجزًا نهائيًا.'].filter(Boolean).join('\n')
+  return ['📩 الرسالة دي جاية من '+(native?'تطبيق':'موقع')+' سفير','السلام عليكم، عندي استفسار مبدئي عن حجز عمرة.','الاسم بالكامل: '+s.fullName,'رقم واتساب: '+s.mobile,'البرنامج المطلوب: '+s.want,'عدد البالغين: '+s.people,s.people>50?'طلب مجموعة كبيرة يحتاج مراجعة وتأكيدًا خاصًا.':'',s.ref?'مرجع عرض من الرابط: '+s.ref+' (يحتاج تأكيدًا)':'',url?url.href:'','برجاء تأكيد السعر والتوفر؛ ده استفسار مش حجزًا نهائيًا.'].filter(Boolean).join('\n')
  }
  let reviewed=null;
  function clear(){
@@ -76,3 +77,4 @@
   catch(_){if(valid()&&reviewed===exact){const ta=D.createElement('textarea');ta.value=exact.message;ta.readOnly=true;ta.rows=6;ta.setAttribute('aria-label','نص الرسالة للنسخ اليدوي');copyFallback.replaceChildren(ta);ta.focus();ta.select();status.textContent='انسخ النص المحدد بنفسك.'}}
  });
 })();
+

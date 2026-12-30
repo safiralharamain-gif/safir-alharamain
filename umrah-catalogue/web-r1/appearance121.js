@@ -1,7 +1,7 @@
 /* Optional appearance only. Reuses prefs09.dark; never changes programme or customer data. */
 (function(){
  'use strict';
- const key='appearance121Decoration', allowed=['plain','crescent','geometry'], fonts=['ابحث باسم الفندق، الشركة، الشهر أو البرنامج...'];
+ const key='appearance121Decoration', allowed=['plain','crescent','geometry'], fonts=['ابحث عن برنامج أو فندق أو شركة'];
  const reduce=typeof matchMedia==='function'?webMotionQuery108():null;
  let decor='plain',hintIndex=0,searchRef=null,scheduled=false;
  try{const saved=localStorage.getItem(key);if(allowed.includes(saved))decor=saved}catch(_){}

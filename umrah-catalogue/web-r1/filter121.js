@@ -1,6 +1,8 @@
 let sheet121=null,opener121=null,source121=null;
 const motionAllowed121=()=>!webMotionQuery108().matches;
 function budgetEligible121(o,r){return eligiblePrice95(o,r)}
+// Range only: announced EGP prices are not certified complete totals.
+function budgetRangePrice121(o,r){const p=o?.prices?.[r];return Number.isFinite(p)&&p>0&&DurationPrice119.currency(o)==='EGP'?p:0}
 function filterDraft121(){let v=id=>$(id)?.value||'';return {region:v('governorate'),chip:v('season'),payment154:paymentValue154(v('paymentFilter154')),room:rooms.indexOf(v('kind')),limit:v('maxCost'),area:v('zone'),airport:v('port'),dateFrom:v('dateFrom'),dateTo:v('dateTo'),durationMin:v('durationMin'),durationMax:v('durationMax'),searchCompany:v('companyFilter')}}
 function countDraft121(x){
  if(x.room<0||x.limit!==''&&(!Number.isFinite(+x.limit)||+x.limit<0)||x.dateFrom&&x.dateTo&&x.dateFrom>x.dateTo||x.durationMin&&x.durationMax&&+x.durationMin>+x.durationMax)return null;
@@ -25,7 +27,7 @@ function readBudget180(){
  const total=$('maxCost').value, r=rooms.indexOf($('kind').value);
  if($('basis180')?.value!=='total'||total==='')return {limit:total};
  const count=Number($('adults180').value);
- if(!Number.isInteger(count)||count<1||count>50)return {error:'اكتب عدد البالغين من ١ إلى ٥٠'};
+ if(!Number.isInteger(count)||count<1||count>100)return {error:'اكتب عدد البالغين من ١ إلى ١٠٠؛ للمجموعات الأكبر اطلب استفسارًا خاصًا.'};
  if(!validRoom139(r,count))return {error:trip72Occupancy114({r,a:count})+' جرّب التسكين الرباعي أو عدّل العدد.'};
  if(!Number.isSafeInteger(+total)||+total<=0||+total>50000000)return {error:'اكتب إجمالي الميزانية بالجنيه من ١ إلى ٥٠ مليون'};
  // Round down to piastres so a fractional share never exceeds the group ceiling.
@@ -34,7 +36,7 @@ function readBudget180(){
 function budgetSlider121(){
  const cost=$('maxCost');if(!cost||$('budgetRange121'))return;
  const field=document.createElement('div');field.className='budget121';
- field.innerHTML='<div class="pair"><label>نوع الميزانية<select id="basis180"><option value="person">للفرد</option><option value="total">إجمالي البالغين</option></select></label><label id="party180">عدد البالغين<input id="adults180" inputmode="numeric" type="number" min="1" max="50" step="1" value="2"></label></div><label>حرّك لتحديد الحد الأقصى <input id="budgetRange121" type="range" min="0" step="1" aria-label="حد الميزانية بالجنيه"></label><button id="budgetAny121" type="button">أي سعر</button><p id="budgetCount121" role="status" aria-live="polite"></p>';
+ field.innerHTML='<div class="pair"><label>نوع الميزانية<select id="basis180"><option value="person">للفرد</option><option value="total">إجمالي البالغين</option></select></label><label id="party180">عدد البالغين<input id="adults180" inputmode="numeric" type="number" min="1" max="100" step="1" value="2"></label></div><label>حرّك لتحديد الحد الأقصى <input id="budgetRange121" type="range" min="0" step="1" aria-label="حد الميزانية بالجنيه" aria-describedby="budgetRangeHelp121"></label><small id="budgetRangeHelp121">نطاق الأسعار المعلنة بالجنيه؛ التكلفة الكاملة لبعض العروض تحتاج تأكيدًا.</small><button id="budgetAny121" type="button">أي سعر</button><p id="budgetCount121" role="status" aria-live="polite"></p>';
  cost.closest('label').after(field);
  const slider=$('budgetRange121'),output=$('budgetCount121'),form=$('filterForm'),basis=$('basis180'),adults=$('adults180'),saved=currentGroup180();
  if(saved){basis.value='total';cost.value=saved.total;adults.value=saved.count}
@@ -42,12 +44,13 @@ function budgetSlider121(){
   const group=basis.value==='total',n=group?Number(adults.value):1;
   $('party180').style.display=group?'grid':'none';
   adults.disabled=!group;
-  adults.min=cost.value===''?'0':'1';
+  adults.min='1';
   cost.closest('label').firstChild.textContent=group?'إجمالي ميزانية البالغين بالجنيه':'أقصى سعر للفرد بالجنيه';
   const value=readBudget180(),draft=filterDraft121();
   draft.limit=value.limit;
-  const prices=data().filter(o=>budgetEligible121(o,draft.room)).map(o=>o.prices[draft.room]);
-  slider.max=String(Math.max(1,Math.max(0,...prices)*(n>=1&&n<=50?n:1),Number(cost.value)||0));
+  const prices=visibleOffers102().map(o=>budgetRangePrice121(o,draft.room));
+  const adultsFactor=Number.isInteger(n)&&n>=1&&n<=100?n:1;
+  slider.max=String(Math.ceil(Math.max(1,Math.max(0,...prices)*adultsFactor,Number(cost.value)||0)));
   slider.value=cost.value===''?slider.max:cost.value;
   slider.setAttribute('aria-valuetext',cost.value===''?'أي سعر':(+cost.value===0?'0 جنيه':fmt(+cost.value)));
   cost.setCustomValidity(value.error||'');

@@ -43,7 +43,7 @@ function priceCaution95(o,{proof=true,hotel=true}={}){
  if(hotel){const h=hotelCaution95(o);if(h)out.push(h)}
  return out.join(' ')
 }
-function cardCaution95(o){const r=fareRisk95(o),out=[];if(partialFlight105(o))out.push('الطيران غير مشمول');else if(r.air)out.push(r.basis?'التذكرة تقديرية '+fmt(r.basis)+' · قابلة للتغيير':'التذكرة تقديرية · قابلة للتغيير');if(r.fx)out.push('سعر الصرف متغير');if(r.starting)out.push('سعر يبدأ من');if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف غير مذكورة');if(r.fees)out.push('رسوم محتملة');if(!out.length&&!fixedPublishedFare119(o))out.push('إجمالي التكلفة محتاج تأكيد');if(hotelCaution95(o))out.push('الفندق النهائي يحتاج تحديد');return out.join(' · ')}
+function cardCaution95(o){const r=fareRisk95(o),out=[];if(partialFlight105(o))out.push('الطيران غير مشمول');else if(r.air)out.push(r.basis?'التذكرة تقديرية '+fmt(r.basis)+' · قابلة للتغيير':'التذكرة تقديرية · قابلة للتغيير');if(r.fx)out.push('سعر الصرف متغير');if(r.starting)out.push('سعر يبدأ من');if(airfareUnclear106(o)||o.estimateOnly106)out.push('بعض التكاليف غير مذكورة');if(r.fees)out.push('رسوم محتملة');if(!out.length&&!fixedPublishedFare119(o))out.push('السعر النهائي عند الاستفسار');if(hotelCaution95(o))out.push('الفندق النهائي عند الاستفسار');return out.join(' · ')}
 function materialWarning95(o){return priceCaution95(o,{proof:false})}
 function incompletePriceLabel106(o){return priceCaution95(o,{proof:false,hotel:false})}
 const flightLabel105=o=>{const warning=priceCaution95(o);return warning?'<div class="notice">'+esc(warning)+'</div>':''};

@@ -30,15 +30,26 @@
  html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .shopSearch110{margin-bottom:9px!important}
  html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSearchWrapR2{padding-block:12px!important}
 }
-/* Put return-to-top in existing desktop header's unused middle space, never over booking card. */
-@media(min-width:1200px){
- html:not(.safirNative43) body:has(.webHeaderR2) #r24BackTop:not([hidden]){inset:8px auto auto calc(50% - 23px)!important;z-index:57}
- html:not(.safirNative43) body:has(.webHeaderR2) #appearanceTop121:not([hidden]){inset:8px auto auto calc(50% - 23px)!important;z-index:57}
+/* Dock the web return-to-top outside the fixed navigation and header.
+   The native app retains its original motion controls. */
+html:not(.safirNative43) body:has(.webHeaderR2) :is(#r24BackTop,#appearanceTop121):not([hidden]){
+ inset:auto auto calc(24px + env(safe-area-inset-bottom,0px)) 16px!important;
+ z-index:48;width:46px;height:46px;
 }
-/* Mobile: reserve one 44px slot within existing bottom navigation only while back-to-top is visible. */
 @media(max-width:767px){
- body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) .webHeaderR2 #nav.r24-nav{padding-inline-end:54px!important}
- body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) #r24BackTop{inset:auto auto calc(max(6px,env(safe-area-inset-bottom)) + 7px) 15px!important;z-index:56;width:44px;height:44px}
+ html:not(.safirNative43) body:has(.webHeaderR2) :is(#r24BackTop,#appearanceTop121):not([hidden]){
+  bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+@media(max-width:1049px){
+ /* The inquiry panel is independently anchored to the navigation and has a variable height.
+    Don't put a floating shortcut on top of the price, warnings or inquiry CTA. */
+ html:not(.safirNative43) body:has(#safirStickyInquiry174:not([hidden])) :is(#r24BackTop,#appearanceTop121){visibility:hidden!important;pointer-events:none!important}
+}
+/* Preserve the existing native mobile shortcut geometry. */
+@media(max-width:767px){
+ html.safirNative43 body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) .webHeaderR2 #nav.r24-nav{padding-inline-end:54px!important}
+ html.safirNative43 body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) #r24BackTop{inset:auto auto calc(max(6px,env(safe-area-inset-bottom)) + 7px) 15px!important;z-index:56;width:44px;height:44px}
 }
 /* Specific existing mobile rule previously forced the filter strip to a clipped flex row. */
 body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]>.actions{display:grid!important}
@@ -48,7 +59,44 @@ body:not(.largeType) #page #results section[aria-label="حالة الأسعار"
  #page .shopGrid110:has(>.liveResultCard82:only-child){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center}
  #page .shopGrid110:has(>.liveResultCard82:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto;justify-content:center}
 }
-/* Large-text mode keeps the verse strip visible; dock below it, in the actual header row. */
-@media(min-width:1200px){
- html:not(.safirNative43) body.largeType:has(.webHeaderR2) #r24BackTop:not([hidden]),html:not(.safirNative43) body.largeType:has(.webHeaderR2) #appearanceTop121:not([hidden]){top:64px!important}
+
+/* The public footer has two explicit columns; long links may wrap within the second. */
+html:not(.safirNative43) .webFooterR2{grid-template-columns:minmax(0,1fr);align-items:start}
+html:not(.safirNative43) .webFooterR2>div:first-child{min-width:0;align-content:start}
+html:not(.safirNative43) .webFooterR2>div:first-child small{flex:0 0 100%;overflow-wrap:break-word}
+html:not(.safirNative43) .webFooterR2>.footerLinksR4{min-width:0;justify-content:flex-start}
+html:not(.safirNative43) .webFooterR2>.footerLinksR4>:is(a,button){max-width:100%;white-space:normal;overflow-wrap:break-word}
+html:not(.safirNative43) .webFooterR2>:is(#status,.loc52Footer){grid-column:1/-1;min-width:0}
+html:not(.safirNative43) .webFooterR2>.loc52Footer{margin:0;justify-self:stretch;text-align:start}
+@media(min-width:900px){
+ html:not(.safirNative43) .webFooterR2{grid-template-columns:minmax(230px,1fr) minmax(0,3fr)}
 }
+@media(max-width:767px){
+ html:not(.safirNative43) .webFooterR2>.footerLinksR4>:is(a,button){width:auto}
+}
+/* Explicit foreground/background pair: inherited dark-mode link styling was gold on white. */
+#serviceStrip139 .serviceHead139>a{background:#fffaf1;color:#76501e;border:1px solid #d6bd91;border-radius:8px;padding-inline:9px}
+#serviceStrip139 .serviceHead139>a:hover,#serviceStrip139 .serviceHead139>a:focus-visible{background:#f3e7d2;color:#68451b;outline:2px solid currentColor;outline-offset:2px}
+.darkType #serviceStrip139 .serviceHead139>a{background:#342d23;color:#f1d39b;border-color:#866a43}
+.darkType #serviceStrip139 .serviceHead139>a:hover,.darkType #serviceStrip139 .serviceHead139>a:focus-visible{background:#45392b;color:#ffe4ac;outline-color:currentColor}
+
+/* Restore restrained live hero movement without overriding the user's accessibility
+   settings, boot skeleton, native signed layout or hidden/offscreen states.
+   Individual transform properties avoid legacy important transform:none rules. */
+@keyframes safirCinema187{from{scale:1}to{scale:1.055}}
+@keyframes safirHeroText187{from{translate:0 4px}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.safirNative43):not(.simple79) body #page:not(:has(>#portalBootR27)) #heroR4.hero132[data-paused=false] .hero134-cinema{
+  animation:safirCinema187 12s ease-out both!important
+ }
+ html:not(.safirNative43):not(.simple79) body #page:not(:has(>#portalBootR27)) #heroR4.hero132[data-paused=false] .heroTextR4>:is(h1,h2,p,small){
+  animation:safirHeroText187 550ms ease-out both!important
+ }
+}
+body.motionHidden119 .ayahGroup51>span{animation-play-state:paused!important}
+html:not(.safirNative43) body.motionHidden119 #page #heroR4 .hero134-cinema,
+html:not(.safirNative43) body.motionHidden119 #page #heroR4 .heroTextR4>*,
+html:not(.safirNative43) #heroR4.motionTouch119 .hero134-cinema{
+ animation-play-state:paused!important
+}
+
