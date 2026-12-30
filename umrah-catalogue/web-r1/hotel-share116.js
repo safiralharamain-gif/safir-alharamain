@@ -41,26 +41,25 @@ async function build(s){await contactsForHotelShare();const registry=window.Safi
  if(photo)try{picture=await image(BASE+photo.thumb)}catch(_){}
  const hasPhoto=!!picture;
  if(!picture){const file=id.startsWith('madina:')?'madina-city-768.webp':'makkah-city-768.webp';try{picture=await image(BASE+'hero31/'+file);cityPicture=true}catch(_){}}
- const disclosure=hasPhoto?(photo.coverCaption||photo.caption):'صورة توضيحية '+(id.startsWith('madina:')?'للمدينة':'لمكة')+'، ليست صورة الفندق';
+ const disclosure=hasPhoto?(photo.coverCaption||photo.caption):'صورة '+(id.startsWith('madina:')?'المدينة':'مكة')+' التوضيحية، ليست الفندق';
  const c=D.createElement('canvas');c.width=1200;const x=c.getContext('2d');
  // Keep the exact available address on the card; split wrapping lines without an ellipsis.
- const confirmedAddress=rows.some(v=>v.label==='عنوان الفندق');const addressLines=[...(!confirmedAddress?['الموقع وفق المعلومات المنشورة؛ تحقق من المدخل']:[]),...address.flatMap(v=>wrap(x,v,32))];
- const highlights=rows.filter(v=>/المسافة|الوصول للحرم|الانتقالات|كبار السن|سهولة الوصول|التصنيف الرسمي/.test(v.label)).slice(0,4);
+ const confirmedAddress=rows.filter(v=>v.label==='عنوان الفندق').map(v=>v.value);const knownAddress=uniq(confirmedAddress.length?confirmedAddress:address).filter(v=>!/(?:يحتاج|غير متاح|غير مذكور|لم يتوفر)/.test(v));const addressLines=knownAddress.flatMap(v=>wrap(x,v,32));
+ const highlights=rows.filter(v=>/المسافة|الوصول للحرم|الانتقالات|كبار السن|سهولة الوصول|التصنيف الرسمي/.test(v.label)&&String(v.value).length<=110&&!/(?:يحتاج|غير مؤكد|غير مذكور|غير متحققة|ليست مسافة مشي|لا نضمن|تخضع للتوافر|لم نقس)/.test(v.value)).slice(0,3);
  const highlightLines=highlights.flatMap(v=>wrap(x,v.label+': '+v.value,27));
- const credit=hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]).flatMap(v=>wrap(x,v,18)):['المعلومات الكاملة والمصادر والرابط في النص المرفق.'];
+ const credit=hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]).flatMap(v=>wrap(x,v,18)):['التفاصيل والمصادر في الرابط.'];
  const displayHeight=cityPicture?440:330;const picHeight=picture?displayHeight+104:0;
  c.height=(picture?470:510)+addressLines.length*43+picHeight+highlightLines.length*37+credit.length*28;
  x.fillStyle='#faf8f3';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#c6a15b';x.lineWidth=4;x.strokeRect(20,20,c.width-40,c.height-40);
  x.fillStyle='#efe4cb';x.fillRect(42,40,1116,53);paint(x,'سفير الحرمين · دليل الفنادق',65,35,true);paint(x,h,129,48,true);paint(x,city,192,34,true);
- let y=248;paint(x,'العنوان / الموقع',y,29,true);y+=38;for(const v of addressLines){paint(x,v,y,32);y+=43}
+ let y=248;if(addressLines.length){paint(x,'العنوان / الموقع',y,29,true);y+=38}for(const v of addressLines){paint(x,v,y,32);y+=43}
  if(picture){const k=Math.min(1060/picture.naturalWidth,displayHeight/picture.naturalHeight);x.drawImage(picture,(1200-picture.naturalWidth*k)/2,y,picture.naturalWidth*k,picture.naturalHeight*k);y+=displayHeight;x.fillStyle='#f0e2bd';x.fillRect(42,y+5,1116,60);paint(x,disclosure,y+35,30,true);y+=104}
- else{paint(x,'بطاقة معلومات الفندق — لا توجد صورة متاحة',y,28,true);y+=40}
+ 
  for(const v of highlightLines){paint(x,v,y,27);y+=37}
  for(const v of credit){paint(x,v,y,18);y+=28}
  if(hasPhoto){paint(x,'التفاصيل الكاملة والمصادر في النص المرفق.',y,23);y+=30}x.fillStyle='#efe4cb';x.fillRect(42,y,1116,98);x.font='bold 26px Shamel,Arial,sans-serif';x.direction='ltr';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#26392e';x.fillText(contactText(primary),600,y+27,1060);x.fillText(contactText(other),600,y+67,1060);
  const enc=q=>new Promise(r=>c.toBlob(r,'image/jpeg',q));let blob;for(const q of [.94,.90,.86,.80,.74,.68,.60]){blob=await enc(q);if(blob?.size&&blob.size<=400000)break}if(!blob?.size||blob.size>400000)throw Error('encode');
- const locationLines=maps.length?maps.map(v=>'📍 خريطة الموقع: '+v):[];
- const title=(/^فندق(?:\s|$)/.test(h)?h:'فندق '+h)+' في '+city;const caption=['🏨 '+title,hasPhoto?('الصورة: '+disclosure):cityPicture?disclosure:'لا توجد صورة للفندق متاحة.',...rows.map(v=>v.label+': '+v.value),...(!address.length?['العنوان الدقيق يحتاج تأكيدًا.']:[]),...locationLines,...notices.map(v=>'تنبيه: '+v),...sources,...(hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]):[]),'',contactText(primary),contactText(other),'','🕋 شاهد برامج العمرة المرتبطة بالفندق داخل سفير','',url].join('\n');
+ const title=(/^فندق(?:\s|$)/.test(h)?h:'فندق '+h)+' في '+city;const details=[...knownAddress.map(v=>'العنوان: '+v),...highlights.map(v=>v.label+': '+v.value)];const caption=['🏨 '+title,...details,...(picture?[disclosure]:[]),...(hasPhoto?uniq([photo.author&&photo.license?photo.author+' · '+photo.license:'',photo.shareCredit||photo.modifications,photo.source,photo.licenseUrl]):[]),'',contactText(primary),contactText(other),'','التفاصيل وبرامج الفندق:','',url].join('\n');
  return {blob,caption,title,file:new File([blob],hasPhoto?'Safir-hotel.jpg':'Safir-hotel-information.jpg',{type:'image/jpeg'}),url,key:keyOf(s),hasPhoto,cityPicture,displayOnlyPhoto:!photo&&!!window.SafirHotelPhoto115?.get(id)?.photos?.some(p=>p.role==='exterior'&&p.rights?.display===true&&p.rights?.exactProperty===true)};
 }
 let prepared=null,pending=null,sequence=0,preview=null,previewURL=null,previewValue=null;

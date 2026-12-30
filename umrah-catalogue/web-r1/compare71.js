@@ -19,21 +19,22 @@ window.comparePeriod166=o=>!compareDates166(o).start?clean(durationCopy122(o?.pe
 const native=()=>typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42;const nativePhoto44=()=>!!window.SafirNativePhoto44?.enabled;
 function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
 function btn71(label,action,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',action);return b}
+function exportFields203(rows,fields,r){return fields.filter(([label])=>label!=='تنبيه السعر والفندق').map(([label,values])=>[label.replace(/\s*\(الموعد يحتاج تأكيدًا\)/g,''),values.map(v=>publicShareKnown203(clean(v)))]).concat([['أساس السعر المعلن',rows.map(o=>o.prices?.[r]>0?publicSharePriceHint203(o):'')]]).filter(([,v])=>v.some(Boolean))}
 function caption(rows,r,url,diffs,fields,compact=false){
  const n=Number(new URL(url).searchParams.get('adults')),adults=Number.isInteger(n)&&n>=1&&n<=50?n:[4,3,2][r];const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' · '+programsLabel122(rows.length)+' · '+adultsLabel122(adults),trip72Occupancy114({r,a:adults}),''];
  rows.slice(0,8).forEach((o,i)=>{
-  if(diffs||compact){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(durationCopy122(o.title)));for(const [label,values] of fields)if(label!=='تنبيه السعر والفندق'&&label!=='التسكين وعدد البالغين')lines.push(clean(label)+': '+(clean(values[i])||'غير معلن'));if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
+  if(diffs||compact){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(durationCopy122(o.title)));for(const [label,values] of fields)if(label!=='تنبيه السعر والفندق'&&label!=='التسكين وعدد البالغين'){const v=publicShareKnown203(clean(values[i]));if(v)lines.push(clean(label)+': '+v)};if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
   const date=compare71Date(o),end=compareReturn166(o),days=DurationPrice119.duration(o),period=comparePeriod166(o);
-  lines.push((i+1)+') '+clean(companyName(o)), '📅 موعد السفر: '+(date||'يحتاج تأكيدًا'), 'موعد العودة: '+(end||'يحتاج تأكيدًا'), 'مدة الرحلة: '+(days?daysLabel122(days):'تحتاج تأكيدًا'));
-  if(period)lines.push('الفترة المعلنة (الموعد يحتاج تأكيدًا): '+period);
-  lines.push('🏨 مكة: '+hotelCompare122(o,'hotel').display+' | المدينة: '+hotelCompare122(o,'madina').display,'✈️ '+(clean(o.airport)||'المطار غير معلن')+(o.flight?' · '+clean(o.flight):''),'💰 '+(o.prices?.[r]>0?roomPriceLabel114(r)+': '+priceDisplay106(o,r):'السعر غير معلن'));
+  lines.push((i+1)+') '+[publicShareKnown203(companyName(o)),clean(durationCopy122(o.title))].filter(Boolean).join(' · '));if(date)lines.push('موعد السفر: '+date);if(end)lines.push('موعد العودة: '+end);if(days)lines.push('مدة الرحلة: '+daysLabel122(days));
+  if(publicShareKnown203(period))lines.push('الفترة المعلنة: '+period);
+  const hotels=[publicShareKnown203(o.hotel)?'مكة: '+publicShareKnown203(o.hotel):'',publicShareKnown203(o.madina)?'المدينة: '+publicShareKnown203(o.madina):''].filter(Boolean);if(hotels.length)lines.push(hotels.join(' | '));const air=[publicShareKnown203(o.airport),publicShareKnown203(o.flight)].filter(Boolean);if(air.length)lines.push(air.join(' · '));if(o.prices?.[r]>0)lines.push(roomPriceLabel114(r)+' حسب الإعلان: '+priceDisplay106(o,r));
   if(validRoom139(r,adults)&&DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[r])&&o.prices[r]>0)lines.push('إجمالي أسعار البالغين المعلنة: '+(startPrice95(o)?'يبدأ من ':'')+fmt(o.prices[r]*adults));
-  if(o.installments===true)lines.push('💳 تقسيط معلن'+(o.plan?' · '+clean(o.plan):''));
+  if(o.installments===true)lines.push('تقسيط معلن');
   lines.push('');
  });
- const warnings=new Map();rows.forEach((o,i)=>{const w=priceCaution95(o);if(w){const a=warnings.get(w)||[];a.push(i+1);warnings.set(w,a)}});for(const [w,ids] of warnings)lines.push('⚠️ '+(ids.length===rows.length?'تنبيه مشترك لجميع البرامج':'البرامج '+ids.join('، '))+': '+w);if(warnings.size)lines.push('');
+ const warnings=new Map();rows.forEach((o,i)=>{const w=o.prices?.[r]>0?publicSharePriceHint203(o):'';if(w){const a=warnings.get(w)||[];a.push(i+1);warnings.set(w,a)}});for(const [w,ids] of warnings)lines.push((ids.length===rows.length?'أساس الأسعار':'البرامج '+ids.join('، '))+': '+w);if(warnings.size)lines.push('');
  if(rows.length>8)lines.push('وباقي '+(rows.length-8)+' برنامج في صورة الجدول والرابط.','');
- lines.push(!validRoom139(r,adults)?'الأسعار للفرد فقط.':'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.','الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات يؤثر على المقارنة.', '',(window.SafirBusinessContacts168?.list||[]).map(c=>c.phone).reduce((a,n,i)=>(a+(i===0?'':i===4?'\n':'  |  ')+n),''),'','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':','',url);
+ lines.push(!validRoom139(r,adults)?'الأسعار للفرد فقط.':'الإجمالي المعلن للبالغين فقط.','التفاصيل الكاملة لكل برنامج في الرابط.', '',(window.SafirBusinessContacts168?.list||[]).map(c=>c.phone).reduce((a,n,i)=>(a+(i===0?'':i===4?'\n':'  |  ')+n),''),'','📲 افتح نفس المقارنة'+(diffs?' (الاختلافات فقط)':'')+':','',url);
  return lines.join('\n')
 }
 function valid(){if(!state||window.SafirControl81?.fresh()!==true||window.safirRevisionPending50?.())return false;try{if(state.selection&&state.selection()!==state.selectionKey)return false;const current=new Map(data().map(o=>[o.id,o]));return state.rows.every(o=>{const now=current.get(o.id);return now&&snapshot115(now)===state.snapshots.get(o.id)})}catch(_){return false}}
@@ -44,7 +45,7 @@ function watchPreview(){const page=document.getElementById('page');if(page){watc
 function close(){if(!modal)return false;sequence++;stopWatcher();urls.forEach(x=>URL.revokeObjectURL(x));urls=[];files=[];nativeImages44=[];state=null;const d=modal;modal=null;try{if(d.open)d.close()}catch(_){}d.remove();focus?.focus?.({preventScroll:true});focus=null;return true}
 window.closeCompare71=close;
 function balancedWords(ctx,text,max){const units=String(text||'').trim().replace(/(\d[\d,٬.]*)(?=\s+(?:جنيه|ج(?:\s|$)|يومًا|أيام|ليالٍ|ليلة))/g,'$1').split(/\s+/).filter(Boolean),out=[];let line='';for(let i=0;i<units.length;i++){let w=units[i];if(/^\d[\d,٬.]*$/.test(w)&&/^(?:جنيه|ج|يومًا|أيام|ليالٍ|ليلة)$/.test(units[i+1]||''))w+=' '+units[++i];const next=line?line+' '+w:w;if(ctx.measureText(next).width<=max){line=next;continue}if(line){out.push(line);line=''}if(ctx.measureText(w).width<=max){line=w;continue}for(const c of Array.from(w)){if(line&&ctx.measureText(line+c).width>max){out.push(line);line=''}line+=c}}if(line)out.push(line);if(out.length>1&&out.at(-1).split(' ').length===1){const p=out.at(-2).split(' '),last=out.at(-1);const take=/^(?:جنيه|ج|يومًا|أيام|ليالٍ|ليلة)$/.test(p.at(-1))&&/^\d[\d,٬.]*$/.test(p.at(-2)||'')?2:1,tail=p.slice(-take).join(' ');if(p.length>take+1&&ctx.measureText(tail+' '+last).width<=max){out[out.length-2]=p.slice(0,-take).join(' ');out[out.length-1]=tail+' '+last}}return out}
-function wrap(ctx,value,width,trusted=false){const x=(trusted?String(value??''):clean(value))||'غير معلن';return balancedWords(ctx,x,width)}
+function wrap(ctx,value,width,trusted=false){const x=(trusted?String(value??''):clean(value));return x?balancedWords(ctx,x,width):[]}
 function fields128(fields,mode){
  if(mode!=='compact')return fields;
  return fields.filter(([label])=>label===roomPriceLabel114(state.r)||label.startsWith('إجمالي أسعار ')||['التسكين وعدد البالغين','موعد السفر','موعد العودة','مدة الرحلة','الفترة المعلنة (الموعد يحتاج تأكيدًا)','مطار السفر','فندق مكة','فندق المدينة','تنبيه السعر والفندق'].includes(label))
@@ -54,7 +55,7 @@ async function image(rows,table,r,i,total,mode){
  const n=rows.length,pad=22,labelW=280,cellW=440,W=labelW+n*cellW;
  const c=document.createElement('canvas');c.width=W;c.height=900;const g=c.getContext('2d');if(!g)throw Error('canvas');
  const font=(size,b=false)=>(b?'700 ':'400 ')+size+'px Shamel, Arial, sans-serif';
- const blocks=[['التفاصيل',rows.map(o=>clean(companyName(o))+' | '+clean(durationCopy122(o.title)))],...table];
+ const blocks=[['التفاصيل',rows.map(o=>[publicShareKnown203(companyName(o)),clean(durationCopy122(o.title))].filter(Boolean).join(' | '))],...exportFields203(rows,table,r)];
  const layouts=blocks.map(([label,values],k)=>{
   g.font=font(k===0?30:27,k===0||label===roomPriceLabel114(r));const merged=k>0&&['تنبيه السعر والفندق','التسكين وعدد البالغين'].includes(label)&&values.every(v=>v===values[0]);let lines=merged?[wrap(g,values[0],n*cellW-pad*2,label==='تنبيه السعر والفندق')]:values.map(v=>wrap(g,v,cellW-pad*2,label==='تنبيه السعر والفندق'));g.font=font(26,true);let labels=wrap(g,label,labelW-pad*2);
   let h=Math.max(k===0?104:74,Math.max(labels.length,...lines.map(a=>a.length))*40+pad*2);return {label,labels,lines,h,merged}
@@ -73,7 +74,7 @@ async function image(rows,table,r,i,total,mode){
   for(let x=0;x<(l.merged?1:n);x++){const right=W-labelW-x*cellW;g.strokeStyle='#d4bd87';g.beginPath();g.moveTo(right,y);g.lineTo(right,y+l.h);g.stroke();l.lines[x].forEach((line,j)=>g.fillText(line,right-(l.merged?n*cellW:cellW)/2,y+pad+j*40))}
   y+=l.h
  }
- g.font=font(24);g.fillStyle='#3c3020';g.fillText('إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.',W/2,y+14);g.fillText('الأسعار المعلنة والتوفر حسب وقت الحجز. اختلاف المدة والخدمات مهم.',W/2,y+54);
+ g.font=font(24);g.fillStyle='#3c3020';g.fillText('إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.',W/2,y+14);g.fillText('التفاصيل الكاملة لكل برنامج في الرابط.',W/2,y+54);
  const registry=window.SafirBusinessContacts168;const contacts=registry?.list||[],primary=contacts.slice(0,4),other=contacts.slice(4),contactText=a=>a.map(c=>c.phone).join('  |  ');g.fillStyle='#f1e6cc';g.fillRect(22,y+88,W-44,91);g.direction='ltr';g.textAlign='center';g.fillStyle='#26392e';g.font=font(27,true);g.fillText(contactText(primary),W/2,y+98,W-88);g.fillText(contactText(other),W/2,y+137,W-88);
  return window.SafirImageQuality140.encode(c,Math.floor(900000/Math.max(total,2)),.85)
 }
