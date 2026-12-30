@@ -14,7 +14,7 @@ const state=v=>({version:1,favorites:ids(v?.favorites,500),compare:ids(v?.compar
 const FIELDS=['favorites','compare','recent','followedCompanies','prefs'];
 const patch=v=>Object.fromEntries(FIELDS.filter(k=>Object.hasOwn(v||{},k)).map(k=>[k,state(v)[k]]));
 const local={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch{return false}},json(k){try{return JSON.parse(this.get(k)||'null')}catch{return null}}};
-let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=null,timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,remember,loginPane,guestUi=null;
+let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=null,timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,sessionMode205,sessionNote205,loginPane,guestUi=null;
 const el=(tag,cls,t)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
 const session={get(){try{return sessionStorage.getItem(FLAG)}catch{return null}},set(v){try{v?sessionStorage.setItem(FLAG,v):sessionStorage.removeItem(FLAG)}catch{}}};
 let persistLogin=local.get(FLAG)==='1'||!session.get();
@@ -125,7 +125,7 @@ function buttons(){
  if(!btn)return;
  btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك مجانًا بـ Google';
  if(settings&&!ready)settings.hidden=true;
- if(loginPane)loginPane.hidden=ready;if(remember)remember.disabled=loading;if(ready){btn.setAttribute('aria-expanded',String(!settings.hidden))}else btn.removeAttribute('aria-expanded')
+ if(loginPane)loginPane.hidden=ready;if(sessionMode205){sessionMode205.disabled=loading;sessionMode205.textContent=persistLogin?'جهاز مشترك؟ احفظ الدخول للجلسة دي بس':'خلّي دخولي محفوظ على الجهاز'}if(sessionNote205)sessionNote205.textContent=persistLogin?'دخولك يفضل محفوظ على الجهاز لحد ما تسجّل خروج، طالما الجلسة صالحة.':'دخولك محفوظ في الجلسة دي بس. لو قفلتها هتحتاج تسجّل دخول تاني.';if(ready){btn.setAttribute('aria-expanded',String(!settings.hidden))}else btn.removeAttribute('aria-expanded')
 }
 function persist(){if(!user||!current)return;local.set(key(user,'cache'),JSON.stringify(current));local.set(key(user,'queue'),Object.keys(pending).length?JSON.stringify(pending):null)}
 function display(s,cb){
@@ -191,9 +191,23 @@ async function init(){
 async function login(){
  if(loading||ready)return;loading=true;status('بنفتح تسجيل دخول Google الرسمي…');buttons();
  try{await init();if(validUser(auth.currentUser)){if(!ready)await accept(auth.currentUser);return}
-  loading=true;buttons();persistLogin=remember?.checked!==false;await A.setPersistence(auth,persistLogin?A.browserLocalPersistence:A.browserSessionPersistence);
+  loading=true;buttons();await A.setPersistence(auth,persistLogin?A.browserLocalPersistence:A.browserSessionPersistence);
   await A.signInWithPopup(auth,provider);
  }catch(e){loading=false;buttons();status('ما قدرناش نفتح نافذة Google. اضغط تسجيل الدخول مرة تانية، أو افتح بوابة الحساب.');if(portalLink)portalLink.hidden=false}
+}
+/* R205: persistent by default; explicit shared-device choice stays in account settings.
+ * Firebase manages the credential. Existing flags only describe the chosen persistence mode. */
+async function changeSessionMode205(){
+ if(loading||!ready||!validUser(auth?.currentUser)||!user||user.uid!==auth.currentUser.uid)return;
+ const next=!persistLogin,uid=user.uid,ticket=serial;loading=true;buttons();
+ try{
+   await A.setPersistence(auth,next?A.browserLocalPersistence:A.browserSessionPersistence);
+   if(ticket!==serial||!ready||auth.currentUser?.uid!==uid)return;
+   persistLogin=next;
+   if(next){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}
+   status(next?'دخولك محفوظ على الجهاز.':'دخولك محفوظ للجلسة الحالية بس.');
+ }catch{status('تعذر تغيير طريقة حفظ الدخول. جرّب مرة تانية.')}
+ finally{if(ticket===serial){loading=false;buttons()}}
 }
 async function logout(){
  if(!user||!auth)return;loading=true;buttons();const ok=await flush();
@@ -264,13 +278,13 @@ function mount(){
  btn=el('button','account65-login','سجّل حسابك مجانًا بـ Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));return}if(loading)return;dismissWelcome187();login()});
  actions.append(btn);
  const box=el('div','account65-box');out=el('p','account65-status','');out.setAttribute('role','status');
- const lab=el('label','account65-remember');remember=el('input');remember.type='checkbox';remember.checked=true;lab.append(remember,D.createTextNode(' تذكر دخولي'));
+ sessionNote205=el('p','account65-status','');sessionMode205=el('button','account65-out','جهاز مشترك؟ احفظ الدخول للجلسة دي بس');sessionMode205.type='button';sessionMode205.addEventListener('click',changeSessionMode205);
  portalLink=el('a','personal63-link','بوابة الحساب');portalLink.href=PORTAL;portalLink.hidden=true;
  settings=el('div','account65-options');settings.hidden=true;
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,signout);settings.hidden=true;loginPane=el('div','account65-loginPane117');loginPane.id='account65-loginPane117';loginPane.hidden=false;const privacy=el('a','account65-privacy193','الخصوصية');privacy.href=ROOT+'services/privacy.html';loginPane.append(lab,privacy);box.append(loginPane,out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
+ settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;loginPane=el('div','account65-loginPane117');loginPane.id='account65-loginPane117';loginPane.hidden=false;const privacy=el('a','account65-privacy193','الخصوصية');privacy.href=ROOT+'services/privacy.html';loginPane.append(privacy);box.append(loginPane,out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
  if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}else mountWelcome187(bar);
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();

@@ -1,0 +1,26 @@
+/* Compact display only; existing account, travel preferences and navigation stay intact. */
+#safirUtility143 .safirDateReplaced205[hidden],.safirReview205[hidden],.safirCal205 [hidden]{display:none!important}
+#safirUtility143{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+#safirUtility143>.safirHomeCal205{flex:1 1 340px;min-width:0}
+.safirCal205{box-sizing:border-box;display:block!important;color:var(--ink,#20372e);background:#fff;border:1px solid #e5ded1;border-radius:12px;padding:6px 10px;min-width:0;line-height:1.35;text-align:start}
+.safirCal205 .safirCalTop205{display:grid;grid-template-columns:minmax(73px,.75fr) minmax(0,1.7fr);align-items:center;gap:9px}
+.safirCal205 .safirClockBox205{display:grid;gap:2px;border-inline-end:1px solid #e8dfca;padding-inline-end:8px;min-width:0}
+.safirCal205 .safirClockBox205 time{display:block;font:700 clamp(19px,2vw,25px)/1.15 Shamel,Arial,sans-serif;white-space:nowrap;color:#806022}
+.safirCal205 .safirClockBox205 small,.safirCal205 .safirDateWords205 small{display:block;color:#62563e;font-size:12px;line-height:1.35}
+.safirCal205 .safirDateWords205 strong{display:block;margin:0;color:#20372e;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.safirCal205 .safirCalBottom205{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;margin-top:2px;min-width:0}
+.safirCal205 .safirCountdown205{display:flex;flex-wrap:wrap;gap:3px 10px;min-width:0;flex:1}
+.safirCal205 .safirCountdown205 span{font-size:12px;color:#806022;font-weight:700;line-height:1.35}
+.safirCal205 .safirCalendarAbout205{margin:0;padding:0;border:0;background:transparent;min-width:0}
+.safirCal205 .safirCalendarAbout205[open]{flex:1 1 100%}
+.safirCal205 .safirCalendarAbout205 summary{cursor:pointer;display:list-item;font-size:12px;min-height:38px;padding:9px 5px;color:#6a5127;line-height:1.4;text-decoration:underline;text-underline-offset:2px}
+.safirCal205 .safirCalendarAbout205 p{margin:0 0 6px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.safirCal205 .safirCalendarAbout205 a{color:#6a5127;display:inline!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;font-size:inherit!important;text-decoration:underline}
+.safirReview205{display:flex;flex:0 1 auto;align-items:center;justify-content:center;gap:6px;flex-direction:column;min-width:0;padding:6px 12px;border:1px solid #e5ded1;background:#fff;border-radius:12px;color:#20372e;text-align:center;line-height:1.35}
+.safirReview205 small{font-size:12px;color:#62563e}.safirReview205 strong{font-size:14px;color:#806022;overflow-wrap:anywhere}
+.safirCal205.p47DateCard{width:auto;max-width:100%;margin-block:6px;padding:8px 12px}
+body.darkType .safirCal205,body.darkType .safirReview205{background:#232c30!important;border-color:#4d5b62!important;color:#f7f1e6!important}
+body.darkType .safirCal205 :is(small,strong,time,.safirCountdown205 span,summary,a),body.darkType .safirReview205 :is(small,strong){color:#f0e0bf!important}
+body.darkType .safirCal205 .safirClockBox205{border-color:#4d5b62}
+@media(max-width:650px){#safirUtility143>.safirHomeCal205{flex-basis:100%;padding:5px 8px}#safirUtility143>.safirReview205{flex:1 1 100px;padding:5px 8px;gap:3px}#safirUtility143>.safirDownloadNudge143{flex:1 1 145px}#safirUtility143>.safirDownloadNudge143 a{font-size:12px!important}.safirCal205 .safirCalTop205{gap:7px}.safirCal205 .safirCalendarAbout205 summary{min-height:44px;padding:13px 3px}.safirCal205 .safirCountdown205 span{font-size:11px}.safirCal205 .safirDateWords205 strong{font-size:13px}.safirCal205 .safirDateWords205 small,.safirCal205 .safirClockBox205 small{font-size:11px}}
+body.largeType .safirCal205 .safirDateWords205 strong,body.largeType .safirReview205 strong{font-size:1rem}body.largeType .safirCal205 :is(small,summary,.safirCountdown205 span),body.largeType .safirReview205 small{font-size:.85rem}
