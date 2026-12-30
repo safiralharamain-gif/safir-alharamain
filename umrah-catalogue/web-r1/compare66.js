@@ -42,7 +42,7 @@ function tradeoffs(rows,r){
   const startLine=compareDateField(starts,'موعد السفر'),endLine=compareDateField(ends,'موعد العودة');
   const ds=[...new Set(durations.filter(Boolean))];
   if(rows.length===2&&starts.every(Boolean)&&starts[0]===starts[1]&&durations.every(Boolean)&&durations[0]!==durations[1]){
-   const longer=durations[1]>durations[0]?'الثاني':'الأول',diff=Math.abs(durations[1]-durations[0]);lines.push('البرنامجان بنفس موعد السفر: '+share69Date(starts[0])+'؛ البرنامج '+longer+' أطول بـ'+daysLabel122(diff)+'.');
+   const longer=durations[1]>durations[0]?'الثاني':'الأول',diff=Math.abs(durations[1]-durations[0]);lines.push('البرنامجان بنفس موعد السفر: '+share69Date(starts[0])+'؛ البرنامج '+longer+' أطول بـ'+daysLabel122(diff,true)+'.');
   }else{
    if(startLine)lines.push(startLine);
    if(ds.length>1)lines.push('مدة الرحلة مختلفة: '+ds.map(daysLabel122).join('، ')+(durations.every(Boolean)?'.':'؛ مدة بعض البرامج تحتاج تأكيدًا.'));

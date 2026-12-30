@@ -18,8 +18,8 @@
    const d=new Date(o.start+'T00:00:00Z');
    if(Number.isFinite(d.valueOf())&&d.toISOString().slice(0,10)===o.start)date=d.toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
   }
-  const period=safeText(o.period),title=safeText(o.title)||'برنامج عمرة',firm=safeText(o.company)||'الشركة غير محددة';
-  const days=Number.isInteger(o.days)&&o.days>0&&o.days<=365?o.days+' يوم':'المدة غير محددة';
+  const period=safeText(o.period),title=(typeof durationCopy122==='function'?durationCopy122(safeText(o.title)):safeText(o.title))||'برنامج عمرة',firm=safeText(o.company)||'الشركة غير محددة';
+  const days=Number.isInteger(o.days)&&o.days>0&&o.days<=365?(typeof daysLabel122==='function'?daysLabel122(o.days):o.days===1?'يوم واحد':o.days===2?'يومان':o.days+' '+(o.days<=10?'أيام':'يومًا')):'المدة غير محددة';
   const suppliedLogo=typeof options.logo==='function'?String(options.logo(o.company,o.license)||''):'';
   const logo=/^(?:firm\d{1,5}\.png|logowide\.png)$/.test(suppliedLogo)?suppliedLogo:'';
   const noFlight=!!(o.flightExcluded105||/تذكرة الطيران غير مشمول|غير شامل[ة]? (?:تذكرة )?الطيران|بدون (?:تذكرة )?طيران/.test(String(o.excluded||'')+' '+String(o.title||'')));

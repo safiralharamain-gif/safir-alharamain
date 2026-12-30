@@ -28,7 +28,7 @@ function sync(){
  const href=publicTripURL49(o);if(!href)return;const url=new URL(href);url.searchParams.set('room',String(r));
  const price=priceDisplay106(o,r),warning=priceCaution95(o),leadSnapshot=snapshot115(o);
  const a=mk('a','earlyPrice112');a.id='earlyPrice112';a.href=url.href;a.dataset.id=o.id;a.dataset.room=String(r);
- const copy=mk('span','earlyPriceCopy112');copy.append(mk('small','earlyPriceLabel112','عرض من البرامج الحالية · التفاصيل ←'),mk('strong','earlyPriceHotel112',featuredHotelR3(o)+' · '+companyName(o)));const date=share69Date(o.start),days=DurationPrice119.duration(o),meta=[safePublicText100(o.airport||''),date,days?days+' يومًا':''].filter(Boolean).join(' · ');if(meta)copy.append(mk('small','earlyPriceMeta117',meta));
+ const copy=mk('span','earlyPriceCopy112');copy.append(mk('small','earlyPriceLabel112','عرض من البرامج الحالية · التفاصيل ←'),mk('strong','earlyPriceHotel112',featuredHotelR3(o)+' · '+companyName(o)));const date=share69Date(o.start),days=DurationPrice119.duration(o),meta=[safePublicText100(o.airport||''),date,days?daysLabel122(days):''].filter(Boolean).join(' · ');if(meta)copy.append(mk('small','earlyPriceMeta117',meta));
  const amount=mk('span','earlyPriceAmount112');amount.append(mk('b','earlyPriceValue112',price),mk('small','earlyPriceUnit112',roomPriceLabel114(r)));
  const note=mk('small','earlyPriceNote112',warning||'راجع السعر والتوفر مع الشركة.');
  a.append(copy,amount,note);

@@ -93,9 +93,17 @@ function addSpend09(e){e.preventDefault();let b=read('money09',{rate:'',budget:'
 function removeSpend09(i){let b=read('money09',{rate:'',budget:'',spend:[]});if(confirm('حذف المصروف؟')){b.spend.splice(i,1);save('money09',b);render()}}
 let compareCount=read('compareCount09',2),compareOrigin122=null;
 function adultsLabel122(n){n=Number(n);return n===1?'بالغ واحد':n===2?'بالغان':n+' '+(n>=3&&n<=10?'بالغين':'بالغًا')}
-function daysLabel122(n){n=Number(n);return n===1?'يوم واحد':n===2?'يومان':n+' '+(n>=3&&n<=10?'أيام':'يومًا')}
-function durationCopy122(v){return String(v??'').replace(/([0-9٠-٩]{1,2})\s*(?:أيام|ايام|يومًا|يوما|يوم)(?![\p{L}])/gu,(_,n)=>daysLabel122(Number(n.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632))))) }
-function programsLabel122(n){n=Number(n);return n===1?'برنامج واحد':n===2?'برنامجان':n+' '+(n>=3&&n<=10?'برامج':'برنامجًا')}
+/* Display-only Arabic counting: do not change stored numbers, program IDs or comparison rules. */
+const ArabicUnits175=Object.freeze({day:['يوم','يوم واحد','يومان','يومين','أيام','يومًا'],night:['ليلة','ليلة واحدة','ليلتان','ليلتين','ليالٍ','ليلةً'],program:['برنامج','برنامج واحد','برنامجان','برنامجين','برامج','برنامجًا'],company:['شركة','شركة واحدة','شركتان','شركتين','شركات','شركةً'],record:['سجل','سجل واحد','سجلان','سجلين','سجلات','سجلًا'],alternative:['بديل','بديل واحد','بديلان','بديلين','بدائل','بديلًا']});
+function arabicCountLabel175(n,unit,oblique=false){n=Number(n);const u=ArabicUnits175[unit];if(!u||!Number.isInteger(n)||n<0)return 'غير محدد';if(n===0)return '0 '+u[0];if(n===1)return u[1];if(n===2)return u[oblique===true?3:2];return n+' '+(n>=3&&n<=10?u[4]:n>=100&&n%100===0?u[0]:u[5])}
+function daysLabel122(n,oblique=false){return arabicCountLabel175(n,'day',oblique)}
+function nightsLabel175(n,oblique=false){return arabicCountLabel175(n,'night',oblique)}
+function companiesLabel175(n){return arabicCountLabel175(n,'company')}
+function recordsLabel175(n){return arabicCountLabel175(n,'record')}
+function programsLabel122(n){return arabicCountLabel175(n,'program')}
+function programStateLabel175(n,kind){n=Number(n);const state=kind==='published'?[' منشور',' منشوران',' منشورة',' منشورًا']:[' مطابق',' مطابقان',' مطابقة',' مطابقًا'];return programsLabel122(n)+state[n===2?1:n>=3&&n<=10?2:n===0||n===1||n>=100&&n%100===0?0:3]}
+function alternativeStateLabel175(n){n=Number(n);return arabicCountLabel175(n,'alternative')+(n===2?' يحتاجان تأكيدًا':n>=3&&n<=10?' تحتاج تأكيدًا':' يحتاج تأكيدًا')}
+function durationCopy122(v){return String(v??'').replace(/(^|[^0-9٠-٩۰-۹])([0-9٠-٩۰-۹]{1,3})\s*(?:((?:ليلتان|ليالي|ليالٍ|ليال|ليلةً|ليلة|ليله))|(?:أيام|ايام|يومان|يومًا|يوماً|يوما|يوم))(?![\p{L}\p{M}])/gu,(_,prefix,n,night)=>prefix+(night?nightsLabel175:daysLabel122)(Number(n.replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15))))) }
 function hotelCompare122(o,k){
  const raw=String(o?.[k]??'').trim(),records=(window.HotelSearch135?.records?.(o)||[]).filter(h=>h.city===k);
  if(!records.length){const key=compareValue102(raw);return {key,display:key==='__unknown__'?'غير معلن':raw,ids:[],conditional:false}}
