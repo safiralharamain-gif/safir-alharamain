@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pjP8frFYIgh/InVXq/kodaB0iOZqSYfdBNzmHy7Ptrs='; connect-src 'self' https://script.google.com/macros/s/AKfycbyBpjeyb-VDL2J7QeQtQ1e38m2W3zxO2QzHUuL5PC_2t96TruFVFBjZN_mN0nUDYZsUeQ/exec https://script.googleusercontent.com/macros/echo; base-uri 'none'; form-action 'none'; object-src 'none'"><title>Signed catalogue read-only diagnosis</title><h1>Signed catalogue read-only diagnosis</h1><pre id="result">Checking…</pre><script>
+(async function(){'use strict';
+const el=document.getElementById('result'), start=performance.now(), out=[];
+const endpoint='https://script.google.com/macros/s/AKfycbyBpjeyb-VDL2J7QeQtQ1e38m2W3zxO2QzHUuL5PC_2t96TruFVFBjZN_mN0nUDYZsUeQ/exec';
+const root='https://safiralharamain.com/umrah-catalogue/web-r1/', baseSha='a2f2d4b15cc100432255c45509c2df0576b5585dd566d89a91af1eba7c201b32', rev='bb71f573ded7da5c253e0d877ec3a743cf54d595df44838e3ff848a591160f32';
+const jwk={"kty":"RSA","alg":"RS256","n":"z5krFYZb5uu2G2_hIOIeochXSrB2byGoHDDf4uxm-KMfiM-TTaDu6cFkFgJmpydWaRCqI82y0mgXNS7PaYkyx3NxXQXRCHhtEGeFPlfvRgfYLLqs4Hh8rSvdRfwQbnDQ-ttxn4YLJ2ysfcmFzw8njRx-BP8cH07Ihu371f2BB6r7qW1b9bp5cei77SmQtjq70-DUXNauHXzF0zBosmanjpSYEXcmVIXMe06Uugal5Bngb_r_aWvfUixZlQWAnZx4roMokzIolgQuvDzQcm8iDcQ7ccP32F2Tu6rZohZNpiROOEF86HiLYO8AOHjyFnsFOVcuL6EXGbyLBU9x5GNZdxKyhSX4PVWEmK8bEkxXjAkvqciQzJB-o2gzn4EW5p3Ijpl9fXNX0LgmuHl8vKtpnzhlCrPd86uFUjTFoy7L7AQZNObDt5OLoTfp97IWkihDJohWwBPwLvD42WiwOlh0dy-UtUCELAbJcEf51ndyvRwFnadI5hr8QOYfmAnCiK4T","e":"AQAB"};
+const fields=['schema','catalogueVersion','baseBuild','baseRevision','baseSha256','issuedAt','expiresAt','dataSha256','dataBytes'],pf=['schema','catalogueVersion','baseSha256','dataSha256','issuedAt','expiresAt'];
+const enc=new TextEncoder(),dec=new TextDecoder('utf-8',{fatal:true}),eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
+const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===k.length&&k.every(f=>Object.hasOwn(x,f));
+const assert=(ok,msg)=>{if(!ok)throw Error(msg)},stamp=x=>typeof x==='string'&&/^20\d\d-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&new Date(x).toISOString()===x;
+let phase='transport';
+function report(t){out.push(t);el.textContent=out.join('\n')}
+function time(t){return Math.round(performance.now()-t)+' ms'}
+async function read(url,max,kind,allowRedirect=false){
+ const t=performance.now(),r=await fetch(url,{method:'GET',mode:'cors',credentials:'omit',cache:'no-store',redirect:allowRedirect?'follow':'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(12000)});
+ let finalURL=false;if(allowRedirect){const u=new URL(r.url);finalURL=!r.redirected?r.url===url:u.protocol==='https:'&&u.hostname==='script.googleusercontent.com'&&!u.port&&!u.username&&!u.password&&!u.hash&&u.pathname==='/macros/echo'&&u.searchParams.getAll('user_content_key').length===1&&u.searchParams.getAll('lib').length===1&&[...u.searchParams.keys()].every(k=>k==='user_content_key'||k==='lib')}else finalURL=!r.redirected&&r.url===url;
+ assert(r.ok&&r.type!=='opaque'&&r.type!=='opaqueredirect'&&finalURL&&kind.test(r.headers.get('content-type')||''),'response URL/status/type invalid');
+ const bytes=new Uint8Array(await r.arrayBuffer());assert(bytes.length>0&&bytes.length<=max,'response size invalid');report('GET '+(allowRedirect?'pointer':url.endsWith('data.js')?'bundled baseline':url.endsWith('.attestation.json')?'attestation':'immutable payload')+': HTTP '+r.status+' / '+time(t));return bytes;
+}
+async function pointer(){const nonce=Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join(''),raw=await read(endpoint+'?nonce='+nonce,4096,/^application\/json(?:;|$)/i,true),x=JSON.parse(dec.decode(raw)),p=x.pointer,t=Date.now();
+ assert(exact(x,['schema','nonce','servedAt','pointer'])&&x.schema===1&&x.nonce===nonce&&stamp(x.servedAt)&&Math.abs(Date.parse(x.servedAt)-t)<=60000&&exact(p,pf)&&p.schema===1&&Number.isSafeInteger(p.catalogueVersion)&&p.catalogueVersion>=1&&p.catalogueVersion<=2147483647&&p.baseSha256===baseSha&&/^[a-f0-9]{64}$/.test(p.dataSha256)&&stamp(p.issuedAt)&&stamp(p.expiresAt)&&Date.parse(p.issuedAt)<=t+60000&&Date.parse(p.expiresAt)>t&&Date.parse(p.expiresAt)>Date.parse(p.issuedAt)&&Date.parse(p.expiresAt)-Date.parse(p.issuedAt)<=86400000,'challenge/pointer invalid');return p;}
+try{
+ report('UTC request: '+new Date().toISOString());const p=await pointer();report('transport PASS / v'+p.catalogueVersion);
+ const stem='catalogue-live/'+p.catalogueVersion+'-'+p.dataSha256;
+ const [ar,raw,br]=await Promise.all([read(root+stem+'.attestation.json',8192,/^application\/json(?:;|$)/i),read(root+stem+'.json',2000000,/^application\/json(?:;|$)/i),read(root+'data.js',600000,/^(?:application|text)\/(?:javascript|x-javascript|plain)(?:;|$)/i)]);
+ phase='signature';const m=JSON.parse(dec.decode(ar));assert(exact(m,[...fields,'signature'])&&m.schema===1&&m.baseBuild===151&&m.baseRevision===rev&&pf.every(f=>p[f]===m[f])&&m.dataBytes===raw.length&&/^[A-Za-z0-9_-]+$/.test(m.signature),'attestation fields/binding');
+ const sig=Uint8Array.from(atob(m.signature.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+ assert(sig.length===384&&await crypto.subtle.verify({name:'RSASSA-PKCS1-v1_5'},key,sig,enc.encode(JSON.stringify(['safir-catalogue-attestation/v1',...fields.map(f=>m[f])]))),'RSA signature invalid');
+ assert(await sha(raw)===m.dataSha256&&await sha(br)===baseSha,'signed payload or bundled SHA mismatch');report('signature + both hashes PASS');
+ phase='data';const obj=JSON.parse(dec.decode(raw)),text=dec.decode(br),prefix='const bundledFeed=',end=';\nconst directoryRecords102';assert(text.startsWith(prefix)&&text.indexOf(end)>prefix.length,'baseline format');const base=JSON.parse(text.slice(prefix.length,text.indexOf(end)));
+ assert(exact(obj,['schema','catalogueVersion','baseSha256','offers'])&&obj.schema===1&&obj.catalogueVersion===m.catalogueVersion&&obj.baseSha256===baseSha&&Array.isArray(obj.offers)&&obj.offers.length>=396&&obj.offers.length<=1500&&base.offers.length===396,'projection count/identity');const ids=new Map(obj.offers.map(o=>[o.id,o]));assert(ids.size===obj.offers.length&&base.offers.every(o=>ids.has(o.id)),'legacy IDs / duplicates');
+ const unchanged=base.offers.filter(o=>eq(o,ids.get(o.id))).length;report('Baseline '+base.offers.length+' / signed '+obj.offers.length+' / unchanged '+unchanged);
+ phase='recheck';const p2=await pointer();assert(eq(pf.map(f=>p[f]),pf.map(f=>p2[f])),'generation changed while reading; retry');
+ report('PASS v'+m.catalogueVersion+'/'+obj.offers.length+' in '+time(start)+' — read-only diagnostic, no booking or publication');document.title='PASS signed catalogue read';
+}catch(e){report('FAIL '+phase+': '+String(e?.message||e).slice(0,160)+' / '+time(start));document.title='FAIL signed catalogue read';}
+})();
+</script></html>
