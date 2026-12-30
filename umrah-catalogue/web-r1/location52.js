@@ -44,7 +44,7 @@
    return true;
  }
  let accountLocation65=null;
- function save(m,g='',c=null){
+ function save(m,g='',c=null,scroll=true){
    if(!modeOK(m)||m==='personal'&&!PROVINCES.includes(g)&&!validCountry(c))return;
    mode=m;province=m==='personal'&&PROVINCES.includes(g)?g:'';
    country=m==='personal'&&!province&&validCountry(c)?{code:c.code,name:c.name}:null;
@@ -52,7 +52,7 @@
    writeCookie(m);
    close();refresh();
    if(main&&typeof active==='string'){
-    if(active==='home'&&typeof showResults==='function'){pendingSort=true;rerankHome(true)}else pendingSort=true;
+    if(active==='home'&&typeof showResults==='function'){pendingSort=true;rerankHome(scroll)}else pendingSort=true;
     if(active==='national46'&&typeof national46Draw==='function'){national46State.page=1;national46Draw()}
     if(active==='companies'&&typeof showFirms==='function'){firmPage=1;showFirms()}
    }
@@ -61,7 +61,7 @@
  function button(txt,cls,cb){let x=E('button',cls,txt);x.type='button';x.addEventListener('click',cb);return x}
  function clearPanel(title,desc){stageTicket++;
    if(!panel){panel=E('aside','loc52Consent loc53Compact');panel.id='location52Consent';panel.setAttribute('aria-label','تفضيلات الخصوصية والمحافظة');const content=D.getElementById('page'),header=D.querySelector('header');if(content){if(main&&typeof active==='string'&&active!=='home')content.after(panel);else content.before(panel)}else if(header)header.after(panel);else D.body.prepend(panel)}
-   panel.replaceChildren();select=status=geoBtn=null;
+   panel.classList.remove('loc195First');panel.replaceChildren();select=status=geoBtn=null;
    panel.append(E('h2','loc53Heading',title),E('p','loc53Description',desc));
  }
  function smallFooter(showMap=false){
@@ -186,11 +186,40 @@
    // This is the separate company-HQ directory rank, not the trip airport rank.
    window.priority=function(g){return g===(province||'القاهرة')?0:g?1:2}
  }
- window.safirLocationBoot83=()=>{}; // No automatic prompt or geolocation; explicit preference action only.
+ /* R195: first-home cookie choices reuse existing location consent/storage. No auto GPS or login. */
+ window.safirConsentPrompt195=true;
+ let firstShown195=false;
+ const firstKey195='safir-privacyPrompt195-seen';
+ function firstHome195(){
+   if(!main||mode||panel||firstShown195||location.protocol!=='https:'||location.hostname!=='safiralharamain.com')return false;
+   try{if(sessionStorage.getItem(firstKey195)==='1'||localStorage.getItem('safir-account65-remember')==='1'||sessionStorage.getItem('safir-account65-remember')==='1')return false}catch(_){}
+   const allowed=/^(?:site|live|fresh|utm_(?:source|medium|campaign|content|term))$/;
+   if(![...new URLSearchParams(location.search).keys()].every(k=>allowed.test(k)))return false;
+   if(typeof active==='string'&&active!=='home')return false;
+   return !D.body?.dataset?.view||D.body.dataset.view==='home';
+ }
+ function firstPrompt195(){
+   if(!firstHome195())return;
+   firstShown195=true;try{sessionStorage.setItem(firstKey195,'1')}catch(_){}
+   clearPanel('خلّي سفير يرشّح لك رحلات أقرب','اختار محافظتك علشان نرتّب الرحلات حسب مطار السفر المقترح، من غير ما نخفي باقي العروض.');
+   panel.classList.add('loc195First');
+   const row=E('div','loc52Entry');const lab=E('label','', 'محافظتك (اختياري)');select=E('select','');select.id='loc195Province';select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of govOrder(PROVINCES))select.append(new Option(g,g));lab.append(select);row.append(lab);panel.append(row);
+   const actions=E('div','loc52Actions loc195Actions');
+   const accept=button('احفظ محافظتي','loc52Primary',()=>{const g=select?.value;if(PROVINCES.includes(g))save('personal',g,null,false)});
+   accept.disabled=true;select.addEventListener('change',()=>{accept.disabled=!PROVINCES.includes(select.value)});
+   actions.append(accept,button('الضرورية فقط · كمّل كضيف','loc52Secondary',()=>save('essential','',null,false)));panel.append(actions);
+   const explain=E('p','loc195Privacy','هنحفظ اختيارك فقط على جهازك؛ التخصيص اختياري. تقدر تغيّره أو تلغيه من إعدادات الخصوصية.');panel.append(explain);
+   const footer=E('div','loc195Links');
+   const privacy=E('a','','الخصوصية والكوكيز');privacy.href=ROOT+'services/privacy.html';
+   const google=E('a','loc195Google','سجّل بحساب Google (اختياري)');google.href='https://safir-accounts.web.app/?mode=customer';
+   google.addEventListener('click',e=>{const c=D.querySelector('.personal63-top-actions button.account65-login');if(c&&!c.disabled&&c.textContent.includes('سجّل')){e.preventDefault();c.click()}});
+   footer.append(google,privacy);panel.append(footer);
+ }
+ window.safirLocationBoot83=()=>firstPrompt195(); // First-home choice only; never automatic geolocation.
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=r74';D.head.append(link)}
-   refresh(); // Existing preferences still restore; no consent dialogue on landing.
-   const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})});o.observe(root,{childList:true,subtree:true});
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=consent195';D.head.append(link)}
+   refresh();firstPrompt195(); // Existing preferences restore; show only for first-home undecided visitors.
+   const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();if(panel?.classList.contains('loc195First')&&typeof active==='string'&&active!=='home')close();else firstPrompt195()})});o.observe(root,{childList:true,subtree:true});
    if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}
  }
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init()

@@ -242,7 +242,7 @@ function dismissWelcome187(){
  welcomeDismissed187=true;local.set(WELCOME187,'1');welcome187?.remove();welcome187=null;
 }
 function welcomeAllowed187(){
- return !welcomeDismissed187&&!local.get(WELCOME187)&&!local.get(FLAG)&&!session.get()&&!user&&!ready&&!loading&&firstHome187();
+ return !window.safirConsentPrompt195&&!welcomeDismissed187&&!local.get(WELCOME187)&&!local.get(FLAG)&&!session.get()&&!user&&!ready&&!loading&&firstHome187();
 }
 function mountWelcome187(bar){
  if(!welcomeAllowed187())return;

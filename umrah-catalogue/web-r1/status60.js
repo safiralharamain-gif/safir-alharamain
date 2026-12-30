@@ -5,7 +5,7 @@
  const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
  let showing='current';
  const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s||''));
- const today=()=>new Date().toISOString().slice(0,10);
+ const today=()=>{try{if(window.Itinerary121?.cairoDay)return window.Itinerary121.cairoDay();const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}catch(_){return new Date().toISOString().slice(0,10)}};
  const current=()=>data();
  function closed(){
   const available=new Set(current().map(o=>o.id)),map=new Map();
@@ -40,7 +40,7 @@
   const rows=closed().filter(x=>(!q||norm([x.company,x.hotel,x.start].join(' ')).includes(norm(q)))&&(!dateFrom||x.start>=dateFrom)&&(!dateTo||x.start<=dateTo));
   r.replaceChildren(bar());const headline=E('div','shopResultsHead110');headline.append(E('h2','','مواعيد سابقة أو مقفولة ('+rows.length+')'));r.append(headline,E('p','status60ArchiveNote','دي مواعيد محفوظة للتوضيح فقط، لا يمكن الحجز منها. إغلاق موعد على منصة الإعلان لا يعني إلغاء الرحلة من الشركة.'));
   if(!rows.length)r.append(E('section','card empty','لا توجد مواعيد مطابقة.'));
-  else{const grid=E('div','status60ClosedGrid');for(const x of rows){const item=E('article','status60ClosedCard');item.append(E('small','status60ClosedBadge',x.kind==='past_date'?'موعد السفر انتهى':'الحجز مغلق في مصدر الإعلان'),E('h3','','فندق '+(x.hotel||'غير معلن')),E('p','',x.company),E('b','',x.start));grid.append(item)}r.append(grid)}
+  else{const grid=E('div','status60ClosedGrid');for(const x of rows){const item=E('article','status60ClosedCard');const badge=E('small','status60ClosedBadge',x.kind==='past_date'?'موعد السفر مضى':'الحجز مغلق في مصدر الإعلان');badge.dataset.programRibbon195=x.kind==='past_date'?'past':'closed';badge.title=x.kind==='past_date'?'الموعد المعلن مضى؛ لا يؤكد تنفيذ الرحلة.':'الإغلاق في مصدر الإعلان لا يعني اكتمال الحجوزات.';item.append(badge,E('h3','','فندق '+(x.hotel||'غير معلن')),E('p','',x.company),E('b','',x.start));grid.append(item)}r.append(grid)}
   r.renderRows127=null;
  }
  const original=window.showResults,chipOrig=window.shopChip110,resetOrig=window.resetSearch;

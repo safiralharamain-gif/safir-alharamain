@@ -34,3 +34,25 @@ html.safirNative43 .loc52Consent{bottom:calc(88px + env(safe-area-inset-bottom))
 #location52Consent{position:relative!important;inset:auto!important;z-index:auto!important;width:calc(100% - 16px);max-width:580px;margin:8px auto 12px;box-shadow:none}
 #location52Consent .loc53Foot .loc53TextBtn,#location52Consent .loc53Foot a{display:inline-flex!important;padding:6px 8px!important;min-height:34px!important;align-items:center}
 @media(max-width:440px){#location52Consent{padding:8px 10px}#location52Consent .loc53Heading{font-size:16px}#location52Consent .loc53Description{font-size:12px;margin:0 0 5px}#location52Consent .loc52Entry{margin:0 0 3px}}
+
+/* R195 first visit: compact optional consent card in normal flow (no overlay or navigation lock). */
+#location52Consent.loc195First{max-width:620px;margin:8px auto 12px;padding:14px 16px;text-align:right;background:#fffdf7;border-color:#d3b780;border-radius:15px;box-sizing:border-box}
+#location52Consent.loc195First .loc53Heading{font-size:clamp(16px,2.2vw,21px);text-align:right;margin:0 0 5px}
+#location52Consent.loc195First .loc53Description{line-height:1.55;font-size:13px;margin-bottom:8px}
+#location52Consent.loc195First .loc195Actions{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:7px}
+#location52Consent.loc195First .loc195Actions button{min-height:44px;width:100%;font-size:12px;white-space:normal;padding:7px 9px}
+#location52Consent.loc195First .loc195Actions .loc52Primary,#location52Consent.loc195First .loc195Actions .loc52Secondary{background:#fff;color:#634618;border-color:#b59352}
+#location52Consent.loc195First .loc195Actions .loc52Primary:disabled{opacity:.55}
+#location52Consent.loc195First .loc195Privacy{font-size:11px;margin:8px 0 5px;line-height:1.5}
+#location52Consent.loc195First .loc195Links{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 12px;font-size:12px}
+#location52Consent.loc195First .loc195Links a{display:inline-flex;align-items:center;min-height:36px;text-decoration:underline;color:#694b1d}
+#location52Consent.loc195First .loc195Links .loc195Google{font-weight:700;text-decoration:none;border:1px solid #d3b780;border-radius:9px;padding:4px 9px;background:#fff}
+body:has(#location52Consent.loc195First) .account65-welcome187{display:none!important}
+@media(max-width:360px){#location52Consent.loc195First{padding:9px 10px}#location52Consent.loc195First .loc53Description{font-size:12px}#location52Consent.loc195First .loc195Actions button{font-size:11px}#location52Consent.loc195First .loc195Links{gap:4px;justify-content:flex-start}}
+
+/* Explicit first-prompt dark theme colours, independently legible. */
+body.darkType #location52Consent.loc195First{background:#263239!important;color:#f7f1e6!important;border-color:#536067!important}
+body.darkType #location52Consent.loc195First :is(.loc53Heading,.loc53Description,.loc195Privacy,label){color:#f7f1e6!important}
+body.darkType #location52Consent.loc195First .loc52Entry select{background:#34434a!important;color:#f7f1e6!important;border-color:#81919a!important}
+body.darkType #location52Consent.loc195First :is(.loc52Primary,.loc52Secondary,.loc195Google){background:#34434a!important;color:#fff3d5!important;border-color:#ae9465!important}
+body.darkType #location52Consent.loc195First .loc195Links a{color:#fff3d5!important}

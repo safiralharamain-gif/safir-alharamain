@@ -26,11 +26,31 @@
   const season=title+' '+period,theme=/العشر\s+الأواخر/.test(season)?'last':/شعبان.*رمضان|استقبال رمضان/.test(season)?'reception':/رمضان/.test(season)?'ramadan':/شعبان/.test(season)?'shaban':/رجب/.test(season)?'rajab':'neutral';
   return {title,firm,logo,logoDark:/^firm(?:955|789|798|2059|2112|1454|1719)\.png$/.test(logo),period:period||date||'الموعد غير محدد',date,days,makkah:safeText(o.hotel)||'غير محدد',madina:safeText(o.madina)||'غير محدد',room:roomNames[i],price,priceText:price===null?'السعر عند الطلب':((typeof startPrice95==='function'?startPrice95(o):o.estimateOnly106)?'يبدأ من ':'')+safeText(fmt(price)),noFlight,airfareUnknown:!!o.airfareUnknown108,estimate:!!o.estimateOnly106,theme};
  }
+ // The published structured departure date is the same date shown on the card.
+ // `until` is offer validity, never a booking deadline. A confirmed full booking
+ // state or popularity cannot be inferred from absence, expiry, clicks or price.
+ const date195=s=>typeof s==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+ function cairo195(now){try{if(root.Itinerary121?.cairoDay)return root.Itinerary121.cairoDay(now);const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}catch(_){return ''}}
+ function days195(a,b){return date195(a)&&date195(b)?Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000):null}
+ function remaining195(n){return n===1?'يوم واحد':n===2?'يومين':n+' '+(n<=10?'أيام':'يومًا')}
+ function ribbonStatus195(o,now=new Date()){
+  if(!o||!Number.isFinite(+now))return null;const today=cairo195(now);if(!date195(today))return null;
+  let published=false;try{published=typeof root.publicSource105==='function'&&root.publicSource105(o)===true}catch(_){}
+  if(!published)return null;const d=days195(today,o.start),end=Date.parse(o.until);
+  if(d!==null&&d<0)return {kind:'past',text:'موعد السفر مضى',title:'الموعد المعلن '+o.start+' مضى؛ لا يؤكد تنفيذ الرحلة.'};
+  if(o.paused===true)return {kind:'closed',text:'العرض موقوف',title:'العرض موقوف حسب بيانات النشر؛ ليس تأكيدًا لاكتمال الحجوزات.'};
+  if(Number.isFinite(end)&&end<=+now)return {kind:'closed',text:'انتهت صلاحية العرض',title:'انتهت صلاحية العرض المنشور؛ لا يعني اكتمال الحجوزات.'};
+  let deadline=null;try{deadline=root.Itinerary121?.deadline(o,now)||null}catch(_){}
+  if(deadline&&Number.isInteger(deadline.days)&&deadline.days>=0&&deadline.days<=7)return {kind:'deadline',text:deadline.days===0?'آخر يوم للحجز المعلن':'باقي '+remaining195(deadline.days)+' على آخر حجز معلن',title:'آخر موعد حجز موثّق: '+deadline.date+'؛ حسب الإعلان، لا يضمن التوفر.'};
+  if(d===null)return {kind:'unknown',text:'موعد السفر يحتاج تأكيدًا',title:'لم يتوفر تاريخ سفر ميلادي دقيق منشور.'};
+  return {kind:d<=7?'near':'travel',text:d===0?'موعد السفر اليوم':'باقي '+remaining195(d)+' على السفر',title:'العدّ حسب موعد السفر المعلن '+o.start+' بتوقيت القاهرة؛ ليس موعد إغلاق الحجز ولا تأكيدًا لتوفر مقاعد.'};
+ }
+ function ribbonMarkup195(o){const r=ribbonStatus195(o);return r?'<div class="program195RibbonRow"><small class="program195Ribbon" data-program-ribbon195="'+r.kind+'" title="'+html(r.title)+'">'+html(r.text)+'</small></div>':''}
  function markup(o,large,index,options){
   const m=model(o,index,options),size=large?'offerVisual':'offerMini',ref=root.SafirProgramReference173?.label(o)||'';
   // Never inject o.thumb, sourceUrl, notes, public contacts, branch addresses, or a raw flyer into public markup.
   return '<div class="'+size+' programCard106 programCard106--'+m.theme+'" dir="rtl" aria-label="تصميم ملخص البرنامج">'
-   +'<div class="program106top"><div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>'
+   +(large?'':ribbonMarkup195(o))+'<div class="program106top"><div class="program106logo'+(m.logoDark?' program106logoDark':'')+'">'+(m.logo?'<img src="'+m.logo+'" alt="شعار الشركة" loading="lazy">':'<span>الشعار قيد التحقق</span>')+'</div>'
    +'<div class="program106head">'+(large?'<small class="program106firm">'+html(m.firm)+'</small>':'')+'<b class="program106title">'+html(m.title)+'</b>'
    +'<div class="program106meta"><span>'+html(large?m.period:(m.date||m.period))+'</span><span>'+html(m.days)+'</span></div>'+(ref?'<small class="program106caption" data-program-ref173>رقم البرنامج: <bdi dir="ltr">'+ref.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')+'</bdi></small>':'')+'</div></div>'
    +((root.SafirHotelPhoto115?.offerLodgingTiles120(o,index,m.makkah,m.madina))||'<div class="program106lodging"><div><small>مكة</small><b>'+(root.SafirHotelPhoto115?.hotelLabelMarkup(o,'hotel',m.makkah,index)||html(m.makkah))+'</b></div><div><small>المدينة</small><b>'+(root.SafirHotelPhoto115?.hotelLabelMarkup(o,'madina',m.madina,index)||html(m.madina))+'</b></div></div>')
@@ -38,7 +58,7 @@
    +(m.noFlight?'<span class="program106flight">بدون تذكرة طيران</span>':m.airfareUnknown?'<span class="program106flight">سعر الخدمات المعلنة</span>':m.estimate?'<span class="program106flight">سعر ابتدائي · التفاصيل غير مكتملة</span>':'')+'</div>'
    +(large&&String(o.id||'').startsWith('royalty651_117_')?'<small class="program106caption">ملخص البرنامج</small>':'')+(large&&(m.noFlight||m.estimate||m.airfareUnknown)?'<small class="program106caption">لا يمثل التكلفة الكاملة</small>':'')+'</div>';
  }
- const api={model,markup};
+ const api={model,markup,ribbonStatus195};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else root.programThumb106=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
