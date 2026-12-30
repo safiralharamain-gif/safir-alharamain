@@ -46,6 +46,7 @@
       for(const c of selected){const td=node('td');const v=value(c);if(typeof v==='string')td.textContent=v;else td.append(v);tr.append(td)}
       tbody.append(tr);
     }
+    row('صورة توضيحية',c=>window.SafirDomesticVisual190.figure(c.dataset.destination,clean(c.querySelector('.dx-property'))));
     row('الإقامة',c=>clean(c.querySelector('.dx-property')));
     row('الشركة',c=>clean(c.querySelector('.dx-property')?.nextElementSibling));
     row('الانطلاق',c=>field(c,'الانطلاق'));
@@ -68,3 +69,4 @@
   new MutationObserver(compare).observe($('dx-selection-count'),{childList:true,subtree:true});
   filterStatus();compare();
 })();
+

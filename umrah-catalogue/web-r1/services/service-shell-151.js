@@ -80,3 +80,102 @@
   // Place the switch outside the header so both web and app can use it.
   header.after(switcher);
 })();
+
+/* R190: unified selection shortcuts, without merging incompatible service data.
+ * Guest counts read existing storage keys; account-only selections remain in the
+ * authenticated catalogue rather than inferring a user from cached identities.
+ */
+(() => {
+  'use strict';
+  const D = document, ROOT = '/umrah-catalogue/web-r1/';
+  if (!location.pathname.startsWith(ROOT) || D.getElementById('safir-selection-nav-190')) return;
+  const service = D.querySelector('.serviceHeader37'), main = !service && D.querySelector('.webHeaderR2');
+  if (!service && !main) return;
+  const domestic = location.pathname === ROOT+'services/travel.html';
+  const ID = /^[A-Za-z0-9_-]{1,120}$/;
+  const raw = key => { try { return localStorage.getItem(key) } catch { return null } };
+  const json = key => { try { return JSON.parse(raw(key)||'null') } catch { return null } };
+  const count = rows => Array.isArray(rows) ? new Set(rows.filter(v=>typeof v==='string'&&ID.test(v))).size : 0;
+  const accountPending = () => {
+    try { return raw('safir-account65-remember')==='1' || sessionStorage.getItem('safir-account65-remember')==='1' } catch { return true }
+  };
+  function counts() {
+    let umrah = {favorite:null,compare:null};
+    const logged = !!window.safirAccountStore65?.active();
+    const pending = accountPending()&&!logged;
+    if (main&&!pending&&typeof fav!=='undefined'&&typeof pair!=='undefined'){
+      // Count the saved IDs (including unavailable programs), never prices.
+      umrah = {favorite:count(fav),compare:count(pair)};
+    } else if (!pending&&!logged) {
+      const f = json('safir-umrah-web-r1:fav');
+      const c = json('safir-umrah-web-r1:liveCart');
+      umrah = {favorite:count(f),compare:count(Array.isArray(c)?c:json('safir-umrah-web-r1:pair'))};
+    }
+    const saved = json('safir-domestic-programs-v1')||{};
+    let travel = {favorite:count(saved.favorites),compare:count(saved.compared)};
+    if (domestic&&typeof window.safirDomesticSelections190==='function'){
+      const d=window.safirDomesticSelections190();
+      if(Number.isSafeInteger(d?.favorite)&&d.favorite>=0&&Number.isSafeInteger(d?.compare)&&d.compare>=0) travel=d;
+    }
+    return {umrah,travel};
+  }
+  if(![...D.querySelectorAll('link[rel=stylesheet]')].some(x=>x.href.includes('/services/service-shell-151.css'))){
+    const css=D.createElement('link');css.rel='stylesheet';css.href=ROOT+'services/service-shell-151.css?site=selection190';D.head.append(css)
+  }
+  const strip=D.createElement('nav');strip.id='safir-selection-nav-190';strip.className='safirSelectionNav190';strip.setAttribute('aria-label','محفوظات ومقارنات أقسام سفير');
+  const links=[];
+  for(const [type,label,hrefs] of [['umrah','العمرة',[ROOT+'?section=compare',ROOT+'?section=favorites']],['travel','الرحلات الداخلية',[ROOT+'services/travel.html#dx-selection',ROOT+'services/travel.html#dx-region']]]){
+    const group=D.createElement('div');group.className='safirSelectionGroup190';group.dataset.selectionType=type;const title=D.createElement('strong');title.textContent=label;group.append(title);
+    ['compare','favorite'].forEach((mode,i)=>{
+      const a=D.createElement('a'),labelText=i?'المفضلة':'المقارنة';a.href=hrefs[i];const t=D.createElement('span');t.textContent=labelText;
+      const b=D.createElement('b');b.className='safirSelectionCount190';a.append(t,b);group.append(a);links.push({a,b,type,mode,label,labelText});
+      if(main&&type==='umrah')a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0||typeof go!=='function')return;e.preventDefault();go(i?'fav':'compare')});
+      if(domestic&&type==='travel'){
+        // Delegate to the already-established domestic navigation handler,
+        // preserving its filter history and in-page favorite/matrix behavior.
+        a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+          const target=D.querySelector('.serviceUtility37 a[data-dx-nav="'+(i?'favorites':'compare')+'"]');
+          if(target){e.preventDefault();target.click()}
+        });
+      }
+    });
+    strip.append(group)
+  }
+  const note=D.createElement('span');note.className='safirSelectionNote190';note.textContent='كل نوع له مقارنة مستقلة؛ اطلع على اختياراتك المحفوظة.';strip.append(note);
+  (service||main).after(strip);
+  function update(){
+    const c=counts();
+    for(const {a,b,type,mode,label,labelText} of links){
+      const n=c[type][mode],v=n===null?'الحساب':String(n),aria=label+' · '+labelText+(n===null?' · افتح حسابك للمراجعة':' · '+n+' محفوظة');
+      if(b.textContent!==v)b.textContent=v;
+      if(a.getAttribute('aria-label')!==aria)a.setAttribute('aria-label',aria);
+    }
+    // Show cross-section shortcuts once when the current section already has a visible top utility.
+    // Main phone/native bottom nav is not a top utility, so both groups remain available above.
+    const top=service?.querySelector('.serviceUtility37')||D.getElementById('nav');
+    const hasTop=top&&top.getClientRects().length&&getComputedStyle(top).position!=='fixed'&&(!main||!matchMedia('(max-width:767px)').matches);
+    const nativeMain=main&&D.documentElement.classList.contains('safirNative43');
+    const localType=domestic?'travel':'umrah';
+    for(const group of strip.querySelectorAll('[data-selection-type]'))group.hidden=!!(hasTop&&!nativeMain&&group.dataset.selectionType===localType);
+    // Existing service header and native bottom tabs keep their own destination.
+    // On domestic pages the original local handlers stay untouched.
+    if(!service)return;
+    for(const a of D.querySelectorAll('.serviceUtility37 a,.safirServiceNav43 a')){
+      const local=a.dataset.dxNav,section=new URL(a.href,location.href).searchParams.get('section');
+      const mode=local==='compare'||section==='compare'?'compare':local==='favorites'||section==='favorites'?'favorite':null;
+      if(!mode)continue;
+      const type=local?'travel':'umrah',n=c[type][mode];let badge=a.querySelector('.safirSelectionBadge190');
+      if(!badge){badge=D.createElement('b');badge.className='safirSelectionBadge190';badge.setAttribute('aria-hidden','true');a.append(badge)}
+      const v=n===null?'الحساب':String(n);if(badge.textContent!==v)badge.textContent=v;badge.hidden=n!==null&&!n;
+      const aria=(type==='travel'?'الرحلات الداخلية':'العمرة')+' · '+(mode==='favorite'?'المفضلة':'المقارنة')+(n===null?' · افتح حسابك للمراجعة':' · '+n+' محفوظة');
+      if(a.getAttribute('aria-label')!==aria)a.setAttribute('aria-label',aria);
+    }
+  }
+  let scheduled=false;
+  const queue=()=>{if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;update()})};
+  window.addEventListener('resize',queue);window.addEventListener('storage',queue);window.addEventListener('pageshow',queue);window.addEventListener('focus',queue);
+  window.addEventListener('safir-account-choice65',queue);window.addEventListener('safir-domestic-selection190',queue);
+  const source=main?D.getElementById('nav'):domestic?D.getElementById('dx-selection-count'):null;
+  if(source)new MutationObserver(queue).observe(source,{childList:true,subtree:true,characterData:true});
+  update();
+})();

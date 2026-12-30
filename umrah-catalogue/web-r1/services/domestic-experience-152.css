@@ -24,3 +24,8 @@
 #dx-matrix-152{margin:8px 0 14px}
 @media(max-width:780px){#dx-current .dx-quick-fields152{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:460px){#dx-current .dx-quick-fields152 label{font-size:12px}#dx-current .dx-quick-fields152 select{font-size:12px;min-height:42px;padding:5px}#dx-current .dxBudget152{grid-template-columns:1fr}#dx-current .dxQuickActions152 .btn{flex:1 1 40%} #dx-current .dxResultHeader152 .btn{width:100%}.dxMatrix152 table{font-size:12px}.dxMatrix152 th,.dxMatrix152 td{padding:8px;min-width:140px}.dxMatrix152 tbody th{min-width:95px}}
+
+/* Local canvas only; artwork expressly labels service type rather than claiming a property photo. */
+.dxVisual190{margin:0;max-width:100%;min-width:0}.dxVisual190 canvas{display:block;width:100%;height:auto;border-radius:9px}.dxVisual190 figcaption{font-size:12px;color:#315c57;line-height:1.45;padding-top:5px}.dxMatrix152 .dxVisual190{min-width:130px;max-width:250px}.previewGrid .dxVisual190{width:100%;margin-bottom:8px}.previewGrid .dxVisual190 canvas{max-height:160px;object-fit:contain}
+#dx-image-preview canvas,#dx-compare-image canvas{display:block;max-width:100%;height:auto}
+

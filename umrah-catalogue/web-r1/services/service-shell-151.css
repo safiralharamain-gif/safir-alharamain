@@ -25,3 +25,22 @@ html.safirService43 .safirServiceSwitch151 a.safirSwitchInPrimary151{display:inl
   .safirServiceSwitch151{width:calc(100% - 22px);margin-top:9px;padding:7px;gap:5px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain}
   .safirServiceSwitch151 a{font-size:12px;min-height:39px;padding:5px 10px}
 }
+
+/* R190: independent saved counts; mobile stays in two compact groups. */
+.safirSelectionNav190{direction:rtl;width:min(calc(100% - 22px),1450px);margin:8px auto;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;box-sizing:border-box;padding:6px 9px;background:#fffdf8;border:1px solid #e1cfac;border-radius:12px;color:#594629;font-size:13px}
+.safirSelectionGroup190{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.safirSelectionGroup190 strong{font-size:12px;white-space:nowrap}
+.safirSelectionGroup190 a{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border:1px solid #c8b58e;border-radius:9px;text-decoration:none;color:#594629;background:#fff;min-height:30px;box-sizing:border-box;font-size:12px;font-weight:700;white-space:nowrap}
+.safirSelectionGroup190 a:focus-visible{outline:2px solid #8e6725;outline-offset:2px}
+.safirSelectionCount190,.safirSelectionBadge190{display:inline-flex;min-width:20px;min-height:20px;padding:1px 4px;align-items:center;justify-content:center;border-radius:10px;background:#77501c;color:white;font-size:11px;line-height:1;box-sizing:border-box}
+.safirSelectionBadge190[hidden]{display:none}
+.safirSelectionNote190{font-size:11px;flex:0 1 auto}
+.serviceUtility37 a:has(.safirSelectionBadge190){display:inline-flex;align-items:center;gap:5px}
+.safirServiceNav43 a:has(.safirSelectionBadge190){position:relative}
+.safirServiceNav43 .safirSelectionBadge190{position:absolute;top:1px;inset-inline-end:5px}
+html.darkType .safirSelectionNav190,body.darkType .safirSelectionNav190{background:#292f38;color:#f8eee0;border-color:#74654e}
+html.darkType .safirSelectionGroup190 a,body.darkType .safirSelectionGroup190 a{background:#333942;color:#fff4dc;border-color:#947e5c}
+@media(max-width:700px){.safirSelectionNav190{gap:5px;justify-content:stretch;padding:5px}.safirSelectionGroup190{width:100%;justify-content:space-between;flex-wrap:nowrap}.safirSelectionGroup190 strong{flex:1}.safirSelectionNote190{width:100%;text-align:center}.safirSelectionGroup190 a{padding:4px 5px;min-height:32px}}
+
+.safirSelectionGroup190[hidden]{display:none!important}
+@media(max-width:700px){.safirSelectionNote190{display:none}.safirSelectionNav190{margin:5px auto}}
