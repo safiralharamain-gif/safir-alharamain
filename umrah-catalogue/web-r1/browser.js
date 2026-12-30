@@ -12,7 +12,7 @@ const webMotionMedia108=matchMedia('(prefers-reduced-motion: reduce)'),webMotion
 const webMotionModes108=['auto','on','off'];let webMotionChoice108=webStore.getItem(webMotionKey108);if(!webMotionModes108.includes(webMotionChoice108))webMotionChoice108='on';
 function webMotionOS32(){return webMotionMedia108.matches}
 function webMotionNative108(){return document.documentElement.classList.contains('safirNative43')}
-function webMotionReduced32(){const simple=document.documentElement.classList.contains('simple79');return simple||(webMotionNative108()||webMotionChoice108==='auto'?webMotionOS32():webMotionChoice108==='off')}
+function webMotionReduced32(){const simple=document.documentElement.classList.contains('simple79');return simple||webMotionOS32()||(!webMotionNative108()&&webMotionChoice108==='off')}
 function webMotionQuery108(){if(webMotionNative108())return webMotionMedia108;return {get matches(){return webMotionReduced32()},media:webMotionMedia108.media,addEventListener:(...a)=>webMotionEvents108.addEventListener(...a),removeEventListener:(...a)=>webMotionEvents108.removeEventListener(...a)}}
 function webMotionPref108(){return webMotionChoice108}
 const webMotionCSS108=new WeakMap();let webMotionLast108=null,webMotionCSSForced108=false;
