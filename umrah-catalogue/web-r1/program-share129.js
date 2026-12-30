@@ -37,7 +37,7 @@
  function wrap(ctx,text,max,size,bold){ctx.font=font(size,bold);return balancedWords(ctx,text,max)}
  async function photos(d){return Promise.all(d.media.map(async v=>{const img=new Image;img.src='/umrah-catalogue/web-r1/'+v.file;await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('photo timeout')),4000))]);if(!img.naturalWidth||!img.naturalHeight||v.ref&&(img.naturalWidth!==v.ref.p.thumbWidth||img.naturalHeight!==v.ref.p.thumbHeight))throw Error('invalid photo');return {...v,img}}))}
  async function render(o,selection,scope='selection',type='info'){
-  if(!labels[type])throw Error('template');const d=model(o,selection,scope),vertical=type!=='info',W=vertical?1080:1200,M=48,c=document.createElement('canvas');c.width=W;const x=c.getContext('2d');if(!x||!c.toBlob)throw Error('canvas');
+  if(!labels[type])throw Error('template');const d=model(o,selection,scope);await window.SafirQR129.ready();const vertical=type!=='info',W=vertical?1080:1200,M=48,c=document.createElement('canvas');c.width=W;const x=c.getContext('2d');if(!x||!c.toBlob)throw Error('canvas');
   try{await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(ok=>setTimeout(ok,1500))])}catch(_){}
   if(!logo){try{const im=new Image;im.src='logowide.png';await Promise.race([im.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('logo')),1500))]);logo=im}catch(_){}}
   const media=await photos(d);let fontBase=vertical?35:32;

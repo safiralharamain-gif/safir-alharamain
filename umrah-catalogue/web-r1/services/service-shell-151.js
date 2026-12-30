@@ -184,3 +184,6 @@
 
 /* R206 independent entry rail: same-origin UI assets only, no campaign or account data. */
 ;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=207';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();
+
+/* Shared service theme and compact service navigation (separate from accounts/bell). */
+;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathname===ROOT+'index.html'||d.querySelector('script[data-safir-comfort207]'))return;const s=d.createElement('script');s.src=ROOT+'services/service-comfort207.js?v=1';s.dataset.safirComfort207='1';s.defer=true;d.head.append(s)})();

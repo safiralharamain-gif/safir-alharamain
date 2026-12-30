@@ -1,0 +1,34 @@
+/* Shared service-only layout and theme; no changes to trip, store or account data. */
+.serviceTheme207{display:inline-grid!important;place-items:center;flex:none;min-width:44px!important;width:44px;min-height:44px!important;height:44px;box-sizing:border-box;border:1px solid #c5aa70;border-radius:11px;background:#fffdf7;color:#674a24;font:700 21px/1 Arial,sans-serif;cursor:pointer}
+.serviceThemeStatus207{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);white-space:nowrap!important}
+.servicePrimaryWrap207{grid-column:1/-1;min-width:0;width:100%}
+.servicePrimaryWrap207>summary,.serviceExtra207>summary{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 10px;min-height:44px;cursor:pointer;font-size:13px;font-weight:700;line-height:1.4;border:1px solid #dcc9a5;border-radius:10px;background:#fffdf8;color:#604723;white-space:normal;overflow-wrap:anywhere}
+.servicePrimaryWrap207>summary::after,.serviceExtra207>summary::after{content:"⌄";font-size:17px;line-height:1}
+.servicePrimaryWrap207[open]>summary::after,.serviceExtra207[open]>summary::after{content:"⌃"}
+.servicePrimaryWrap207>summary:focus-visible,.serviceExtra207>summary:focus-visible,.serviceTheme207:focus-visible{outline:2px solid #ad8540;outline-offset:2px}
+.serviceHub207{width:min(calc(100% - 22px),1450px);margin:7px auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:start}
+.serviceExtra207{min-width:0}
+.serviceExtra207[open]{grid-column:1/-1}
+.serviceExtra207 .safirServiceSwitch151,.serviceExtra207 .safirSelectionNav190{width:100%;margin:5px 0 0;max-width:100%;box-sizing:border-box}
+@media(min-width:801px){.servicePrimaryWrap207>summary{display:none!important}}
+@media(max-width:800px){.serviceHeader37.safirShell151 .servicePrimaryWrap207 .primaryNav37{margin-top:4px}.serviceHeader37 .serviceUtility37{gap:4px}.serviceUtility37 a{padding-inline:5px}}
+/* Explicit user preference, never system-imposed; light mode remains existing design. */
+html.safirServiceTheme207.darkType{color-scheme:dark;--ink:#f6ead7;--gold:#e1be79;--deep:#e4c57e;--muted:#cdbb9d;--sand:#1d2427;--line:#675d4a;--paper:#1d2427;--panel:#293235;--warm:#3d3024;--red:#d7666e}
+html.safirServiceTheme207.darkType body{background:#1d2427!important;color:#f6ead7!important}
+html.safirServiceTheme207.darkType :where(header,footer,.card,.form,.details,.hero,.guide-head,.guide-hero,.guide-block,.guide-offer,.hotel-hero,.official,.facts,.facts-grid article,.programmes,.domesticCard37,.domTripHead37,.domDetailSection37,.d66current,.d66destination,.d66destination button:first-child,.d66extra,.dx-current,.dx-card,.dx-tool,.dxExtra152,.dxMatrixScroll152,.dxMatrix152 table,.storeHero,.storeControls,.storeCat,.storeProduct,.storeDialog,.storeDialogInner,.storeEmpty,.safirServiceSwitch151,.safirSelectionNav190,.servicePrimaryWrap207>summary,.serviceExtra207>summary,.safir-comments199){background:#293235!important;color:#f6ead7!important;border-color:#675d4a!important;box-shadow:none}
+html.safirServiceTheme207.darkType :where(.note,.notice,#preview,.storeDialog pre,.storeCartSummary205,.dx-warning,.dx-private,.dx-chip,.dx-private-warning,.dx-rates li,.dx-compare-row,.dx-region-meta,.domPast37,.dxArchiveDetails207,#dx-photo-credits,.dxMatrix152 tbody th,.dxSlides207 figcaption,.dxVisual190 figcaption,.dxArchivePhoto206){background:#3a3329!important;color:#f4d9a6!important;border-color:#776448!important}
+html.safirServiceTheme207.darkType :where(.brand,.brand small,.card p,.storeProductDesc,.storeProductCategory,.storeEyebrow,.eyebrow,.en,.intro,.status,.source,.summary,.fact-grid article,.serviceUtility37 a,.primaryNav37 a,.nav a,.guide-tag,.tag,.crumb,.guide-crumb,.guide-footer,.storeNote,.storeListItem small,.dx-current small,.domCard37 small,.official p){color:#ead6b4!important}
+html.safirServiceTheme207.darkType :where(a:not(.btn):not(.gold):not(.guide-button)){color:#edd195}
+html.safirServiceTheme207.darkType :where(.btn.light,.outline,.guide-button.secondary,.socials a,.jump a,.serviceTheme207,.safirServiceSwitch151 a,.safirSelectionGroup190 a,.storeClose,.storeQty button,.dxShortcut207 a,.dxSlideControls207 button){background:#394449!important;color:#f7e8cc!important;border-color:#82704c!important}
+html.safirServiceTheme207.darkType :where(.btn:not(.light):not(.red),.gold,.guide-button:not(.secondary),.serviceUtility37 .contact37){background:#b9914f!important;color:#21190f!important;border-color:#b9914f!important}
+html.safirServiceTheme207.darkType :where(.btn.red){background:#a53d47!important;color:#fff!important;border-color:#cf777c!important}
+html.safirServiceTheme207.darkType :where(.primaryNav37 a[aria-current=page],.safirServiceSwitch151 a[aria-current=page],.storeCat[aria-pressed=true]){background:#4b402d!important;color:#fff0c9!important;border-color:#b5965b!important}
+html.safirServiceTheme207.darkType :where(input:not([type=checkbox]):not([type=radio]),textarea,select){background:#20282c!important;color:#fff0d7!important;border-color:#89785a!important}
+html.safirServiceTheme207.darkType :where(input,textarea)::placeholder{color:#c5bca9!important}
+html.safirServiceTheme207.darkType :where(button,a,input,textarea,select,summary):focus-visible{outline-color:#e9bd65!important}
+html.safirServiceTheme207.darkType body.safirDomestic206 :where(.dxHero207,.dxShortcut207 a,#dx-current,.dx-card,.dx-tool,.dxExtra152,.dxMatrixScroll152){background:#293235!important;color:#f6ead7!important;border-color:#675d4a!important}
+html.safirServiceTheme207.darkType :where(.dxSlides207,.dxVisual190 img,.dxVisual190 canvas,.domPicture37,.domHeroPic37 img,.card img.ill,.archive-card img){background-color:#323a3c!important}
+html.safirServiceTheme207.darkType :where(.storeCartBtn span,.storeFloatCart57){background:#3c3428!important;color:#fff0d7!important;border-color:#776448!important}
+
+html.safirServiceTheme207 :where(.site-head,.guide-head){flex-wrap:wrap}
+html.safirServiceTheme207 :where(.site-head,.guide-head) .serviceTheme207{margin-inline-start:auto}
