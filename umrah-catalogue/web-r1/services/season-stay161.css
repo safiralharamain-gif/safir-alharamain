@@ -1,0 +1,20 @@
+/* Safir seasonal and stay journey; scoped to the two public service pages. */
+.safeJourney161{--journey-border:#e4d6bd;--journey-muted:#675b49;--journey-gold:#795522}
+.safeJourney161 [hidden]{display:none!important}
+.safeJourney161 .journeyCrumb161{font-size:.9rem;color:var(--journey-muted);margin-bottom:.8rem}
+.safeJourney161 .journeyCrumb161 a{font-weight:700}
+.safeJourney161 .journeyForm161{margin:1.2rem 0;padding:clamp(16px,3vw,28px);border:1px solid var(--journey-border);border-radius:18px;background:#fff}
+.safeJourney161 .journeyForm161 h2{margin:0 0 1rem}
+.safeJourney161 .journeyForm161 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.safeJourney161 .journeyForm161 select,.safeJourney161 .journeyForm161 input:not([type=hidden]){width:100%;min-width:0;min-height:48px;padding:.5rem;background:#fff;color:#28251e;border:1px solid var(--journey-border);border-radius:9px}
+.safeJourney161 .journeyForm161 label{display:flex;flex-direction:column;gap:.25rem;font-size:16px;font-weight:700;min-width:0}
+.safeJourney161 .journeyHint161{font-size:14px;line-height:1.75;color:var(--journey-muted);margin:.75rem 0 0}
+.safeJourney161 .journeyGrid161{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.safeJourney161 .seasonCard161{background:#fff;border:1px solid var(--journey-border);box-shadow:0 3px 12px #4a37120a;border-radius:16px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:.5rem;align-items:start}
+.safeJourney161 .seasonCard161 h3{margin:0;font-size:20px}
+.safeJourney161 .seasonCard161 p{margin:0 0 .5rem;font-size:16px;line-height:1.75;color:var(--journey-muted)}
+.safeJourney161 .seasonCard161 .btn{margin-top:auto;min-height:44px;max-width:100%;font-size:15px}
+.safeJourney161 .seasonName161{display:inline-block;background:#f7efe0;color:var(--journey-gold);padding:.2rem .6rem;border-radius:8px;font-size:14px;font-weight:700}
+.safeJourney161 #seasonSearch161,.safeJourney161 #stayRequest161{scroll-margin-top:8rem}
+@media(max-width:640px){.safeJourney161 .hero{grid-template-columns:1fr;gap:12px}.safeJourney161 .hero img{height:150px;object-fit:cover}.safeJourney161 .journeyForm161 .fields{grid-template-columns:1fr 1fr}.safeJourney161 .journeyGrid161{grid-template-columns:1fr}.safeJourney161 .seasonCard161 .btn{width:100%}.safeJourney161 .journeyForm161 .actions .btn{flex:1}.safeJourney161 .journeyForm161 label{font-size:14px}}
+@media(max-width:360px){.safeJourney161 .journeyForm161 .fields{grid-template-columns:1fr}}

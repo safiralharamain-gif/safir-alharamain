@@ -1,7 +1,7 @@
 'use strict';
 /* Resolve the initial URL before wrapping go(): direct links replace their first history record, never push a phantom home route. */
 let initialRoute37Ready=false;
-(()=>{const fixed={programs:()=>goProgramsWebR2(),companies:()=>go('national46'),compare:()=>go('compare'),favorites:()=>go('fav'),tools:()=>openPortal47()};
+(()=>{const fixed={programs:()=>goProgramsWebR2(),companies:()=>go('national46'),compare:()=>go('compare'),favorites:()=>go('fav'),tools:()=>openPortal47(),archive:()=>go('archive108'),season:()=>go('season108')};
  const mark=()=>{if(typeof active==='undefined')return; const selected=['companies','firm','national46','nationalCompany46'].includes(active)?'companies':active==='home'?'home':'';document.querySelectorAll('[data-section37]').forEach(e=>{const yes=e.dataset.section37===selected;if(yes)e.setAttribute('aria-current','page');else e.removeAttribute('aria-current')})};
  const tripId=()=>new URLSearchParams(location.search).get('trip');
  function canonicalRoute49(){

@@ -49,10 +49,11 @@
   switcher.setAttribute('aria-label', 'التنقل بين خدمات سفير');
   const groups = [
     ['العمرة', '../?section=programs'],
+    ['مواسم العمرة', 'umrah-seasons.html'],
     ['الحج', 'hajj.html'],
     ['الرحلات الداخلية', 'travel.html'],
     ['الفنادق', 'hotels.html'],
-    ['المصيف (معاينة)', 'stay-preview.html'],
+    ['طلب مصيف', 'stay-preview.html'],
     ['النقل', 'transport.html'],
     ['الطيران', 'flights.html'],
     ['التأشيرات', 'visa.html'],
