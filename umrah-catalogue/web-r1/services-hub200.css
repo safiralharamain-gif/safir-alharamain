@@ -1,0 +1,43 @@
+/* Only the unified services directory and its existing native dialog. */
+.safirServicesHub{--hub-bg:#F6F5F0;--hub-card:#fff;--hub-text:#20372E;--hub-gold:#816022;--hub-soft:#F3EAD7;--hub-line:#E2E6DF;--hub-muted:#4b6257;background:var(--hub-bg);color:var(--hub-text);font-family:Shamel,Arial,sans-serif;line-height:1.55;box-sizing:border-box;max-width:100%;padding:clamp(10px,2.2vw,24px);border-radius:18px;direction:rtl;padding-bottom:max(24px,env(safe-area-inset-bottom));}
+.darkType .safirServicesHub{--hub-bg:#1e2923;--hub-card:#293a30;--hub-text:#fff5e4;--hub-gold:#f6d493;--hub-soft:#3e493a;--hub-line:#53675a;--hub-muted:#d3dfd3}
+.safirServicesHub *{box-sizing:border-box;min-width:0}
+.safirServicesHub h3{font-size:clamp(1.5rem,3vw,2rem);margin:0;line-height:1.45;color:var(--hub-text)}
+.safirServicesHub h4{font-size:1rem;color:var(--hub-gold);margin:16px 0 8px}
+.safirServicesHub .hub200-description{color:var(--hub-muted);font-size:.92rem;margin:3px 0 12px}
+.safirServicesHub .hub200-search{display:grid;gap:8px;margin-bottom:16px}
+.safirServicesHub .hub200-search label{font-weight:bold;color:var(--hub-text);font-size:1rem;margin:0}
+.safirServicesHub .hub200-search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.safirServicesHub input[type=search]{width:100%;min-height:48px;min-width:0;border:1px solid var(--hub-line);border-radius:14px;padding:10px 12px;font:inherit;font-size:1rem;background:var(--hub-card);color:var(--hub-text);margin:0}
+.safirServicesHub input::placeholder{color:var(--hub-muted);opacity:1}
+.safirServicesHub [data-hub-clear]{min-height:44px;min-width:56px;border:1px solid var(--hub-line);border-radius:12px;background:var(--hub-card);color:var(--hub-gold);font:inherit;padding:8px 10px}
+.safirServicesHub .hub200-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 20px}
+.safirServicesHub .hub200-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:64px;border:1px solid var(--hub-line);border-radius:14px;padding:7px 4px;background:var(--hub-card);color:var(--hub-text);font:inherit;font-size:.94rem;text-align:center;white-space:normal;overflow-wrap:normal;line-height:1.5}
+.safirServicesHub .hub200-tabs button[aria-selected=true]{background:var(--hub-soft);border-color:var(--hub-gold);color:var(--hub-gold);font-weight:bold}
+.safirServicesHub svg{width:22px;height:22px;flex:none}
+.safirServicesHub .hub200-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.safirServicesHub .hub200-card{display:flex;align-items:flex-start;gap:10px;min-width:0;min-height:80px;padding:13px;white-space:normal;text-align:start;text-decoration:none;color:var(--hub-text);background:var(--hub-card);border:1px solid var(--hub-line);border-radius:17px;font:inherit;line-height:1.55;box-shadow:0 2px 4px rgba(20,39,28,.04);cursor:pointer;margin:0}
+.safirServicesHub .hub200-card .hub200-icon{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--hub-soft);color:var(--hub-gold);flex:none}
+.safirServicesHub .hub200-copy{display:grid;gap:4px;min-width:0;flex:1}
+.safirServicesHub .hub200-copy b{font-size:1.03rem;line-height:1.55;color:var(--hub-text);overflow-wrap:break-word;white-space:normal}
+.safirServicesHub .hub200-copy small{font-size:.9rem;color:var(--hub-muted);line-height:1.6;overflow-wrap:break-word;white-space:normal}
+.safirServicesHub :is(button,a,input):focus-visible{outline:3px solid var(--hub-gold);outline-offset:3px}
+.safirServicesHub .hub200-category+.hub200-category{border-top:1px solid var(--hub-line);margin-top:24px;padding-top:20px}
+.safirServicesHub .hub200-date{margin:12px 0;max-width:100%}.safirServicesHub .hub200-empty,.safirServicesHub .hub200-results{margin:10px 0;padding:12px;border-radius:12px;background:var(--hub-soft);color:var(--hub-text)}
+#portal47.hub200-drawer{width:min(96vw,740px);max-width:none;height:100dvh;max-height:100dvh;border-radius:16px 0 0 16px}
+#portal47.hub200-drawer .p47Header{min-height:0;padding:10px 12px;gap:10px;box-sizing:border-box}
+#portal47.hub200-drawer .p47Header>img{width:60px;height:42px;object-fit:contain;flex:none}
+#portal47.hub200-drawer .p47Header h2{margin:0;font-size:1.2rem;color:#fff6e2;line-height:1.4}
+#portal47.hub200-drawer .p47Close{min-width:44px;min-height:44px;flex:none}
+#portal47.hub200-drawer .p47Body{padding:8px;overflow:auto;overscroll-behavior:contain;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+#portal47.hub200-drawer .safirServicesHub{padding:10px}
+body[data-view=more] #r24BackTop{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.p47Open #r24BackTop{display:none!important}
+@media(max-width:767px){.safirServicesHub .hub200-tabs,#portal47 .safirServicesHub .hub200-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.safirServicesHub .hub200-grid,#portal47 .safirServicesHub .hub200-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.safirServicesHub .hub200-card{padding:10px;gap:7px}.safirServicesHub .hub200-icon{width:30px!important;height:30px!important}.safirServicesHub .hub200-icon svg{width:18px;height:18px}}
+@media(max-width:350px){.safirServicesHub .hub200-grid,#portal47 .safirServicesHub .hub200-grid{grid-template-columns:minmax(0,1fr)}.safirServicesHub .hub200-tabs button{font-size:.84rem}}
+.largeType .safirServicesHub .hub200-grid,.largeType #portal47 .safirServicesHub .hub200-grid{grid-template-columns:minmax(0,1fr)}
+.largeType .safirServicesHub .hub200-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(prefers-reduced-motion:reduce){.safirServicesHub *{animation:none!important;transition:none!important}#portal47.hub200-drawer{animation:none!important}}
+/* Keep the main logo/navigation; the directory's account card replaces duplicate greeting on this screen only.
+   Existing owner controls remain present on their original home/detail views. */
+body[data-view=more] .personal63:not(:has(button[aria-pressed])){display:none}

@@ -54,6 +54,16 @@ function p47Contact(){closePortal47();openBooking112()}
 function openPortal47(){
  if(document.getElementById('portal47')?.open)return;
  if(typeof booking112!=='undefined'&&booking112)return;
+ if(!window.SafirServicesHub200){openPortal47Legacy200();return;}
+ p47Focus=document.activeElement;
+ const d=document.createElement('dialog');d.id='portal47';d.className='p47Drawer hub200-drawer';d.setAttribute('aria-labelledby','p47Title');
+ d.innerHTML='<div class="p47Panel"><header class="p47Header"><img src="logowide.png" alt="سفير الحرمين"><div><h2 id="p47Title">خدماتك</h2></div><button type="button" class="p47Close" aria-label="إغلاق القائمة" onclick="closePortal47()">×</button></header><div class="p47Body">'+window.SafirServicesHub200.markup('drawer')+'</div></div>';
+ document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();closePortal47()});d.addEventListener('click',e=>{if(e.target===d)closePortal47()});
+ d.showModal();document.body.classList.add('p47Open');d.querySelector('.p47Close')?.focus({preventScroll:true});requestAnimationFrame(()=>window.SafirServicesHub200?.restore('drawer'));
+}
+function openPortal47Legacy200(){
+ if(document.getElementById('portal47')?.open)return;
+ if(typeof booking112!=='undefined'&&booking112)return;
  p47Focus=document.activeElement;
  const d=document.createElement('dialog');d.id='portal47';d.className='p47Drawer';d.setAttribute('aria-labelledby','p47Title');
  d.innerHTML='<div class="p47Panel"><header class="p47Header"><img src="logowide.png" alt="سفير الحرمين"><div><h2 id="p47Title">رحلتك مع سفير</h2><small>رحلة تليق بمقامك</small></div><button type="button" class="p47Close" aria-label="إغلاق القائمة" onclick="closePortal47()">×</button></header><div class="p47Body">'+
@@ -119,7 +129,7 @@ body.simple79 #portal47 .p47Tile b,body.simple79 #portal47 .p47Row b{font-size:1
  document.body.append(d);d.addEventListener('cancel',e=>{e.preventDefault();closePortal47()});d.addEventListener('click',e=>{if(e.target===d)closePortal47()});
  d.showModal();document.body.classList.add('p47Open');d.querySelector('.p47Close')?.focus({preventScroll:true});
 }
-function closePortal47(){const d=document.getElementById('portal47');if(!d||!d.open)return false;d.close();d.remove();document.body.classList.remove('p47Open');if(p47Focus?.isConnected)try{p47Focus.focus({preventScroll:true})}catch(_){}p47Focus=null;return true}
+function closePortal47(){const d=document.getElementById('portal47');if(!d||!d.open)return false;window.SafirServicesHub200?.capture('drawer');d.close();d.remove();document.body.classList.remove('p47Open');if(p47Focus?.isConnected)try{p47Focus.focus({preventScroll:true})}catch(_){}p47Focus=null;return true}
 function p47MediaCard(title,sub,photo,url,fallback){return '<article class="card p47MediaCard"><div class="p47MediaPhoto"><img src="'+photo+'" alt="'+esc(title)+'" loading="lazy"><span>'+p47Icon('play')+'</span></div><div><h3>'+title+'</h3><p>'+sub+'</p><a class="p47Watch" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">شاهد البث الرسمي ↗</a><a class="p47Alt" href="'+esc(fallback)+'" target="_blank" rel="noopener noreferrer">القناة الرسمية على يوتيوب</a></div></article>'}
 function media47(){return head('مكتبة الفيديو والحرمين')+'<section class="card"><h3>بث الحرمين وفيديوهات سفير</h3><a class="p47Watch" href="services/video.html">شاهد الفيديوهات</a></section>'+'<p class="sub">مشاهدة مباشرة من البث الرسمي لهيئة الإذاعة والتلفزيون السعودية. الصور للتوضيح، والتشغيل يتم على منصة القناة.</p><div class="p47MediaGrid">'+p47MediaCard('المسجد الحرام','قناة القرآن الكريم من مكة المكرمة','hero31/makkah-original.jpg',P47.quran,P47.quranYouTube)+p47MediaCard('المسجد النبوي','قناة السنة النبوية من المدينة المنورة','hero31/madina-original.jpg',P47.sunna,P47.sunnaYouTube)+'</div><section class="card p47MediaLibrary"><h3>دروس واستعدادات العمرة</h3><p>استكشف شرح المناسك والفيديوهات الموجودة بالفعل في دليل سفير.</p><div class="actions"><a href="services/guides.html" class="p47Watch">مكتبة المناسك والمقالات</a><a href="'+P47.ownVideo+'" class="p47Watch" target="_blank" rel="noopener noreferrer">قناة سفير على يوتيوب ↗</a></div></section>'+navigate('majlis106Main','مجلس سفير الحرمين','full minor')}
 const p47Drafts=Object.freeze({
