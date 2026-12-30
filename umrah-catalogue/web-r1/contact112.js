@@ -1,5 +1,6 @@
 // Public booking inquiry, not a booking confirmation. A closed business-team allowlist.
-const businessContacts112=Object.freeze([{label:'أحمد شريف · سفير الحرمين',phone:'01150337383',international:'+201150337383'},{label:'مكتب سفير الحرمين',phone:'01155011636',international:'+201155011636'},{label:'رقم فريق سفير · أورانج',phone:'01206858005',international:'+201206858005'},{label:'رقم فريق سفير · فودافون',phone:'01040558052',international:'+201040558052'}]);
+const businessContacts112=window.SafirBusinessContacts168?.list||Object.freeze([]);
+const officeBusiness168=window.SafirBusinessContacts168?.office||null;
 let booking112=null,bookingFocus112=null,companyTripBack112=null;
 function activeBooking112(id){return id?data().find(o=>o.id===id&&publicEligibleOffer105(o)):null}
 function bookingDetails114(o,index=room){
@@ -68,11 +69,12 @@ function bookingCanonicalWA126(b,text){
 function bookingReadyWA112(b,text){return b?.photo126?.ready&&b.photo126.manualAllowed?bookingCanonicalWA126(b,text):''}
 function bookingCustomWA112(a){const href=bookingReadyWA112(booking112,booking112?.reviewed126||'');if(!href||a.getAttribute('href')!==href){notice('الرحلة أو الرسالة اتغيرت، راجع الرسالة من جديد.');return false}return true}
 function openBooking112(id='',custom='',context126='',fast137=false){
+ if(!officeBusiness168)return notice('تعذر تحميل أرقام التواصل، حدّث الصفحة وحاول مرة أخرى.');
  if(id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const o=activeBooking112(id);
  if(id&&(!o||!trip81CanAct(id))){if(!trip81FocusError126(document.querySelector('#page .trip72Panel')))notice('راجع بيانات المسافرين وتوفر العرض.');return}
  closeBooking112(false);bookingFocus112=document.activeElement;
- const selection=o?{...trip72State(o)}:null;booking112={id,fast137:fast137===true&&!!o,channel:fast137&&o?'wa':'',number:fast137&&o?businessContacts112[1].international:'',text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
+ const selection=o?{...trip72State(o)}:null;booking112={id,fast137:fast137===true&&!!o,channel:fast137&&o?'wa':'',number:fast137&&o?officeBusiness168.international:'',text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
  drawBooking112();
 }
 /* One scrollable booking body, anchored footer, no background interaction. */
@@ -95,12 +97,12 @@ function drawBooking112(){
  if(b.fast137){drawFastWA137(panel,b,o);return}
  const selected=businessContacts112.find(c=>c.international===b.number),contacts=businessContacts112.map((c,i)=>'<label class="bookingNumber112"><input type="radio" name="contact112" value="'+i+'" '+(b.number===c.international?'checked':'')+' onchange="selectBooking112('+i+')"><span><b>'+esc(c.label)+'</b><bdi dir="ltr">'+c.phone+'</bdi></span></label>').join('');
  const ready=b.channel==='wa'&&selected?bookingReadyWA112(b,b.text):'',waText=selected?'افتح واتساب مع '+esc(selected.label):'اختار فردًا من فريق سفير';
- let main='';if(!b.channel||!selected)main='<button type="button" class="primary bookingWa126" disabled>اختار '+(!b.channel?'طريقة التواصل والرقم':'رقم من فريقنا')+'</button>';else if(b.channel==='wa')main=ready?'<a class="primary bookingWaReady112 bookingWa126" href="'+esc(ready)+'" onclick="return bookingCustomWA112(this)">'+waText+'</a>':'<button class="primary bookingWa126" onclick="launchBooking112()">'+waText+'</button>';else main=typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42&&typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">اتصال بـ '+esc(selected.label)+'</button>':'<a class="primary bookingTel112" href="tel:'+esc(b.number)+'">اتصال بـ '+esc(selected.label)+'</a>';
+ let main='';if(!b.channel||!selected)main='<button type="button" class="primary bookingWa126" disabled>اختار '+(!b.channel?'طريقة التواصل والرقم':'رقم من فريقنا')+'</button>';else if(b.channel==='wa')main=ready?'<a class="primary bookingWaReady112 bookingWa126" href="'+esc(ready)+'" onclick="return bookingCustomWA112(this)">'+waText+'</a>':'<button class="primary bookingWa126" onclick="launchBooking112()">'+waText+'</button>';else if(!window.SafirBusinessContacts168?.canDial(b.number))main='<button class="primary" onclick="copyBooking112()">انسخ الرقم للاتصال بـ '+esc(selected.label)+'</button>';else main=typeof SAFIR_LIVE42!=='undefined'&&SAFIR_LIVE42&&typeof window.Device?.dial==='function'?'<button class="primary" onclick="launchBooking112()">اتصال بـ '+esc(selected.label)+'</button>':'<a class="primary bookingTel112" href="tel:'+esc(b.number)+'">اتصال بـ '+esc(selected.label)+'</a>';
  const title=o&&!quoteRoom139(b.selection)?'استفسار عن توزيع خاص للغرف':o?(trip72Price(o,b.selection?.r??b.room)===null?'استفسار عن سعر التسكين والتوافر':'طلب حجز مبدئي / استفسار'):'تواصل مع سفير الحرمين';
  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+title+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div><div class="bookingBody126">'+(o?'<p class="bookingProgram112">'+'<strong data-travel-date116>'+esc(travelDate116(o))+'</strong><br>'+esc(o.title)+'</p>':'')+'<small>اختار طريقة التواصل والرقم من فريقنا. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+(b.channel?'<fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+bookingFamily126(o,b)+'<div class="bookingPreview126"></div></div><footer class="bookingFooter126"><div class="bookingActions112">'+main+'</div><div class="bookingFooterSecondary126">'+(selected?'<button type="button" onclick="copyBooking112()">نسخ الرقم</button>':'')+'<button type="button" class="minor" onclick="closeBooking112()">رجوع</button></div></footer></section>';
  trip72Review();window.SafirCallbackForm127?.mount(b,panel);const body=panel.querySelector('.bookingBody126');if(body)body.scrollTop=previous;const focus=focused?panel.querySelector('input[name="contact112"]:checked'):null;(focus||panel.querySelector('section')).focus({preventScroll:true});bookingViewport126();
 }
-function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;bookingClearReview126(booking112);booking112.channel=c;booking112.number=c==='wa'?businessContacts112[1].international:'';drawBooking112()}
+function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;bookingClearReview126(booking112);booking112.channel=c;booking112.number=officeBusiness168?.international||'';drawBooking112()}
 function selectBooking112(i){if(!booking112||!businessContacts112[i])return;bookingClearReview126(booking112);booking112.number=businessContacts112[i].international;drawBooking112()}
 function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))return false;const el=$('bookingOverlay112');if(el)el.remove();bookingUnlock126(restore);if(typeof bookingClearReview126==='function')bookingClearReview126(booking112);booking112=null;if(restore&&bookingFocus112?.isConnected)bookingFocus112.focus({preventScroll:true});bookingFocus112=null;return true}
 function launchBooking112(){
@@ -108,6 +110,7 @@ function launchBooking112(){
  const b=booking112;if(!b||!businessContacts112.some(c=>c.international===b.number))return;
  if(b.id&&(!activeBooking112(b.id)||b.snapshot!==snapshot115(activeBooking112(b.id)))){closeBooking112();return notice('العرض اتغير أو انتهى، افتح تفاصيله من جديد.')}
  if(b.channel==='wa'){const url=bookingReadyWA112(b,b.reviewed126);if(!url)return notice('راجع الرسالة الأول.');location.href=url;return}
+ if(b.channel==='call'&&!window.SafirBusinessContacts168?.canDial(b.number)){copyBooking112();return}
  if(b.channel==='call'&&typeof window.Device?.dial==='function'){try{Device.dial(b.number)}catch(e){notice('تعذر فتح الهاتف، انسخ الرقم للاتصال.')}return}
  copyBooking112();
 }
