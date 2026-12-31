@@ -58,3 +58,12 @@ body.safirDomestic206 .dxTimeline222 .dxTimelineNote222{font-size:12px;line-heig
 }
 @media(max-width:340px){html body.safirDomestic206 .dxHero207 .dxStoryThumb222{height:96px;min-height:96px!important;max-height:96px}html body.safirDomestic206 .dxHero207 .dxStoryThumb222 img{height:96px;max-height:96px}}
 @media(prefers-reduced-motion:reduce){body.safirDomestic206 .dxStoryDialog222 *,body.safirDomestic206 .dxStoryThumb222 *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep close and scene navigation reachable while long factual steps scroll. */
+body.safirDomestic206 .dxStoryDialog222[open]{display:flex!important;flex-direction:column;overflow:hidden}
+body.safirDomestic206 .dxStoryHeader222{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;text-align:start!important;flex:0 0 auto;min-width:0}
+body.safirDomestic206 .dxStoryHeader222 h2{text-align:start!important}
+body.safirDomestic206 .dxStoryChoice222{flex:0 0 auto;min-width:0}
+body.safirDomestic206 .dxStoryScene222{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-inline:3px}
+body.safirDomestic206 .dxStoryNav222{display:grid!important;flex:0 0 auto;min-width:0}
+body.safirDomestic206 .dxStoryDialog222 .dxStoryNav222[hidden]{display:none!important}
