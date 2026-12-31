@@ -1,0 +1,19 @@
+/* Safir visual system, scoped independently from price/booking. */
+.safirReturnCard227{max-width:100%;box-sizing:border-box;border:1px solid #dfc79e;border-radius:18px;margin:12px 0;padding:16px;background:#f3eadb;color:#202b2b;overflow-wrap:break-word;line-height:1.65}
+.returnCardMain227{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:start}
+.returnCardMain227 p,.returnCardMain227 h3{margin:0 0 6px}
+.returnCardMark227{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#795b2c;color:#fff}
+.returnCardMark227 svg{width:28px;height:28px}
+.returnCardEyebrow227{color:#795b2c;font-size:13px;font-weight:700}
+.returnCardMain227 h3{font-size:20px}
+.returnCardAmount227{font-size:32px;line-height:1.35;font-weight:800;color:#795b2c}
+.returnCardAmount227 span{font-size:16px;font-weight:700}
+.returnCardTerms227{margin-top:10px;padding-top:8px;border-top:1px dashed #ab8a56}
+.returnCardTerms227 summary{font-weight:700;min-height:44px;display:list-item;cursor:pointer;line-height:1.6;padding:9px 0;box-sizing:border-box}
+.returnCardTerms227 summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.returnCardTerms227 ul{padding-inline-start:24px;margin:0}
+.returnCardFoot227{font-size:14px;margin:10px 0 0;color:#475451}
+.darkType .safirReturnCard227,html[data-safir-theme="dark"] .safirReturnCard227{background:#312d25;color:#f4efe5;border-color:#947b54}
+.darkType .returnCardEyebrow227,.darkType .returnCardAmount227,html[data-safir-theme="dark"] .returnCardEyebrow227,html[data-safir-theme="dark"] .returnCardAmount227{color:#e2c594}
+.darkType .returnCardFoot227,html[data-safir-theme="dark"] .returnCardFoot227{color:#dccdb1}
+@media(max-width:399px){.safirReturnCard227{padding:12px}.returnCardMain227{grid-template-columns:40px minmax(0,1fr);gap:8px}.returnCardMark227{width:40px;height:40px}}
