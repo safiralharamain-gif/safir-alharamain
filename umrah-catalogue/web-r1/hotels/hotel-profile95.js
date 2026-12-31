@@ -461,7 +461,7 @@ function hotelHeroMedia165(api){
 // Shared exact-property photo registry: no effect when no approved local media.
 function loadHotelMedia115(){
  const loadScript=name=>new Promise((ok,no)=>{const x=D.createElement('script');x.src=new URL(name,ROOT).href;x.onload=ok;x.onerror=no;D.head.append(x)});
- loadScript('hotel-media115.js?site=hotel215').then(()=>loadScript('hotel-photo115.js?site=hotel209')).then(()=>loadScript('hotel-share116.js?site=share203')).then(()=>{
+ loadScript('hotel-media115.js?site=hotel217').then(()=>loadScript('hotel-photo115.js?site=hotel209')).then(()=>loadScript('hotel-share116.js?site=share203')).then(()=>{
   const api=g.SafirHotelPhoto115;if(!api)return;
   const css=D.createElement('link');css.rel='stylesheet';css.href=new URL('hotel-photo115.css?site=hotel209',ROOT).href;D.head.append(css);
   if(TARGET){const anchor=D.querySelector('.facts')||D.getElementById('programmes'),gallery=api.profileGallery(TARGET),legacy=D.querySelector('main .hotel-media-section#photo');if(anchor&&gallery&&!(legacy&&gallery.includes('hotelCitySection189')))api.appendMarkup(anchor,gallery,'beforebegin');const loc=D.querySelector('.official');if(loc)api.appendMarkup(loc,api.locationMarkup(TARGET));hotelHeroMedia165(api)}
