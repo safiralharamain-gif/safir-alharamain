@@ -62,3 +62,8 @@ h2{font-size:29px;margin:32px 0 15px}h3{font-size:22px;margin:0 0 6px}p{margin:0
 @media(max-width:650px){.serviceHeader37 .brand{max-width:100%;gap:8px}.serviceHeader37 .brand img{width:100px;height:58px;flex:0 0 auto}.serviceHeader37 .brand b{font-size:20px}.serviceHeader37 .brand small{font-size:11px;overflow-wrap:anywhere}.serviceSectionKind42{font-size:16px}}
 
 .servicePhoto127{margin:14px 0;padding:14px;border:1px solid #c6a15b;border-radius:14px;overflow-wrap:anywhere}.servicePhoto127 img{display:block;width:100%;height:auto;max-width:460px;margin:12px auto;border-radius:10px}.servicePhoto127 .actions{display:flex;flex-wrap:wrap;gap:8px}.servicePhoto127 button:disabled{opacity:.55;cursor:not-allowed}.servicePhoto127 textarea{width:100%;box-sizing:border-box}.servicePhoto127 [hidden]{display:none!important}
+
+/* Guided service inquiry headings remain inside the actual one-page form. */
+.serviceGuideStep222{grid-column:1/-1;min-width:0;margin:10px 0 0;padding:7px 0;border-bottom:1px solid var(--line,#e0e5e0);font-size:18px;line-height:1.6;color:inherit}
+.serviceReviewTitle222{margin-top:18px}
+.servicePhoto127 .serviceEdit222{min-height:44px;max-width:100%;white-space:normal;margin-bottom:10px}

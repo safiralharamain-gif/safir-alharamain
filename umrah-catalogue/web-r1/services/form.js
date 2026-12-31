@@ -2,6 +2,46 @@
 async function ownerPortrait220(){const i=new Image;i.src='/umrah-catalogue/web-r1/media/ahmed-ihram-original.webp';await Promise.race([i.decode(),new Promise((_,r)=>setTimeout(()=>r(Error('portrait')),3500))]);if(i.naturalWidth!==272||i.naturalHeight!==270)throw Error('portrait');return i}
 function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillStyle=frame;ctx.fillRect(x-4,y-4,size+8,size+8);ctx.fillStyle='#fffdfa';ctx.fillRect(x,y,size,size);const k=Math.min(size/img.naturalWidth,size/img.naturalHeight);ctx.drawImage(img,x+(size-img.naturalWidth*k)/2,y+(size-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);ctx.restore()}
 
+
+/* Existing one-page inquiry steps. No wizard, no cloned fields or extra required data. */
+const serviceGuide222=(()=>{
+ const D=document,questions=Object.freeze({
+  'flights.html':['أكد السعر النهائي والأمتعة','أكد موعد الرحلة أو أقرب بديل','أكد شروط التعديل والإلغاء'],
+  'hajj.html':['أكد تفاصيل السكن والانتقالات','أكد السعر والتوفر والمستندات','أكد شروط التعديل أو الإلغاء'],
+  'hotels.html':['أكد سعر الإقامة والتوفر','أكد اسم وموقع الإقامة ومواصفات الغرفة','أكد الخدمات والوجبات وشروط التعديل'],
+  'transport.html':['أكد المركبة وأماكن الانتقال','أكد سعر الرحلة والتوفر','أكد مواعيد المقابلة والانتظار'],
+  'visa.html':['أكد المستندات المطلوبة لحالتي','أكد تكلفة ومدة الإجراءات المتوقعة'],
+  'barcode.html':['أكد المطلوب لحالتي','أكد الرسوم وموعد المتابعة'],
+  'gift.html':['أكد خيارات البرنامج والموعد','أكد قيمة الهدية وطريقة السداد'],
+  'advertise.html':['أكد طريقة عرض الإعلان وتحديثه','أكد المساحات المتاحة والتكلفة'],
+  'affiliate.html':['أكد طريقة التعاون وشروطها','أكد متابعة الاستفسارات والطلبات']
+ });
+ const personal=new Set(['الاسم','الاسم بالكامل','رقم الموبايل','المحافظة / المدينة (اختياري)','رقم الهاتف','البريد الإلكتروني']);
+ function heading(text){const h=D.createElement('h3');h.className='serviceGuideStep222';h.textContent=text;return h}
+ function decorate(form){
+  const list=questions[location.pathname.split('/').pop()];
+  if(!list||form.hasAttribute('data-umrah-quick183')||form.dataset.guidedInquiry222)return;
+  const fields=form.querySelector('.fields');if(!fields)return;
+  const contacts=[...fields.children].filter(e=>e.tagName==='LABEL'&&personal.has(e.querySelector('input,select,textarea')?.name));
+  if(!contacts.length)return;
+  form.dataset.guidedInquiry222='1';
+  fields.prepend(heading('١. تفاصيل الاستفسار'));
+  const label=D.createElement('label');label.className='wide';label.textContent='سؤال تحب نأكد لك إجابته؟ (اختياري)';
+  const select=D.createElement('select');select.name='سؤال محتاج تأكيد';select.append(new Option('بدون سؤال إضافي',''));
+  for(const q of list)select.append(new Option(q,q));label.append(select);
+  fields.append(label,heading('٢. بيانات التواصل معاك'),...contacts);
+ }
+ function editContext(host){
+  const form=host.previousElementSibling;
+  if(!form?.matches('form[data-guided-inquiry222]'))return null;
+  const preview=form.querySelector('#preview');if(!preview)return null;
+  const title=heading('٣. راجع الاستفسار قبل الإرسال');title.classList.add('serviceReviewTitle222');preview.before(title);
+  const edit=()=>{const first=[...form.querySelectorAll('.fields input,.fields select,.fields textarea')].find(e=>!e.disabled&&e.getClientRects().length>0);if(first){first.scrollIntoView({block:'center',behavior:'auto'});first.focus({preventScroll:true})}};
+  return {title,edit};
+ }
+ return Object.freeze({decorate,editContext});
+})();
+
 /* Photo-first service draft: only fixed choices and typed numeric/date fields enter the factual artwork. */
 window.SafirServicePhoto127=(()=>{
  const allowed=new Set(['نوع التعاون الإعلاني','طريقة التعاون','نوع الخدمة','أهتم بعروض','الدرجة','نوع التذكرة','الهدية','عدد المعتمرين','الشهر المفضل','الميزانية الإجمالية بالجنيه','طريقة السداد','مطار السفر','نوع الحج','الوجبات المفضلة','عدد المسافرين','نوع الإقامة','مكان الإقامة','تاريخ الوصول','تاريخ المغادرة','عدد الليالي','عدد الأفراد','مستوى الفندق','المسافة من الحرم','الموقع المفضل','نظام الوجبات','نوع الغرفة','طلب الإقامة معًا','عدد غرف النوم','العملة','ميزانية الليلة من','ميزانية الليلة إلى','عدد الركاب','عدد الحقائب','نوع الرحلة','تاريخ الذهاب','وقت الذهاب','تاريخ العودة (إن وجد)','وقت العودة','الوجهة','تاريخ السفر','مدة الرحلة','ميزانية الفرد','عدد الكبار','عدد الأطفال','عدد الرضع','نوع الحجز','حجز مقعد إضافي في الباص','طريقة الدفع المفضلة','الشهر','الوجبات','طريقة الدفع','الدولة','نوع التأشيرة','المدة المطلوبة','تاريخ السفر المتوقع']);
@@ -17,7 +57,7 @@ window.SafirServicePhoto127=(()=>{
  })}
  const fingerprint=form=>JSON.stringify([...new FormData(form)].map(([k,v])=>[k,String(v)]));
  const state=new WeakMap(),contactChoice197=new WeakMap();
- function clear(host){const old=state.get(host);if(old){old.panel.remove();state.delete(host)}}
+ function clear(host){const old=state.get(host);if(old){old.panel.remove();old.reviewHeading?.remove();state.delete(host)}}
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const button=(text)=>{const b=el('button',text,'btn light');b.type='button';return b};
  async function artwork(brand,title,items){
@@ -40,6 +80,7 @@ window.SafirServicePhoto127=(()=>{
  function render(host,{brand,title,items,message,phone,valid,web=false,selectContact=false}){
   clear(host);host.hidden=false;const panel=el('section','','servicePhoto127'),st={panel,ready:false};state.set(host,st);host.append(panel);
   const current=()=>state.get(host)===st&&panel.isConnected&&!host.hidden&&valid();
+  const guided=serviceGuide222.editContext(host);if(guided){st.reviewHeading=guided.title;const edit=button('عدّل بيانات الاستفسار');edit.classList.add('serviceEdit222');edit.onclick=guided.edit;panel.append(edit)}
   const h=el('h3','إرسال الاستفسار بعد المراجعة');panel.append(h,el('p','راجع الرسالة بالأعلى واختار جهة التواصل. فتح المحادثة لا يرسل الاستفسار تلقائيًا.'));
   const contactLabel=el('label','جهة التواصل (المكتب افتراضيًا)');const target=el('select');target.setAttribute('aria-label','اختار جهة التواصل');const book=window.SafirBusinessContacts168;for(const c of book?.list||[]){const opt=el('option',c.label+' · '+c.phone);opt.value=c.id;target.append(opt)}const prior=contactChoice197.get(host)||'office';target.value=Array.from(target.options).some(o=>o.value===prior)?prior:'office';target.disabled=!target.value;target.addEventListener('change',()=>{if(target.value)contactChoice197.set(host,target.value)});contactLabel.append(target);if(selectContact)panel.append(contactLabel);const chosenPhone=()=>{const current=window.SafirBusinessContacts168;return selectContact?(current?.list?.find(c=>c.id===target.value)?.wa||''):phone()};
   const status=el('p','','note');status.setAttribute('role','status');panel.append(status);
@@ -81,6 +122,7 @@ window.SafirServicePhoto127=(()=>{
 })();
 
 if(!window.SafirBusinessContacts168){const contacts=document.createElement('script');contacts.src='/umrah-catalogue/web-r1/business-contacts168.js?site=contacts168';document.head.append(contacts)}
+document.querySelectorAll('form[data-service],#hotel-request72').forEach(serviceGuide222.decorate);
 document.querySelectorAll('form[data-service]').forEach(form=>{
  const preview=form.querySelector('#preview'),send=form.querySelector('#send-wa');const host=document.createElement('div');form.after(host);host.hidden=true;const clear=()=>{SafirServicePhoto127.clear(host);host.hidden=true;preview.hidden=true;send.hidden=true;send.removeAttribute('href')};
  const activityBrand111=['سفير الحج','سفير الرحلات','سفير الطيران','سفير النقل','سفير التأشيرات'].includes(form.dataset.serviceBrand)?form.dataset.serviceBrand:null;
