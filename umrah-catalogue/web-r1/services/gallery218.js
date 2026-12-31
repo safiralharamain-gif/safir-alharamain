@@ -3,6 +3,12 @@
 const D=document,W=window,desktop=matchMedia('(min-width:701px)');
 let dialog,items=[],index=0,anchor=null,pos=null,touch=null,title='';
 const valid=a=>{try{const u=new URL(a.getAttribute('href'),location.href);return u.origin===location.origin&&u.pathname.startsWith('/umrah-catalogue/web-r1/services/assets/img/')&&!u.search&&!u.hash&&/\.(png|jpe?g|webp)$/i.test(u.pathname)}catch(_){return false}};
+// Each category comes from the explicitly identified original album, not guessed photo contents.
+const categories17=[...D.querySelectorAll('main [data-gallery17]')].map(section=>({section,id:section.dataset.gallery17,label:section.dataset.galleryLabel17,count:[...section.querySelectorAll('.album a[href]')].filter(valid).length})).filter(x=>x.id&&x.label&&x.count>0);
+if(categories17.length){const panel=D.createElement('section'),group=D.createElement('div'),status=D.createElement('p'),heading=D.createElement('h2');panel.className='card safirGalleryFilters17';heading.textContent='اختار الألبوم';group.className='galleryFilters17';group.setAttribute('role','group');group.setAttribute('aria-label','تصنيف صور سفير');status.setAttribute('role','status');status.className='galleryFilterCount17';
+ const all=categories17.reduce((n,x)=>n+x.count,0),choices=[{id:'all',label:'كل الصور',count:all},...categories17];const set=id=>{const chosen=choices.find(x=>x.id===id);if(!chosen)return;for(const item of categories17)item.section.hidden=id!=='all'&&item.id!==id;for(const b of group.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.galleryFilter17===id));status.textContent=(id==='all'?'الألبومات المتاحة: '+categories17.length+' · ':'')+'عدد الصور: '+chosen.count};
+ for(const item of choices){const b=D.createElement('button');b.type='button';b.dataset.galleryFilter17=item.id;b.textContent=item.label+' ('+item.count+')';b.addEventListener('click',()=>set(item.id));group.append(b)}
+ panel.append(heading,group,status);categories17[0].section.before(panel);set('all')}
 function move(n){const t=index+n;if(t>=0&&t<items.length){index=t;show()}}
 function show(){const a=items[index],img=dialog.querySelector('.safirAlbumImage218'),cap=dialog.querySelector('.safirAlbumCaption218');if(!a)return;
  img.hidden=false;img.src=a.href;img.alt=a.querySelector('img')?.alt||'صورة من المعرض';cap.textContent=a.getAttribute('aria-label')||img.alt;

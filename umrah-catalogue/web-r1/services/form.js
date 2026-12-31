@@ -30,6 +30,11 @@ const serviceGuide222=(()=>{
   const select=D.createElement('select');select.name='سؤال محتاج تأكيد';select.append(new Option('بدون سؤال إضافي',''));
   for(const q of list)select.append(new Option(q,q));label.append(select);
   fields.append(label,heading('٢. بيانات التواصل معاك'),...contacts);
+  function optionalChoice(name,caption,options){
+   const l=D.createElement('label');l.textContent=caption;const s=D.createElement('select');s.name=name;s.append(new Option('بدون تفضيل',''));for(const value of options)s.append(new Option(value,value));l.append(s);return l;
+  }
+  fields.append(optionalChoice('طريقة الرد المفضلة','تفضّل نرد عليك إزاي؟ (اختياري)',['واتساب','مكالمة هاتفية']),optionalChoice('الوقت المناسب للتواصل','وقت مناسب للتواصل؟ (اختياري)',['صباحًا','ظهرًا','مساءً','أي وقت']));
+  const hint=D.createElement('p');hint.className='note';hint.textContent='بنضيف تفضيلك للرسالة اللي هتراجعها، مش موعد اتصال مؤكد. افتح واتساب وأرسل استفسارك بنفسك.';fields.after(hint);
  }
  function editContext(host){
   const form=host.previousElementSibling;

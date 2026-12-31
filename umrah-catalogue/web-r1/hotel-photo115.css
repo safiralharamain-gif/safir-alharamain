@@ -140,3 +140,13 @@ body.largeType .hotelLodging157 .hotelTileCity120,body.largeType .hotelLodging15
 
 body.darkType .hotelPhotoViewer115,html.darkType .hotelPhotoViewer115{background:#293235;color:#f6ead7;border-color:#675d4a}
 .hotelPhotoViewer115 button{color:inherit}
+
+/* Hotel photo categories based on verified manifest roles only. */
+.hotelGalleryGroup115 .hotelPhotoGallery115[hidden]{display:none!important}
+.hotelGalleryFilters17{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.hotelGalleryFilters17 button{min-height:44px;min-width:44px;max-width:100%;font:inherit;padding:7px 12px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;line-height:1.5;cursor:pointer}
+.hotelGalleryFilters17 button[aria-pressed=true]{background:#20372e;color:#fff;border-color:#20372e}
+html[data-safir-theme218=dark] .hotelGalleryFilters17 button[aria-pressed=true]{background:#e2c594;color:#202b2b;border-color:#e2c594}
+.hotelGalleryFilters17 button:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
+.hotelGalleryCategory17{font-size:14px;font-weight:700;margin:8px 0}
+.hotelPhotoChecked17{font-size:12px;line-height:1.5}
