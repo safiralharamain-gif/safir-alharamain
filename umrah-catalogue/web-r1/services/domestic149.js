@@ -146,7 +146,7 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  $('dx-share-text').hidden=true;$('dx-share-text').value='';$('dx-share-status').textContent='';persist();window.dispatchEvent(new Event('safir-domestic-selection190'));refresh()}
  for(const c of cards){const r=byId.get(c.dataset.id);const meta=document.createElement('p');meta.className='dx-region-meta';meta.textContent='الانطلاق من '+govs[r.originGovernorateId]+' · '+r.originLocationPublished+' | الوجهة: '+r.destinationGovernorateIds.map(k=>govs[k]).join(' و')+(r.id==='dom-kadmar1247-kandaka-20270124'?' | مكتب الإسكندرية معلن؛ المقر الرئيسي يحتاج مراجعة السجل (ليس نقطة الانطلاق)':' | مقر الشركة: القاهرة (ليس نقطة الانطلاق)');c.querySelector('dl').before(meta);
  const bar=document.createElement('div');bar.className='dx-actions';const f=document.createElement('button');f.className='btn light';f.type='button';f.dataset.fav='';markAction220(f,'favorite','المفضلة');f.addEventListener('click',()=>{saved=saved.includes(r.id)?saved.filter(id=>id!==r.id):[...saved,r.id];updateSelection()});
- const cmp=document.createElement('button');cmp.className='btn light';cmp.type='button';cmp.dataset.cmp='';markAction220(cmp,'compare','قارن');cmp.addEventListener('click',()=>{if(!compared.includes(r.id)&&compared.length>=4){$('dx-share-status').textContent='اختار 4 برامج بحد أقصى';return}compared=compared.includes(r.id)?compared.filter(id=>id!==r.id):[...compared,r.id];updateSelection()});const imgButton=document.createElement('button');imgButton.type='button';imgButton.className='btn light';imgButton.dataset.dxImage='';markAction220(imgButton,'share','معاينة المشاركة');imgButton.setAttribute('aria-label','معاينة بطاقة المشاركة');imgButton.title='معاينة بطاقة المشاركة';imgButton.addEventListener('click',()=>imagePreview(r));const link=document.createElement('a');link.className='btn light';link.dataset.dxLink='';link.textContent='تفاصيل الرحلة';link.href=offerLink(r,tier.value);link.addEventListener('click',e=>{e.preventDefault();if(!current(r))return;history.pushState({},'',offerLink(r,tier.value));applyLink()});bar.append(link,f,cmp,imgButton);c.querySelector('[data-dx-request]').before(bar)}
+ const cmp=document.createElement('button');cmp.className='btn light';cmp.type='button';cmp.dataset.cmp='';markAction220(cmp,'compare','قارن');cmp.addEventListener('click',()=>{if(!compared.includes(r.id)&&compared.length>=4){$('dx-share-status').textContent='اختار 4 برامج بحد أقصى';return}compared=compared.includes(r.id)?compared.filter(id=>id!==r.id):[...compared,r.id];updateSelection()});const imgButton=document.createElement('button');imgButton.type='button';imgButton.className='btn light';imgButton.dataset.dxImage='';markAction220(imgButton,'share','معاينة المشاركة');imgButton.setAttribute('aria-label','معاينة بطاقة المشاركة');imgButton.title='معاينة بطاقة المشاركة';imgButton.addEventListener('click',()=>imagePreview(r));const link=document.createElement('a');link.className='btn light';link.dataset.dxLink='';link.textContent='تفاصيل الرحلة';link.href=offerLink(r,tier.value);link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(!current(r))return;saveCurrent(r.id);history.pushState({dxDetailInPage:true,dxNavSnapshot:navSnapshot()},'',offerLink(r,tier.value));applyLink(true)});bar.append(link,f,cmp,imgButton);c.querySelector('[data-dx-request]').before(bar)}
  for(const el of [region,destgov,search,budget,show,...advanced])el.addEventListener('input',refresh);tier.addEventListener('input',updateSelection);
  for(const id of ['dx-dest','dx-origin','dx-month','dx-basis','dx-reset'])$(id).addEventListener(id==='dx-reset'?'click':'change',refresh);
  $('dx-region-reset').addEventListener('click',()=>{region.value=destgov.value=search.value=budget.value=show.value='';for(const el of advanced)el.value='';tier.value='double';updateSelection()});
@@ -165,18 +165,26 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  save.onclick=()=>{if(!valid()||!data)return;const a=document.createElement('a');a.href=data;a.download='Safir-Domestic-Compare.jpg';document.body.append(a);a.click();a.remove();$('dx-share-status').textContent='طلبنا تنزيل الصورة؛ تأكد من حفظها.'};
  copy.onclick=async()=>{if(!valid())return;try{if(!navigator.clipboard?.writeText)throw Error('clipboard');await navigator.clipboard.writeText(caption);if(valid())$('dx-share-status').textContent='تم نسخ التفاصيل.'}catch{if(!valid())return;text.focus();text.select();$('dx-share-status').textContent='لم يتأكد النسخ التلقائي؛ انسخ النص المحدد يدويًا.'}};
  share.onclick=async()=>{if(!valid()||!file)return;try{await navigator.share({title:'مقارنة رحلات سفير',files:[file],text:caption});if(valid())$('dx-share-status').textContent='انتهت خيارات المشاركة؛ لا نؤكد إرسالها.'}catch{if(valid())$('dx-share-status').textContent='لم تكتمل المشاركة، احفظ الصورة وانسخ التفاصيل.'}}});
- function applyLink(){const params=new URLSearchParams(location.search),id=params.get('offer'),status=$('dx-link-status');for(const c of cards)c.classList.remove('dx-linked');status.hidden=true;if(!id)return;
+ function applyLink(preserveSearch=false){const params=new URLSearchParams(location.search),id=params.get('offer'),status=$('dx-link-status');for(const c of cards)c.classList.remove('dx-linked');status.hidden=true;if(!id)return;
    const r=byId.get(id);if(!r||!current(r)){status.hidden=false;status.textContent='الرحلة المطلوبة غير متاحة في القائمة الحالية. تصفح العروض الأخرى.';return}
    document.dispatchEvent(new CustomEvent('dx:select-offer',{detail:id}));const t=params.get('room'),b=params.get('basis');if(['single','double','triple'].includes(t)&&Number.isFinite(price(r,t)))tier.value=t;
    if(b&&b!==(r.priceBasis?'variable':'published')){status.hidden=false;status.textContent='تم تحديث وصف أساس السعر طبقًا للإعلان الحالي.'}
-   region.value=destgov.value=search.value=budget.value=show.value='';for(const el of advanced)el.value='';for(const k of ['dx-dest','dx-origin','dx-month','dx-basis'])$(k).value='';
-   updateSelection();const c=cards.find(c=>c.dataset.id===id);c.classList.add('dx-linked');c.querySelectorAll('details').forEach(x=>x.open=true);c.scrollIntoView({block:'start'});$('dx-family-trip').value=id;$('dx-family-tier').value=tier.value;$('dx-family-tier').dispatchEvent(new Event('input'));
+   if(!preserveSearch){region.value=destgov.value=search.value=budget.value=show.value='';for(const el of advanced)el.value='';for(const k of ['dx-dest','dx-origin','dx-month','dx-basis'])$(k).value=''}
+   updateSelection();const c=cards.find(c=>c.dataset.id===id);c.classList.add('dx-linked');
+   // A details action expands the offer data, never unrelated comments or conditions.
+   const more=c.querySelector('.dxMore221');if(more)more.open=true;
+   c.scrollIntoView({block:'start'});$('dx-family-trip').value=id;$('dx-family-tier').value=tier.value;$('dx-family-tier').dispatchEvent(new Event('input'));
  }
  // Domestic header and native-service nav stay inside this activity.
  const go207=$('dx-search-go207');if(go207)go207.addEventListener('click',()=>{refresh();$('dx-region-result').scrollIntoView({block:'center'})});const localTargets={compare:'dx-selection',favorites:'dx-region'};
- const navFields=['dx-gov','dx-destgov','dx-search','dx-budget','dx-show','dx-budget-tier','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport'];
+ const navFields=['dx-gov','dx-destgov','dx-search','dx-budget','dx-show','dx-budget-tier','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-family-trip','dx-family-tier','dx-family-adults','dx-child1','dx-child2','dx-tier'];
  const navSnapshot=()=>Object.fromEntries(navFields.map(k=>[k,$(k).value]));
- function restoreNav(obj){if(!obj||typeof obj!=='object')return;for(const k of navFields)if(typeof obj[k]==='string')$(k).value=obj[k];updateSelection()}
+ function saveCurrent(focusId=null){history.replaceState({...history.state,dxNavSnapshot:navSnapshot(),dxNavScroll:window.scrollY,dxNavFocus:focusId,dxMoreOpen:cards.filter(c=>c.querySelector('.dxMore221')?.open).map(c=>c.dataset.id)},'')}
+ function restoreNav(obj){if(!obj||typeof obj!=='object')return;for(const k of navFields)if(typeof obj[k]==='string')$(k).value=obj[k];updateSelection();$('dx-family-tier').dispatchEvent(new Event('input'));$('dx-tier').dispatchEvent(new Event('change'))}
+ function restoreScroll(state){if(!state||!Number.isFinite(state.dxNavScroll))return;
+   if(Array.isArray(state.dxMoreOpen))for(const c of cards){const more=c.querySelector('.dxMore221');if(more)more.open=state.dxMoreOpen.includes(c.dataset.id)}
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo({top:state.dxNavScroll,behavior:'instant'});const card=cards.find(c=>c.dataset.id===state.dxNavFocus);if(card&&!card.hidden)card.querySelector('[data-dx-link]')?.focus({preventScroll:true})}))
+ }
  for(const a of document.querySelectorAll('.safirServiceNav43 a')){
    const label=a.textContent.trim(),mode=label==='المقارنة'?'compare':label==='المفضلة'?'favorites':null;
    if(mode){a.dataset.dxNav=mode;a.href='#'+localTargets[mode]}
@@ -193,12 +201,19 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  }
  for(const a of document.querySelectorAll('a[data-dx-nav]'))a.addEventListener('click',e=>{
    const mode=a.dataset.dxNav;if(!localTargets[mode])return;
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
    e.preventDefault();const hash='#'+localTargets[mode];
-   if(location.hash!==hash){history.replaceState({...history.state,dxNavSnapshot:navSnapshot()},'');history.pushState({},'',hash)}
-   localNav(mode);
+   if(location.hash!==hash||history.state?.dxNavMode!==mode){saveCurrent();history.pushState({dxNavMode:mode},'',location.pathname+hash)}
+   applyLink(true);localNav(mode);
  });
- function localHash(){if(location.hash==='#dx-selection')localNav('compare');if(location.hash==='#dx-region')localNav('favorites')}
- addEventListener('popstate',()=>{applyLink();localHash();if(!localTargets[location.hash==='#dx-selection'?'compare':location.hash==='#dx-region'?'favorites':''])restoreNav(history.state?.dxNavSnapshot)});
- updateSelection();applyLink();localHash();
+ for(const a of document.querySelectorAll('a[href="#dx-region"]:not([data-dx-nav])'))a.addEventListener('click',e=>{
+   if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();saveCurrent();
+   history.pushState({dxNavSnapshot:navSnapshot()},'',location.pathname+'#dx-region');applyLink(true);$('dx-region').scrollIntoView({block:'start'});
+ });
+ // #dx-region alone is always the ordinary search shortcut. Only an
+ // explicitly chosen favorites action can change the filter to favorites.
+ function localHash(){if(location.hash==='#dx-selection')localNav('compare');if(location.hash==='#dx-region'&&history.state?.dxNavMode==='favorites')localNav('favorites')}
+ addEventListener('popstate',()=>{const st=history.state;if(st?.dxNavSnapshot)restoreNav(st.dxNavSnapshot);applyLink(!!st?.dxDetailInPage);if(!st?.dxNavSnapshot)localHash();restoreScroll(st)});
+ updateSelection();if(history.state?.dxDetailInPage&&history.state?.dxNavSnapshot)restoreNav(history.state.dxNavSnapshot);applyLink(!!history.state?.dxDetailInPage);localHash();
 })();
 

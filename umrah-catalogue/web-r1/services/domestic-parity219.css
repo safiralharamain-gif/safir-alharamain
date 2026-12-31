@@ -86,3 +86,77 @@ html body.safirDomestic206 .dx-card .dx-inquire{background:var(--dx-beige);color
 }
 @media(max-width:360px){html body.safirDomestic206 .dxNav219 .dxShortcut207{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html body.safirDomestic206 .dxHero207 *{transition:none!important;animation:none!important}}
+
+/* R221: essential domestic result and search-first mobile composition. */
+html body.safirDomestic206 .dxHero207{margin-block:8px 10px}
+html body.safirDomestic206 .dxHero207>div:first-child{padding:clamp(14px,2.2vw,30px)}
+html body.safirDomestic206 .dxHero207 p{font-size:14px;margin:0 0 9px}
+html body.safirDomestic206 .dxHero207 .dxSlides207 img{min-height:170px;max-height:245px}
+html body.safirDomestic206 #dx-current{margin-top:8px}
+html body.safirDomestic206 #dx-region{margin:0 0 10px;padding:clamp(8px,1.4vw,14px)}
+html body.safirDomestic206 #dx-region h2{font-size:21px;margin:0 0 6px;line-height:1.45;color:var(--dx-ink)}
+html body.safirDomestic206 #dx-region .dx-quick-search152{gap:6px}
+html body.safirDomestic206 #dx-region .dx-quick-search152 label{margin:0;line-height:1.5}
+html body.safirDomestic206 #dx-region .dx-quick-search152 input,
+html body.safirDomestic206 #dx-region .dx-quick-fields152 select{min-height:44px;margin:3px 0 0;padding:7px 8px;font-size:16px;line-height:1.4}
+html body.safirDomestic206 #dx-region .dx-quick-fields152{gap:6px}
+html body.safirDomestic206 #dx-region .dxExtra152{padding:4px 9px;margin:8px 0}
+html body.safirDomestic206 #dx-region .dxExtra152 summary{min-height:44px;display:list-item;padding:8px 0;line-height:1.5}
+html body.safirDomestic206 #dx-region .dxQuickActions152{gap:5px}
+html body.safirDomestic206 #dx-region .dxQuickActions152 .btn{font-size:12px;padding:5px 7px;line-height:1.45;min-width:0;white-space:normal}
+html body.safirDomestic206 #dx-current .dx-head{padding:2px 0}
+html body.safirDomestic206 #dx-current .dx-head h2{font-size:21px;line-height:1.4;margin:3px 0}
+html body.safirDomestic206 .dxShortcutDisclosure221{background:var(--dx-card);border:1px solid var(--dx-line);border-radius:12px;margin:12px 0;padding:5px 12px}
+html body.safirDomestic206 .dxShortcutDisclosure221>summary{min-height:44px;padding:9px 0;cursor:pointer;font-weight:700}
+html body.safirDomestic206 .dx-card .dxMore221,
+html body.safirDomestic206 .dx-card .dxCommentDisclosure221{margin:6px 0 0;padding:0 7px;border:1px solid var(--dx-line);border-radius:12px;background:var(--dx-card);min-width:0}
+html body.safirDomestic206 .dx-card .dxMore221>summary,
+html body.safirDomestic206 .dx-card .dxCommentDisclosure221>summary{display:list-item;min-height:44px;padding:10px 0;line-height:1.5;color:var(--dx-gold);cursor:pointer}
+html body.safirDomestic206 .dx-card .dxCommentDisclosure221[open]{padding:0 8px 10px}
+html body.safirDomestic206 .dx-card .dxMore221[open]{padding-bottom:8px}
+html body.safirDomestic206 .dx-card .dxMore221 .dxMoreFields221{margin:7px 0}
+html body.safirDomestic206 .dx-card .dxMore221 .dx-evidence{margin:6px 0}
+html body.safirDomestic206 .dx-card .dx-warning{font-size:13px;line-height:1.5;margin:5px 0;padding:7px}
+html body.safirDomestic206 .dx-card .dx-property{line-height:1.4}
+html body.safirDomestic206 .dx-card>dl{margin:6px 0;gap:3px}
+html body.safirDomestic206 .dx-card>h4{line-height:1.5;margin:5px 0 4px}
+html body.safirDomestic206 .dx-card .dx-inquire{min-height:44px;margin:0}
+html body.safirDomestic206 .dx-card .dxMore221:not([open])>:not(summary),
+html body.safirDomestic206 .dx-card .dxCommentDisclosure221:not([open])>:not(summary){display:none!important}
+html body.safirDomestic206 .dx-card .dxVisual190 img{max-height:180px}
+html body.safirDomestic206 .dx-card .dxVisual190 figcaption{line-height:1.35;font-size:11px}
+html body.safirDomestic206 .dx-card .dxMore221>summary:focus-visible,
+html body.safirDomestic206 .dx-card .dxCommentDisclosure221>summary:focus-visible,
+html body.safirDomestic206 .dxShortcutDisclosure221>summary:focus-visible{outline:3px solid #b48c4a;outline-offset:2px}
+@media (max-width:760px){
+ html body.safirDomestic206 .dxHero207{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch}
+ html body.safirDomestic206 .dxHero207>div:first-child{padding:10px 9px;justify-content:center}
+ html body.safirDomestic206 .dxHero207 .eyebrow{font-size:10px;line-height:1.35}
+ html body.safirDomestic206 .dxHero207 h1{font-size:21px;line-height:1.35;margin:3px 0}
+ html body.safirDomestic206 .dxHero207 p{font-size:12px;line-height:1.45;margin:0 0 6px}
+ html body.safirDomestic206 .dxHero207 .actions{gap:3px;display:grid;grid-template-columns:minmax(0,1fr);width:100%}
+ html body.safirDomestic206 .dxHero207 .actions .btn{font-size:11px;padding:4px 5px;min-height:44px;line-height:1.4;white-space:normal;text-align:center;margin:0}
+ html body.safirDomestic206 .dxHero207 .dxSlides207{position:static}
+ html body.safirDomestic206 .dxHero207 .dxSlides207 img{min-height:100px;max-height:none;height:100%;aspect-ratio:auto}
+ html body.safirDomestic206 .dxHero207 .dxSlides207 figcaption{padding:4px;font-size:10px;line-height:1.35}
+ html body.safirDomestic206 .dxSlideControls207{position:static;display:flex;gap:2px;padding:2px;flex-wrap:wrap;border-radius:0}
+ html body.safirDomestic206 .dxSlideControls207 button{padding:2px;min-width:44px;min-height:44px;font-size:11px}
+ html body.safirDomestic206 #dx-current{padding:8px}
+ html body.safirDomestic206 #dx-region h2{font-size:19px}
+ html body.safirDomestic206 #dx-region .dx-quick-fields152 label{font-size:12px}
+ html body.safirDomestic206 #dx-region .dx-quick-fields152 select{font-size:16px}
+ html body.safirDomestic206 #dx-region .dxQuickActions152 .btn{flex:1 1 30%;min-height:44px}
+ html body.safirDomestic206 #dx-current .dx-head h2{font-size:19px}
+ html body.safirDomestic206 .dx-card .dxVisual190 img{max-height:156px}
+}
+@media(max-width:340px){html body.safirDomestic206 .dxHero207{grid-template-columns:minmax(0,1fr)}html body.safirDomestic206 .dxHero207 .dxSlides207 img{max-height:112px;aspect-ratio:3/1}}
+
+/* Keep the photo carousel while giving the narrow viewport its search first. */
+@media(max-width:760px){
+ html body.safirDomestic206 .dxHero207>div:first-child{padding:9px}
+ html body.safirDomestic206 .dxHero207 h1{font-size:19px;line-height:1.28}
+ html body.safirDomestic206 .dxHero207 .dxSlides207{justify-content:center}
+ html body.safirDomestic206 .dxHero207 .dxSlides207 figure{flex:0 0 auto}
+ html body.safirDomestic206 .dxHero207 .dxSlides207 img{height:118px;min-height:0;max-height:118px;flex:none}
+}
+@media(max-width:340px){html body.safirDomestic206 .dxHero207 .dxSlides207 img{height:96px;max-height:96px}}

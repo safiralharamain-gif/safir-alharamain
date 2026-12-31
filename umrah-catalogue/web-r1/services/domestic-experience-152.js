@@ -25,6 +25,31 @@
     const entry=[...card.querySelectorAll('dl div')].find(row=>clean(row.querySelector('dt')).startsWith(label));
     return entry ? clean(entry.querySelector('dd')) : 'غير مذكور';
   };
+  // Reuse the original public share control without duplicating it above the
+  // search. The trip share actions remain visible on their own cards.
+  const hero=document.querySelector('.dxHero207'),tools=document.querySelector('.dxShortcutDisclosure221');
+  if(hero&&tools){
+    const placeShare=()=>{const x=hero.querySelector('.safirPublicShare218');if(!x)return false;tools.append(x);return true};
+    if(!placeShare()){const watch=new MutationObserver(()=>{if(placeShare())watch.disconnect()});watch.observe(hero,{childList:true,subtree:true});setTimeout(()=>watch.disconnect(),8000)}
+  }
+  // Essential result cards retain the actual trip/date/price/warning and
+  // actions. Additional factual fields stay in an inline native disclosure.
+  for (const card of cards) {
+    const dl=card.querySelector('dl'), meta=card.querySelector('.dx-region-meta');
+    const request=card.querySelector('[data-dx-request]');
+    if(!dl||!request||card.querySelector('.dxMore221'))continue;
+    const more=node('details','','dxMore221');
+    const title=node('summary','تفاصيل إضافية للرحلة');
+    more.append(title);
+    if(meta)more.append(meta);
+    const extraDL=node('dl','','dxMoreFields221');
+    for(const row of [...dl.children].slice(3))extraDL.append(row);
+    if(extraDL.children.length)more.append(extraDL);
+    for(const sub of [...card.querySelectorAll(':scope > details')])more.append(sub);
+    const evidence=card.querySelector('.dx-evidence');if(evidence)more.append(evidence);
+    request.after(more);
+    if(card.classList.contains('dx-linked'))more.open=true;
+  }
   const rateLabel={single:'فردي',double:'ثنائي',triple:'ثلاثي'};
   function compare() {
     const selected=cards.filter(card=>card.querySelector('[data-cmp]')?.getAttribute('aria-pressed')==='true');

@@ -24,11 +24,17 @@ function railFor(page,tripId,entry){
 }
 function clearRail(page){page.querySelector(':scope > .sc205-trip-rail')?.remove()}
 function build(id){
- const box=make('section');box.dataset.comments199=id;box.className='commentEntry199';box.dir='rtl';
+ // Domestic result cards retain the same subject and mounted instance, but
+ // an inline disclosure makes the long form and list intentional. Closing
+ // only changes presentation; it never discards the typed comment or receipt.
+ const domestic=id.startsWith('domestic_'),box=make(domestic?'details':'section');
+ box.dataset.comments199=id;box.className='commentEntry199'+(domestic?' dxCommentDisclosure221':'');box.dir='rtl';
+ let host=box;
+ if(domestic){box.append(make('summary','اترك تعليقك / شوف التعليقات'));host=make('div');box.append(host)}
  if(NATIVE&&!nativeApi){
-  box.setAttribute('aria-label','تعليقات الصفحة');box.append(make('h2','اترك تعليقك'),make('p','ميزة التعليق مباشرة في نفس الصفحة تحتاج تحديث تطبيق سفير. مش هنفتح لك صفحة تانية.'));return box;
+  host.setAttribute('aria-label','تعليقات الصفحة');host.append(make('h2','اترك تعليقك'),make('p','ميزة التعليق مباشرة في نفس الصفحة تحتاج تحديث تطبيق سفير. مش هنفتح لك صفحة تانية.'));return box;
  }
- box.dispose=mountComments(box,id,NATIVE?nativeApi:proxy);return box;
+ box.dispose=mountComments(host,id,NATIVE?nativeApi:proxy);return box;
 }
 function detach(box){if(box){box.dispose?.();box.remove();}}
 function attach(host,id,reuse=null){
