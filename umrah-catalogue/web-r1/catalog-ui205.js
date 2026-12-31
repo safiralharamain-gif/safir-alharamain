@@ -12,7 +12,7 @@ const D=document,mk=(tag,cls,text)=>{const n=D.createElement(tag);if(cls)n.class
   home134Install:()=>list('installments'),
   home134Makkah:()=>hotels('مكة المكرمة'),
   home134Madina:()=>hotels('المدينة المنورة'),
-  home134Features:link('services/download.html'),
+  home134Features:()=>openPortal47(),
   home134Majlis:route('majlis106Main')
  };
  let pending=false;

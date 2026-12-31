@@ -74,11 +74,10 @@ const rows=[
 ['tracking','help','الدعم والتواصل','استفسر عن طلب سابق','تواصل مع الفريق، وليس تتبعًا آليًا','action','track','متابعة طلبك|استفسر عن طلب حجز سابق','clock'],
 ['shipping','help','الدعم والتواصل','استفسر عن التوصيل','اسأل الفريق عن الإمكانية والتكلفة','action','shipping','استفسار عن الشحن والتوصيل','bus'],
 ['about','help','الدعم والتواصل','عن سفير','من نحن وكيف نساعدك','url','services/about.html','من نحن','info'],
-['privacy','help','الإعدادات والتطبيق','الخصوصية','الحفظ والموافقة وبياناتك','url','services/privacy.html','الخصوصية وحفظ البيانات','shield'],
-['reading','help','الإعدادات والتطبيق','راحة القراءة','الخط والألوان والحركة والأرقام','screen','settings09','راحة القراءة والمظهر','settings'],
-['preferences','help','الإعدادات والتطبيق','تفضيلات السفر','المحافظة والمطار والتفضيلات','action','preferences','الموقع|المحافظة','map'],
-['welcome','help','الإعدادات والتطبيق','شاشة الترحيب','العودة إلى شاشة البداية الحالية','screen','welcome','البداية','spark'],
-['download','help','الإعدادات والتطبيق','تطبيق سفير','صفحة تنزيل التطبيق الحالية','url','services/download.html','تحميل التطبيق|تنزيل التطبيق','bag']
+['privacy','help','الإعدادات','الخصوصية','الحفظ والموافقة وبياناتك','url','services/privacy.html','الخصوصية وحفظ البيانات','shield'],
+['reading','help','الإعدادات','راحة القراءة','الخط والألوان والحركة والأرقام','screen','settings09','راحة القراءة والمظهر','settings'],
+['preferences','help','الإعدادات','تفضيلات السفر','المحافظة والمطار والتفضيلات','action','preferences','الموقع|المحافظة','map'],
+['welcome','help','الإعدادات','شاشة الترحيب','العودة إلى شاشة البداية الحالية','screen','welcome','البداية','spark']
 ];
 const registry=Object.freeze(rows.map(r=>Object.freeze({id:r[0],category:r[1],group:r[2],label:r[3],description:r[4],targetType:r[5],target:r[6],aliases:r[7].split('|'),icon:r[8]})));
 const tabIds=new Set(tabs.map(x=>x[0])), ids=new Map(registry.map(x=>[x.id,x])), KEY='safir-hub200-ui';
