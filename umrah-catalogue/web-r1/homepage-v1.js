@@ -21,13 +21,39 @@ function shelves(){const shelf=d.querySelector('#home134Shelf');if(!shelf||shelf
 // Entrance motion emulates the earlier alternating side entrances only on the existing V1 blocks.
 // No hidden pre-state or persisted preferences: unsupported/paused/reduced clients see normal content.
 const entranceSeen=new WeakSet(),entranceQueued=new WeakSet(),entranceRunning=new Set(),motionQ=typeof webMotionQuery108==='function'?webMotionQuery108():matchMedia('(prefers-reduced-motion:reduce)');
-let entranceSerial=0;
+let entranceSerial=0;const entranceOnce=new Set();
 const mayEnter=()=>!d.hidden&&!motionQ.matches&&!(typeof webMotionReduced32==='function'&&webMotionReduced32())&&typeof Element.prototype.animate==='function';
 function cancelEntrance(){for(const a of entranceRunning)try{a.cancel()}catch(_){}entranceRunning.clear()}
-function enter(e){if(entranceSeen.has(e)||!e.isConnected)return;entranceSeen.add(e);if(!mayEnter())return;const sign=entranceSerial++%2===0?1:-1;try{const a=e.animate([{opacity:.82,transform:'translateX('+sign*10+'px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,.72,.22,1)'});entranceRunning.add(a);a.finished.then(()=>entranceRunning.delete(a),()=>entranceRunning.delete(a));}catch(_){}}
-const entranceIO=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const item of entries)if(item.isIntersecting){entranceIO.unobserve(item.target);enter(item.target)}},{threshold:.08}):null;
+function entranceKey(e){if(e.id)return e.id;if(e.matches('.homeV1Card'))return e.querySelector('.shopArtwork110')?.getAttribute('onclick')||'';if(e.matches('.home134-section'))return e.querySelector('.home134-rail')?.id||'';return e.classList[0]||''}
+function enter(e,delay=0){if(entranceSeen.has(e)||!e.isConnected)return;entranceSeen.add(e);const key=entranceKey(e);if(key&&entranceOnce.has(key))return;if(key&&entranceOnce.size<600)entranceOnce.add(key);if(!mayEnter())return;const sign=entranceSerial++%2===0?1:-1,box=e.getBoundingClientRect(),distance=Math.min(16,Math.max(0,sign>0?innerWidth-box.right:box.left));try{const a=e.animate([{opacity:.94,transform:'translateX('+sign*distance+'px)'},{opacity:1,transform:'none'}],{duration:350,delay,easing:'cubic-bezier(.22,.72,.22,1)'});entranceRunning.add(a);a.finished.then(()=>entranceRunning.delete(a),()=>entranceRunning.delete(a));}catch(_){}}
+
+const entranceIO=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{let i=0;for(const item of entries)if(item.isIntersecting){entranceIO.unobserve(item.target);enter(item.target,Math.min(i++,4)*35)}},{threshold:.08}):null;
 function entrance(){if(!entranceIO)return;for(const e of d.querySelectorAll('#v1Opening,.webSearchWrapR2,#serviceStrip139,.v1HomeControlRow,.homeV1Card,.v1Assist,.v1Trust,.home134-section')){if(!entranceQueued.has(e)){entranceQueued.add(e);entranceIO.observe(e)}}}
 motionQ.addEventListener?.('change',()=>{if(!mayEnter())cancelEntrance()});d.addEventListener('visibilitychange',()=>{if(d.hidden)cancelEntrance()});
+
+// Successful selections are confirmed only after the original storage transaction succeeds.
+// The message is in the selected card, never a floating obstruction, with the original action for undo.
+let feedbackNode=null,feedbackTimer=0;
+window.SafirV1Feedback216=function(change){
+ if(typeof active!=='string'||active!=='home'||!change||typeof change.id!=='string')return false;
+ const card=[...d.querySelectorAll('.homeV1Card')].find(n=>n.querySelector('.shopArtwork110')?.getAttribute('onclick')==="go('details','"+change.id+"')");
+ const controls=card?.querySelector('.cardTools180');if(!controls)return false;
+ if(feedbackNode){feedbackNode.remove();clearTimeout(feedbackTimer)}const toast=d.getElementById('toast');if(toast)toast.textContent='';
+ const node=d.createElement('div');node.className='v1Feedback216';const msg=d.createElement('span');msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');msg.textContent=change.text;
+ node.append(msg);const actions=d.createElement('div');actions.className='v1FeedbackActions216';
+ if(!change.heart&&!change.had){const open=d.createElement('button');open.type='button';open.textContent='قارن الآن';open.addEventListener('click',()=>go('compare'));actions.append(open)}
+ // Ordinary add/remove can be undone using the original toggle. A replacement is atomic and must not
+ // be falsely labelled reversible by a single toggle; leave the original compare action there.
+ if(!change.replaced){
+  const undo=d.createElement('button');undo.type='button';undo.textContent='تراجع';undo.disabled=true;
+  const expected=change.next.join('|');undo.addEventListener('click',()=>{const actual=(change.heart?fav:pair);if(actual.join('|')!==expected){msg.textContent='تغيّرت اختياراتك، راجعها قبل التراجع.';undo.disabled=true;return}toggle(change.id,change.heart);});
+  actions.append(undo);setTimeout(()=>{if(undo.isConnected)undo.disabled=false},360);
+ }
+ if(actions.childElementCount)node.append(actions);controls.after(node);feedbackNode=node;
+ feedbackTimer=setTimeout(()=>{if(node.contains(d.activeElement))return;if(node.isConnected)node.remove();if(feedbackNode===node)feedbackNode=null},8000);
+ return true
+};
+
 let pending=false;function run(){pending=false;header();dock();services();shelves();entrance();}function queue(){if(!pending){pending=true;requestAnimationFrame(run)}}
 d.addEventListener('keydown',e=>{const m=d.getElementById('v1HeaderMenu');if(m?.open&&e.key==='Escape'){e.stopPropagation();m.open=false;m.querySelector('summary').focus()}},true);d.addEventListener('pointerdown',e=>{const m=d.getElementById('v1HeaderMenu');if(m?.open&&!m.contains(e.target))m.open=false});desktop.addEventListener('change',queue);new MutationObserver(queue).observe(d.body,{childList:true,subtree:true});queue();
 })();

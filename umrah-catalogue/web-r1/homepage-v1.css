@@ -140,7 +140,7 @@ html.safirHomeV1 #page:has(#v1Opening) .shopSearch110>button:not(.homeSearchSubm
 /* Requested V1 refinements only: verse bar, logo and the original utility controls. */
 html.safirHomeV1 body>.ayah49{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;margin:0!important;z-index:auto!important;flex:none;display:flex!important;overflow:hidden!important}
 html.safirHomeV1 .webBrandR2 .logo49 img{animation:logoBreathe51 4.6s ease-in-out infinite!important}
-html.safirHomeV1 .webBrandR2 .logo49::after{animation:logoShine51 5.7s ease-in-out infinite!important}
+html.safirHomeV1 .webBrandR2 .logo49::after{animation:v1OpeningGlint216 1.25s ease-out 1 both!important}
 html.safirHomeV1 .webBrandR2 .brandWide{width:92px!important;height:54px!important;max-width:92px!important}
 html.safirHomeV1 .v1HomeControlRow.appearanceHead122{display:flex!important;align-items:center;justify-content:center;gap:16px!important;padding:5px 10px!important;margin:0 auto!important;width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:var(--v1-surface);border:1px solid var(--v1-line);border-radius:14px}
 html.safirHomeV1 .v1HomeControlRow.appearanceHead122>button{box-sizing:border-box;position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:52px!important;min-width:52px!important;height:52px!important;min-height:52px!important;padding:2px!important;border-radius:12px!important;color:var(--v1-ink)!important;background:var(--v1-bg)!important;border:1px solid var(--v1-line)!important;line-height:1!important}
@@ -155,3 +155,23 @@ html.safirHomeV1 .v1HomeControlRow #talbiyahCredit111{position:absolute;width:1p
 html.safirHomeV1.home134-paused .webBrandR2 .logo49 img,html.safirHomeV1.home134-paused .webBrandR2 .logo49::after{animation-play-state:paused!important}
 @media(max-width:1099px){html.safirHomeV1 .webBrandR2 .brandWide{width:76px!important;height:48px!important;max-width:76px!important}}
 @media(prefers-reduced-motion:reduce){html.safirHomeV1 .webBrandR2 .logo49 img,html.safirHomeV1 .webBrandR2 .logo49::after{animation:none!important;transform:none!important}html.safirHomeV1 .webBrandR2 .logo49::after{display:none!important}html.safirHomeV1 body>.ayah49 .ayahTrack51{display:none!important}html.safirHomeV1 body>.ayah49 .ayahStatic51{display:block!important}}
+
+/* Small V1 polish: reuse exact current nodes, actions, counters, and content. */
+@keyframes v1OpeningGlint216{0%,12%{transform:translate3d(-45%,0,0) rotate(16deg);opacity:0}28%{opacity:.38}75%{transform:translate3d(340%,0,0) rotate(16deg);opacity:.32}100%{transform:translate3d(385%,0,0) rotate(16deg);opacity:0}}
+@keyframes v1HoverGlint216{0%,12%{transform:translate3d(-45%,0,0) rotate(16deg);opacity:0}28%{opacity:.38}75%{transform:translate3d(340%,0,0) rotate(16deg);opacity:.32}100%{transform:translate3d(385%,0,0) rotate(16deg);opacity:0}}
+@media(hover:hover) and (pointer:fine){html.safirHomeV1 .webBrandR2:hover .logo49::after{animation:v1HoverGlint216 1.25s ease-out 1 both!important}html.safirHomeV1 .homeV1Card:hover{transform:translateY(-3px);box-shadow:0 7px 19px #202b2b15!important;border-color:var(--v1-gold)!important}html.safirHomeV1 .homeV1Card .shopArtwork110:hover img{transform:scale(1.035)}}
+html.safirHomeV1 .homeV1Card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+html.safirHomeV1 .homeV1Card .v1CardMedia img{transition:transform .18s ease;transform-origin:center}
+html.safirHomeV1 .homeV1Card .shopArtwork110:active,html.safirHomeV1 .v1HomeControlRow>button:active{transform:scale(.985)}
+html.safirHomeV1 .v1HomeControlRow>button[aria-pressed="true"],html.safirHomeV1 body:has(.bell206Dialog[open]) .v1HomeControlRow #safirBell206{background:var(--v1-beige)!important;border-color:var(--v1-gold)!important;color:var(--v1-gold-dark)!important}
+html.safirHomeV1 .v1Feedback216{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;padding:8px;margin:0 16px;min-width:0;font-size:13px;color:var(--v1-ink);background:var(--v1-beige);border:1px solid var(--v1-line);border-radius:12px;text-align:center}
+html.safirHomeV1 .v1FeedbackActions216{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+html.safirHomeV1 .v1FeedbackActions216 button{min-height:36px;padding:4px 9px;font-size:12px;border:1px solid var(--v1-line);background:var(--v1-surface);color:var(--v1-ink);border-radius:8px}
+html.safirHomeV1 .shopResultsHead110 h2>small[role="status"]{background:var(--v1-beige);color:var(--v1-gold-dark);padding:4px 9px;border-radius:9px;font-weight:700;white-space:nowrap}
+html.safirHomeV1 #r27recent .r27rail{grid-auto-columns:minmax(180px,230px);gap:9px}
+html.safirHomeV1 #r27recent .r27trip{gap:5px!important;padding:9px!important}
+html.safirHomeV1 #r27recent .catalogRecentVisual205{height:auto!important;max-height:none!important;overflow:visible}
+html.safirHomeV1 #r27recent .catalogRecentVisual205 img{max-height:82px!important}
+html.safirHomeV1 #r27recent .r27heading button{min-height:44px!important}
+@media(prefers-reduced-motion:reduce){html.safirHomeV1 .webBrandR2 .logo49::after{animation:none!important;display:none!important}html.safirHomeV1 .homeV1Card,html.safirHomeV1 .homeV1Card .v1CardMedia img,html.safirHomeV1 .homeV1Card .shopArtwork110,html.safirHomeV1 .v1HomeControlRow>button{transition:none!important;transform:none!important}}
+html.safirHomeV1.home134-paused .homeV1Card,html.safirHomeV1.home134-paused .homeV1Card .v1CardMedia img,html.safirHomeV1.home134-paused .homeV1Card .shopArtwork110,html.safirHomeV1.home134-paused .v1HomeControlRow>button{transition:none!important;transform:none!important}

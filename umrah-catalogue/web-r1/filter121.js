@@ -90,7 +90,8 @@ function commitToggle156(a,next,id,heart,had,message,focusOverride=null){
  a.splice(0,a.length,...next);if(heart)window.SafirFavorites128?.onToggle(id,had);if(!heart&&!had)compareFromTrip122(id);
  const focus=focusOverride||document.activeElement?.getAttribute('onclick');const y=scrollY,v=$('viewport'),vy=v?.scrollTop||0;render();
  if(message){if(typeof renderStories121==='function'&&$('stories121Overlay'))renderStories121();if(v)v.scrollTop=vy;window.scrollTo(0,y)}
- notice(message||(heart?(had?'اتشال من المفضلة':'اتضاف للمفضلة'):(had?'اتشال من السلة':'اتضاف لسلة المقارنة')));
+ const feedbackText=message||(heart?(had?'اتشال من المفضلة':'اتضاف للمفضلة'):(had?'اتشال من السلة':'اتضاف لسلة المقارنة'));
+ let inlineFeedback=false;try{inlineFeedback=window.SafirV1Feedback216?.({id,heart:!!heart,had:!!had,text:feedbackText,next:next.slice(),replaced:!heart&&!had&&old.some(x=>!next.includes(x))})===true}catch(_){}if(!inlineFeedback)notice(feedbackText);
  const target=focus?[...document.querySelectorAll('button[onclick]')].find(b=>b.getAttribute('onclick')===focus):null;if(target){target.focus({preventScroll:true});if(motionAllowed121())target.animate?.([{transform:'scale(1)'},{transform:'scale(1.09)'},{transform:'scale(1)'}],{duration:220})}return true
 }
 function openCompareLimit156(id){
