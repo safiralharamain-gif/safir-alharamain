@@ -213,7 +213,31 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  // #dx-region alone is always the ordinary search shortcut. Only an
  // explicitly chosen favorites action can change the filter to favorites.
  function localHash(){if(location.hash==='#dx-selection')localNav('compare');if(location.hash==='#dx-region'&&history.state?.dxNavMode==='favorites')localNav('favorites')}
- addEventListener('popstate',()=>{const st=history.state;if(st?.dxNavSnapshot)restoreNav(st.dxNavSnapshot);applyLink(!!st?.dxDetailInPage);if(!st?.dxNavSnapshot)localHash();restoreScroll(st)});
- updateSelection();if(history.state?.dxDetailInPage&&history.state?.dxNavSnapshot)restoreNav(history.state.dxNavSnapshot);applyLink(!!history.state?.dxDetailInPage);localHash();
+ // Story and timeline read the same validated offer records, never a second
+ // travel schedule, private source-ad link, derived price, or inferred time.
+ function storyRecord222(r){
+   const card=cards.find(c=>c.dataset.id===r.id);if(!card)return null;
+   const field=name=>{const row=[...card.querySelectorAll('dl div')].find(x=>x.querySelector('dt')?.textContent.trim().startsWith(name));return row?.querySelector('dd')?.textContent.trim()||''};
+   const included=Array.isArray(r.included)?r.included.map(String):[],excluded=Array.isArray(r.excluded)?r.excluded.map(String):[];
+   return Object.freeze({id:r.id,title:r.title,destination:r.destination,property:r.property,departureDate:r.departureDate,start:r.start,end:r.end,days:r.days,nights:r.nights,origin:r.originLocationPublished||r.origin,transport:field('النقل'),board:field('الوجبات'),included:Object.freeze(included),excluded:Object.freeze(excluded),
+     explicitReturn:included.find(x=>/العودة/.test(x)&&/[0-9٠-٩]/.test(x)&&/طيران|قطار|أتوبيس/.test(x))||'',variableTransport:!!r.priceBasis});
+ }
+ window.SafirDomesticStory222=Object.freeze({
+   forCard(id){const r=byId.get(id);return r?storyRecord222(r):null},
+   offersFor(destination){
+     const matches=records.filter(r=>current(r)&&(r.destination===destination||(r.destination==='الأقصر وأسوان'&&['الأقصر','أسوان'].includes(destination))));
+     return matches.sort((a,b)=>Number(b.destination===destination)-Number(a.destination===destination)).map(storyRecord222).filter(Boolean);
+   },
+   openOffer(id){
+     const r=byId.get(id),card=cards.find(c=>c.dataset.id===id);if(!r||!card||!current(r))return false;
+     const hidden=card.hidden;
+     if(!hidden){card.querySelector('[data-dx-link]')?.click();return true}
+     // Opening a different offer is intentional. Preserve the previous search
+     // in history, and expose only through the existing direct-link path.
+     saveCurrent();history.pushState({dxDetailInPage:true,dxStoryExpose:true,dxNavSnapshot:navSnapshot()},'',offerLink(r,tier.value));applyLink(false);return true;
+   }
+ });
+ addEventListener('popstate',()=>{const st=history.state;if(st?.dxNavSnapshot)restoreNav(st.dxNavSnapshot);applyLink(!!st?.dxDetailInPage&&!st?.dxStoryExpose);if(!st?.dxNavSnapshot)localHash();restoreScroll(st)});
+ updateSelection();if(history.state?.dxDetailInPage&&history.state?.dxNavSnapshot)restoreNav(history.state.dxNavSnapshot);applyLink(!!history.state?.dxDetailInPage&&!history.state?.dxStoryExpose);localHash();
 })();
 
