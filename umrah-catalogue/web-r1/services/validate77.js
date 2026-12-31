@@ -2,7 +2,7 @@
 (()=>{
  const page=location.pathname.split('/').pop();
  const form=document.querySelector('#hotel-request72,form[data-service]');if(!form)return;
- const get=n=>form.elements.namedItem(n),dates=[...form.querySelectorAll('input[type=date]')],hotel=page==='hotels.html',flight=page==='flights.html',transport=page==='transport.html',departure=get(hotel?'تاريخ الوصول':'تاريخ الذهاب'),returnDate=get(hotel?'تاريخ المغادرة':'تاريخ العودة (إن وجد)'),returnTime=transport?get('وقت العودة'):null,departTime=transport?get('وقت الذهاب'):null,kind=flight?get('نوع التذكرة'):transport?get('نوع الرحلة'):null,nights=hotel?get('عدد الليالي'):null,from=flight?get('من مطار'):null,to=flight?get('إلى مطار'):null,phones=[...form.querySelectorAll('input[type=tel]')],adults=page==='umrah-enquiry.html'?get('عدد الكبار'):null,room=adults?get('نوع الغرفة'):null,fifth=adults?get('طلب الإقامة معًا'):null;
+ const get=n=>form.elements.namedItem(n),dates=[...form.querySelectorAll('input[type=date]')],hotel=page==='hotels.html',flight=page==='flights.html',transport=page==='transport.html',departure=get(hotel?'تاريخ الوصول':'تاريخ الذهاب'),returnDate=get(hotel?'تاريخ المغادرة':'تاريخ العودة (إن وجد)'),returnTime=transport?get('وقت العودة'):null,departTime=transport?get('وقت الذهاب'):null,kind=flight?get('نوع التذكرة'):transport?get('نوع الرحلة'):null,nights=hotel?get('عدد الليالي'):null,from=flight?get('من مطار'):null,to=flight?get('إلى مطار'):null,flightContext=flight?get('تفضيل موعد ومسار السفر'):null,phones=[...form.querySelectorAll('input[type=tel]')],adults=page==='umrah-enquiry.html'?get('عدد الكبار'):null,room=adults?get('نوع الغرفة'):null,fifth=adults?get('طلب الإقامة معًا'):null;
  const formatter=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});
  const cairoToday=()=>{const values=Object.fromEntries(formatter.formatToParts(new Date()).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));return `${values.year}-${values.month}-${values.day}`};
  const nextDay=iso=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+1);return d.toISOString().slice(0,10)};
@@ -29,6 +29,7 @@
   }
   if(transport&&returnTime&&!returnTime.disabled&&returnTime.value&&returnDate.value&&departure.value===returnDate.value&&departTime.value&&returnTime.value<departTime.value)returnTime.setCustomValidity('وقت العودة في نفس اليوم ما ينفعش قبل وقت الذهاب.');
   if(from&&to&&norm(from.value)&&norm(from.value)===norm(to.value))to.setCustomValidity('مطار الوصول لازم يكون مختلف عن مطار المغادرة.');
+  if(flightContext){const useful=!!(norm(to?.value||'')||departure?.value);flightContext.setCustomValidity(useful||flightContext.value==='لسه مش محدد المسار أو الموعد'?'':'حدد وجهة الوصول أو موعد الذهاب، أو اختار لسه مش محدد المسار أو الموعد.');}
  }
  function onChange(e){if(e.target.name==='hotel-contact-target')return;invalidate();sync();}
  form.addEventListener('input',onChange,true);form.addEventListener('change',onChange,true);
