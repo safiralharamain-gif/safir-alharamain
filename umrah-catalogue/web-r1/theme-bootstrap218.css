@@ -1,0 +1,32 @@
+/* Loaded synchronously with the preference bootstrap, before first paint. */
+html[data-safir-theme218="dark"]{background-color:#1a2323;color:#f2f4f0;color-scheme:dark}
+html[data-safir-theme218="dark"] body:not(.darkType){background-color:#1a2323!important;color:#f2f4f0!important}
+html[data-safir-theme218="light"]{color-scheme:light}
+html.safirThemeSwitch218,html.safirThemeSwitch218 :where(body,main,header,footer,section,article,aside,nav,dialog,div,button,a,input,select,textarea,label,summary,details,h1,h2,h3,h4,p,small,span,strong,li,ul,ol,table,td,th,figure,figcaption){
+ transition-property:background-color,color,border-color,box-shadow!important;
+ transition-duration:200ms!important;transition-timing-function:ease!important;transition-delay:0s!important
+}
+@media(prefers-reduced-motion:reduce){
+ html.safirThemeSwitch218,html.safirThemeSwitch218 *{transition-duration:0s!important;transition-delay:0s!important}
+}
+/* A single contextual next step, scoped to this new region only. */
+.safirNext218{
+ direction:rtl;text-align:start;display:grid;gap:8px;box-sizing:border-box;margin:16px 0 12px;padding:14px;
+ background:#fff;color:#202b2b;border:1px solid #e0e5e0;border-radius:16px;min-width:0;overflow-wrap:normal
+}
+.safirNext218 h2{color:inherit;font-size:17px;line-height:1.45;margin:0;font-weight:800}
+.safirNext218 p{font-size:14px;line-height:1.65;color:#65716f;margin:0}
+.safirNext218Links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.safirNext218Links a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #e0e5e0;color:#795b2c;background:#f8f9f6;font-size:14px;line-height:1.45;font-weight:700}
+.safirNext218Links a:hover{background:#f3eadb;border-color:#e2c594}
+.safirNext218Links a:focus-visible{outline:3px solid #795b2c;outline-offset:2px}
+:where(html.darkType,body.darkType) .safirNext218{background:#253030!important;color:#f2f4f0!important;border-color:#53615c!important}
+:where(html.darkType,body.darkType) .safirNext218 p{color:#bec9c2!important}
+:where(html.darkType,body.darkType) .safirNext218Links a{background:#1a2323!important;color:#e2c594!important;border-color:#53615c!important}
+:where(html.darkType,body.darkType) .safirNext218Links a:hover{background:#3b3a32!important}
+:where(html.darkType,body.darkType) .safirNext218Links a:focus-visible{outline-color:#e2c594!important}
+
+/* Independent hotel profile/directory surfaces, including the share dialog. */
+html.safirServiceTheme207.darkType :where(.program-card,.hotelSharePreview122,.hotel-media-thumb,.hotelEvidence209){background:#293235!important;color:#f6ead7!important;border-color:#675d4a!important}
+html.safirServiceTheme207.darkType :where(.hotel-hero .tag,.hotel-directory-item .tag,.program-card .tag,.program-card .caution){background:#3a3329!important;color:#f4d9a6!important;border-color:#776448!important}
+html.safirServiceTheme207.darkType :where(.hotelSave128[aria-pressed=true],#hotelSavedOnly128[aria-pressed=true]){background:#4b402d!important;color:#fff0c9!important;border-color:#b5965b!important}

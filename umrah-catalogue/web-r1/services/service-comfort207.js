@@ -8,12 +8,12 @@ const mk=(t,c,txt)=>{const e=D.createElement(t);if(c)e.className=c;if(txt!=null)
 const media=matchMedia('(min-width:1120px)');let themeBtn,status,volatile=null;
 function loadPrefs(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(_){return null}}
 function isDark(){return volatile!==null?volatile:loadPrefs()?.dark===true}
-function apply(){const dark=isDark();D.documentElement.classList.add('safirServiceTheme207');D.documentElement.classList.toggle('darkType',dark);D.body.classList.toggle('darkType',dark);
+function apply(){const dark=isDark();D.documentElement.classList.add('safirServiceTheme207');D.documentElement.classList.toggle('darkType',dark);D.body.classList.toggle('darkType',dark);window.SafirTheme218?.setMode(dark);
  if(themeBtn){themeBtn.textContent=dark?'☀':'☾';themeBtn.setAttribute('aria-pressed',String(dark));themeBtn.setAttribute('aria-label',dark?'الوضع الليلي مفعل؛ العودة للنهاري':'تشغيل الوضع الليلي');themeBtn.title=dark?'الوضع النهاري':'الوضع الليلي'}
 }
 function toggle(){const next=!isDark(),p=loadPrefs();try{if(!p)throw Error('invalid preferences');localStorage.setItem(KEY,JSON.stringify({...p,dark:next}));volatile=null}catch(_){volatile=next}
- apply();if(status)status.textContent=volatile===null?'تم حفظ وضع القراءة.':'تعذر حفظ الاختيار؛ تم تغيير المظهر مؤقتًا.'}
-const link=mk('link');link.rel='stylesheet';link.href=ROOT+'services/service-comfort207.css?v=visual-v1';D.head.append(link);apply();
+ if(window.SafirTheme218)window.SafirTheme218.run(apply);else apply();if(status)status.textContent=volatile===null?'تم حفظ وضع القراءة.':'تعذر حفظ الاختيار؛ تم تغيير المظهر مؤقتًا.'}
+if(!D.querySelector('link[href*="service-comfort207.css"]')){const link=mk('link');link.rel='stylesheet';link.href=ROOT+'services/service-comfort207.css?v=theme218';D.head.append(link)}apply();
 const utility=header.querySelector('.serviceUtility37')||header;
 themeBtn=mk('button','serviceTheme207');themeBtn.type='button';themeBtn.addEventListener('click',toggle);utility.append(themeBtn);
 status=mk('span','serviceThemeStatus207');status.setAttribute('role','status');utility.append(status);apply();

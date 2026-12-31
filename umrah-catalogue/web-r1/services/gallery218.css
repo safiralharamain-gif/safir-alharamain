@@ -1,0 +1,12 @@
+/* Scoped historical album viewer. */
+.safirAlbumViewer218{width:min(94vw,1050px);max-height:92vh;max-height:92dvh;box-sizing:border-box;padding:12px;border:1px solid var(--line,#d8cfbf);border-radius:16px;background:var(--panel,var(--paper,#fff));color:var(--ink,#20372e);overflow:auto;overscroll-behavior:contain}
+.safirAlbumViewer218::backdrop{background:#000a}.safirAlbumViewer218 header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.safirAlbumViewer218 h2{font-size:clamp(16px,2.2vw,23px);line-height:1.4;margin:0;flex:1;min-width:140px}
+.safirAlbumViewer218 button{min-height:44px;min-width:44px;font:inherit;border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit;padding:6px 12px;cursor:pointer}
+.safirAlbumViewer218 button:disabled{opacity:.45;cursor:default}.safirAlbumViewer218 [data-album-index218]{text-align:center;font-weight:700;margin:6px 0}
+.safirAlbumViewer218>.safirAlbumImage218{display:block;max-width:100%;max-height:55vh;max-height:55dvh;object-fit:contain;margin:auto;touch-action:pan-y;user-select:none}
+.safirAlbumViewer218>.safirAlbumImage218[hidden]{display:none}
+.safirAlbumNav218{display:flex;justify-content:center;gap:8px;margin:8px}.safirAlbumThumbs218{display:flex;justify-content:center;gap:8px;overflow:auto;padding:4px}
+.safirAlbumThumbs218[hidden]{display:none}.safirAlbumThumbs218 button{flex:none;width:80px;height:62px;padding:2px;border:2px solid transparent}.safirAlbumThumbs218 button[aria-current=true]{border-color:#a47c3b;outline:1px solid currentColor}.safirAlbumThumbs218 img{height:100%;width:100%;object-fit:cover;border-radius:5px}
+.safirAlbumCaption218{margin:8px 0 0;overflow-wrap:anywhere;text-align:center}.safirAlbumViewer218 button:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
+@media(max-width:700px){.safirAlbumViewer218{padding:10px}.safirAlbumThumbs218{display:none}.safirAlbumViewer218>.safirAlbumImage218{max-height:50vh;max-height:50dvh}}

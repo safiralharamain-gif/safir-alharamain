@@ -171,18 +171,40 @@ function shareCover(o,r){
 }
 function hasMedia(){return entries.size>0}
 function appendMarkup(host,html,position='beforeend'){if(host&&html)host.insertAdjacentHTML(position,html)}
-let viewer,lastAnchor=null,list=[],index=0;
+let viewer,lastAnchor=null,list=[],index=0,scroll115=null,touch115=null;
 function close(){if(viewer?.open)viewer.close()}
+function move115(n){const next=index+n;if(next<0||next>=list.length||next===index)return;index=next;show()}
+function photoName115(a){const id=a.closest('[data-hotel-id]')?.dataset.hotelId,e=id&&get(id);return e?e.name+' · '+city(e.identity):(D.querySelector('main h1')?.textContent?.trim()||a.closest('section')?.querySelector('h2')?.textContent?.trim()||'صورة مرتبطة بالفندق')}
+function photoLabel115(a){return a.querySelector('img')?.alt||a.closest('figure')?.querySelector('img')?.alt||a.getAttribute('aria-label')||'صورة الفندق'}
 function show(){
- const a=list[index],img=viewer.querySelector('img'),label=viewer.querySelector('.hotelPhotoViewerCaption115');
+ const a=list[index],img=viewer.querySelector('.hotelPhotoViewerImage218'),label=viewer.querySelector('.hotelPhotoViewerCaption115');
  if(!a)return;
- img.hidden=false;img.src=a.href;img.alt=a.querySelector('img')?.alt||a.closest('figure')?.querySelector('img')?.alt||'صورة الفندق';label.textContent=a.closest('figure')?.querySelector('figcaption')?.textContent||'';
- viewer.querySelector('[data-hotel-prev115]').disabled=index===0;viewer.querySelector('[data-hotel-next115]').disabled=index===list.length-1
+ viewer.querySelector('.hotelPhotoViewerTitle218').textContent=photoName115(a);
+ viewer.querySelector('[data-hotel-index218]').textContent='الصورة '+(index+1)+' من '+list.length;
+ img.hidden=false;img.src=a.href;img.alt=photoLabel115(a);const fig=a.closest('figure')?.querySelector('figcaption');
+ label.replaceChildren();if(fig)for(const item of fig.children){const n=D.createElement('span');n.textContent=item.textContent.trim();if(n.textContent)label.append(n)}else label.textContent=photoLabel115(a);
+ viewer.querySelector('[data-hotel-prev115]').disabled=index===0;viewer.querySelector('[data-hotel-next115]').disabled=index===list.length-1;
+ viewer.querySelectorAll('[data-hotel-thumb218]').forEach((btn,i)=>btn.setAttribute('aria-current',i===index?'true':'false'))
 }
 function launch(a){
  if(!D.createElement('dialog').showModal)return false;
- if(!viewer){viewer=D.createElement('dialog');viewer.className='hotelPhotoViewer115';viewer.setAttribute('aria-label','عرض صورة الفندق');viewer.innerHTML='<button type="button" data-hotel-close115 aria-label="إغلاق الصورة">×</button><img alt=""><p class="hotelPhotoViewerCaption115"></p><div class="hotelPhotoViewerNav115"><button type="button" data-hotel-prev115>الصورة السابقة</button><button type="button" data-hotel-next115>الصورة التالية</button></div>';D.body.append(viewer);viewer.querySelector('img').addEventListener('error',()=>{viewer.querySelector('img').hidden=true;viewer.querySelector('.hotelPhotoViewerCaption115').textContent='تعذر عرض الصورة الكبيرة. جرّب مرة أخرى.'});viewer.addEventListener('click',e=>{if(e.target.closest('[data-hotel-close115]'))close();else if(e.target.closest('[data-hotel-prev115]')&&index>0){index--;show()}else if(e.target.closest('[data-hotel-next115]')&&index<list.length-1){index++;show()}else if(e.target===viewer)close()});viewer.addEventListener('close',()=>{viewer.querySelector('img').removeAttribute('src');lastAnchor?.focus()})}
- const rail=a.closest('.hotelPhotoRail115')||a.closest('.hotel-media-figure');if(!rail)return false;list=[...rail.querySelectorAll('[data-hotel-photo-open115]')].filter(x=>!x.closest('figure')?.hidden);const distinct=new Map(list.map(x=>[x.href,x]));list=[...distinct.values()];index=list.findIndex(x=>x.href===a.href);if(index<0)return false;lastAnchor=a;show();try{viewer.showModal();return true}catch(_){return false}
+ if(!viewer){
+  viewer=D.createElement('dialog');viewer.className='hotelPhotoViewer115';viewer.setAttribute('aria-labelledby','hotelPhotoViewerTitle218');viewer.setAttribute('dir','rtl');
+  viewer.innerHTML='<header class="hotelPhotoViewerHead218"><h2 class="hotelPhotoViewerTitle218" id="hotelPhotoViewerTitle218"></h2><button type="button" data-hotel-close115 aria-label="إغلاق معرض الصور">إغلاق ×</button></header><p class="hotelPhotoViewerCount218" data-hotel-index218 role="status" aria-live="polite"></p><img class="hotelPhotoViewerImage218" alt="" draggable="false"><div class="hotelPhotoViewerNav115"><button type="button" data-hotel-prev115>‹ السابقة</button><button type="button" data-hotel-next115>التالية ›</button></div><div class="hotelPhotoViewerThumbs218" aria-label="الصور المصغرة"></div><p class="hotelPhotoViewerCaption115"></p>';
+  D.body.append(viewer);const img=viewer.querySelector('.hotelPhotoViewerImage218');
+  img.addEventListener('error',()=>{img.hidden=true;viewer.querySelector('.hotelPhotoViewerCaption115').textContent='تعذر عرض الصورة الكبيرة. جرّب مرة أخرى.'});
+  viewer.addEventListener('click',e=>{const btn=e.target.closest('[data-hotel-thumb218]');if(e.target.closest('[data-hotel-close115]'))close();else if(e.target.closest('[data-hotel-prev115]'))move115(-1);else if(e.target.closest('[data-hotel-next115]'))move115(1);else if(btn){const i=Number(btn.dataset.hotelThumb218);if(Number.isInteger(i)&&i>=0&&i<list.length){index=i;show()}}else if(e.target===viewer){const rect=viewer.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)close()}});
+  viewer.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move115(e.key==='ArrowLeft'?1:-1)}});
+  img.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){touch115={x:e.clientX,y:e.clientY,id:e.pointerId};try{img.setPointerCapture(e.pointerId)}catch(_){}}});
+  img.addEventListener('pointerup',e=>{const t=touch115;touch115=null;if(!t||t.id!==e.pointerId)return;const dx=e.clientX-t.x,dy=e.clientY-t.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)move115(dx<0?1:-1)});
+  img.addEventListener('pointercancel',()=>{touch115=null});
+  viewer.addEventListener('close',()=>{img.removeAttribute('src');touch115=null;const pos=scroll115;scroll115=null;if(pos){D.body.style.overflow=pos.body;D.documentElement.style.overflow=pos.html;lastAnchor?.isConnected&&lastAnchor.focus({preventScroll:true});W.scrollTo(pos.x,pos.y);if(pos.vp?.isConnected)pos.vp.scrollTop=pos.top}lastAnchor=null;list=[]})
+ }
+ const rail=a.closest('.hotelPhotoRail115')||a.closest('.hotel-media-figure');if(!rail)return false;list=[...rail.querySelectorAll('[data-hotel-photo-open115]')].filter(x=>!x.closest('figure')?.hidden);const distinct=new Map(list.map(x=>[x.href,x]));list=[...distinct.values()];index=list.findIndex(x=>x.href===a.href);if(index<0)return false;lastAnchor=a;
+ const thumbs=viewer.querySelector('.hotelPhotoViewerThumbs218');thumbs.replaceChildren();thumbs.hidden=list.length<2;
+ list.forEach((link,i)=>{const btn=D.createElement('button'),thumb=D.createElement('img');btn.type='button';btn.dataset.hotelThumb218=String(i);btn.setAttribute('aria-label','عرض الصورة '+(i+1)+' من '+list.length+'؛ '+photoLabel115(link));thumb.src=link.querySelector('img')?.currentSrc||link.querySelector('img')?.src||link.href;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';btn.append(thumb);thumbs.append(btn)});
+ const vp=D.getElementById('viewport'),pos={x:W.scrollX,y:W.scrollY,top:vp?.scrollTop||0,vp,body:D.body.style.overflow,html:D.documentElement.style.overflow};
+ show();try{viewer.showModal();scroll115=pos;D.body.style.overflow='hidden';D.documentElement.style.overflow='hidden';viewer.querySelector('[data-hotel-close115]').focus({preventScroll:true});return true}catch(_){scroll115=null;return false}
 }
 if(native115){if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',rewriteNativeHotelLinks115,{once:true});else rewriteNativeHotelLinks115();D.addEventListener('contextmenu',e=>rewriteNativeHotelLink115(e.target.closest?.('a[href]')),true)}
 D.addEventListener('click',e=>{

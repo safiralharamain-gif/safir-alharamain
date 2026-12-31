@@ -17,8 +17,32 @@ function tableModel71(rows,r,diffs,adults=count66(compareCount)){
  const cols=[[roomPriceLabel114(r),o=>o.prices?.[r]>0?priceDisplay106(o,r):null],['إجمالي أسعار البالغين المعلنة ('+adultsLabel122(adults)+')',o=>total66(o,r,adults)],['التسكين وعدد البالغين',o=>roomPriceLabel114(r).replace('سعر الفرد في ','')+' · '+adultsLabel122(adults)+(occupancy66(r,adults)?' · '+occupancy66(r,adults):'')],['موعد السفر',o=>compare71Date(o)],['موعد العودة',o=>compareReturn166(o)],['الفترة المعلنة (الموعد يحتاج تأكيدًا)',o=>comparePeriod166(o)],['مدة الرحلة',o=>{const d=DurationPrice119.duration(o);return d?daysLabel122(d):null}],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>hotelCompare122(o,'hotel').display],['فندق المدينة',o=>hotelCompare122(o,'madina').display],['طريقة السداد',o=>o.installments===true?'تقسيط معلن':'لم يُعلن تقسيط'],['تنبيه السعر والفندق',o=>priceCaution95(o)||'الأسعار والتوفر حسب وقت الحجز']];
  return cols.filter(([key])=>(validRoom139(r,adults)||!key.startsWith('إجمالي أسعار '))&&(key!=='الفترة المعلنة (الموعد يحتاج تأكيدًا)'||rows.some(o=>known(comparePeriod166(o))))).map(([name,get])=>[name,rows.map(get)]).filter(([_,v])=>!diffs||(_==='تنبيه السعر والفندق'&&rows.some(o=>priceCaution95(o)))||_.startsWith('إجمالي أسعار ')||_===roomPriceLabel114(r)||_==='التسكين وعدد البالغين'||new Set(_==='فندق مكة'?rows.map(o=>hotelCompare122(o,'hotel').key):_==='فندق المدينة'?rows.map(o=>hotelCompare122(o,'madina').key):v.map(compareValue102)).size>1)
 }
+/* Screen-only comparison semantics: a missing value never proves equality. Export retains
+ * its existing price/context model and never receives display-only labels. */
+function compareCell218(name,value,o){
+ const hotel=name==='فندق مكة'?'hotel':name==='فندق المدينة'?'madina':null;
+ const fact=hotel?hotelCompare122(o,hotel):null;
+ const raw=String(value??'').trim(),key=fact?fact.key:compareValue102(raw);
+ if(name==='الفترة المعلنة (الموعد يحتاج تأكيدًا)'&&!raw&&compareDates166(o).start)
+  return {key:'__exact_date__',text:'موعد محدد',missing:false,uncertain:false};
+ const missing=key==='__unknown__'||!raw||/^(?:غير (?:معلن|محدد|معروف|متوفر|متاح|مذكور|مؤكد)(?:ة| بالإعلان)?|السعر عند الطلب|تحتاج? تأكيد(?:ًا|اً|ا)?|يحتاج تأكيد(?:ًا|اً|ا)?|لم يُ?علن(?: تقسيط)?|لم يُ?ذكر)$/u.test(raw);
+ const priceUncertain=(name==='تنبيه السعر والفندق'||name.startsWith('سعر الفرد في ')||name.startsWith('إجمالي أسعار '))&&!!priceCaution95(o);
+ const uncertain=!missing&&(!!fact?.conditional||priceUncertain||name==='الفترة المعلنة (الموعد يحتاج تأكيدًا)'||/يحتاج تأكيد|تحتاج تأكيد|تحتاج تحديد|غير مؤكد|يبدأ من/.test(raw));
+ return {key:missing?'__unknown__':key,text:missing?(name==='طريقة السداد'&&raw?'تحتاج تأكيدًا · '+raw:'تحتاج تأكيدًا'):raw,missing,uncertain};
+}
+function comparisonRows218(rows,r,diffs,adults){
+ return tableModel71(rows,r,false,adults).map(([name,values])=>{
+  const cells=values.map((v,i)=>compareCell218(name,v,rows[i]));
+  const uncertain=cells.some(v=>v.missing||v.uncertain);
+  const different=new Set(cells.filter(v=>!v.missing).map(v=>v.key)).size>1;
+  return {name,cells,different,uncertain};
+ }).filter(row=>!diffs||row.different||row.uncertain)
+}
 function table(rows,r,diffs,adults=count66(compareCount)){
- return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(durationCopy122(o.title))+'</small>'+(window.SafirHotelPhoto115?.offerCover(o,r,'compare')||'')+'</th>').join('')+'</tr></thead><tbody>'+tableModel71(rows,r,diffs,adults).map(([name,v])=>'<tr><th scope="row">'+esc(name)+'</th>'+v.map(x=>'<td>'+esc(x||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(diffs?'<p class="sub">أخفينا التفاصيل المتطابقة والمعلومات غير المعلنة في كل البرامج؛ المعلومة الناقصة ليست تأكيدًا للتساوي.</p>':'')
+ const model=comparisonRows218(rows,r,diffs,adults);
+ const label=different=>different?'اختلاف معلن':'تحتاج تأكيدًا';
+ const shade='box-shadow:inset 0 0 0 999px rgba(180,140,74,.10)';
+ return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(durationCopy122(o.title))+'</small>'+(window.SafirHotelPhoto115?.offerCover(o,r,'compare')||'')+'</th>').join('')+'</tr></thead><tbody>'+model.map(({name,cells,different,uncertain})=>'<tr data-compare-row218="'+(different?'different':uncertain?'uncertain':'same')+'"><th scope="row"'+(different?' style="'+shade+'"':'')+'>'+esc(name)+((different||uncertain)?'<small style="display:block;font-weight:normal;margin-top:3px;color:inherit">'+label(different)+(different&&uncertain?' · تحتاج تأكيدًا':'')+'</small>':'')+'</th>'+cells.map(c=>'<td'+(different?' style="'+shade+'"':'')+(c.missing?' data-compare-missing218="true"':'')+'>'+esc(c.text)+(c.uncertain&&!/تحتاج|يحتاج|غير مؤكد/.test(c.text)?'<small style="display:block;color:inherit">تحتاج تأكيدًا</small>':'')+'</td>').join('')+'</tr>').join('')+(model.length?'':'<tr><td colspan="'+(rows.length+1)+'">مفيش اختلافات في التفاصيل المعلنة؛ تقدر تعرض كل التفاصيل مرة تانية.</td></tr>')+'</tbody></table></div><p class="sub" id="compareDifferenceNote218" role="status">'+(diffs?'أخفينا التفاصيل المتطابقة فقط. التفاصيل الناقصة أو غير المؤكدة لسه ظاهرة.':'الخلفية الخفيفة بتوضح الاختلافات المعلنة، والمعلومات الناقصة تحتاج تأكيدًا.')+' لا تعني الخلفية إن برنامج أفضل من التاني.</p>'
 }
 function tradeoffs(rows,r){
  const groups=UmrahComparison103.groups79(rows,r).filter(g=>g.rows.length>=2),lines=[];
@@ -84,6 +108,7 @@ window.render=function(...args){
  const v=oldRender.apply(this,args);
  if(!starting&&shared&&active!=='summary')leaveShared();if(active!=='summary'){const u=new URL(location.href);if(u.searchParams.has('localcompare')){for(const k of ['localcompare','compare','diff','adults'])u.searchParams.delete(k);if(active!=='details')u.searchParams.delete('room');history.replaceState(history.state,'',u.href)}}
  const page=document.getElementById('page');if(!page)return v;
+ if(active==='summary'){const control=page.querySelector('[data-compare-diff66],input[onchange="toggleDiff102(this.checked)"]');if(control&&page.querySelector('#compareDifferenceNote218')){control.setAttribute('aria-describedby','compareDifferenceNote218');control.setAttribute('aria-label','إظهار الاختلافات فقط');control.style.cssText+=';width:20px;min-height:20px;flex:0 0 auto;margin:0;accent-color:#B48C4A';const l=control.closest('label');if(l){l.classList.add('compareDiffToggle218');l.style.cssText+=';display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer';const tn=[...l.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('اعرض اختلافات'));if(tn)tn.textContent=' إظهار الاختلافات فقط'}}}
  if(active==='summary'&&shared){page.querySelector('.cp103')?.remove();}
  else if(['summary','compare'].includes(active)){
  page.querySelectorAll('.compareTrade66,.compareShare66').forEach(el=>el.remove());

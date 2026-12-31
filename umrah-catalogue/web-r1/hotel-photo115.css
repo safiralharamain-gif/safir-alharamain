@@ -117,3 +117,26 @@ body.largeType .hotelLodging157 .hotelTileCity120,body.largeType .hotelLodging15
 .hotelPhotoRights209>summary:focus-visible,.hotelPhotoRights209 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .hotelPhotoRights209>div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;overflow-wrap:anywhere}
 #page .hotelPhotoRights209 a,.hotelMedia115 .hotelPhotoRights209 a{display:inline-flex!important;align-items:center;width:auto!important;min-width:0!important;min-height:32px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;line-height:inherit!important;font-size:inherit!important;color:inherit!important;text-decoration:underline!important}
+
+/* Gallery-only controls. The hotel cards and all other layouts are unchanged. */
+.hotelPhotoViewer115{width:min(94vw,1050px);max-height:min(92dvh,960px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.hotelPhotoViewerHead218{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hotelPhotoViewerHead218 h2{font-size:clamp(16px,2.2vw,23px);line-height:1.4;margin:0;flex:1;min-width:140px;overflow-wrap:anywhere}
+.hotelPhotoViewer115 [data-hotel-close115]{margin:0;flex:none}
+.hotelPhotoViewerCount218{text-align:center;margin:6px 0;font-weight:700;font-size:14px}
+.hotelPhotoViewer115>.hotelPhotoViewerImage218{max-height:55dvh;height:auto;touch-action:pan-y;user-select:none}
+.hotelPhotoViewer115>.hotelPhotoViewerImage218[hidden]{display:none}
+.hotelPhotoViewerNav115{margin:8px auto}
+.hotelPhotoViewerNav115 button{padding:6px 16px}
+.hotelPhotoViewerThumbs218{display:flex;justify-content:flex-start;gap:8px;overflow-x:auto;max-width:100%;padding:4px 2px;scrollbar-width:thin}
+.hotelPhotoViewerThumbs218[hidden]{display:none}
+.hotelPhotoViewerThumbs218 button{flex:0 0 auto;width:80px;height:62px;border:2px solid transparent;border-radius:8px;padding:2px;cursor:pointer;overflow:hidden;background:transparent}
+.hotelPhotoViewerThumbs218 button[aria-current=true]{border-color:#a47c3b;outline:1px solid currentColor}
+.hotelPhotoViewerThumbs218 img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.hotelPhotoViewerCaption115{overflow-wrap:anywhere;text-align:start;margin:8px 0 0}
+.hotelPhotoViewerCaption115>span{display:block;margin:3px 0;line-height:1.55}
+.hotelPhotoViewer115 button:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
+@media(max-width:700px){.hotelPhotoViewer115{padding:10px;max-height:92dvh}.hotelPhotoViewer115>.hotelPhotoViewerImage218{max-height:50dvh}.hotelPhotoViewerThumbs218{display:none}}
+
+body.darkType .hotelPhotoViewer115,html.darkType .hotelPhotoViewer115{background:#293235;color:#f6ead7;border-color:#675d4a}
+.hotelPhotoViewer115 button{color:inherit}

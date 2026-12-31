@@ -129,7 +129,7 @@ async function copyBooking112(){
  if(booking112?.id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const b=booking112,c=businessContacts112.find(x=>x.international===b?.number);if(!c)return;
  if(typeof window.Device?.copyPublicNumber==='function'){try{Device.copyPublicNumber(c.international);return}catch(e){}}
- try{if(navigator.clipboard){await navigator.clipboard.writeText(c.phone);notice('تم نسخ الرقم');return}}catch(e){}
+ const current=()=>booking112===b&&booking112?.number===c.international&&!!$('bookingOverlay112');try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(c.phone);if(current())notice('تم نسخ الرقم');return}}catch(e){}if(!current())return;
  const el=document.createElement('input');el.value=c.phone;el.readOnly=true;el.dir='ltr';el.setAttribute('aria-label','رقم الهاتف للنسخ اليدوي');$('bookingOverlay112')?.querySelector('section')?.append(el);el.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}if(ok){el.remove();notice('تم نسخ الرقم')}else notice('حدد الرقم الظاهر وانسخه يدويًا.');
 }
 document.addEventListener('keydown',e=>{if(!booking112)return;if(e.key==='Escape'){e.preventDefault();closeBooking112();return}if(e.key==='Tab'){const list=[...$('bookingOverlay112').querySelectorAll('button,input,textarea,a[href],select,summary')].filter(el=>!el.disabled&&el.getClientRects().length);if(!list.length)return;const first=list[0],last=list[list.length-1];if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('bookingOverlay112').querySelector('section'))){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
