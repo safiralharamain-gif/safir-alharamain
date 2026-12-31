@@ -189,4 +189,4 @@
 ;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathname===ROOT+'index.html'||d.querySelector('script[data-safir-comfort207]'))return;const s=d.createElement('script');s.src=ROOT+'services/service-comfort207.js?v=release221';s.dataset.safirComfort207='1';s.defer=true;d.head.append(s)})();
 
 /* Optional, scoped local planner; single shared loader across catalogue and services. */
-;(()=>{const D=document,ROOT="/umrah-catalogue/web-r1/";if(!location.pathname.startsWith(ROOT)||D.querySelector("script[data-tripfile-loader230]"))return;const s=D.createElement("script");s.src=ROOT+"trip-file230.js?v=1";s.defer=true;s.dataset.tripfileLoader230="1";D.head.append(s)})();
+;(()=>{const D=document,ROOT="/umrah-catalogue/web-r1/";if(!location.pathname.startsWith(ROOT)||D.querySelector("script[data-tripfile-loader230]"))return;const s=D.createElement("script");s.src=ROOT+"trip-file230.js?v=2";s.defer=true;s.dataset.tripfileLoader230="1";D.head.append(s)})();

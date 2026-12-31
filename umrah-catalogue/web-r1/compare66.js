@@ -31,7 +31,15 @@ function compareCell218(name,value,o){
  return {key:missing?'__unknown__':key,text:missing?(name==='طريقة السداد'&&raw?'تحتاج تأكيدًا · '+raw:'تحتاج تأكيدًا'):raw,missing,uncertain};
 }
 function comparisonRows218(rows,r,diffs,adults){
- return tableModel71(rows,r,false,adults).map(([name,values])=>{
+ const model=tableModel71(rows,r,false,adults);
+ const fact=o=>typeof o==='string'&&o.trim()?safePublicText100(o).trim():null;
+ const idx=model.findIndex(([name])=>name==='طريقة السداد');
+ model.splice(idx<0?model.length:idx,0,
+  ['الوجبات حسب الإعلان',rows.map(o=>fact(o.meals))],
+  ['المشمول حسب الإعلان',rows.map(o=>fact(o.included))],
+  ['غير المشمول والإضافات',rows.map(o=>fact(o.excluded))],
+  ['أساس المقارنة السعرية',rows.map(o=>eligiblePrice95(o,r)?(UmrahMarket117.serviceBasis222(o)?'سعر معلن على أساس طيران مشمول؛ يُقارن مع نفس الشروط فقط':'طيران مشمول؛ باقي مكونات السعر تحتاج تأكيدًا'):(o.prices?.[r]>0?'خارج المقارنة السعرية؛ راجع الشروط':'السعر يحتاج تأكيدًا'))]);
+ return model.map(([name,values])=>{
   const cells=values.map((v,i)=>compareCell218(name,v,rows[i]));
   const uncertain=cells.some(v=>v.missing||v.uncertain);
   const different=new Set(cells.filter(v=>!v.missing).map(v=>v.key)).size>1;
@@ -55,7 +63,10 @@ function tradeoffs(rows,r,adults=count66(compareCount)){
    lines.push('فرق الأسعار المعلنة لنفس '+adultsLabel122(adults)+' فقط: '+fmt(cents*adults/100)+' (بدون الأطفال أو المصاريف غير المعلنة؛ مش إجمالي حجز مؤكد).');
 
  }
- if(!groups.length||new Set(groups.flatMap(g=>g.rows.map(o=>o.id))).size<rows.length)lines.push('لو المدة أو مكونات السعر مش متوافقة، أو بعض التكاليف لم تُذكر بالإعلان، قارن التفاصيل من غير ترتيب سعري مباشر.');
+ const matched=new Set(groups.flatMap(g=>g.rows.map(o=>o.id)));
+ if(groups.length)for(const group of groups)lines.push('سعر الفرد داخل نفس المجموعة المتوافقة، من الأقل: '+group.rows.map(o=>companyName(o)+' · '+o.title+' '+fmt(o.prices[r])).join('؛ ')+'.');
+ const outside=rows.filter(o=>!matched.has(o.id));
+ if(outside.length)lines.push('خارج الترتيب المباشر: '+outside.map(o=>companyName(o)+' · '+o.title+' ('+(!eligiblePrice95(o,r)?'أساس السعر أو المدة غير مكتمل':!UmrahMarket117.serviceBasis222(o)?'مكونات الشمول تحتاج تأكيدًا':'لا يوجد برنامج بنفس المدة والمكونات المعلنة')+')').join('؛ ')+'. قارن تفاصيلهم من غير ترتيب سعري مباشر.');
  if(groups.length>4)lines.push('فيه مجموعات تانية من نفس المدة؛ راجع التفاصيل في الجدول.');
  if(rows.length>1)for(const [label,key] of [['فنادق مكة','hotel'],['فنادق المدينة','madina'],['مطارات السفر','airport'],['شركات الطيران أو المسارات','flight']]){
   if(key==='hotel'||key==='madina'){const facts=rows.map(o=>hotelCompare122(o,key)),vals=[...new Map(facts.filter(x=>x.key!=='__unknown__').map(x=>[x.key,x])).values()];if(vals.length>1){const same=vals.some((a,i)=>vals.slice(i+1).some(b=>a.ids.some(id=>b.ids.includes(id))));lines.push(label+(same?' لها خيارات مشتركة ومختلفة حسب الإعلان؛ لا يعني ذلك تأكيد نفس الفندق: ':' مختلفة حسب الإعلان: ')+vals.slice(0,3).map(x=>x.display).join('، ')+(vals.length>3?' وغيرها.':'.'))}}else{const vals=[...new Set(rows.map(o=>o[key]).filter(known).map(x=>String(x).trim()))];if(vals.length>1)lines.push(label+' مختلفة حسب الإعلان: '+vals.slice(0,3).join('، ')+(vals.length>3?' وغيرها.':'.'))}
