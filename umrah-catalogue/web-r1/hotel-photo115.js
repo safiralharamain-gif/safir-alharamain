@@ -32,6 +32,20 @@ function locationMarkup(id){
 }
 function openMap(btn){const q=locations.get(btn.dataset.hotelMapOpen116);if(!q||q.needsReview)return;const host=btn.nextElementSibling;if(!host||host.querySelector('iframe'))return;const f=D.createElement('iframe');f.title='خريطة الموقع داخل سفير';f.setAttribute('sandbox','allow-scripts allow-same-origin');f.referrerPolicy='no-referrer';f.loading='lazy';const u=new URL('https://www.openstreetmap.org/export/embed.html');u.searchParams.set('bbox',[q.lon-.006,q.lat-.004,q.lon+.006,q.lat+.004].join(','));u.searchParams.set('layer','mapnik');u.searchParams.set('marker',[q.lat,q.lon].join(','));f.src=u.href;host.hidden=false;host.append(f);btn.disabled=true;btn.textContent='الخريطة معروضة هنا؛ الإحداثيات من الموضع المراجع';}
 
+/* Future reviewed points identify pixels in a specific exact-property photo, never geographic/Haram landmarks. */
+const hotspotKinds223=Object.freeze({exterior:Object.freeze({entrance:'مدخل الفندق',sign:'لافتة الفندق'}),lobby:Object.freeze({reception:'الاستقبال',sign:'لافتة داخل الفندق'}),elevator:Object.freeze({elevator:'المصعد'}),restaurant:Object.freeze({restaurant:'المطعم'}),room:Object.freeze({room:'جزء من الغرفة'}),'room-twin':Object.freeze({room:'جزء من الغرفة'}),'room-triple':Object.freeze({room:'جزء من الغرفة'}),'room-quad':Object.freeze({room:'جزء من الغرفة'}),bathroom:Object.freeze({bathroom:'جزء من دورة المياه'})});
+function validHotspotDate223(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))return false;const d=new Date(value+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value}
+function verifiedHotspots223(p){
+ const kinds=hotspotKinds223[p.role],source=https(p.source);
+ if(!kinds||!source||p.rights?.exactProperty!==true||p.rights?.display!==true||!Array.isArray(p.hotspots)||p.hotspots.length>12)return Object.freeze([]);
+ const seen=new Set(),valid=[];
+ for(const h of p.hotspots){
+  if(!h||h.status!=='manually-reviewed'||h.photoSha256!==p.sha256||!Object.hasOwn(kinds,h.kind)||!(/^[a-z0-9-]{1,48}$/).test(h.id||'')||seen.has(h.id)||!Number.isFinite(h.x)||!Number.isFinite(h.y)||h.x<0||h.x>1||h.y<0||h.y>1||https(h.source)!==source||!validHotspotDate223(h.checkedOn)||h.checkedOn<p.checkedOn||h.checkedOn>new Date().toISOString().slice(0,10))continue;
+  // The label is fixed by the reviewed category; no free-form landmark, claims or geo pins.
+  seen.add(h.id);valid.push(Object.freeze({id:h.id,kind:h.kind,label:kinds[h.kind],x:h.x,y:h.y,photoSha256:p.sha256,source,checkedOn:h.checkedOn}));
+ }
+ return Object.freeze(valid)
+}
 if(src?.schema===1&&Array.isArray(src.entries)&&src.entries.length<=500){
  for(const e of src.entries){
   if(!e||!ID.test(e.identity)||entries.has(e.identity)||!txt(e.name,120)||!Array.isArray(e.photos))continue;
@@ -39,7 +53,7 @@ if(src?.schema===1&&Array.isArray(src.entries)&&src.entries.length<=500){
   for(const p of e.photos){
    if(photos.length>=5)break;
    if(!p||!Object.hasOwn(ROLE,p.role)||!ASSET.test(p.thumb||'')||!ASSET.test(p.full||'')||p.thumb===p.full||!SHA.test(p.sha256||'')||!SHA.test(p.thumbSha256||'')||seen.has(p.sha256)||!dim(p.width)||!dim(p.height)||!dim(p.thumbWidth)||!dim(p.thumbHeight)||p.thumbWidth>p.width||p.thumbHeight>p.height||!txt(p.caption,280)||!txt(p.author,120)||!txt(p.license,90)||(!(https(p.source)&&https(p.licenseUrl))&&!(p.sourceType==='owner-provided'&&p.rights?.attributionRequired===false))||!/^\d{4}-\d{2}-\d{2}$/.test(p.checkedOn||'')||p.rights?.display!==true||p.rights?.derivatives!==true||(p.rights?.exactProperty!==true&&!(p.role==='context'&&p.rights?.verifiedAssociation===true)))continue;
-   seen.add(p.sha256);photos.push(Object.freeze({...p,source:https(p.source),licenseUrl:https(p.licenseUrl),rights:Object.freeze({...p.rights})}))
+   seen.add(p.sha256);photos.push(Object.freeze({...p,source:https(p.source),licenseUrl:https(p.licenseUrl),rights:Object.freeze({...p.rights}),hotspots:verifiedHotspots223(p)}))
   }
   if(photos.length)entries.set(e.identity,Object.freeze({identity:e.identity,name:txt(e.name,120),photos:Object.freeze(photos)}))
  }
@@ -186,13 +200,30 @@ function close(){if(viewer?.open)viewer.close()}
 function move115(n){const next=index+n;if(next<0||next>=list.length||next===index)return;index=next;show()}
 function photoName115(a){const id=a.closest('[data-hotel-id]')?.dataset.hotelId,e=id&&get(id);return e?e.name+' · '+city(e.identity):(D.querySelector('main h1')?.textContent?.trim()||a.closest('section')?.querySelector('h2')?.textContent?.trim()||'صورة مرتبطة بالفندق')}
 function photoLabel115(a){return a.querySelector('img')?.alt||a.closest('figure')?.querySelector('img')?.alt||a.getAttribute('aria-label')||'صورة الفندق'}
+function clearHotspots223(img){const stage=img.closest('.hotelHotspotStage223');if(stage){stage.before(img);stage.remove()}viewer?.querySelector('.hotelHotspotInfo223')?.remove()}
+function photoForHotspot223(a){const id=a.closest('[data-hotel-id]')?.dataset.hotelId,e=id&&get(id);if(!e)return null;return e.photos.find(p=>new URL(BASE+p.full,location.origin).href===a.href)||null}
+function mountHotspots223(img,a){
+ const p=photoForHotspot223(a);if(!p?.hotspots?.length)return;
+ const stage=D.createElement('div');stage.className='hotelHotspotStage223';
+ const info=D.createElement('div');info.className='hotelHotspotInfo223';info.hidden=true;info.setAttribute('aria-live','polite');
+ img.before(stage);stage.append(img);stage.after(info);
+ const layer=D.createElement('div');layer.className='hotelHotspotLayer223';layer.setAttribute('role','group');layer.setAttribute('aria-label','نقاط الصورة المراجعة');layer.hidden=true;stage.append(layer);
+ const update=()=>{if(img.isConnected&&!img.hidden&&img.complete&&img.naturalWidth>0&&img.src===new URL(BASE+p.full,location.origin).href)layer.hidden=false};
+ for(const h of p.hotspots){const button=D.createElement('button');button.type='button';button.className='hotelHotspot223';button.style.left=(h.x*100)+'%';button.style.top=(h.y*100)+'%';button.setAttribute('aria-label',h.label);button.setAttribute('aria-pressed','false');button.textContent='+';button.addEventListener('click',()=>{
+   const was=button.getAttribute('aria-pressed')==='true';for(const b of layer.querySelectorAll('button'))b.setAttribute('aria-pressed','false');button.setAttribute('aria-pressed',String(!was));info.replaceChildren();info.hidden=was;if(was)return;
+   const title=D.createElement('strong'),note=D.createElement('small'),source=D.createElement('a');title.textContent=h.label;note.textContent='الموضع داخل الصورة فقط · مراجعة '+h.checkedOn+' · لا يؤكد حالة المكان اليوم.';source.href=h.source;source.textContent='مصدر الصورة';source.target='_blank';source.rel='noopener noreferrer';info.append(title,note,source);
+ });layer.append(button)}
+ img.addEventListener('load',update,{once:true});img.addEventListener('error',()=>{layer.hidden=true;info.hidden=true},{once:true});update()
+}
 function show(){
  const a=list[index],img=viewer.querySelector('.hotelPhotoViewerImage218'),label=viewer.querySelector('.hotelPhotoViewerCaption115');
  if(!a)return;
+ clearHotspots223(img);
  viewer.querySelector('.hotelPhotoViewerTitle218').textContent=photoName115(a);
  viewer.querySelector('[data-hotel-index218]').textContent='الصورة '+(index+1)+' من '+list.length;
  img.hidden=false;img.src=a.href;img.alt=photoLabel115(a);const fig=a.closest('figure')?.querySelector('figcaption');
  label.replaceChildren();if(fig)for(const item of fig.children){const n=D.createElement('span');n.textContent=item.textContent.trim();if(n.textContent)label.append(n)}else label.textContent=photoLabel115(a);
+ mountHotspots223(img,a);
  viewer.querySelector('[data-hotel-prev115]').disabled=index===0;viewer.querySelector('[data-hotel-next115]').disabled=index===list.length-1;
  viewer.querySelectorAll('[data-hotel-thumb218]').forEach((btn,i)=>btn.setAttribute('aria-current',i===index?'true':'false'))
 }
@@ -208,7 +239,7 @@ function launch(a){
   img.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.pointerType==='pen'){touch115={x:e.clientX,y:e.clientY,id:e.pointerId};try{img.setPointerCapture(e.pointerId)}catch(_){}}});
   img.addEventListener('pointerup',e=>{const t=touch115;touch115=null;if(!t||t.id!==e.pointerId)return;const dx=e.clientX-t.x,dy=e.clientY-t.y;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.4)move115(dx<0?1:-1)});
   img.addEventListener('pointercancel',()=>{touch115=null});
-  viewer.addEventListener('close',()=>{img.removeAttribute('src');touch115=null;const pos=scroll115;scroll115=null;if(pos){D.body.style.overflow=pos.body;D.documentElement.style.overflow=pos.html;lastAnchor?.isConnected&&lastAnchor.focus({preventScroll:true});W.scrollTo(pos.x,pos.y);if(pos.vp?.isConnected)pos.vp.scrollTop=pos.top}lastAnchor=null;list=[]})
+  viewer.addEventListener('close',()=>{clearHotspots223(img);img.removeAttribute('src');touch115=null;const pos=scroll115;scroll115=null;if(pos){D.body.style.overflow=pos.body;D.documentElement.style.overflow=pos.html;lastAnchor?.isConnected&&lastAnchor.focus({preventScroll:true});W.scrollTo(pos.x,pos.y);if(pos.vp?.isConnected)pos.vp.scrollTop=pos.top}lastAnchor=null;list=[]})
  }
  const rail=a.closest('.hotelPhotoRail115')||a.closest('.hotel-media-figure');if(!rail)return false;list=[...rail.querySelectorAll('[data-hotel-photo-open115]')].filter(x=>!x.closest('figure')?.hidden);const distinct=new Map(list.map(x=>[x.href,x]));list=[...distinct.values()];index=list.findIndex(x=>x.href===a.href);if(index<0)return false;lastAnchor=a;
  const thumbs=viewer.querySelector('.hotelPhotoViewerThumbs218');thumbs.replaceChildren();thumbs.hidden=list.length<2;

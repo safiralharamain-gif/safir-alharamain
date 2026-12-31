@@ -1,0 +1,6 @@
+/* Native shared element only while a verified matching image transitions. */
+html.safirSharedCard223::view-transition-group(safir-card-image223){animation-duration:220ms;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+html.safirSharedCard223::view-transition-old(safir-card-image223),html.safirSharedCard223::view-transition-new(safir-card-image223){animation-duration:180ms;object-fit:cover}
+html.safirSharedCard223::view-transition-old(root),html.safirSharedCard223::view-transition-new(root){animation:none}
+html.safirSharedCard223::view-transition-old(root){opacity:0}
+@media(prefers-reduced-motion:reduce){html.safirSharedCard223::view-transition-group(safir-card-image223),html.safirSharedCard223::view-transition-old(safir-card-image223),html.safirSharedCard223::view-transition-new(safir-card-image223){animation-duration:0s!important}}

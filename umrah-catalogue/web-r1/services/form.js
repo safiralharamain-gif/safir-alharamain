@@ -102,6 +102,16 @@ window.SafirServicePhoto127=(()=>{
   copy.addEventListener('click',async()=>{if(!go())return;manual.replaceChildren();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(message);if(current())status.textContent='تم نسخ نص الرسالة الحالية.'}catch{if(!current())return;const ta=el('textarea');ta.value=message;ta.readOnly=true;ta.rows=5;ta.setAttribute('aria-label','نص الرسالة للنسخ اليدوي');manual.append(ta);ta.focus();ta.select();status.textContent='انسخ النص المحدد بنفسك لو محتاجه.'}});
   copyNumber.addEventListener('click',async()=>{if(!go())return;manual.replaceChildren();const c=window.SafirBusinessContacts168?.list?.find(x=>x.wa===String(chosenPhone()));if(!c){status.textContent='جهة التواصل غير متاحة؛ راجع الاختيار.';return}try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(c.phone);if(current())status.textContent='تم نسخ رقم '+c.label+'، لم تُرسل رسالة.'}catch{if(!current())return;const field=el('input');field.value=c.phone;field.readOnly=true;field.dir='ltr';field.setAttribute('aria-label','رقم التواصل للنسخ اليدوي');manual.append(field);field.focus();field.select()}});
   textActions.append(openText,openWebText,copy,copyNumber);
+  const print=button('معاينة ملخص للطباعة');
+  print.addEventListener('click',async()=>{
+   if(!go())return;
+   if(/SafirLiveApp\/|; wv\)|\bwv\b/i.test(navigator.userAgent||'')){status.textContent='الطباعة مش متاحة في التطبيق الحالي. افتح الموقع في متصفح أو استخدم الصورة الاختيارية.';return}
+   const win=window.open('/umrah-catalogue/web-r1/print-summary224.html','_blank');if(!win){status.textContent='المتصفح منع نافذة المعاينة. اسمح بفتحها أو استخدم الصورة الاختيارية.';return}
+   try{const mod=await import('/umrah-catalogue/web-r1/print-summary224.mjs?v=1');if(!current()){win.close();return}
+    await mod.fillPrintWindow224(win,{title,lines:items.map(([key,value])=>key+': '+value),url:location.origin+location.pathname,valid:current});
+   }catch(_){try{win.close()}catch(_){}if(current())status.textContent='تعذر فتح ملخص الطباعة. تقدر تستخدم الصورة الاختيارية.'}
+  });
+  textActions.append(print);
   const imagePanel=el('div');panel.append(imagePanel);
   imagePanel.append(el('h3','صورة بيانات الاستفسار (اختيارية)'),el('p','الصورة بطاقة بيانات وليست صورة فندق أو منتج. البيانات الشخصية تظل في نص الرسالة الذي راجعته فقط.'));
   const imageStatus=el('p','','note');imageStatus.setAttribute('role','status');imagePanel.append(imageStatus);

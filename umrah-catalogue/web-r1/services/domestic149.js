@@ -120,16 +120,61 @@ function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillS
  try{const state=JSON.parse(localStorage.getItem(key)||'{}');saved=(state.favorites||[]).filter(x=>ids.has(x));compared=(state.compared||[]).filter(x=>ids.has(x)&&current(byId.get(x))).slice(0,4)}catch(e){}
  window.safirDomesticSelections190=()=>({favorite:saved.length,compare:compared.length});
  function persist(){try{localStorage.setItem(key,JSON.stringify({favorites:saved,compared:compared}))}catch(e){}}
- const advanced=['dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport'].map($);
- const [company,from,to,days,board,transport]=advanced;
+ // Manually reviewed experience tags: each assignment is tied to the exact
+ // published inclusion or optional/excluded text in that particular offer.
+ // A new or edited offer does not inherit a tag without matching evidence.
+ const sx='dom-kadmar1247-siwa-shali-20270125',lx='dom-kadmar1247-luxor-jolievill-20270122',ns='dom-kadmar1247-nilestyle-20270129',mg='dom-kadmar1247-magic2-20270130',nb='dom-kadmar1247-kandaka-20270124';
+ const experienceTags=Object.freeze({
+   heritage:{label:'مزارات وثقافة',short:'مزارات وثقافة',evidence:{[sx]:['included','زيارة شالي والبحيرات والمعابد والمزارات المعلنة'],[lx]:['included','المزارات المعلنة بالأقصر'],[ns]:['included','انتقالات ومرشد والمزارات المعلنة'],[mg]:['included','الانتقالات والمرشد والمزارات المعلنة'],[nb]:['included','مرشد للمزارات المعلنة']}},
+   nile:{label:'إقامة على مركب نيلي',short:'مركب نيلي',evidence:{[ns]:['included','3 ليالٍ بالمركب، وجبات كاملة'],[mg]:['included','4 ليالٍ إقامة كاملة بالمركب']}},
+   lakes:{label:'بحيرات ومزارات طبيعية',short:'بحيرات',evidence:{[sx]:['included','زيارة شالي والبحيرات والمعابد والمزارات المعلنة']}},
+   safari:{label:'سفاري (اختياري برسوم)',short:'سفاري اختياري',evidence:{[sx]:['excluded','سفاري 4×4 والتزحلق على الرمال اختياري برسوم']}},
+   balloon:{label:'منطاد (اختياري برسوم)',short:'منطاد اختياري',evidence:{[lx]:['excluded','المنطاد برسوم اختيارية'],[mg]:['excluded','القرية النوبية وجزيرة النباتات والمنطاد رسوم اختيارية']}},
+   nubian:{label:'القرية النوبية / جزيرة النباتات (اختياري برسوم)',short:'زيارات اختيارية',evidence:{[ns]:['excluded','القرية النوبية وجزيرة النباتات اختياري برسوم'],[mg]:['excluded','القرية النوبية وجزيرة النباتات والمنطاد رسوم اختيارية']}},
+   beach:{label:'شواطئ وبحر',short:'',evidence:{}},
+   family:{label:'ملاءمة موثقة للعائلات',short:'',evidence:{}},
+   day:{label:'رحلات اليوم الواحد',short:'',evidence:{}},
+   rating:{label:'تقييمات عملاء موثقة',short:'',evidence:{}}
+ });
+ function verifiedExperiences(r){
+   if(!r)return [];
+   return Object.entries(experienceTags).flatMap(([key,tag])=>{const ev=tag.evidence[r.id];return ev&&Array.isArray(r[ev[0]])&&r[ev[0]].includes(ev[1])?[{key,label:tag.label,short:tag.short,optional:ev[0]==='excluded',evidence:ev[1]}]:[]});
+ }
+ window.SafirDomesticExperience225=Object.freeze({forCard(id){return verifiedExperiences(byId.get(id))}});
+ const advanced=['dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-experience','dx-date-preferred','dx-date-flex'].map($);
+ const [company,from,to,days,board,transport,experience,preferredDate,dateFlex]=advanced;
+ for(const [key,tag] of Object.entries(experienceTags))experience.append(new Option(tag.label,key));
  const displayBoard={half_board:'إفطار وعشاء',full_board:'إقامة كاملة'};
  const displayTransport={coach_return:'أتوبيس ذهاب وعودة',sleep_train_out_flight_return_borg_el_arab:'قطار نوم ذهاب وطيران عودة برج العرب',roundtrip_flight_borg_el_arab:'طيران ذهاب وعودة برج العرب',talgo_out_sleeper_return:'تالجو ذهاب وقطار نوم عودة',coach_to_cairo_elite_sleeper_return:'أتوبيس من الإسكندرية وقطار نوم إيليت من القاهرة'};
  for(const [el,field,labels] of [[company,'companyName',{}],[days,'days',{}],[board,'board',displayBoard],[transport,'transport',displayTransport]])for(const v of [...new Set(cfg.records.map(r=>r[field]))])el.append(new Option(labels[v]||String(v),String(v)));
- function advancedPass(r){return (!company.value||r.companyName===company.value)&&(!from.value||r.departureDate>=from.value)&&(!to.value||r.departureDate<=to.value)&&(!days.value||String(r.days)===days.value)&&(!board.value||r.board===board.value)&&(!transport.value||r.transport===transport.value);}
+ // Calendar-day matching against the actual published departure date only.
+ // UTC calendar arithmetic prevents DST or local clock/time-zone drift.
+ function shiftDeparture226(iso,days){
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(iso))return null;
+   try{const d=new Date(iso+'T12:00:00Z');if(d.toISOString().slice(0,10)!==iso)return null;d.setUTCDate(d.getUTCDate()+days);const v=d.toISOString().slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:null}catch{return null}
+ }
+ function departureWindow226(){
+   let lower=from.value,upper=to.value;
+   if(preferredDate.value){
+     const margin=dateFlex.value==='3'?3:dateFlex.value==='7'?7:0,lo=shiftDeparture226(preferredDate.value,-margin),hi=shiftDeparture226(preferredDate.value,margin);
+     if(!lo||!hi)return {lower:'',upper:'',invalid:true};
+     if(!lower||lo>lower)lower=lo;if(!upper||hi<upper)upper=hi;
+   }
+   return {lower,upper,invalid:!!(lower&&upper&&lower>upper)};
+ }
+ function syncDepartureWindow226(){
+   dateFlex.disabled=!preferredDate.value;if(dateFlex.disabled)dateFlex.value='';
+   const range=departureWindow226(),note=$('dx-date-window226');
+   if(range.invalid){note.textContent='نطاق التواريخ غير صالح أو مش متقاطع؛ راجع التاريخ أو الفلاتر اليدوية.';return}
+   if(preferredDate.value){note.textContent='بنبحث عن تاريخ الانطلاق المنشور'+(range.lower&&range.upper?' من '+range.lower+' إلى '+range.upper:'')+'؛ الفلاتر اليدوية للتاريخ بتتطبق مع المرونة. التوافر يحتاج تأكيدًا.';return}
+   note.textContent='اختار تاريخ الانطلاق اللي يناسبك: نفس اليوم أو ٣ / ٧ أيام قبله وبعده. ده بحث بالمواعيد المنشورة، مش تأكيد حجز.';
+ }
+ function departurePass226(r){const range=departureWindow226();return !range.invalid&&(!range.lower||r.departureDate>=range.lower)&&(!range.upper||r.departureDate<=range.upper)}
+ function advancedPass(r){return (!company.value||r.companyName===company.value)&&departurePass226(r)&&(!days.value||String(r.days)===days.value)&&(!board.value||r.board===board.value)&&(!transport.value||r.transport===transport.value)&&(!experience.value||verifiedExperiences(r).some(t=>t.key===experience.value));}
 const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Number(budget.value);
-  return current(r)&&advancedPass(r)&&(!region.value||r.originGovernorateId===region.value)&&(!destgov.value||r.destinationGovernorateIds.includes(destgov.value))&&(!q||normalize([r.title,r.destination,r.property,r.companyName,r.origin,r.originLocationPublished,govs[r.originGovernorateId],...r.destinationGovernorateIds.map(k=>govs[k])].join(' ')).includes(q))&&(!show.value||saved.includes(r.id))&&(b===null||(Number.isInteger(b)&&b>0&&b<=1000000&&!r.priceBasis&&Number.isFinite(price(r,tier.value))&&price(r,tier.value)<=b))};
+  return current(r)&&advancedPass(r)&&(!region.value||r.originGovernorateId===region.value)&&(!destgov.value||r.destinationGovernorateIds.includes(destgov.value))&&(!q||normalize([r.title,r.destination,r.property,r.companyName,r.origin,r.originLocationPublished,govs[r.originGovernorateId],...r.destinationGovernorateIds.map(k=>govs[k]),...verifiedExperiences(r).flatMap(t=>[t.label,t.evidence])].join(' ')).includes(q))&&(!show.value||saved.includes(r.id))&&(b===null||(Number.isInteger(b)&&b>0&&b<=1000000&&!r.priceBasis&&Number.isFinite(price(r,tier.value))&&price(r,tier.value)<=b))};
  window.dxRegionalPass=c=>matches(byId.get(c.dataset.id));
- function refresh(){clearImage();window.dxRenderFilters();let n=cards.filter(c=>!c.hidden).length;$('dx-region-result').textContent=(n===0?'مفيش برامج منشورة مطابقة':n===1?'برنامج واحد منشور مطابق':n===2?'برنامجان منشوران مطابقان':n<=10?n+' برامج منشورة مطابقة':n+' برنامجًا منشورًا مطابقًا')+'؛ التوافر غير مؤكد. '+(region.value?'محافظة الانطلاق: '+govs[region.value]:'كل محافظات الانطلاق');if(!n)$('dx-region-result').textContent+=' مفيش عروض مؤكدة أو منشورة بالشروط دي في العروض الحالية؛ جرّب شروط تانية أو جهّز طلبًا.'}
+ function refresh(){syncDepartureWindow226();clearImage();window.dxRenderFilters();let n=cards.filter(c=>!c.hidden).length;$('dx-region-result').textContent=(n===0?'مفيش برامج منشورة مطابقة':n===1?'برنامج واحد منشور مطابق':n===2?'برنامجان منشوران مطابقان':n<=10?n+' برامج منشورة مطابقة':n+' برنامجًا منشورًا مطابقًا')+'؛ التوافر غير مؤكد. '+(region.value?'محافظة الانطلاق: '+govs[region.value]:'كل محافظات الانطلاق');if(!n){const tag=experienceTags[experience.value],available=tag&&records.some(r=>current(r)&&verifiedExperiences(r).some(t=>t.key===experience.value));$('dx-region-result').textContent+=tag&&!available?' لا يوجد حاليًا برنامج منشور بتصنيف موثق «'+tag.label+'» في عروضنا؛ تقدر تجهز استفسارًا، من غير وعد بالتوافر.':tag?' فيه برامج منشورة بالتجربة المختارة لكنها مش مطابقة لباقي الفلاتر؛ جرّب تعديل الاختيارات.':' مفيش عروض مؤكدة أو منشورة بالشروط دي في العروض الحالية؛ جرّب شروط تانية أو جهّز طلبًا.'}}
  const publicNumbers=()=>{const phones=(window.SafirBusinessContacts168?.list||[]).map(c=>c.phone);return [phones.slice(0,4).join('   |   '),phones.slice(4).join('   |   ')]};
  function publicPhoneFooter(ctx,w,y){ctx.fillStyle='#efe4cb';ctx.fillRect(40,y-30,w-80,105);ctx.font='bold 34px Arial';ctx.direction='ltr';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#26392e';publicNumbers().forEach((v,i)=>ctx.fillText(v,w/2,y+42*i,w-140))}
  let previewSequence206=0;
@@ -175,7 +220,7 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  const bar=document.createElement('div');bar.className='dx-actions';const f=document.createElement('button');f.className='btn light';f.type='button';f.dataset.fav='';markAction220(f,'favorite','المفضلة');f.addEventListener('click',()=>{saved=saved.includes(r.id)?saved.filter(id=>id!==r.id):[...saved,r.id];updateSelection()});
  const cmp=document.createElement('button');cmp.className='btn light';cmp.type='button';cmp.dataset.cmp='';markAction220(cmp,'compare','قارن');cmp.addEventListener('click',()=>{if(!compared.includes(r.id)&&compared.length>=4){$('dx-share-status').textContent='اختار 4 برامج بحد أقصى';return}compared=compared.includes(r.id)?compared.filter(id=>id!==r.id):[...compared,r.id];updateSelection()});const imgButton=document.createElement('button');imgButton.type='button';imgButton.className='btn light';imgButton.dataset.dxImage='';markAction220(imgButton,'share','معاينة المشاركة');imgButton.setAttribute('aria-label','معاينة بطاقة المشاركة');imgButton.title='معاينة بطاقة المشاركة';imgButton.addEventListener('click',()=>imagePreview(r));const link=document.createElement('a');link.className='btn light';link.dataset.dxLink='';link.textContent='تفاصيل الرحلة';link.href=offerLink(r,tier.value);link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(!current(r))return;saveCurrent(r.id);history.pushState({dxDetailInPage:true,dxNavSnapshot:navSnapshot()},'',offerLink(r,tier.value));applyLink(true)});bar.append(link,f,cmp,imgButton);c.querySelector('[data-dx-request]').before(bar)}
  for(const el of [region,destgov,search,budget,show,...advanced])el.addEventListener('input',refresh);tier.addEventListener('input',updateSelection);
- for(const id of ['dx-dest','dx-origin','dx-month','dx-basis','dx-reset'])$(id).addEventListener(id==='dx-reset'?'click':'change',refresh);
+ for(const id of ['dx-dest','dx-origin','dx-month','dx-basis','dx-reset'])$(id).addEventListener(id==='dx-reset'?'click':'change',()=>{if(id==='dx-reset')experience.value=preferredDate.value=dateFlex.value=from.value=to.value='';refresh()});
  $('dx-region-reset').addEventListener('click',()=>{region.value=destgov.value=search.value=budget.value=show.value='';for(const el of advanced)el.value='';tier.value='double';updateSelection()});
  $('dx-region-request').addEventListener('click',()=>{const f=document.querySelector('#request form'),el=f.elements.namedItem('المحافظة / المدينة (اختياري)');if(el&&region.value){el.value=govs[region.value];el.dispatchEvent(new Event('input',{bubbles:true}))}document.querySelector('#request').scrollIntoView({block:'start'})});
  $('dx-share').addEventListener('click',async()=>{if(!compared.length){$('dx-share-status').textContent='اختار رحلات للمقارنة أولًا';return}const text=$('dx-share-text');text.value='سفير الرحلات — مقارنة الأسعار المعلنة\nالصور توضيحية للوجهات وليست صور أماكن الإقامة.\n'+compared.map(id=>{const r=byId.get(id);const credit=window.SafirDomesticVisual190?.spec(r.destination,r.property)?.credit;return r.title+' | '+r.property+' | '+(r.priceBasisConflict?'قطار القاهرة 24 يناير 2027، الإقامة 25–28 يناير':r.departureDate+' → '+r.end)+' | '+r.originLocationPublished+' | '+fmt(price(r,tier.value))+' للفرد للرحلة، التسكين '+tier.selectedOptions[0].textContent+(r.priceBasisConflict?' | القطار: أساسان معلنان 2,900 / 4,200؛ سنجل +2,000':r.priceBasis?' | النقل متغير':'')+(credit?'\nالصورة: '+credit+' · تم تصغيرها وقصها؛ المصدر: '+location.origin+location.pathname+'#dx-photo-credits':'')+'\nتفاصيل الرحلة: '+offerLink(r,tier.value)}).join('\n\n')+'\n\n'+publicNumbers().join('\n');text.hidden=false;$('dx-share-status').textContent='النص جاهز للنسخ، ولن تُرسل رسالة تلقائيًا.';
@@ -204,7 +249,7 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  }
  // Domestic header and native-service nav stay inside this activity.
  const go207=$('dx-search-go207');if(go207)go207.addEventListener('click',()=>{refresh();$('dx-region-result').scrollIntoView({block:'center'})});const localTargets={compare:'dx-selection',favorites:'dx-region'};
- const navFields=['dx-gov','dx-destgov','dx-search','dx-budget','dx-show','dx-budget-tier','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-family-trip','dx-family-tier','dx-family-adults','dx-child1','dx-child2','dx-tier'];
+ const navFields=['dx-gov','dx-destgov','dx-search','dx-budget','dx-show','dx-budget-tier','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-experience','dx-date-preferred','dx-date-flex','dx-family-trip','dx-family-tier','dx-family-adults','dx-child1','dx-child2','dx-tier'];
  const navSnapshot=()=>Object.fromEntries(navFields.map(k=>[k,$(k).value]));
  function saveCurrent(focusId=null){history.replaceState({...history.state,dxNavSnapshot:navSnapshot(),dxNavScroll:window.scrollY,dxNavFocus:focusId,dxMoreOpen:cards.filter(c=>c.querySelector('.dxMore221')?.open).map(c=>c.dataset.id)},'')}
  function restoreNav(obj){if(!obj||typeof obj!=='object')return;for(const k of navFields)if(typeof obj[k]==='string')$(k).value=obj[k];updateSelection();$('dx-family-tier').dispatchEvent(new Event('input'));$('dx-tier').dispatchEvent(new Event('change'))}

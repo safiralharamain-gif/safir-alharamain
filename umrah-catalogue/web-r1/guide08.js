@@ -35,11 +35,19 @@ function guides(){
  return '<h2>رفيق المعتمر والحاج</h2><p class="sub">معلومات عملية وأدوات قبل وأثناء الرحلة.</p><div class="guideGrid">'+cards.map(([k,t,s])=>btn(esc(t)+'<small>'+esc(s)+'</small>',"go('"+k+"')")).join('')+'</div>'+navigate('calc','حاسبة تكلفة الأسرة ←','full primary')+navigate('ad','مقارنة إعلان بالصورة ←','full');
 }
 function guidePage(k){const g=guideContent[k];return head(g.title)+'<p class="notice">'+esc(g.intro)+'</p>'+g.steps.map(([t,s])=>'<section class="card guideStep"><strong>'+esc(t)+'</strong><p>'+esc(s)+'</p></section>').join('')+'<div class="card sub">المراجعة: '+esc(g.source)+'</div>'+navigate('guides','رجوع للأدوات','full')}
+/* Optional accessories already present in متجر سفير. A shop visit is never
+ * completion of the checklist, and an accessory is not a required document. */
+const packingProducts223=Object.freeze({
+ 0:{note:'إكسسوار لحفظ الورق، مش بديل للوثائق المطلوبة.',items:[['t03','حافظة جواز السفر']]},
+ 5:{note:'اختار المناسب لك فقط، حسب احتياجك.',items:[['i01','ملابس إحرام للرجال'],['i02','ملابس إحرام للأطفال'],['i03','حزام الإحرام']]},
+ 6:{note:'لو محتاج حقيبة صغيرة أو صندل مناسب للإحرام.',items:[['t02','حقيبة ظهر'],['i04','صندل مناسب للإحرام']]}
+});
+function packingShopLinks223(i){const p=packingProducts223[i];return !p?'':'<div class="packingStoreLinks223"><small class="sub">'+esc(p.note)+'</small><div class="actions" role="group" aria-label="مستلزمات اختيارية من متجر سفير">'+p.items.map(([id,title])=>'<a class="minor" data-packing-product223="'+esc(id)+'" href="services/store.html?product='+encodeURIComponent(id)+'">'+esc(title)+'</a>').join('')+'</div></div>'}
 function packing(){
- const a=read('packing08',[]);
- return head('قائمة تجهيز السفر')+'<div class="rate">تم تجهيز <b>'+a.filter(i=>Number.isInteger(i)&&i>=0&&i<checklistItems.length).length+' / '+checklistItems.length+'</b></div><section class="card">'+checklistItems.map((v,i)=>'<label class="checkLine"><input type="checkbox" '+(a.includes(i)?'checked':'')+' onchange="packTick('+i+',this.checked)">'+esc(v)+'</label>').join('')+'</section>'+btn('إعادة القائمة',"if(confirm('إعادة القائمة؟')){save('packing08',[]);render()}",'full');
+ const raw=read('packing08',[]),a=Array.isArray(raw)?raw:[];
+ return head('قائمة تجهيز السفر')+'<div class="rate">تم تجهيز <b>'+a.filter(i=>Number.isInteger(i)&&i>=0&&i<checklistItems.length).length+' / '+checklistItems.length+'</b></div><p class="sub">عندي بالفعل؟ علّم على البند لما تكون جهزته بالكامل. روابط المتجر اختيارية للاستفسار، ومش بتضيف حاجة للقائمة تلقائيًا.</p><section class="card">'+checklistItems.map((v,i)=>'<div class="packingRow223"><label class="checkLine"><input id="packingCheck223'+i+'" aria-label="عندي بالفعل أو جهزت البند بالكامل: '+esc(v)+'" type="checkbox" '+(a.includes(i)?'checked':'')+' onchange="packTick('+i+',this.checked)">'+esc(v)+'</label>'+(!a.includes(i)?packingShopLinks223(i):'')+'</div>').join('')+'</section>'+btn('إعادة القائمة',"if(confirm('إعادة القائمة؟')){save('packing08',[]);render()}",'full');
 }
-function packTick(i,on){let a=read('packing08',[]).filter(x=>x!==i);if(on)a.push(i);save('packing08',a);render()}
+function packTick(i,on){if(!Number.isInteger(i)||i<0||i>=checklistItems.length)return;const wasFocused=document.activeElement?.id==='packingCheck223'+i,raw=read('packing08',[]);let a=(Array.isArray(raw)?raw:[]).filter(x=>x!==i);if(on)a.push(i);save('packing08',a);render();if(wasFocused)document.getElementById('packingCheck223'+i)?.focus({preventScroll:true})}
 let ritualMode='tawaf';
 function ritualCounter(){
  const k=ritualMode==='tawaf'?'tawaf':'sai',n=Math.max(0,Math.min(7,Number(read('count08'+k,0))||0));

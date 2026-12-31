@@ -5,7 +5,20 @@
   const extra = $('dx-extra-filters-152'), matrix = $('dx-matrix-152'), selection = $('dx-selection');
   if (!extra || !matrix || !selection) return;
   const cards = [...document.querySelectorAll('[data-dx-card]')];
-  const filterIds = ['dx-budget','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport'];
+  // Results-only density: same live cards, state, caveats and handlers. This
+  // is not a site-wide browsing mode and never rebuilds or resets a card.
+  const resultGrid=document.querySelector('#dx-current .dx-grid');
+  const densityButtons=[...document.querySelectorAll('#dx-current [data-dx-density227]')];
+  if(resultGrid&&densityButtons.length){
+    const setDensity=value=>{
+      if(!['compact','detail'].includes(value))return;
+      resultGrid.dataset.resultDensity227=value;
+      for(const b of densityButtons)b.setAttribute('aria-pressed',String(b.dataset.dxDensity227===value));
+    };
+    for(const b of densityButtons)b.addEventListener('click',()=>setDensity(b.dataset.dxDensity227));
+    setDensity(resultGrid.dataset.resultDensity227||'detail');
+  }
+  const filterIds = ['dx-budget','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-experience','dx-date-preferred','dx-date-flex'];
   function filterStatus() {
     const n = filterIds.filter(id => $(id)?.value).length;
     $('dx-extra-count-152').textContent = n ? ' (' + n + ' مفعّلة)' : '';
@@ -38,6 +51,12 @@
     const dl=card.querySelector('dl'), meta=card.querySelector('.dx-region-meta');
     const request=card.querySelector('[data-dx-request]');
     if(!dl||!request||card.querySelector('.dxMore221'))continue;
+    const experiences=window.SafirDomesticExperience225?.forCard(card.dataset.id)||[];
+    if(experiences.length&&!card.querySelector('.dxExperienceTags225')){
+      const tags=node('div','','dxExperienceTags225');tags.setAttribute('aria-label','تجارب مثبتة في إعلان البرنامج');
+      for(const t of experiences){const badge=node('span',t.short,'dxExperienceTag225'+(t.optional?' dxExperienceOptional225':''));badge.dataset.experienceTag=t.key;badge.title=t.evidence;tags.append(badge)}
+      dl.before(tags);
+    }
     const more=node('details','','dxMore221');
     const title=node('summary','تفاصيل إضافية للرحلة');
     more.append(title);
@@ -94,7 +113,7 @@
   new MutationObserver(compare).observe($('dx-selection-count'),{childList:true,subtree:true});
   // Presentation of the original filter fields, not a second filtering engine.
   const chipHost=$('dx-active-filters219');
-  const chipLabels={'dx-search':'بحث','dx-gov':'انطلاق','dx-destgov':'وجهة','dx-show':'محفوظاتي','dx-budget':'ميزانية الفرد','dx-dest':'وجهة','dx-origin':'نقطة الانطلاق','dx-month':'شهر السفر','dx-basis':'أساس السعر','dx-company':'الشركة','dx-from':'من تاريخ','dx-to':'إلى تاريخ','dx-days':'المدة','dx-board':'الوجبات','dx-transport':'النقل','dx-budget-tier':'التسكين'};
+  const chipLabels={'dx-search':'بحث','dx-gov':'انطلاق','dx-destgov':'وجهة','dx-show':'محفوظاتي','dx-budget':'ميزانية الفرد','dx-dest':'وجهة','dx-origin':'نقطة الانطلاق','dx-month':'شهر السفر','dx-basis':'أساس السعر','dx-company':'الشركة','dx-from':'من تاريخ','dx-to':'إلى تاريخ','dx-days':'المدة','dx-board':'الوجبات','dx-transport':'النقل','dx-experience':'نوع التجربة','dx-date-preferred':'تاريخ الانطلاق','dx-date-flex':'مرونة التاريخ','dx-budget-tier':'التسكين'};
   let chipSignature='';
   function syncChips() {
     if(!chipHost)return;

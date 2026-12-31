@@ -150,3 +150,14 @@ html[data-safir-theme218=dark] .hotelGalleryFilters17 button[aria-pressed=true]{
 .hotelGalleryFilters17 button:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
 .hotelGalleryCategory17{font-size:14px;font-weight:700;margin:8px 0}
 .hotelPhotoChecked17{font-size:12px;line-height:1.5}
+
+/* No hotspot DOM is rendered unless an exact photo has approved reviewed points. */
+.hotelHotspotStage223{position:relative;display:table;max-width:calc(100% - 24px);margin:8px auto}
+.hotelHotspotStage223>.hotelPhotoViewerImage218{display:block;max-width:100%;max-height:55dvh;height:auto;object-fit:contain;touch-action:pan-y;user-select:none}
+.hotelHotspotStage223>.hotelPhotoViewerImage218[hidden],.hotelHotspotLayer223[hidden],.hotelHotspotInfo223[hidden]{display:none!important}
+.hotelHotspotLayer223{position:absolute;inset:0;pointer-events:none}
+.hotelHotspot223{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:#fff;pointer-events:auto;font-size:20px;font-weight:bold;cursor:pointer;text-shadow:0 1px 3px #000}
+.hotelHotspot223::before{content:'';position:absolute;z-index:-1;inset:10px;border-radius:50%;border:2px solid white;background:#20372e}
+.hotelHotspot223[aria-pressed=true]::before{background:#795b2c}
+.hotelHotspotInfo223{display:grid;gap:5px;text-align:start;padding:8px;border:1px solid currentColor;border-radius:8px;margin:8px 0}
+@media(max-width:700px){.hotelHotspotStage223>.hotelPhotoViewerImage218{max-height:50dvh}}

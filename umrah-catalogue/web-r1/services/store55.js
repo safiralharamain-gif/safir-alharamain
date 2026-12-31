@@ -213,4 +213,13 @@ else if(d.add)add(d.add);
 else if(d.minus||d.remove){const id=d.minus||d.remove;if(!byId(id))return;if(syncCart()===null)return readError();if(!cart[id])return;const next=Object.assign(Object.create(null),cart);if(d.remove||next[id]<=1)delete next[id];else next[id]--;if(save(next))renderCart()}
 else if(d.close==='productDialog'||d.close==='listDialog')$(d.close).close();
 });
+/* Explicit public product link from the packing checklist or another real item.
+ * Opens only the existing preview; no cart mutation, selection or booking. */
+function openLinkedProduct223(){
+ const q=new URLSearchParams(location.search);if(!q.has('product'))return;
+ const vals=q.getAll('product'),id=vals[0];
+ if(location.search.length<=2048&&vals.length===1&&typeof id==='string'&&/^[a-z][0-9]{2}$/.test(id)&&byId(id)){showProduct(id);return}
+ const note=document.createElement('p');note.id='storeProductLinkNotice223';note.className='storeEmpty';note.setAttribute('role','status');note.textContent='المستلزم المطلوب مش موجود في القائمة الحالية. تقدر تتصفح باقي المستلزمات أو تبحث بالاسم.';$('productGrid').before(note)
+}
+openLinkedProduct223();
 })();
