@@ -13,7 +13,7 @@ function apply(){const dark=isDark();D.documentElement.classList.add('safirServi
 }
 function toggle(){const next=!isDark(),p=loadPrefs();try{if(!p)throw Error('invalid preferences');localStorage.setItem(KEY,JSON.stringify({...p,dark:next}));volatile=null}catch(_){volatile=next}
  if(window.SafirTheme218)window.SafirTheme218.run(apply);else apply();if(status)status.textContent=volatile===null?'تم حفظ وضع القراءة.':'تعذر حفظ الاختيار؛ تم تغيير المظهر مؤقتًا.'}
-if(!D.querySelector('link[href*="service-comfort207.css"]')){const link=mk('link');link.rel='stylesheet';link.href=ROOT+'services/service-comfort207.css?v=theme218';D.head.append(link)}apply();
+if(!D.querySelector('link[href*="service-comfort207.css"]')){const link=mk('link');link.rel='stylesheet';link.href=ROOT+'services/service-comfort207.css?v=service219';D.head.append(link)}apply();
 const utility=header.querySelector('.serviceUtility37')||header;
 themeBtn=mk('button','serviceTheme207');themeBtn.type='button';themeBtn.addEventListener('click',toggle);utility.append(themeBtn);
 status=mk('span','serviceThemeStatus207');status.setAttribute('role','status');utility.append(status);apply();
@@ -73,3 +73,32 @@ if(header.classList.contains('serviceHeader37')){
  }
 }
 })();
+/* R219 service parity: existing actions and form nodes only. */
+(()=>{'use strict';
+ const m=document.querySelector('main.wrap');if(!m)return;
+ const name=location.pathname.match(/\/services\/(?:([^/]+)\.html)?$/)?.[1]|| (location.pathname.endsWith('/services/')?'index':'');
+ const publicPages=new Set(['index','flights','hajj','hotels','visa','transport','barcode','gift','store','blog','guides','haramain-guide','gallery','video','download','stay-preview','about','contact','faq','advertise','affiliate']);
+ if(!publicPages.has(name))return;
+ document.documentElement.classList.add('serviceParity219');
+ // For these inquiry pages, preceding cards are explanations or inquiry-category shortcuts, not inventory.
+ // Preserve category controls below the form and place commercial notes inside it.
+ if(['flights','hajj','hotels'].includes(name)){
+  const hero=m.querySelector(':scope > .hero'),form=m.querySelector(':scope > #request'),note=form?.previousElementSibling;
+  if(hero&&form&&form.querySelector('form')){
+    hero.after(form);
+    const heading=form.querySelector(':scope > h2');
+    if(note?.classList.contains('note')&&heading){heading.after(note);note.classList.add('parityNote219')}
+  }
+ }
+ // Never hide content before an observer runs, or require animation for access.
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+ const seen=new WeakSet(),selector='.card,.storeProduct,.blogCard';
+ const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(!entry.isIntersecting)continue;entry.target.dataset.serviceEntrance219='shown';observer.unobserve(entry.target)}},{threshold:.12});
+ function register(){for(const card of m.querySelectorAll(selector)){if(!seen.has(card)){seen.add(card);observer.observe(card)}}}
+ register();
+ const mo=new MutationObserver(register);mo.observe(m,{subtree:true,childList:true});
+ addEventListener('pagehide',()=>{mo.disconnect();observer.disconnect()},{once:true});
+})();
+
+/* Editorial tips are a separate, same-origin, non-comment module. */
+;(()=>{const D=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT+'services/')||D.querySelector('script[data-editorial-tips219]'))return;const s=D.createElement('script');s.src=ROOT+'editorial-tips219.js?v=1';s.defer=true;s.dataset.editorialTips219='1';D.head.append(s)})();

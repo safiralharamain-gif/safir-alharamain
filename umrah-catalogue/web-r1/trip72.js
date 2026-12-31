@@ -118,7 +118,25 @@ function trip81Field(s,key,val,k,badInput=false){let v,msg='',out=trip81Norm(s);
  if(!msg&&out.a+out.c+out.i>100)msg='إجمالي عدد المسافرين لا يزيد عن 100.';
  return {s:trip81Norm(out),msg}
 }
-function trip81ActionState(){const panel=document.querySelector('#page .trip72Panel');if(!panel)return;const invalid=!!panel.querySelector('[aria-invalid=true]');document.querySelectorAll('#page .bookRed113,#page .trip72Inquiry,#page .share69Actions button').forEach(b=>{if(invalid){if(!b.disabled)b.dataset.block81='1';b.disabled=true}else if(b.dataset.block81){delete b.dataset.block81;b.disabled=false}});document.querySelectorAll('#page .share69Actions a').forEach(a=>{if(invalid)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled')})}
+
+/* First-screen summary uses exactly the same live programme, room selection and review flow as the full panel. */
+function tripDetailValues219(o,s,invalid=false){
+ const current=trip72Price(o,s.r),valid=quoteRoom139(s),risk=fareRisk95(o);
+ const fresh=(!window.SafirControl81||window.SafirControl81.fresh())&&!window.safirRevisionPending50?.();
+ const caution=invalid?'راجع بيانات المسافرين أولًا':!fresh?'السعر من آخر بيانات محفوظة؛ حدّث قبل المتابعة':!valid?'توزيع الغرف يحتاج تأكيدًا':current===null?'سعر التسكين يحتاج تأكيدًا':partialFlight105(o)?'الطيران غير مشمول':risk.air?(risk.basis?'التذكرة تقديرية '+fmt(risk.basis):'تكلفة التذكرة تقديرية')+(risk.fx?' · سعر الصرف متغير':'')+(risk.fees?' · رسوم محتملة':''):priceCaution95(o)?(cardCaution95(o)||'السعر أو بعض التفاصيل تحتاج مراجعة'):'السعر والتوفر حسب وقت الحجز';
+ return {label:roomPriceLabel114(s.r),amount:invalid?'—':current===null?'غير معلن':priceDisplay106(o,s.r),caution,action:detailCta122(o,s.r),disabled:invalid||!fresh};
+}
+function tripDetailSummary219(o){
+ const v=tripDetailValues219(o,trip72State(o));return '<section class="card tripDetailSummary219" aria-label="السعر والاستفسار"><div class="tripDetailGrid219"><div class="tripDetailAmount219"><small data-detail-room219>'+esc(v.label)+'</small><strong data-detail-price219 aria-live="polite">'+esc(v.amount)+'</strong></div><button type="button" class="primary tripSummaryBook219" onclick="openBooking112(&quot;'+esc(o.id)+'&quot;)" '+(v.disabled?'disabled':'')+'><span data-detail-action219>'+esc(v.action)+'</span></button></div><p class="tripDetailNotice219" data-detail-caution219>'+esc(v.caution)+'</p><button type="button" class="tripSummaryEdit219" onclick="document.querySelector(&quot;#page .trip72Panel&quot;)?.scrollIntoView({block:&quot;start&quot;})">عدّل عدد المسافرين والتسكين ↓</button></section>'
+}
+function tripDetailRefresh219(){
+ const box=document.querySelector('#page .tripDetailSummary219');if(!box||active!=='details')return;
+ const o=activeBooking112(detail);if(!o)return;const bad=!!document.querySelector('#page .trip72Panel [aria-invalid=true]'),v=tripDetailValues219(o,trip72State(o),bad);
+ for(const [key,val] of [['room',v.label],['price',v.amount],['action',v.action],['caution',v.caution]]){const n=box.querySelector('[data-detail-'+key+'219]');if(n&&n.textContent!==val)n.textContent=val}
+ const b=box.querySelector('.tripSummaryBook219');if(b)b.disabled=v.disabled;
+ const lower=document.querySelector('#page .bookRed113');if(lower&&lower.textContent!==v.action)lower.textContent=v.action;
+}
+function trip81ActionState(){const panel=document.querySelector('#page .trip72Panel');if(!panel)return;const invalid=!!panel.querySelector('[aria-invalid=true]');document.querySelectorAll('#page .bookRed113,#page .trip72Inquiry,#page .share69Actions button').forEach(b=>{if(invalid){if(!b.disabled)b.dataset.block81='1';b.disabled=true}else if(b.dataset.block81){delete b.dataset.block81;b.disabled=false}});document.querySelectorAll('#page .share69Actions a').forEach(a=>{if(invalid)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled')});tripDetailRefresh219()}
 let trip81ErrorSeq126=0;
 function trip81Error126(el,msg){
  const old=el.dataset.error126&&document.getElementById(el.dataset.error126);
@@ -152,6 +170,7 @@ function trip72Inquiry(id){if(window.safirRevisionPending50?.())return notice('�
 }
 // Booking photo is prepared from the same reviewed public program selection. No private customer text in the JPEG.
 async function bookingImages126(b){
+ const portrait=await safirOwnerPortrait220();
  const o=b.id?activeBooking112(b.id):null;
  if(b.id&&(!o||!b.selection))throw Error('selection');
  let lines=o?trip77InquiryText(o,b.selection).split('\n').filter(t=>t.trim()&&!/^https?:\/\//i.test(t)&&!/^السلام عليكم|^ممكن تأكيد السعر/.test(t)):['بطاقة استفسار إلى فريق سفير الحرمين','راجع نص الرسالة المرفقة وتفاصيل الاستفسار قبل الإرسال.','هذه بطاقة معلومات، وليست تأكيد حجز أو صورة فندق.'];
@@ -174,8 +193,7 @@ async function bookingImages126(b){
   x.fillStyle='#fcfaf5';x.fillRect(0,0,W,H);x.strokeStyle='#ba9959';x.lineWidth=4;x.strokeRect(24,24,W-48,H-48);
   x.fillStyle='#292e33';x.fillRect(48,48,1104,116);x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
   const line=(t,y,n=29,bold=false,color='#292e33')=>{x.font=font(n,bold);x.fillStyle=color;x.fillText(String(t),1110,y,1040)};
-  line('سفير الحرمين · '+(o?'اختيار الرحلة الحالي':'بطاقة استفسار'),85,34,true,'#f2e4cb');
-  line('بيانات معلنة للمراجعة · '+(i+1)+' / '+chunks.length,132,24,false,'#fff');
+  x.font=font(34,true);x.fillStyle='#f2e4cb';x.fillText('سفير الحرمين · '+(o?'اختيار الرحلة الحالي':'بطاقة استفسار'),1110,85,700);x.font=font(24,false);x.fillStyle='#fff';x.fillText('بيانات معلنة للمراجعة · '+(i+1)+' / '+chunks.length,1110,132,700);safirPaintPortrait220(x,portrait,283,57,100);
   if(logo?.naturalWidth){const k=Math.min(180/logo.naturalWidth,85/logo.naturalHeight);x.fillStyle='#fff';x.fillRect(60,61,200,89);x.drawImage(logo,70,63+(85-logo.naturalHeight*k)/2,logo.naturalWidth*k,logo.naturalHeight*k)}
   chunks[i].forEach((r,j)=>line(r.text,198+j*42,29,r.price||r.caution,r.caution?'#87492f':r.price?'#795a2c':'#292e33'));
   line('رحلة تليق بمقامك · راجع التفاصيل والسعر والتوفر قبل الحجز',H-35,22,false,'#795a2c');
@@ -246,3 +264,5 @@ function trip72Review(){
 
 
 }
+
+

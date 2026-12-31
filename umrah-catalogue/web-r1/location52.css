@@ -92,3 +92,61 @@ body.darkType #location52Consent.loc201Welcome :is(.loc201Note,.loc201Explain,.l
 .loc53Sources{max-width:100%;font-size:11px}
 .loc53Sources summary{cursor:pointer;min-height:32px;line-height:1.6}
 .loc53Sources a{display:block;margin:4px 0;overflow-wrap:anywhere}
+
+/* Customer-first compact welcome: in flow after search, never an overlay.
+   The existing optional consent and account entry handlers are unchanged. */
+#location52Consent.loc201Welcome{
+ position:static!important;inset:auto!important;z-index:auto!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title actions" "desc actions" "prefs footer";
+ align-items:center;gap:4px 12px;width:100%!important;max-width:100%!important;
+ max-height:none!important;overflow:visible!important;overscroll-behavior:auto;margin:0!important;
+ padding:10px 14px!important;border-radius:14px;box-shadow:none!important;
+ background:var(--v1-surface,#fffdf7)!important;color:var(--v1-ink,#392c18)!important;border-color:var(--v1-line,#d3b780)!important;
+}
+#location52Consent.loc201Welcome .loc53Heading{grid-area:title;margin:0!important;font-size:17px!important;line-height:1.35!important;color:var(--v1-ink,#45351e)!important}
+#location52Consent.loc201Welcome .loc53Description{grid-area:desc;margin:0!important;font-size:12px!important;line-height:1.5!important;color:var(--v1-muted,#695233)!important}
+#location52Consent.loc201Welcome .loc201Join{grid-area:actions;margin:0!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#location52Consent.loc201Welcome .loc201Join :is(a,button){min-height:44px!important;min-width:0!important;padding:6px 8px!important;font-size:13px!important;line-height:1.4!important;border-radius:10px;box-shadow:none}
+#location52Consent.loc201Welcome .loc201Prefs{grid-area:prefs;padding:0!important;border-top:0!important;min-width:0}
+#location52Consent.loc201Welcome .loc201Prefs summary{min-height:44px;padding:8px 2px!important;font-size:13px;line-height:1.5}
+#location52Consent.loc201Welcome .loc195Links{grid-area:footer;margin:0!important;display:flex;justify-content:flex-end!important;align-items:center}
+#location52Consent.loc201Welcome .loc195Links a{min-height:44px!important;padding:6px 4px!important;font-size:12px!important;line-height:1.5}
+#location52Consent.loc201Welcome:has(.loc201Prefs[open]){grid-template-areas:"title actions" "desc actions" "prefs prefs" "footer footer"}
+#location52Consent.loc201Welcome .loc201Prefs[open]{border-top:1px solid var(--v1-line,#dfd4ba)!important;padding-top:4px!important}
+@media(max-width:767px){
+ #location52Consent.loc201Welcome{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:"title title" "desc desc" "actions actions" "prefs footer";gap:3px 8px;padding:9px 10px!important}
+ #location52Consent.loc201Welcome:has(.loc201Prefs[open]){grid-template-areas:"title title" "desc desc" "actions actions" "prefs prefs" "footer footer"}
+ #location52Consent.loc201Welcome .loc201Join :is(a,button){font-size:12px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #location52Consent.loc201Welcome .loc201Join :is(a,button){transition:background-color 160ms ease,border-color 160ms ease,transform 160ms ease}
+ #location52Consent.loc201Welcome .loc201Join :is(a,button):active{transform:scale(.985)}
+}
+@media(hover:hover) and (pointer:fine){
+ #location52Consent.loc201Welcome .loc201Google:hover{background:#795b2c;border-color:#795b2c}
+ #location52Consent.loc201Welcome .loc201Guest:hover{background:var(--v1-beige,#f3eadb)}
+}
+@media(prefers-reduced-motion:reduce){#location52Consent.loc201Welcome .loc201Join :is(a,button){transition:none!important;transform:none!important}}
+
+/* Owner's first-opening invitation: a real in-flow strip, not a blocking popup.
+   All optional information remains in its existing native disclosure. */
+#location52Consent.loc201Welcome{
+ grid-template-columns:minmax(0,1fr) minmax(76px,auto)!important;grid-template-areas:"actions prefs"!important;
+ gap:5px!important;padding:2px 4px!important;margin:0 0 3px!important;
+}
+#location52Consent.loc201Welcome .loc201Join{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:5px!important;align-items:stretch}
+#location52Consent.loc201Welcome .loc201Join :is(a,button){min-height:44px!important;padding:4px 5px!important;font-size:13px!important}
+#location52Consent.loc201Welcome .loc201Prefs{grid-area:prefs;min-width:0!important}
+#location52Consent.loc201Welcome .loc201Prefs summary{display:flex;align-items:center;justify-content:center;min-height:44px!important;border:1px solid var(--v1-line,#dfd4ba);border-radius:9px;font-size:12px;padding:4px!important;white-space:nowrap}
+#location52Consent.loc201Welcome:has(.loc201Prefs[open]){grid-template-areas:"actions actions" "prefs prefs"!important}
+#location52Consent.loc201Welcome .loc201Prefs[open]{padding:4px 6px 2px!important}
+#location52Consent.loc201Welcome .loc201Prefs[open] .loc53Heading{margin:8px 0 3px!important;font-size:16px!important}
+#location52Consent.loc201Welcome .loc201Prefs[open] .loc53Description{margin-bottom:5px!important}
+#location52Consent.loc201Welcome .loc201Prefs[open] .loc195Links{margin:4px 0 0!important}
+@media(min-width:768px){
+ #location52Consent.loc201Welcome{grid-template-columns:minmax(0,460px) minmax(90px,auto)!important;justify-content:center;gap:8px!important;padding:4px 8px!important}
+}
+@media(max-width:767px){
+ #location52Consent.loc201Welcome .loc201Join :is(a,button){font-size:12px!important}
+ #location52Consent.loc201Welcome .loc201Prefs summary{font-size:11px!important}
+}

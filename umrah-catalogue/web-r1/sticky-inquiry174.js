@@ -20,7 +20,7 @@ function update(){scheduled=false;const page=document.getElementById('page');if(
  const nav=document.getElementById('nav'),nr=rect(nav),vh=window.innerHeight,navTop=nr&&visible(nav)&&getComputedStyle(nav).position==='fixed'&&nr.top>0&&nr.top<vh?nr.top:vh;
  const bottom=Math.max(10,Math.round(vh-navTop+8));if(bar.style.bottom!==bottom+'px')bar.style.bottom=bottom+'px';
  const header=rect(document.querySelector('.webHeaderR2')),top=Math.max(0,Math.min(vh,header?.bottom||0));
- const hasCTA=[...page.querySelectorAll('.bookRed113,.trip72Inquiry')].some(e=>{const rr=rect(e);return rr&&rr.top>=top+4&&rr.bottom<=navTop-4&&visible(e)});
+ const hasCTA=[...page.querySelectorAll('.bookRed113,.trip72Inquiry,.tripSummaryBook219')].some(e=>{const rr=rect(e);return rr&&rr.top>=top+4&&rr.bottom<=navTop-4&&visible(e)});
  const scrolling=Math.max(window.scrollY,document.getElementById('viewport')?.scrollTop||0)>120;
  currentId=o.id;bar.classList.toggle('stickyLarge174',parseFloat(getComputedStyle(roomLabel).fontSize)>16);bar.hidden=!(scrolling&&(!hasCTA||bar.contains(focus)));if(!bar.hidden){const reserve=Math.max(116,Math.ceil(bar.getBoundingClientRect().height)+18)+'px';if(page.style.getPropertyValue('--stickyReserve174')!==reserve)page.style.setProperty('--stickyReserve174',reserve)}}
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(update)}
@@ -32,3 +32,4 @@ window.addEventListener('resize',schedule,{passive:true});window.visualViewport?
 ask.addEventListener('click',()=>{const id=currentId;if(!id||!details()||detail!==id||!window.SafirControl81?.fresh()||window.safirRevisionPending50?.()||!trip81CanAct(id)){schedule();return}bar.hidden=true;trip72Inquiry(id)});
 schedule();
 })();
+

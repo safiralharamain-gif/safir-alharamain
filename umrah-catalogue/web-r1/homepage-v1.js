@@ -54,6 +54,35 @@ window.SafirV1Feedback216=function(change){
  return true
 };
 
-let pending=false;function run(){pending=false;header();dock();services();shelves();entrance();}function queue(){if(!pending){pending=true;requestAnimationFrame(run)}}
+// One fixed-size feature phrase at a time. Stop out of view, while focused/hovered,
+ // on explicit pause, background tabs, and all reduced-motion preferences.
+ let featureHost=null,featureTimer=0,featureIndex=0,featurePaused=false,featureVisible=false,featureHover=false,featureFocus=false,featureObserver=null;
+ const featureWords=['قارن البرامج','ابحث عن فندق','راجع الأسعار','احفظ اختياراتك'];
+ const featureReduced=()=>motionQ.matches||typeof webMotionReduced32==='function'&&webMotionReduced32();
+ function featureButton(){const btn=featureHost?.querySelector('.v1FeaturePause219');if(!btn)return;btn.hidden=featureReduced();btn.setAttribute('aria-pressed',String(featurePaused));const label=featurePaused?'استئناف تبديل كلمات المميزات':'إيقاف تبديل كلمات المميزات';btn.setAttribute('aria-label',label);btn.title=label;btn.firstElementChild.textContent=featurePaused?'▶':'Ⅱ'}
+ function featureStop(){clearTimeout(featureTimer);featureTimer=0}
+ function featureRun(){
+  featureStop();featureButton();if(!featureHost?.isConnected||document.hidden||featureReduced()||!featureVisible||featurePaused||featureHover||featureFocus)return;
+  featureTimer=setTimeout(()=>{
+   if(!featureHost?.isConnected)return;
+   const word=featureHost.querySelector('.v1FeatureWord219');if(!word)return;featureIndex=(featureIndex+1)%featureWords.length;word.textContent=featureWords[featureIndex];
+   if(typeof word.animate==='function')try{word.animate([{opacity:.72,transform:'translateY(3px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})}catch(_){}
+   featureRun();
+  },4500)
+ }
+ function featureCycle(){
+  const next=d.querySelector('.v1FeatureCycle219');if(next===featureHost)return;featureStop();featureObserver?.disconnect();featureHost=next;featureHover=featureFocus=false;featureVisible=false;
+  if(!next)return;const word=next.querySelector('.v1FeatureWord219'),button=next.querySelector('.v1FeaturePause219');if(!word||!button)return;word.textContent=featureWords[featureIndex];
+  button.addEventListener('click',()=>{featurePaused=!featurePaused;featureRun()});
+  next.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches){featureHover=true;featureRun()}});
+  next.addEventListener('mouseleave',()=>{featureHover=false;featureRun()});
+  next.addEventListener('focusin',()=>{featureFocus=true;featureRun()});
+  next.addEventListener('focusout',e=>{if(!next.contains(e.relatedTarget)){featureFocus=false;featureRun()}});
+  if(typeof IntersectionObserver==='function'){featureObserver=new IntersectionObserver(es=>{featureVisible=es.some(e=>e.isIntersecting);featureRun()},{threshold:.3});featureObserver.observe(next)}
+  else featureVisible=true;
+  featureRun();
+ }
+ motionQ.addEventListener?.('change',featureRun);d.addEventListener('visibilitychange',featureRun);
+ let pending=false;function run(){pending=false;header();dock();services();shelves();entrance();featureCycle();}function queue(){if(!pending){pending=true;requestAnimationFrame(run)}}
 d.addEventListener('keydown',e=>{const m=d.getElementById('v1HeaderMenu');if(m?.open&&e.key==='Escape'){e.stopPropagation();m.open=false;m.querySelector('summary').focus()}},true);d.addEventListener('pointerdown',e=>{const m=d.getElementById('v1HeaderMenu');if(m?.open&&!m.contains(e.target))m.open=false});desktop.addEventListener('change',queue);new MutationObserver(queue).observe(d.body,{childList:true,subtree:true});queue();
 })();

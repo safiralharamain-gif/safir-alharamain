@@ -175,3 +175,54 @@ html.safirHomeV1 #r27recent .catalogRecentVisual205 img{max-height:82px!importan
 html.safirHomeV1 #r27recent .r27heading button{min-height:44px!important}
 @media(prefers-reduced-motion:reduce){html.safirHomeV1 .webBrandR2 .logo49::after{animation:none!important;display:none!important}html.safirHomeV1 .homeV1Card,html.safirHomeV1 .homeV1Card .v1CardMedia img,html.safirHomeV1 .homeV1Card .shopArtwork110,html.safirHomeV1 .v1HomeControlRow>button{transition:none!important;transform:none!important}}
 html.safirHomeV1.home134-paused .homeV1Card,html.safirHomeV1.home134-paused .homeV1Card .v1CardMedia img,html.safirHomeV1.home134-paused .homeV1Card .shopArtwork110,html.safirHomeV1.home134-paused .v1HomeControlRow>button{transition:none!important;transform:none!important}
+
+/* R219 customer review: the primary mobile search is reachable before scrolling.
+   Keep the same V1 copy/image and original tools; compact only the first view. */
+@media(max-width:767px){
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening){gap:12px;padding-top:8px!important}
+ html.safirHomeV1 body:not(.largeType) #v1Opening{grid-template-columns:minmax(0,1.7fr) minmax(104px,1fr);border-radius:16px;align-items:stretch}
+ html.safirHomeV1 body:not(.largeType) .v1OpeningCopy{padding:12px 10px;gap:5px;min-width:0}
+ html.safirHomeV1 body:not(.largeType) .v1OpeningCopy>span{font-size:11px;line-height:1.45}
+ html.safirHomeV1 body:not(.largeType) .v1OpeningCopy h1{font-size:22px;line-height:1.35}
+ html.safirHomeV1 body:not(.largeType) .v1OpeningCopy p{font-size:12px;line-height:1.55}
+ html.safirHomeV1 body:not(.largeType) .v1Opening figure{min-height:0;aspect-ratio:auto}
+ html.safirHomeV1 body:not(.largeType) .v1Opening img{object-position:50% 65%}
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening) .webSearchWrapR2{padding:10px 12px!important;border-radius:16px}
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening) .webSearchWrapR2 .homeValue174{margin-bottom:5px!important}
+ html.safirHomeV1 body:not(.largeType) .webSearchWrapR2 .homeValue174 h2{font-size:18px!important;line-height:1.4!important;margin:0 0 2px}
+ html.safirHomeV1 body:not(.largeType) .webSearchWrapR2 .homeValue174 label{font-size:13px!important;line-height:1.5}
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening) .shopSearch110{gap:6px!important}
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening) .shopSearch110 input{min-height:46px!important;height:46px!important;padding:8px 10px!important}
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening) .shopSearch110 button{min-height:44px!important;height:44px!important;padding:6px 9px!important}
+ html.safirHomeV1 body:not(.largeType) #control81-status:not([hidden]){margin:5px auto!important;padding:5px 10px!important;font-size:12px;line-height:1.5}
+}
+
+@media(max-width:767px){
+ html.safirHomeV1 body:not(.largeType) #page:has(#v1Opening) .webSearchWrapR2 .homeValue174{display:flex!important;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+ html.safirHomeV1 body:not(.largeType) .webSearchWrapR2 .homeValue174 h2,html.safirHomeV1 body:not(.largeType) .webSearchWrapR2 .homeValue174 label{margin:0!important}
+}
+
+/* Real Safir portrait from the previous hero. Preserve its complete frame and
+   natural proportions rather than cropping the face or Kaaba. */
+html.safirHomeV1 #v1Opening .v1Opening figure,html.safirHomeV1 #v1Opening figure{
+ display:grid;place-items:center;background:linear-gradient(145deg,#293735,#202b2b);overflow:hidden
+}
+html.safirHomeV1 #v1Opening figure img{
+ position:static;width:min(90%,340px);height:auto;max-height:100%;aspect-ratio:272/270;object-fit:contain;object-position:center;border-radius:16px
+}
+.v1FeatureCycle219{display:flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;min-height:44px;width:max-content;max-width:100%;min-width:0;border:1px solid #e2c59470;border-radius:12px;padding:0 4px 0 8px;color:#e2c594;background:#ffffff08}
+.v1FeatureWord219{display:block;min-width:0;font-size:15px;line-height:1.35;font-weight:700;white-space:nowrap}
+html.safirHomeV1 #v1Opening .v1FeaturePause219{display:inline-grid!important;place-items:center;width:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border:0;border-radius:8px;background:transparent!important;color:#e2c594!important;font:700 17px/1 Arial,sans-serif;cursor:pointer}
+html.safirHomeV1 #v1Opening .v1FeaturePause219[hidden]{display:none!important}
+html.safirHomeV1 #v1Opening .v1FeaturePause219:focus-visible{outline:2px solid #e2c594;outline-offset:2px}
+@media(max-width:767px){
+ html.safirHomeV1 body:not(.largeType) #v1Opening .v1OpeningCopy{padding:6px 9px;gap:3px}
+ html.safirHomeV1 body:not(.largeType) #v1Opening .v1OpeningCopy h1{font-size:19px;line-height:1.25}
+ html.safirHomeV1 body:not(.largeType) #v1Opening .v1OpeningIntro{display:none}
+ html.safirHomeV1 body:not(.largeType) #v1Opening figure img{width:100%;max-height:100%;border-radius:0}
+ html.safirHomeV1 body:not(.largeType) .v1FeatureCycle219{min-height:44px;width:100%;padding-inline:4px 2px;gap:2px;border-radius:9px}
+ html.safirHomeV1 body:not(.largeType) .v1FeatureWord219{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.v1FeatureCycle219 *{animation:none!important;transition:none!important}}
+
+@media(min-width:768px){html.safirHomeV1 #v1Opening .v1OpeningCopy{padding-block:clamp(24px,3vw,40px)}}

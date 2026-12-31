@@ -67,6 +67,38 @@
     matrix.append(node('p','راجع نفس التسكين والفروق في النقل والإقامة؛ الأسعار والتوافر تحتاج تأكيد الشركة.'),wrap);
   }
   new MutationObserver(compare).observe($('dx-selection-count'),{childList:true,subtree:true});
+  // Presentation of the original filter fields, not a second filtering engine.
+  const chipHost=$('dx-active-filters219');
+  const chipLabels={'dx-search':'بحث','dx-gov':'انطلاق','dx-destgov':'وجهة','dx-show':'محفوظاتي','dx-budget':'ميزانية الفرد','dx-dest':'وجهة','dx-origin':'نقطة الانطلاق','dx-month':'شهر السفر','dx-basis':'أساس السعر','dx-company':'الشركة','dx-from':'من تاريخ','dx-to':'إلى تاريخ','dx-days':'المدة','dx-board':'الوجبات','dx-transport':'النقل','dx-budget-tier':'التسكين'};
+  let chipSignature='';
+  function syncChips() {
+    if(!chipHost)return;
+    const entries=Object.entries(chipLabels).flatMap(([id,label])=>{
+      const el=$(id), value=el?.value;
+      if(!value||(id==='dx-budget-tier'&&value==='double'))return [];
+      const display=el.tagName==='SELECT'?el.selectedOptions[0]?.textContent:value;
+      return [[id,label,String(display||value)]];
+    });
+    const signature=JSON.stringify(entries);
+    if(signature===chipSignature)return;
+    chipSignature=signature;chipHost.replaceChildren();chipHost.hidden=!entries.length;
+    for(const [id,label,value] of entries){
+      const b=document.createElement('button'); b.type='button'; b.textContent=label+': '+value+' ×';
+      b.setAttribute('aria-label','إزالة '+label+': '+value);
+      b.addEventListener('click',()=>{
+        const el=$(id);el.value=id==='dx-budget-tier'?'double':'';
+        el.dispatchEvent(new Event('input',{bubbles:true}));
+        el.dispatchEvent(new Event('change',{bubbles:true}));
+        $(id)?.focus({preventScroll:true});syncChips();
+      });
+      chipHost.append(b);
+    }
+  }
+  for(const id of Object.keys(chipLabels)){
+    $(id)?.addEventListener('input',syncChips);$(id)?.addEventListener('change',syncChips);
+  }
+  new MutationObserver(syncChips).observe($('dx-region-result'), {childList:true,subtree:true});
+  syncChips();
   filterStatus();compare();
 })();
 

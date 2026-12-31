@@ -151,7 +151,18 @@
    const title=E('div','loc52SpotText');title.append(E('strong','',country?'مكانك: '+country.name:'أنت من '+(province||'أنهي محافظة؟')),E('small','',''));p.append(title);
    const c=button(province||country?'تغيير المكان':'اختار محافظتك','loc52Link',()=>choose());p.append(c);return p
  }
- function refresh(){const content=D.getElementById('page');if(panel&&main&&content&&typeof active==='string'){if(active==='home'&&panel.nextElementSibling!==content)content.before(panel);else if(active!=='home'&&content.nextElementSibling!==panel)content.after(panel)}
+ function placePanel(content=D.getElementById('page')){
+   if(!panel||!main||!content||typeof active!=='string')return;
+   // First-home account invitation is a small in-flow strip before content. During
+   // active search it follows the actual results rather than interrupting them.
+   if(panel.classList.contains('loc201Welcome')&&active==='home'){
+     const results=content.querySelector(':scope > #r25SearchHost');
+     if(results){if(results.nextElementSibling!==panel)results.after(panel)}
+     else if(panel.nextElementSibling!==content)content.before(panel);
+   }else if(active==='home'){if(panel.nextElementSibling!==content)content.before(panel)}
+   else if(content.nextElementSibling!==panel)content.after(panel);
+ }
+ function refresh(){placePanel();
    mountFooter();const airportCard=D.getElementById('r25AirportChooser'),onHome=main&&D.body?.dataset?.view==='home';
    if(onHome&&pendingSort)rerankHome(false);
    if(onHome&&airportCard){
@@ -201,10 +212,10 @@
  function firstPrompt195(){
    if(!firstHome195())return;
    firstShown195=true;try{sessionStorage.setItem(firstKey195,'1')}catch(_){}
-   clearPanel('انضم لسفير مجانًا','احفظ المفضلة واختيارات السفر بحسابك، واختار محافظتك علشان نرشّح لك رحلات أقرب لمطارك.');
-   panel.classList.add('loc195First','loc201Welcome');
+   clearPanel('انضم لسفير مجانًا','احفظ اختياراتك بحسابك. التسجيل والتخصيص اختياريان.');
+   panel.classList.add('loc195First','loc201Welcome');placePanel();
    const actions=E('div','loc201Join');
-   const google=E('a','loc201Google','سجّل مجانًا بحساب Google');
+   const google=E('a','loc201Google','سجّل مجانًا بـ Google');
    google.href='https://safir-accounts.web.app/?mode=customer';
    // Use the existing account entry point (popup on web, account portal on native).
    // This click does not grant cookie consent, geolocation or account access.
@@ -218,7 +229,7 @@
    const guest=button('كمّل كزائر','loc201Guest',()=>{set(welcomeKey201,'1');save('essential','',null,false)});
    guest.setAttribute('aria-label','كمّل كزائر من غير تخصيص اختياري');
    actions.append(google,guest);panel.append(actions);
-   const prefs=E('details','loc201Prefs'),summary=E('summary','','اختار محافظتك (اختياري)');prefs.append(summary);
+   const prefs=E('details','loc201Prefs'),summary=E('summary','','تفضيلات');summary.setAttribute('aria-label','اختار محافظتك (اختياري) والخصوصية');prefs.append(summary);
    const explanation=E('p','loc201Explain','هنحفظ اسم المحافظة فقط على جهازك بعد موافقتك. تقدر تغيّره أو تلغيه في أي وقت.');
    const row=E('div','loc52Entry');const lab=E('label','', 'المحافظة');select=E('select','');select.id='loc195Province';select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of govOrder(PROVINCES))select.append(new Option(g,g));lab.append(select);row.append(lab);
    const saveGov=button('احفظ محافظتي وكمّل','loc52Primary',()=>{const g=select?.value;if(PROVINCES.includes(g)){set(welcomeKey201,'1');save('personal',g,null,false)}});
@@ -226,13 +237,19 @@
    prefs.append(explanation,row,saveGov);panel.append(prefs);
    const footer=E('div','loc195Links');
    const privacy=E('a','','الخصوصية');privacy.href=ROOT+'services/privacy.html';
-   footer.append(privacy);if(!native){const app=E('a','','حمّل تطبيق سفير');app.href=ROOT+'services/download.html';footer.append(app)}footer.append(E('small','loc201Note','الخدمة مجانية · التسجيل والتخصيص اختياريان'));panel.append(footer);
+   footer.append(privacy);prefs.append(footer);
+   // Keep optional information accessible in the existing disclosure while only
+   // the two account/guest choices and preferences trigger occupy the strip.
+   const heading=panel.querySelector('.loc53Heading'),description=panel.querySelector('.loc53Description');
+   if(heading&&description)summary.after(heading,description);
+   // App download remains in the dedicated existing entry rail and footer; don't
+   // repeat it as a competing action in this small, optional account invitation.
    const esc=e=>{if(e.key==='Escape'&&panel?.classList.contains('loc201Welcome')){e.preventDefault();guest.click()}};
    panel.addEventListener('keydown',esc);
  }
  window.safirLocationBoot83=()=>firstPrompt195(); // First-home choice only; never automatic geolocation.
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=ui206';D.head.append(link)}
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=opening219';D.head.append(link)}
    refresh();firstPrompt195(); // Existing preferences restore; show only for first-home undecided visitors.
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();if(panel?.classList.contains('loc195First')&&typeof active==='string'&&active!=='home')close();else firstPrompt195()})});o.observe(root,{childList:true,subtree:true});
    if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}

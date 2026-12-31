@@ -1,4 +1,7 @@
 (()=>{'use strict';
+async function ownerPortrait220(){const i=new Image;i.src='/umrah-catalogue/web-r1/media/ahmed-ihram-original.webp';await Promise.race([i.decode(),new Promise((_,r)=>setTimeout(()=>r(Error('portrait')),3500))]);if(i.naturalWidth!==272||i.naturalHeight!==270)throw Error('portrait');return i}
+function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillStyle=frame;ctx.fillRect(x-4,y-4,size+8,size+8);ctx.fillStyle='#fffdfa';ctx.fillRect(x,y,size,size);const k=Math.min(size/img.naturalWidth,size/img.naturalHeight);ctx.drawImage(img,x+(size-img.naturalWidth*k)/2,y+(size-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);ctx.restore()}
+
 const D=document,$=id=>D.getElementById(id),status=()=>$('share-status'),BASE='/umrah-catalogue/web-r1/';
 const href=()=>location.href.split('#')[0],wait=(p,ms=2500)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(Error('timeout')),ms))]);
 const image=async path=>{const i=new Image;i.src=path;await wait(i.decode());return i};
@@ -42,7 +45,7 @@ async function build(s){await contactsForHotelShare();const registry=window.Safi
  const hasPhoto=!!picture;
  if(!picture){const file=id.startsWith('madina:')?'madina-city-768.webp':'makkah-city-768.webp';try{picture=await image(BASE+'hero31/'+file);cityPicture=true}catch(_){}}
  const disclosure=hasPhoto?(photo.coverCaption||photo.caption):'صورة '+(id.startsWith('madina:')?'المدينة':'مكة')+' التوضيحية، ليست الفندق';
- const c=D.createElement('canvas');c.width=1200;const x=c.getContext('2d');
+ const portrait=await ownerPortrait220();const c=D.createElement('canvas');c.width=1200;const x=c.getContext('2d');
  // Keep the exact available address on the card; split wrapping lines without an ellipsis.
  const confirmedAddress=rows.filter(v=>v.label==='عنوان الفندق').map(v=>v.value);const knownAddress=uniq(confirmedAddress.length?confirmedAddress:address).filter(v=>!/(?:يحتاج|غير متاح|غير مذكور|لم يتوفر)/.test(v));const addressLines=knownAddress.flatMap(v=>wrap(x,v,32));
  const highlights=rows.filter(v=>/المسافة|الوصول للحرم|الانتقالات|كبار السن|سهولة الوصول|التصنيف الرسمي/.test(v.label)&&String(v.value).length<=110&&!/(?:يحتاج|غير مؤكد|غير مذكور|غير متحققة|ليست مسافة مشي|لا نضمن|تخضع للتوافر|لم نقس)/.test(v.value)).slice(0,3);
@@ -51,7 +54,7 @@ async function build(s){await contactsForHotelShare();const registry=window.Safi
  const displayHeight=cityPicture?440:330;const picHeight=picture?displayHeight+104:0;
  c.height=(picture?470:510)+addressLines.length*43+picHeight+highlightLines.length*37+credit.length*28;
  x.fillStyle='#faf8f3';x.fillRect(0,0,c.width,c.height);x.strokeStyle='#c6a15b';x.lineWidth=4;x.strokeRect(20,20,c.width-40,c.height-40);
- x.fillStyle='#efe4cb';x.fillRect(42,40,1116,53);paint(x,'سفير الحرمين · دليل الفنادق',65,35,true);paint(x,h,129,48,true);paint(x,city,192,34,true);
+ x.fillStyle='#efe4cb';x.fillRect(42,40,1116,53);paint(x,'سفير الحرمين · دليل الفنادق',65,35,true);paintPortrait220(x,portrait,64,104,120);x.font='bold 48px Shamel,Arial,sans-serif';x.direction='rtl';x.textAlign='center';x.fillStyle='#22272b';x.fillText(h,672,129,890);x.font='bold 34px Shamel,Arial,sans-serif';x.fillText(city,672,192,890);
  let y=248;if(addressLines.length){paint(x,'العنوان / الموقع',y,29,true);y+=38}for(const v of addressLines){paint(x,v,y,32);y+=43}
  if(picture){const k=Math.min(1060/picture.naturalWidth,displayHeight/picture.naturalHeight);x.drawImage(picture,(1200-picture.naturalWidth*k)/2,y,picture.naturalWidth*k,picture.naturalHeight*k);y+=displayHeight;x.fillStyle='#f0e2bd';x.fillRect(42,y+5,1116,60);paint(x,disclosure,y+35,30,true);y+=104}
  
@@ -84,3 +87,4 @@ async function share(){const v=prepared?.key===currentKey()?prepared:await prepa
 function reset(){sequence++;prepared=null;pending=null;if(previewValue&&previewValue.key!==currentKey())closePreview();updateLabel()}
 updateLabel();window.SafirHotelShare116=Object.freeze({share,prepare,reset});
 })();
+

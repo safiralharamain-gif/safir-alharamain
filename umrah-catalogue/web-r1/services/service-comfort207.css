@@ -157,3 +157,52 @@ html.safirServiceV1 .serviceMenuToolsV1{flex-wrap:wrap}
 html.safirServiceV1 .serviceMenuToolsV1>a{display:inline-flex;min-height:44px;min-width:44px;align-items:center;justify-content:center;padding:7px 10px;border:1px solid var(--sv1-line);border-radius:10px;color:var(--sv1-gold-text);text-decoration:none;font-size:14px;white-space:normal;word-break:normal}
 
 html.safirServiceV1 .serviceHeader37 .serviceUtility37>button{min-width:44px!important;min-height:44px!important}
+
+/* R219: unified service landing surfaces. Deliberately excludes domestic offers,
+   authentication, archive details and all catalogue/program pricing code. */
+html.serviceParity219 :is(main.wrap,.storeWrap,.blogWrap){max-width:1180px;min-width:0}
+html.serviceParity219 main :is(.hero,.storeHero,.blogHero){border-radius:20px;border:1px solid var(--sv1-line);box-shadow:none;gap:18px;padding:clamp(16px,2.4vw,32px);min-height:0;background:var(--sv1-card);color:var(--sv1-ink)}
+html.serviceParity219 main :is(.hero,.storeHero,.blogHero) h1{font-size:clamp(25px,3vw,40px);line-height:1.4;color:var(--sv1-ink);overflow-wrap:anywhere}
+html.serviceParity219 main :is(.hero,.storeHero,.blogHero) p{font-size:16px;line-height:1.65;color:var(--sv1-muted)}
+html.serviceParity219 main :is(.hero,.storeHero,.blogHero) .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.5}
+html.serviceParity219 main :is(.hero,.blogHero) :is(.actions,.blogHeroActions)>.btn:first-child,
+html.serviceParity219 main .storeHero .btn{background:var(--sv1-ink);color:var(--sv1-page);border-color:var(--sv1-ink)}
+html.serviceParity219 main .hero>img{height:clamp(140px,17vw,230px);width:100%;object-fit:contain;border-radius:14px;background:var(--sv1-beige)}
+html.serviceParity219 main :is(.hero,.storeHero,.blogHero) :is(.eyebrow,.storeEyebrow,.blogEyebrow){font-size:13px;color:var(--sv1-gold-text)}
+html.serviceParity219 main :is(.card,.storeProduct,.blogCard){min-width:0;border-radius:18px;overflow-wrap:anywhere;border-color:var(--sv1-line);background:var(--sv1-card);color:var(--sv1-ink);box-shadow:0 3px 10px #202b2b0b}
+html.serviceParity219 main :is(.card,.storeProduct,.blogCard) p{color:var(--sv1-muted)}
+html.serviceParity219 main .card img.ill{height:150px;object-fit:contain;background:var(--sv1-beige)}
+html.serviceParity219 main #request{background:var(--sv1-card);color:var(--sv1-ink);border-radius:20px;border:1px solid var(--sv1-line);scroll-margin-top:90px}
+html.serviceParity219 main #request h2{margin-top:0}
+html.serviceParity219 main #request :is(input,select,textarea){font-size:16px;min-width:0}
+html.serviceParity219 main :is(.storeControls,.blogTools){scroll-margin-top:90px}
+html.serviceParity219 main :is(.storeControls,.blogTools) input{min-height:44px;font-size:16px}
+html.serviceParity219.darkType main :is(.hero,.blogHero,.storeHero) :is(.eyebrow,.storeEyebrow,.blogEyebrow){color:var(--sv1-gold-text)}
+html.serviceParity219.darkType main :is(.hero,.storeHero,.blogHero) .btn:first-child{background:var(--sv1-champagne);color:#202b2b;border-color:var(--sv1-champagne)}
+@media(max-width:767px){
+ html.serviceParity219 main :is(.hero,.storeHero,.blogHero){grid-template-columns:minmax(0,1fr);padding:14px;gap:8px;margin-top:8px}
+ html.serviceParity219 main :is(.hero,.storeHero,.blogHero) h1{font-size:25px;margin:4px 0}
+ html.serviceParity219 main :is(.hero,.storeHero,.blogHero) p{font-size:15px;margin:4px 0 8px}
+ html.serviceParity219 main .hero>img{height:100px}
+ html.serviceParity219 main .storeArt{width:150px;margin:0 auto;gap:5px}
+ html.serviceParity219 main .storeArt svg{max-height:44px}
+ html.serviceParity219 main .blogIllustration{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;padding:5px 0;margin:0}
+ html.serviceParity219 main .blogIllustration svg{width:44px;max-height:45px}
+ html.serviceParity219 main .blogHeroActions{gap:6px;margin-top:8px}
+ html.serviceParity219 main .card img.ill{height:118px}
+ html.serviceParity219 main #request{margin-top:12px;padding:14px;scroll-margin-top:12px}
+}
+@keyframes serviceEnter219{from{opacity:.82;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:no-preference){
+ html.serviceParity219 [data-service-entrance219="shown"]{animation:serviceEnter219 340ms ease-out both}
+ html.serviceParity219 main :is(.btn,.storeCartBtn){transition:transform 160ms ease,box-shadow 160ms ease}
+ html.serviceParity219 main :is(.btn,.storeCartBtn):active{transform:scale(.98)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ html.serviceParity219 main :is(.card,.storeProduct,.blogCard){transition:box-shadow 180ms ease,transform 180ms ease}
+ html.serviceParity219 main :is(.card,.storeProduct,.blogCard):hover{transform:translateY(-2px);box-shadow:0 6px 18px #202b2b18}
+}
+
+html.serviceParity219 main #request .parityNote219{margin:6px 0 10px;padding:10px 12px;font-size:14px;border-radius:12px}
+html.serviceParity219 main :is(.hero,.blogHero) :is(.actions,.blogHeroActions) .btn:not(:first-child){font-size:14px;padding:6px 10px;min-height:44px;box-shadow:none}
+@media(max-width:767px){html.serviceParity219 main .hero>img{height:82px}html.serviceParity219 main .hero .actions{gap:6px}html.serviceParity219 main :is(.hero,.blogHero) :is(.actions,.blogHeroActions)>.btn:first-child{font-size:15px;padding:8px 12px}html.serviceParity219 main .hero .serviceSectionKind42{font-size:14px;margin:0}}

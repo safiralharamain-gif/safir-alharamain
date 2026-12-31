@@ -1,0 +1,30 @@
+/* Compact results: search/list only; retain every actual status, date and price control. */
+html.safirHomeV1 #results .shopResultsHead110[data-compact-results219]{padding:11px 14px!important;margin:0 0 8px!important;gap:0!important;min-height:0!important;display:block!important;background:var(--v1-surface)!important;border:1px solid var(--v1-line)!important;border-radius:14px!important}
+html.safirHomeV1 #results .shopResultsHead110[data-compact-results219] h2{font-size:21px!important;line-height:1.55;margin:0!important}
+html.safirHomeV1 #results .shopResultsHead110[data-compact-results219] .layout109Shown{font-size:12px!important;color:var(--v1-muted);white-space:normal!important}
+html.safirHomeV1 #results .resultsOptions219{margin:0 0 12px;border:1px solid var(--v1-line);border-radius:14px;background:var(--v1-surface);min-width:0;color:var(--v1-ink)}
+html.safirHomeV1 #results .resultsOptions219>summary{display:flex;align-items:center;flex-wrap:wrap;column-gap:8px;row-gap:2px;min-height:44px;cursor:pointer;padding:9px 12px;list-style:none;line-height:1.5}
+html.safirHomeV1 #results .resultsOptions219>summary::-webkit-details-marker{display:none}
+html.safirHomeV1 #results .resultsOptions219>summary>strong{font-size:14px;color:var(--v1-gold-dark);flex:none}
+html.safirHomeV1 #results .resultsOptions219>summary>small{font-size:12px;color:var(--v1-muted);flex:1;min-width:140px}
+html.safirHomeV1 #results .resultsOptions219>summary::after{content:"+";margin-inline-start:auto;font-size:21px;font-weight:700;line-height:1;color:var(--v1-gold-dark)}
+html.safirHomeV1 #results .resultsOptions219[open]>summary::after{content:"−"}
+html.safirHomeV1 #results .resultsOptions219>summary:focus-visible{outline:2px solid var(--v1-gold);outline-offset:2px}
+html.safirHomeV1 #results .resultsOptions219 .resultsOptionsBody219{border-top:1px solid var(--v1-line);padding:9px;min-width:0;display:grid;gap:8px}
+html.safirHomeV1 #results .resultsOptions219:not([open])>.resultsOptionsBody219{display:none!important}
+html.safirHomeV1 #results .resultRoomSort219{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+html.safirHomeV1 #results .resultRoomSort219 select{width:100%;min-width:0;min-height:44px}
+html.safirHomeV1 #results .resultsOptions219 .status60{margin:0!important}
+html.safirHomeV1 #results .resultsOptions219 .status60Months{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}
+html.safirHomeV1 #results .resultsOptions219 .status60Months button{min-width:0!important;min-height:44px!important;white-space:normal!important}
+html.safirHomeV1 #results .resultsOptions219 section[aria-label="حالة الأسعار"]{margin:0!important;padding:8px!important}
+html.safirHomeV1 #results .resultsOptions219 section[aria-label="حالة الأسعار"] .actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+html.safirHomeV1 #results .resultsOptions219 section[aria-label="حالة الأسعار"] button{min-width:0!important;min-height:44px!important;white-space:normal!important;font-size:13px!important}
+html.safirHomeV1 #results .r25HotelRecords{gap:8px!important}
+html.safirHomeV1 #results .r25HotelIntro,html.safirHomeV1 #results .r25HotelRecord{padding:9px!important}
+html.safirHomeV1 #results .r25HotelHeader{padding:8px!important}
+html.safirHomeV1 #results .r25HotelTrip{gap:7px!important;padding:9px!important}
+html.safirHomeV1 #results .r25HotelActions{grid-template-columns:minmax(0,1fr)!important}
+html.safirHomeV1 #results .r25HotelActions .primary{min-height:44px!important;width:100%}
+html.safirHomeV1 #results .r25HotelBook{min-height:44px!important}
+@media(max-width:767px){html.safirHomeV1 #results .shopResultsHead110[data-compact-results219] h2{font-size:18px!important}html.safirHomeV1 #results .resultsOptions219>summary>small{min-width:120px}html.safirHomeV1 #results .resultsOptions219 .status60Months{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.safirHomeV1 #results .resultsOptions219 section[aria-label="حالة الأسعار"] .actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}}

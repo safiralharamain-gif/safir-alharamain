@@ -1,0 +1,14 @@
+/* R220 card actions: same hand-authored Lucide-style stroke geometry, existing action/state semantics. */
+.safirActionIcon220{display:block!important;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;flex:none!important;pointer-events:none}
+.safirActionLabel220{display:block!important;font-family:inherit!important;font-size:12px!important;line-height:1.35!important;white-space:normal!important;text-align:center;pointer-events:none}
+#page .cardTools180{flex-wrap:wrap!important;max-width:100%;min-width:0}
+#page :is(.shopTrip110,.r25HotelTrip) .cardTools180>.cardIcon180.safirCardAction220{box-sizing:border-box;flex:0 1 76px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:76px!important;min-width:64px!important;max-width:92px!important;height:auto!important;min-height:56px!important;padding:5px 7px!important;border-radius:12px!important;white-space:normal!important}
+#page .cardTools180>.safirCardAction220>.safirActionIcon220{margin:0!important}
+#page .cardTools180>.safirCardAction220>.safirActionLabel220{font-size:12px!important;line-height:1.35!important;color:inherit!important}
+#page .shopCardHead110:has(>.cardTools180 .safirCardAction220),#page .cardHotelHead180:has(>.cardTools180 .safirCardAction220){flex-wrap:wrap!important}
+#page :is(.shopTrip110,.r25HotelTrip) .cardTools180>.cardIcon180.safirCardAction220[aria-pressed="true"]{background:var(--v1-beige,#f1e7d5)!important;border-color:var(--v1-gold,#b48c4a)!important;color:var(--v1-gold-dark,#795b2c)!important}
+.safirCardAction220[data-action-icon220="favorite"][aria-pressed="true"]>.safirActionIcon220>path{fill:currentColor}
+.safirCardAction220:focus-visible{outline:2px solid var(--v1-gold,#b48c4a)!important;outline-offset:2px!important}
+[data-dx-card] .dx-actions>.safirCardAction220{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:44px!important;min-width:44px!important;padding:7px 10px!important;white-space:normal!important}
+[data-dx-card] .dx-actions>.safirCardAction220>.safirActionLabel220{font-size:13px!important;line-height:1.4!important;color:inherit!important}
+@media(max-width:360px){#page :is(.shopTrip110,.r25HotelTrip) .cardTools180>.cardIcon180.safirCardAction220{flex-basis:66px!important;width:66px!important;min-width:64px!important;padding:5px!important}}

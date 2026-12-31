@@ -51,7 +51,7 @@ function fields128(fields,mode){
  return fields.filter(([label])=>label===roomPriceLabel114(state.r)||label.startsWith('إجمالي أسعار ')||['التسكين وعدد البالغين','موعد السفر','موعد العودة','مدة الرحلة','الفترة المعلنة (الموعد يحتاج تأكيدًا)','مطار السفر','فندق مكة','فندق المدينة','تنبيه السعر والفندق'].includes(label))
 }
 async function image(rows,table,r,i,total,mode){
- await document.fonts.ready;
+ await document.fonts.ready;const portrait=await safirOwnerPortrait220();
  const n=rows.length,pad=22,labelW=280,cellW=440,W=labelW+n*cellW;
  const c=document.createElement('canvas');c.width=W;c.height=900;const g=c.getContext('2d');if(!g)throw Error('canvas');
  const font=(size,b=false)=>(b?'700 ':'400 ')+size+'px Shamel, Arial, sans-serif';
@@ -60,11 +60,11 @@ async function image(rows,table,r,i,total,mode){
   g.font=font(k===0?30:27,k===0||label===roomPriceLabel114(r));const merged=k>0&&['تنبيه السعر والفندق','التسكين وعدد البالغين'].includes(label)&&values.every(v=>v===values[0]);let lines=merged?[wrap(g,values[0],n*cellW-pad*2,label==='تنبيه السعر والفندق')]:values.map(v=>wrap(g,v,cellW-pad*2,label==='تنبيه السعر والفندق'));g.font=font(26,true);let labels=wrap(g,label,labelW-pad*2);
   let h=Math.max(k===0?104:74,Math.max(labels.length,...lines.map(a=>a.length))*40+pad*2);return {label,labels,lines,h,merged}
  });
- const H=158+layouts.reduce((a,x)=>a+x.h,0)+208;if(H>4500||W*H>13e6)throw Error('large image');
+ const H=183+layouts.reduce((a,x)=>a+x.h,0)+208;if(H>4500||W*H>13e6)throw Error('large image');
  c.height=H;g.fillStyle='#fffdf8';g.fillRect(0,0,W,H);g.direction='rtl';g.textAlign='center';g.textBaseline='top';
- g.fillStyle='#292f33';g.fillRect(0,0,W,140);g.fillStyle='#f2dfad';g.font=font(38,true);g.fillText('سفير الحرمين | مقارنة برامج العمرة',W/2,25);
- g.fillStyle='#fff';g.font=font(25);g.fillText('التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' | '+(mode==='compact'?'مختصرة':'تفصيلية')+' | '+(i+1)+' / '+total,W/2,83);
- let y=158;
+ g.fillStyle='#292f33';g.fillRect(0,0,W,165);g.fillStyle='#f2dfad';g.font=font(38,true);safirPaintPortrait220(g,portrait,20,16,128);g.fillText('سفير الحرمين | مقارنة برامج العمرة',(W+145)/2,30,W-180);
+ g.fillStyle='#fff';g.font=font(25);g.fillText('التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' | '+(mode==='compact'?'مختصرة':'تفصيلية')+' | '+(i+1)+' / '+total,(W+145)/2,91,W-180);
+ let y=183;
  for(let k=0;k<layouts.length;k++){
   const l=layouts[k],price=l.label===roomPriceLabel114(r);
   g.fillStyle=k===0?'#e7d5aa':price?'#f7e8c6':k%2?'#faf5e8':'#fff';g.fillRect(0,y,W,l.h);
@@ -113,3 +113,4 @@ window.compare71Open=function(rows,r,url,diffs,fields,selection=null){
  d.addEventListener('cancel',e=>{e.preventDefault();close()});d.addEventListener('close',close,{once:true});d.addEventListener('click',e=>{if(e.target===d)close()});document.body.append(d);d.showModal();watchPreview();prepare(rows,fields,r,'detailed')
 };
 })();
+

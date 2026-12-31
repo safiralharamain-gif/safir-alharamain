@@ -1,4 +1,7 @@
 'use strict';
+async function ownerPortrait220(){const i=new Image;i.src='/umrah-catalogue/web-r1/media/ahmed-ihram-original.webp';await Promise.race([i.decode(),new Promise((_,r)=>setTimeout(()=>r(Error('portrait')),3500))]);if(i.naturalWidth!==272||i.naturalHeight!==270)throw Error('portrait');return i}
+function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillStyle=frame;ctx.fillRect(x-4,y-4,size+8,size+8);ctx.fillStyle='#fffdfa';ctx.fillRect(x,y,size,size);const k=Math.min(size/img.naturalWidth,size/img.naturalHeight);ctx.drawImage(img,x+(size-img.naturalWidth*k)/2,y+(size-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);ctx.restore()}
+
 /* Photo-first service draft: only fixed choices and typed numeric/date fields enter the factual artwork. */
 window.SafirServicePhoto127=(()=>{
  const allowed=new Set(['نوع التعاون الإعلاني','طريقة التعاون','نوع الخدمة','أهتم بعروض','الدرجة','نوع التذكرة','الهدية','عدد المعتمرين','الشهر المفضل','الميزانية الإجمالية بالجنيه','طريقة السداد','مطار السفر','نوع الحج','الوجبات المفضلة','عدد المسافرين','نوع الإقامة','مكان الإقامة','تاريخ الوصول','تاريخ المغادرة','عدد الليالي','عدد الأفراد','مستوى الفندق','المسافة من الحرم','الموقع المفضل','نظام الوجبات','نوع الغرفة','طلب الإقامة معًا','عدد غرف النوم','العملة','ميزانية الليلة من','ميزانية الليلة إلى','عدد الركاب','عدد الحقائب','نوع الرحلة','تاريخ الذهاب','وقت الذهاب','تاريخ العودة (إن وجد)','وقت العودة','الوجهة','تاريخ السفر','مدة الرحلة','ميزانية الفرد','عدد الكبار','عدد الأطفال','عدد الرضع','نوع الحجز','حجز مقعد إضافي في الباص','طريقة الدفع المفضلة','الشهر','الوجبات','طريقة الدفع','الدولة','نوع التأشيرة','المدة المطلوبة','تاريخ السفر المتوقع']);
@@ -18,12 +21,13 @@ window.SafirServicePhoto127=(()=>{
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const button=(text)=>{const b=el('button',text,'btn light');b.type='button';return b};
  async function artwork(brand,title,items){
+  const portrait=await ownerPortrait220();
   const c=document.createElement('canvas');c.width=1000;c.height=460+Math.max(1,items.length)*49;
   const x=c.getContext('2d');if(!x)throw Error('canvas');
   x.fillStyle='#faf8f3';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22272b';x.fillRect(0,0,1000,145);x.fillStyle='#c6a15b';x.fillRect(0,145,1000,7);
   x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
   function line(t,y,color='#22272b',size=34,weight=600){x.fillStyle=color;x.font=weight+' '+size+'px Arial, sans-serif';x.fillText(t,930,y,860)}
-  line('أصل المقام · '+brand,66,'#fff',48,700);line('رحلة تليق بمقامك',115,'#f0d39a',26);
+  paintPortrait220(x,portrait,43,12,118);x.fillStyle='#fff';x.font='700 48px Arial, sans-serif';x.fillText('أصل المقام · '+brand,930,66,730);x.fillStyle='#f0d39a';x.font='600 26px Arial, sans-serif';x.fillText('رحلة تليق بمقامك',930,115,730);
   line(title,205,'#896326',42,700);line('بطاقة بيانات الاستفسار · ليست عرض سعر أو حجزًا مؤكدًا',265,'#22272b',28);
   items.forEach(([k,v],i)=>{const y=300+i*49;x.fillStyle=i%2?'#f6f0e5':'#fff';x.fillRect(65,y,870,47);line(k+' : '+v,y+24,'#22272b',31,600)});
   if(!items.length)line('تفاصيل الطلب موجودة في الرسالة المراجَعة',325);
@@ -84,3 +88,4 @@ document.body.append(n)
 
 /* Public sharing is optional and scoped by the module's exact route allowlist. */
 (()=>{const base='/umrah-catalogue/web-r1/services/';if(!location.pathname.startsWith(base)||document.getElementById('safirServiceShare218'))return;const script=document.createElement('script');script.id='safirServiceShare218';script.src=base+'service-share218.js?site=share218';document.head.append(script)})();
+

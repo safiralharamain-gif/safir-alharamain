@@ -7,3 +7,23 @@ html.bookingOpen126,body.bookingOpen126{overflow:hidden!important;overscroll-beh
 #bookingOverlay112 .bookingPreview126:empty{display:none}#bookingOverlay112 .bookingPreview126{min-width:0;margin-top:12px}#bookingOverlay112 .bookingPreview126 pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;overflow:visible;max-height:none;margin:8px 0;font:inherit;line-height:1.65;text-align:start}#bookingOverlay112 .bookingPreview126 textarea{overflow:hidden!important;max-height:none!important;resize:none!important;white-space:pre-wrap;line-height:1.65;width:100%;min-height:160px;box-sizing:border-box;font:inherit;text-align:start}#bookingOverlay112 .bookingPhoto126{display:grid;gap:8px;margin:12px 0;min-width:0;border:1px solid #ded3bf;border-radius:12px;padding:8px}#bookingOverlay112 .bookingPhoto126:empty{display:none}#bookingOverlay112 .bookingPhoto126 img{display:block;width:100%;height:auto;max-height:440px;object-fit:contain;margin:0 auto;border-radius:8px;background:#fcfaf5}#bookingOverlay112 .bookingPhoto126 button,#bookingOverlay112 .bookingPhoto126 a{min-height:44px;white-space:normal;overflow-wrap:anywhere}#bookingOverlay112 .bookingPreview126 summary{font-weight:700;cursor:pointer}#bookingOverlay112 .bookingPreview126 button{min-height:44px}
 #page .trip81Error126,#bookingOverlay112 .trip81Error126{display:block;font-size:13px;line-height:1.5;color:#9c3030;margin:3px 0 0;white-space:normal;overflow-wrap:anywhere}.darkType #page .trip81Error126,.darkType #bookingOverlay112 .trip81Error126{color:#ffb6b6}#page .trip72Panel [aria-invalid=true],#bookingOverlay112 [aria-invalid=true]{border-color:#b64343!important;outline:1px solid #b64343!important}.darkType #bookingOverlay112 .bookingTop112,.darkType #bookingOverlay112 .bookingFooter126{border-color:#6b6153}.darkType #bookingOverlay112 .bookingFamily126{border-color:#6b6153;background:#c6a15b13}
 @media(max-width:360px){#bookingOverlay112 .bookingBody126{padding:9px 10px 12px}#bookingOverlay112 .bookingTop112{padding:7px 10px}#bookingOverlay112 .bookingFooter126{padding-inline:8px}#bookingOverlay112 .bookingActions112>a,#bookingOverlay112 .bookingActions112>button{min-height:45px}#bookingOverlay112 .bookingFamily126 dl>div{grid-template-columns:1fr;gap:1px}#bookingOverlay112 .bookingFamily126 dd{text-align:start}}@media(max-height:430px){#bookingOverlay112 .bookingTop112{padding-block:4px}#bookingOverlay112 .bookingFooter126{padding-top:4px}#bookingOverlay112 .bookingFooterSecondary126{margin-top:3px}#bookingOverlay112 .bookingFooterSecondary126 button{min-height:34px}}
+
+/* Compact programme detail summary, no layout impact outside details. */
+body[data-view="details"] #page .detailHead219{display:block;width:100%;margin:0 0 8px;min-width:0;text-align:start}
+body[data-view="details"] #page .detailNav219{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px}
+body[data-view="details"] #page .detailNav219>button{white-space:nowrap;min-height:42px;min-width:44px}
+body[data-view="details"] #page .detailHead219 h2{margin:0;line-height:1.35;font-size:clamp(18px,4.4vw,25px);overflow-wrap:anywhere}
+body[data-view="details"] #page .detailMeta219{display:flex;flex-wrap:wrap;gap:2px 9px;margin:4px 0 0;font-size:13px;color:inherit;opacity:.85}
+body[data-view="details"] #page .detailMeta219>span{min-width:0}
+body[data-view="details"] #page .tripDetailSummary219{padding:12px;min-width:0;margin:0 0 12px}
+body[data-view="details"] #page .tripDetailGrid219{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px}
+body[data-view="details"] #page .tripDetailAmount219{display:grid;gap:2px;text-align:start;min-width:0}
+body[data-view="details"] #page .tripDetailAmount219 small{line-height:1.45}
+body[data-view="details"] #page .tripDetailAmount219 strong{font-size:clamp(20px,5.2vw,28px);line-height:1.25;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+body[data-view="details"] #page .tripSummaryBook219{width:100%;min-height:48px;line-height:1.4;padding:8px;white-space:normal;height:auto}
+body[data-view="details"] #page .tripDetailNotice219{font-size:12px;margin:6px 0;line-height:1.45;overflow-wrap:anywhere}
+body[data-view="details"] #page .tripSummaryEdit219{min-height:44px;width:100%;font-size:13px;padding:6px;margin:0}
+body[data-view="details"] #page .trip72Panel{scroll-margin-block-start:110px}
+@media(min-width:600px){body[data-view="details"] #page .tripDetailGrid219{grid-template-columns:minmax(0,1fr) minmax(0,220px)}body[data-view="details"] #page .tripSummaryEdit219{width:auto}}
+@media(max-width:340px){body[data-view="details"] #page .tripDetailSummary219{padding:8px}body[data-view="details"] #page .tripDetailGrid219{gap:5px}}
+
