@@ -123,8 +123,51 @@ function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAni
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
 // R206: expose only the existing local account entry state, never credentials.
 window.SafirEntryState206=()=>NATIVE?'native':validUser(auth?.currentUser)||ready?'account':loading||!btn&&(local.get(FLAG)==='1'||session.get()==='1')?'pending':'guest';
+/* R222 candidate: transfer one explicit saved guest choice into verified Google account only. */
+let transferBoxR222=null,transferR222=null,lastChoiceR222=null,privateModuleR222=null;
+const privateLoadR222=()=>privateModuleR222||(privateModuleR222=import('./account-choice-handoff65.mjs').catch(e=>{privateModuleR222=null;throw e}));
+const verifiedSessionR222=()=>ready&&currentAccount65()?{uid:user.uid,serial,ready:true}:null;
+const exactPublicR222=id=>ownerValidId81(id)&&typeof data==='function'&&data().some(o=>o.id===id&&publicEligibleOffer105(o)&&!isHidden102(o));
+function transferCurrentR222(s){return !!s&&ready&&s.serial===serial&&user?.uid===s.uid&&currentAccount65(user,s.serial)}
+async function initTransferR222(){
+ if(transferR222)return transferR222;const m=await privateLoadR222();
+ if(transferR222)return transferR222;
+ transferR222=m.createChoiceHandoff({
+  getSession:verifiedSessionR222,isPublic:exactPublicR222,
+  apply:async(a,s)=>{if(!transferCurrentR222(s)||!current||!exactPublicR222(a.ref))return 'invalid';
+   const k=a.type==='favorite'?'favorites':'compare';const rows=current[k];if(rows.includes(a.ref))return 'already';
+   if(rows.length>=(k==='compare'?4:500))return 'full';
+   setField(k,[...rows,a.ref]);if(!transferCurrentR222(s))return 'invalid';display(current);return 'applied'},
+  flush:s=>transferCurrentR222(s)?flush():Promise.resolve(false)
+ });return transferR222
+}
+function transferPaintR222(){
+ if(!transferBoxR222)return;const h=transferR222?.state(),box=transferBoxR222;box.replaceChildren();box.hidden=true;
+ const b=(label,work)=>{const n=el('button','account65-out',label);n.type='button';n.onclick=work;box.append(n);return n};
+ const info=t=>box.append(el('p','account65-status',t));
+ if(h?.phase==='saved'){box.hidden=false;info('اتحفظ الاختيار في حسابك.');b('إغلاق',()=>{transferR222.cancel();lastChoiceR222=null;transferPaintR222()});return}
+ if(h?.phase==='await-auth'){box.hidden=false;info('بعد دخول Google هنتأكد معاك من الحساب والاختيار قبل الحفظ، مش هننقل أي حاجة تلقائي.');b('إلغاء النقل',()=>{transferR222.cancel();lastChoiceR222=null;transferPaintR222()});return}
+ if(h&&['confirm-account','retry','compare-full'].includes(h.phase)){
+  box.hidden=false;const o=data().find(x=>x.id===h.action?.ref),name=cleanName(user?.displayName)||'الحساب الحالي';
+  info((h.phase==='retry'?'المزامنة لسه ما تمتّش. تقدر تحاول تاني. ':h.phase==='compare-full'?'المقارنة أو المفضلة وصلت للحد. شيل اختيار بنفسك من حسابك الأول. ':'')+'الحساب: '+name+' · '+(o?.title||'البرنامج المحدد')+'.');
+  b(h.phase==='retry'||h.phase==='compare-full'?'أعد محاولة الحفظ':'احفظ الاختيار في الحساب ده',async()=>{await transferR222.confirm();transferPaintR222()});
+  b('إلغاء وعدم نقل الاختيار',()=>{transferR222.cancel();lastChoiceR222=null;transferPaintR222()});return
+ }
+ if(!ready&&!loading&&lastChoiceR222&&exactPublicR222(lastChoiceR222.ref)){
+  box.hidden=false;info('اختيارك محفوظ كزائر على الجهاز. تقدر تحفظ البرنامج نفسه في حسابك بعد تسجيل الدخول.');
+  b('احفظ الاختيار في حسابي',async()=>{const a=lastChoiceR222;if(!a||ready||loading)return;try{const t=await initTransferR222();if(ready||!lastChoiceR222||lastChoiceR222.ref!==a.ref||lastChoiceR222.type!==a.type)return;t.start(a);transferPaintR222();await login()}catch{status('تعذر تجهيز نقل الاختيار؛ يفضل محفوظ على الجهاز.') }});
+ }
+}
+window.SafirAccountChoicePromptR222=(id,heart,added)=>{
+ if(NATIVE||ready||!ownerValidId81(id))return;
+ const type=heart?'favorite':'compare';
+ if(!added){if(lastChoiceR222?.ref===id&&lastChoiceR222.type===type){lastChoiceR222=null;transferR222?.cancel()}transferPaintR222();return}
+ if(!exactPublicR222(id))return;lastChoiceR222={type,ref:id};transferPaintR222()
+};
+
 function buttons(){
  if(!btn)return;
+ transferPaintR222();
  window.dispatchEvent(new Event('safir-entry-state206'));
  btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك مجانًا بـ Google';
  if(settings&&!ready)settings.hidden=true;
@@ -188,7 +231,7 @@ async function accept(u){
  // Detach the previous account synchronously, before any server read. Keep its device
  // queue/cache unchanged; guest() uses the existing scope restoration and invalidates
  // the richer favorite snapshots. New UID never reads or displays the previous UID.
- if(!same){guest();user=null;ref=null;current=null;pending={};status('');}
+ if(!same){if(user||transferR222?.state().targetUid){transferR222?.cancel();lastChoiceR222=null;}guest();user=null;ref=null;current=null;pending={};status('');}
  buttons();if(!validUser(u)){loading=false;local.set(FLAG,null);session.set(null);buttons();return}
  user=u;ref=F.doc(db,'customerState',u.uid);const target=ref;
  let next,online=true;
@@ -202,7 +245,7 @@ async function accept(u){
  // Pending changes already belong to the captured UID. Do not inherit another account's in-memory queue.
  pending=patch(local.json(key(u,'queue'))||(same?pending:{}));current=state({...next,...pending});ready=true;loading=false;if(persistLogin){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}persist();display(current);if(!currentAccount65(u,ticket))return;buttons();if(!currentAccount65(u,ticket))return;
  status(online?(Object.keys(pending).length?'بنزامن اختياراتك المحفوظة على الجهاز…':'اختياراتك محفوظة في حسابك ✓'):'اختياراتك من آخر نسخة محفوظة على الجهاز؛ المزامنة عند الاتصال.');
- if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>{if(currentAccount65(u,ticket))ownerRevoke81()});
+ transferR222?.accountChanged();transferR222?.bind();transferPaintR222();if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>{if(currentAccount65(u,ticket))ownerRevoke81()});
 }
 async function init(){
  if(initPromise)return initPromise;
@@ -241,7 +284,7 @@ async function logout(){
  if(!ready||!currentAccount65())return;const u=user,ticket=serial;loading=true;buttons();const ok=await flush();
  if(!currentAccount65(u,ticket))return;
  if((!ok||Object.keys(pending).length)&&!confirm('في اختيارات لسه ما اتزامنتش. تخرج من الحساب من غير حفظها على الإنترنت؟')){loading=false;buttons();return}
- if(!currentAccount65(u,ticket))return;ownerRevoke81();try{await A.signOut(auth);
+ if(!currentAccount65(u,ticket))return;transferR222?.cancel();lastChoiceR222=null;ownerRevoke81();try{await A.signOut(auth);
   // Explicit logout retains prior cache cleanup, but a concurrent new session must not
   // lose its flags or fresh same-UID cache. accept(null) handles the usual flag reset.
   if(auth.currentUser?.uid!==u.uid){local.set(key(u,'cache'),null);local.set(key(u,'queue'),null)}
@@ -251,6 +294,28 @@ async function logout(){
 /* R66: existing private request schema, one outstanding request per verified UID. */
 window.SafirAccountRequest66={
  available:()=>!!(ready&&user&&ref&&validUser(auth?.currentUser)&&auth.currentUser.uid===user.uid),
+ // Same verified site session and existing private document; no query, guessed ID,
+ // storage, provider change or writes. Expose only an opaque in-page epoch and safe fields.
+ viewScope:()=>ready&&ref&&currentAccount65()?serial:null,
+ async readOwn(){
+  const u=user,ticket=serial;if(!ready||!ref||!currentAccount65(u,ticket))return {status:'login-required'};
+  try{
+   const snap=await F.getDocFromServer(F.doc(db,'customerRequests',u.uid));
+   if(!ready||!currentAccount65(u,ticket))return {status:'session-changed'};
+   if(snap.metadata?.fromCache!==false)return {status:'unavailable'};
+   if(!snap.exists())return {status:'empty'};
+   const r=snap.data()||{},allowed=(v,list)=>list.includes(v)?v:null;
+   let createdAt=null;try{const ms=r.createdAt?.toMillis?.();if(Number.isFinite(ms)&&ms>=Date.UTC(2020,0,1)&&ms<=Date.now()+86400000)createdAt=new Date(ms).toISOString()}catch{}
+   return {status:'record',request:{
+    status:allowed(r.status,['submitted','withdrawn','closed','declined'])||'unknown',
+    season:allowed(r.season,['رجب','شعبان','رمضان','شوال','الحج','أخرى']),
+    room:allowed(r.room,['غير محدد','ثنائي','ثلاثي','رباعي','خماسي أو أكثر']),
+    partySize:Number.isInteger(r.partySize)&&r.partySize>=1&&r.partySize<=20?r.partySize:null,
+    budget:Number.isInteger(r.budget)&&r.budget>=0&&r.budget<=1e8?r.budget:null,
+    createdAt
+   }};
+  }catch(e){return ready&&currentAccount65(u,ticket)?{status:'unavailable'}:{status:'session-changed'}}
+ },
  async submit(r){
   if(!this.available()||!r||!['رجب','شعبان','رمضان','شوال','الحج','أخرى'].includes(r.season)||!['غير محدد','ثنائي','ثلاثي','رباعي','خماسي أو أكثر'].includes(r.room)||!Number.isInteger(r.partySize)||r.partySize<1||r.partySize>20||!Number.isInteger(r.budget)||r.budget<0||r.budget>1e8||r.consentSafir!==true)return 'invalid';
   const uid=user.uid,ticket=serial,doc=F.doc(db,'customerRequests',uid),snap=await F.getDocFromServer(doc);
@@ -311,14 +376,14 @@ function mount(){
  if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك مجانًا بـ Google');a.href=PORTAL;actions.append(a);mountWelcome187(bar);return}
  btn=el('button','account65-login','سجّل حسابك مجانًا بـ Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));return}if(loading)return;dismissWelcome187();login()});
  actions.append(btn);
- const box=el('div','account65-box');out=el('p','account65-status','');out.setAttribute('role','status');
+ const box=el('div','account65-box');transferBoxR222=el('section','account65-transferR222');out=el('p','account65-status','');out.setAttribute('role','status');
  sessionNote205=el('p','account65-status','');sessionMode205=el('button','account65-out','جهاز مشترك؟ احفظ الدخول للجلسة دي بس');sessionMode205.type='button';sessionMode205.addEventListener('click',changeSessionMode205);
  portalLink=el('a','personal63-link','بوابة الحساب');portalLink.href=PORTAL;portalLink.hidden=true;
  settings=el('div','account65-options');settings.hidden=true;
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,settings);bar.append(box);const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
+ settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,transferBoxR222,settings);bar.append(box);transferPaintR222();const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
  if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}else mountWelcome187(bar);
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
