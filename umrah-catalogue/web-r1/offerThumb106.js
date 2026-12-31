@@ -79,7 +79,16 @@
    +(m.noFlight?'<span class="program106flight">بدون تذكرة طيران</span>':m.airfareUnknown?'<span class="program106flight">سعر الخدمات المعلنة</span>':m.estimate?'<span class="program106flight">سعر ابتدائي · التفاصيل غير مكتملة</span>':'')+'</div>'
    +(large&&String(o.id||'').startsWith('royalty651_117_')?'<small class="program106caption">ملخص البرنامج</small>':'')+(large&&(m.noFlight||m.estimate||m.airfareUnknown)?'<small class="program106caption">لا يمثل التكلفة الكاملة</small>':'')+'</div>';
  }
- const api={model,markup,ribbonStatus195};
+ function v1Parts(o,index,options={}){
+ const m=model(o,index,options),ref=(root.SafirProgramReference173?.display?.(o)||root.SafirProgramReference173?.label(o))||'';
+ const tag=ribbonStatus195(o),tags=[tag,...(tag&&['past','closed'].includes(tag.kind)?[]:promoRibbon205(o,index))].filter(Boolean).slice(0,2);
+ const name=(key,value)=>root.SafirHotelPhoto115?.hotelLabelMarkup(o,key,value,index)||html(value);
+ const photo=root.SafirHotelPhoto115?.compactVisual200(o,'hotel',index)||root.SafirHotelPhoto115?.compactVisual200(o,'madina',index)||'<span class="v1CityFallback"><img src="hero31/makkah-city-384.webp" alt="صورة توضيحية لمكة وليست للفندق" loading="lazy" width="384" height="240"><small>مكة · صورة توضيحية</small></span>';
+ return {title:'<h3 class="program106title">'+html(m.title)+'</h3>',media:'<div class="v1CardMedia">'+photo+(tags.length?'<div class="v1CardTags">'+tags.map(t=>'<small class="program195Ribbon" data-program-ribbon195="'+t.kind+'" title="'+html(t.title)+'">'+html(t.text)+'</small>').join('')+'</div>':'')+'</div>',
+ facts:'<div class="v1CardFacts"><span>'+html(m.date||m.period)+'</span><span>'+html(m.days)+'</span></div>'+(ref?'<small class="program106caption" data-program-ref173>رقم البرنامج: <bdi dir="ltr">'+html(String(ref))+'</bdi></small>':'')+'<div class="v1CardLodging"><div><small>مكة</small><b>'+name('hotel',m.makkah)+'</b></div><div><small>المدينة</small><b>'+name('madina',m.madina)+'</b></div></div>',
+ price:'<div class="program106price"><div><small>سعر الفرد في الغرفة '+html(({رباعي:'الرباعية',ثلاثي:'الثلاثية',ثنائي:'الثنائية'})[m.room])+'</small><b class="program106amount">'+html(m.priceText)+'</b></div>'+(m.noFlight?'<span class="program106flight">بدون تذكرة طيران</span>':m.airfareUnknown?'<span class="program106flight">سعر الخدمات المعلنة</span>':m.estimate?'<span class="program106flight">سعر ابتدائي · التفاصيل غير مكتملة</span>':'')+'</div>'};
+ }
+ const api={model,markup,ribbonStatus195,v1Parts};
  if(typeof module!=='undefined'&&module.exports)module.exports=api;
  else root.programThumb106=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

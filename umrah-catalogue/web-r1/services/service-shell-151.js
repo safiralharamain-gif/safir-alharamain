@@ -153,7 +153,7 @@
     // Show cross-section shortcuts once when the current section already has a visible top utility.
     // Main phone/native bottom nav is not a top utility, so both groups remain available above.
     const top=service?.querySelector('.serviceUtility37')||D.getElementById('nav');
-    const hasTop=top&&top.getClientRects().length&&getComputedStyle(top).position!=='fixed'&&(!main||!matchMedia('(max-width:767px)').matches);
+    const hasTop=top&&top.getClientRects().length&&getComputedStyle(top).position!=='fixed'&&(!main||!matchMedia('(max-width:767px)').matches)&&(!service||(!matchMedia('(max-width:1119px)').matches&&!D.documentElement.classList.contains('safirService43')));
     const nativeMain=main&&D.documentElement.classList.contains('safirNative43');
     const localType=domestic?'travel':'umrah';
     for(const group of strip.querySelectorAll('[data-selection-type]'))group.hidden=!!(hasTop&&!nativeMain&&group.dataset.selectionType===localType);
@@ -186,4 +186,4 @@
 ;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=207';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();
 
 /* Shared service theme and compact service navigation (separate from accounts/bell). */
-;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathname===ROOT+'index.html'||d.querySelector('script[data-safir-comfort207]'))return;const s=d.createElement('script');s.src=ROOT+'services/service-comfort207.js?v=1';s.dataset.safirComfort207='1';s.defer=true;d.head.append(s)})();
+;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathname===ROOT+'index.html'||d.querySelector('script[data-safir-comfort207]'))return;const s=d.createElement('script');s.src=ROOT+'services/service-comfort207.js?v=visual-v1';s.dataset.safirComfort207='1';s.defer=true;d.head.append(s)})();

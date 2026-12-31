@@ -5,7 +5,7 @@ if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathn
 window.SafirServiceComfort207=true;
 const header=D.querySelector('.serviceHeader37,.site-head,.guide-head,header');if(!header)return;
 const mk=(t,c,txt)=>{const e=D.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
-const media=matchMedia('(min-width:801px)');let themeBtn,status,volatile=null;
+const media=matchMedia('(min-width:1120px)');let themeBtn,status,volatile=null;
 function loadPrefs(){try{const v=JSON.parse(localStorage.getItem(KEY)||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:null}catch(_){return null}}
 function isDark(){return volatile!==null?volatile:loadPrefs()?.dark===true}
 function apply(){const dark=isDark();D.documentElement.classList.add('safirServiceTheme207');D.documentElement.classList.toggle('darkType',dark);D.body.classList.toggle('darkType',dark);
@@ -13,7 +13,7 @@ function apply(){const dark=isDark();D.documentElement.classList.add('safirServi
 }
 function toggle(){const next=!isDark(),p=loadPrefs();try{if(!p)throw Error('invalid preferences');localStorage.setItem(KEY,JSON.stringify({...p,dark:next}));volatile=null}catch(_){volatile=next}
  apply();if(status)status.textContent=volatile===null?'تم حفظ وضع القراءة.':'تعذر حفظ الاختيار؛ تم تغيير المظهر مؤقتًا.'}
-const link=mk('link');link.rel='stylesheet';link.href=ROOT+'services/service-comfort207.css?v=1';D.head.append(link);apply();
+const link=mk('link');link.rel='stylesheet';link.href=ROOT+'services/service-comfort207.css?v=visual-v1';D.head.append(link);apply();
 const utility=header.querySelector('.serviceUtility37')||header;
 themeBtn=mk('button','serviceTheme207');themeBtn.type='button';themeBtn.addEventListener('click',toggle);utility.append(themeBtn);
 status=mk('span','serviceThemeStatus207');status.setAttribute('role','status');utility.append(status);apply();
@@ -22,8 +22,47 @@ function wrapDetails(node,label,cls){if(!node)return null;const wrap=mk('details
 if(header.classList.contains('serviceHeader37')){
  const primary=header.querySelector('.primaryNav37');
  if(primary){const label=primary.querySelector('[aria-current="page"]')?.textContent.trim();
-  const wrap=wrapDetails(primary,'أقسام الموقع'+(label?' · '+label:''),'servicePrimaryWrap207');
-  const sync=()=>{wrap.open=media.matches};sync();media.addEventListener?.('change',sync)
+  const wrap=wrapDetails(primary,'☰ القائمة','servicePrimaryWrap207');
+  const summary=wrap.querySelector('summary');summary.setAttribute('aria-label','أقسام الموقع'+(label?' · '+label:''));
+  D.documentElement.classList.add('safirServiceV1');
+  // Keep optional account/app invitations in normal flow near the footer, not
+  // above the current service form. Never remove or disable the controls.
+  const moveRail=()=>{const rail=D.getElementById('safirEntryRail206'),footer=D.querySelector('body > footer');if(rail&&footer&&rail.nextElementSibling!==footer){footer.before(rail);return true}return !!(rail&&footer)};
+  if(!moveRail()){const observer=new MutationObserver(()=>{if(moveRail())observer.disconnect()});observer.observe(D.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000)}
+  // Preserve every original nav node and listener within the existing disclosure.
+  // Desktop shortcuts are ordinary links to exact existing destinations only.
+  const quick=mk('nav','serviceQuickV1');quick.setAttribute('aria-label','روابط سريعة');
+  const destinations=['','programs','companies'];
+  for(const section of destinations){
+   const old=[...primary.querySelectorAll('a[href]')].find(a=>{const u=new URL(a.href,location.href);return u.origin===location.origin&&u.pathname===ROOT&&(u.searchParams.get('section')||'')===section});
+   if(old){const a=mk('a','',old.textContent.trim());a.href=old.href;if(old.getAttribute('aria-current')==='page')a.setAttribute('aria-current','page');quick.append(a)}
+  }
+  utility.before(quick);
+  const menuTools=mk('div','serviceMenuToolsV1');wrap.append(menuTools);
+  // Keep legacy account route available without a second signup invitation
+  // above the content. The actual account/download rail is the sole signup CTA.
+  const movePersonalLink=()=>{const a=D.querySelector('.personal63-top-actions a.personal63-link');if(a){a.textContent='حسابي في سفير';menuTools.append(a);return true}return location.pathname.endsWith('/services/account.html')};
+  if(!movePersonalLink()){const observer=new MutationObserver(()=>{if(movePersonalLink())observer.disconnect()});observer.observe(D.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000)}
+  const extraUtility=[...utility.querySelectorAll(':scope > a:not(.contact37)')];
+  const compactSelection=a=>{const section=new URL(a.href,location.href).searchParams.get('section');return ['compare','favorites'].includes(section)||['compare','favorites'].includes(a.dataset.dxNav)};
+  for(const a of extraUtility)if(compactSelection(a))a.dataset.v1CompactSelection='1';
+  const uniqueUtility=extraUtility.filter(a=>!compactSelection(a));
+  const layout=()=>{
+   if(media.matches&&!D.documentElement.classList.contains('safirService43')){
+    if(themeBtn.parentElement!==utility)utility.insertBefore(themeBtn,status);
+    for(const a of uniqueUtility)if(a.parentElement!==utility)utility.insertBefore(a,themeBtn);
+   }else{
+    if(themeBtn.parentElement!==menuTools)menuTools.append(themeBtn);
+    // A service-specific utility action has no saved-strip equivalent: move
+    // the exact original node into the menu rather than hiding it.
+    for(const a of uniqueUtility)if(a.parentElement!==menuTools)menuTools.append(a);
+   }
+  };
+  layout();media.addEventListener?.('change',layout);
+  wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.open){e.preventDefault();wrap.open=false;summary.focus()}});
+  // A different service can have a static generic Services active marker;
+  // leave original nav active states but label this menu with the actual brand.
+  const actual=header.querySelector('.brand b')?.textContent.trim();if(actual)summary.setAttribute('aria-label','أقسام الموقع · '+actual);
  }
  const switcher=D.getElementById('safir-service-switch-151'),selections=D.getElementById('safir-selection-nav-190');
  if(switcher||selections){
