@@ -44,11 +44,14 @@
    return true;
  }
  let accountLocation65=null;
- function save(m,g='',c=null,scroll=true){
-   if(!modeOK(m)||m==='personal'&&!PROVINCES.includes(g)&&!validCountry(c))return;
-   mode=m;province=m==='personal'&&PROVINCES.includes(g)?g:'';
-   country=m==='personal'&&!province&&validCountry(c)?{code:c.code,name:c.name}:null;
-   set(PK,JSON.stringify({mode:m,expires:now()+DAYS*86400000}));if(accountLocation65){accountLocation65.change(province);if(m==='essential'){set(GK,null);set(COUNTRY,null)}}else{set(GK,province||null);set(COUNTRY,country?JSON.stringify(country):null);}
+ function save(m,g='',c=null,scroll=true,explicitConsentOnly=false){
+   // Personalisation permission is not a location. Accepting the described cookies
+   // without deliberately selecting a province never invents or requests a location.
+   const consentOnly=m==='personal'&&explicitConsentOnly===true&&g===''&&c===null;
+   if(!modeOK(m)||m==='personal'&&!PROVINCES.includes(g)&&!validCountry(c)&&!consentOnly)return;
+   mode=m;if(!consentOnly||!accountLocation65){province=m==='personal'&&PROVINCES.includes(g)?g:'';
+   country=m==='personal'&&!province&&validCountry(c)?{code:c.code,name:c.name}:null;}
+   set(PK,JSON.stringify({mode:m,expires:now()+DAYS*86400000}));if(accountLocation65){if(!consentOnly)accountLocation65.change(province);if(m==='essential'){set(GK,null);set(COUNTRY,null)}}else{set(GK,province||null);set(COUNTRY,country?JSON.stringify(country):null);}
    writeCookie(m);
    close();refresh();
    if(main&&typeof active==='string'){
@@ -203,7 +206,7 @@
  const firstKey195='safir-privacyPrompt195-seen', welcomeKey201='safir-account65-onboarding-dismissed-v1';
  function firstHome195(){
    if(!main||mode||panel||firstShown195||location.protocol!=='https:'||location.hostname!=='safiralharamain.com')return false;
-   try{if(sessionStorage.getItem(firstKey195)==='1'||localStorage.getItem(welcomeKey201)==='1'||localStorage.getItem('safir-account65-remember')==='1'||sessionStorage.getItem('safir-account65-remember')==='1')return false}catch(_){}
+   try{if(sessionStorage.getItem(firstKey195)==='1')return false}catch(_){}
    const allowed=/^(?:site|live|fresh|utm_(?:source|medium|campaign|content|term))$/;
    if(![...new URLSearchParams(location.search).keys()].every(k=>allowed.test(k)))return false;
    if(typeof active==='string'&&active!=='home')return false;
@@ -212,29 +215,34 @@
  function firstPrompt195(){
    if(!firstHome195())return;
    firstShown195=true;try{sessionStorage.setItem(firstKey195,'1')}catch(_){}
-   clearPanel('انضم لسفير مجانًا','احفظ اختياراتك بحسابك. التسجيل والتخصيص اختياريان.');
+   clearPanel('اختيارك بإيدك','قبول الكل هنا يعني الملفات اللازمة وتفضيلات السفر الاختيارية فقط. مش هنطلب موقعك تلقائيًا؛ اختار محافظتك بنفسك لو حابب. تسجيل Google منفصل، وموافقة الزيارات أو الفيديو ليها اختياراتها الخاصة.');
    panel.classList.add('loc195First','loc201Welcome');placePanel();
-   const actions=E('div','loc201Join');
-   const google=E('a','loc201Google','سجّل مجانًا بـ Google');
+   const actions=E('div','loc201Join locConsentActions220'),choices=E('div','locCookieChoices220');
+   const google=E('a','loc201Google locCookieGoogle220','سجّل بـ Google');google.setAttribute('aria-label','سجّل حسابًا مجانيًا بجوجل، إجراء منفصل عن ملفات تعريف الارتباط');
    google.href='https://safir-accounts.web.app/?mode=customer';
    // Use the existing account entry point (popup on web, account portal on native).
    // This click does not grant cookie consent, geolocation or account access.
    google.addEventListener('click',e=>{
      const c=D.querySelector('.personal63-top-actions :is(button.account65-login,a.account65-native)');
      if(c?.tagName==='BUTTON'&&c.disabled){e.preventDefault();return}
-     set(welcomeKey201,'1');close();
+     // Account entry never grants or dismisses the independent cookie choice.
+     set(welcomeKey201,'1');
      if(c?.tagName==='BUTTON'&&c.textContent.includes('سجّل')){e.preventDefault();c.click()}
      else if(c?.tagName==='A'){e.preventDefault();c.click()}
    });
+   const accept=button('قبول الكل','locCookieAccept220',()=>save('personal','',null,false,true));
+   accept.setAttribute('aria-label','قبول ملفات تعريف الارتباط اللازمة وتفضيلات السفر الاختيارية من غير طلب الموقع تلقائيًا');
    const guest=button('كمّل كزائر','loc201Guest',()=>{set(welcomeKey201,'1');save('essential','',null,false)});
-   guest.setAttribute('aria-label','كمّل كزائر من غير تخصيص اختياري');
-   actions.append(google,guest);panel.append(actions);
-   const prefs=E('details','loc201Prefs'),summary=E('summary','','تفضيلات');summary.setAttribute('aria-label','اختار محافظتك (اختياري) والخصوصية');prefs.append(summary);
+   guest.setAttribute('aria-label','كمّل كزائر بالملفات اللازمة فقط من غير تخصيص اختياري');
+   choices.append(accept,guest);actions.append(choices,google);panel.append(actions);
+   const prefs=E('details','loc201Prefs locCookieInfo220'),summary=E('summary','locCookieSummary220');
+   summary.append(E('span','locCookiePurpose220','بنستخدم ملفات تعريف الارتباط عشان نرشّح لك أفضل البرامج من منطقتك وأقرب مطار لو اخترت محافظتك.'),E('span','locCookieMore220','مزيد من المعلومات'));
+   prefs.append(summary);
    const explanation=E('p','loc201Explain','هنحفظ اسم المحافظة فقط على جهازك بعد موافقتك. تقدر تغيّره أو تلغيه في أي وقت.');
    const row=E('div','loc52Entry');const lab=E('label','', 'المحافظة');select=E('select','');select.id='loc195Province';select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of govOrder(PROVINCES))select.append(new Option(g,g));lab.append(select);row.append(lab);
    const saveGov=button('احفظ محافظتي وكمّل','loc52Primary',()=>{const g=select?.value;if(PROVINCES.includes(g)){set(welcomeKey201,'1');save('personal',g,null,false)}});
    saveGov.disabled=true;select.addEventListener('change',()=>{saveGov.disabled=!PROVINCES.includes(select.value)});
-   prefs.append(explanation,row,saveGov);panel.append(prefs);
+   prefs.append(explanation,row,saveGov);panel.prepend(prefs);
    const footer=E('div','loc195Links');
    const privacy=E('a','','الخصوصية');privacy.href=ROOT+'services/privacy.html';
    footer.append(privacy);prefs.append(footer);
@@ -244,7 +252,7 @@
    if(heading&&description)summary.after(heading,description);
    // App download remains in the dedicated existing entry rail and footer; don't
    // repeat it as a competing action in this small, optional account invitation.
-   const esc=e=>{if(e.key==='Escape'&&panel?.classList.contains('loc201Welcome')){e.preventDefault();guest.click()}};
+   const esc=e=>{if(e.key==='Escape'&&panel?.classList.contains('loc201Welcome')){e.preventDefault();close()}};
    panel.addEventListener('keydown',esc);
  }
  window.safirLocationBoot83=()=>firstPrompt195(); // First-home choice only; never automatic geolocation.

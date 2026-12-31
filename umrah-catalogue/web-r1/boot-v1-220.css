@@ -88,3 +88,33 @@ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .web
  html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav button{font-size:10px!important;line-height:1.25!important;padding:4px 1px!important;width:auto!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important;border-radius:12px!important;box-shadow:none!important}
  html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav button.sel{background:var(--v1-beige)!important;border-color:var(--v1-gold)!important;color:var(--v1-ink)!important}
 }
+
+/* Match the independent cookie notice, including real wording and separate
+   inactive Google action, before actual preference handlers become ready. */
+html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220.bootCookie220{
+ grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"prefs actions";justify-content:stretch;gap:6px 12px;padding:5px 10px
+}
+#bootWelcome220.bootCookie220 .bootCookieSummary220{grid-area:prefs;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:3px 8px;min-height:44px;box-sizing:border-box;padding:3px;text-align:start}
+#bootWelcome220.bootCookie220 .bootCookiePurpose220{flex:1 1 220px;font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+#bootWelcome220.bootCookie220 .bootCookieMore220{color:var(--v1-gold-dark);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#bootWelcome220.bootCookie220 .bootJoin220{grid-area:actions;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:6px;align-items:center}
+#bootWelcome220.bootCookie220 .bootCookieChoices220{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+#bootWelcome220.bootCookie220 .bootJoin220 .bootGoogle220{background:var(--v1-surface);color:var(--v1-ink);border-color:var(--v1-line)}
+@media(max-width:767px){
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220.bootCookie220{grid-template-columns:minmax(0,1fr);grid-template-areas:"prefs" "actions";gap:3px;padding:4px 5px}
+ #bootWelcome220.bootCookie220 .bootCookiePurpose220{font-size:12px;line-height:1.45;flex:1 1 205px}
+ #bootWelcome220.bootCookie220 .bootCookieMore220{font-size:11px}
+ #bootWelcome220.bootCookie220 .bootJoin220 button{font-size:12px;min-height:44px}
+}
+
+#bootWelcome220.bootCookie220 .bootCookieSummary220{display:block;box-sizing:border-box;min-height:44px;padding:2px 3px;line-height:1.4;font-weight:400}
+#bootWelcome220.bootCookie220 .bootCookiePurpose220{display:inline;font-weight:500;line-height:1.4}
+#bootWelcome220.bootCookie220 .bootCookieMore220{display:inline;margin-inline-start:6px}
+html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220.bootCookie220{align-items:stretch;grid-auto-rows:auto;min-height:0}
+@media(max-width:375px) and (max-height:700px){
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) .webHeaderR2 .webHeaderInnerR2{min-height:70px!important;height:70px!important;padding-block:5px!important;align-items:center!important}
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #bootStatusBar220{padding-block:3px!important;font-size:11px;line-height:1.45}
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #page:has(#v1Opening){gap:6px!important;padding-top:5px!important}
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #v1Opening .v1OpeningCopy{padding-block:5px!important}
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #page:has(#v1Opening) .webSearchWrapR2{padding-block:7px!important}
+}
