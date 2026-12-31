@@ -87,7 +87,7 @@ function open(){
  try{dialog.showModal()}catch(_){dialog.setAttribute('open','')}refresh();void pullAnnouncements(true)
 }
 function mount(){
- const host=D.querySelector('.webHeaderR2 .appearanceHead122')||D.querySelector('.serviceHeader37 .serviceUtility37')||D.querySelector('.webHeaderInnerR2')||D.querySelector('.serviceHeader37,.hotelHeader95,header');if(!host)return;
+ const host=D.querySelector('.v1HomeControlRow.appearanceHead122')||D.querySelector('.webHeaderR2 .appearanceHead122')||D.querySelector('.serviceHeader37 .serviceUtility37')||D.querySelector('.webHeaderInnerR2')||D.querySelector('.serviceHeader37,.hotelHeader95,header');if(!host)return;
  if(trigger){if(trigger.parentElement!==host)host.append(trigger);return}
  if(!D.querySelector('link[data-bell206]')){const l=E('link');l.rel='stylesheet';l.href=ROOT+'customer-bell206.css?v=207';l.dataset.bell206='1';D.head.append(l)}
  trigger=B('',open,'bell206Trigger');trigger.id='safirBell206';trigger.title='إشعارات سفير';
