@@ -32,3 +32,11 @@ html.safirHomeV1 .advStages218>li[data-stage218="current"]{color:var(--v1-gold-d
 html.safirHomeV1 .advStages218>li[data-stage218="done"]{color:var(--v1-ink);border-color:var(--v1-line)}
 @media(max-width:390px){html.safirHomeV1 .advStages218{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){html.safirHomeV1 .sectionMarkHost218::after{transition:none!important}html.safirHomeV1 .v1GlanceContent218{animation:none!important}}
+
+/* R221: native nested disclosure, no auto scroll or hidden swipe controls. */
+html.safirHomeV1 .v1GlanceMore221{border-top:1px solid var(--v1-line);margin:5px 0}
+html.safirHomeV1 .v1GlanceMore221>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none;min-height:44px;font-weight:700;color:var(--v1-gold-dark)}
+html.safirHomeV1 .v1GlanceMore221>summary::-webkit-details-marker{display:none}
+html.safirHomeV1 .v1GlanceMore221>summary::after{content:"+";font-size:18px}
+html.safirHomeV1 .v1GlanceMore221[open]>summary::after{content:"−"}
+html.safirHomeV1 .v1GlanceMore221[open]>dl{margin:0 0 8px}

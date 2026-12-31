@@ -44,15 +44,33 @@ function table(rows,r,diffs,adults=count66(compareCount)){
  const shade='box-shadow:inset 0 0 0 999px rgba(180,140,74,.10)';
  return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(durationCopy122(o.title))+'</small>'+(window.SafirHotelPhoto115?.offerCover(o,r,'compare')||'')+'</th>').join('')+'</tr></thead><tbody>'+model.map(({name,cells,different,uncertain})=>'<tr data-compare-row218="'+(different?'different':uncertain?'uncertain':'same')+'"><th scope="row"'+(different?' style="'+shade+'"':'')+'>'+esc(name)+((different||uncertain)?'<small style="display:block;font-weight:normal;margin-top:3px;color:inherit">'+label(different)+(different&&uncertain?' · تحتاج تأكيدًا':'')+'</small>':'')+'</th>'+cells.map(c=>'<td'+(different?' style="'+shade+'"':'')+(c.missing?' data-compare-missing218="true"':'')+'>'+esc(c.text)+(c.uncertain&&!/تحتاج|يحتاج|غير مؤكد/.test(c.text)?'<small style="display:block;color:inherit">تحتاج تأكيدًا</small>':'')+'</td>').join('')+'</tr>').join('')+(model.length?'':'<tr><td colspan="'+(rows.length+1)+'">مفيش اختلافات في التفاصيل المعلنة؛ تقدر تعرض كل التفاصيل مرة تانية.</td></tr>')+'</tbody></table></div><p class="sub" id="compareDifferenceNote218" role="status">'+(diffs?'أخفينا التفاصيل المتطابقة فقط. التفاصيل الناقصة أو غير المؤكدة لسه ظاهرة.':'الخلفية الخفيفة بتوضح الاختلافات المعلنة، والمعلومات الناقصة تحتاج تأكيدًا.')+' لا تعني الخلفية إن برنامج أفضل من التاني.</p>'
 }
-function tradeoffs(rows,r){
+function tradeoffs(rows,r,adults=count66(compareCount)){
  const groups=UmrahComparison103.groups79(rows,r).filter(g=>g.rows.length>=2),lines=[];
  for(const g of groups.slice(0,4)){const low=g.rows[0],high=g.rows.at(-1),diff=high.prices[r]-low.prices[r],basis=g.key.split('|').at(-1);
   lines.push(daysLabel122(DurationPrice119.duration(low))+' · '+roomPriceLabel114(r).replace('سعر الفرد في ','')+': '+(diff===0?'السعر المعلن متساوٍ ('+fmt(low.prices[r])+').':'فرق سعر الفرد المعلن '+fmt(diff)+' بين '+companyName(low)+' · '+low.title+' و'+companyName(high)+' · '+high.title+'.')+(basis.startsWith('basis:')?' نفس أساس حساب التذكرة المعلن؛ قد يتغير السعر النهائي.':' الطيران مشمول في الإعلانين.'));
+  // Only the existing strict price group may produce a difference; no child,
+  // unknown fee, or incomplete occupancy enters the adult-only arithmetic.
+  const cents=Math.round(diff*100);
+  if(diff>0&&validRoom139(r,adults)&&Number.isSafeInteger(cents)&&Math.abs(cents/100-diff)<.000001&&Number.isSafeInteger(cents*adults))
+   lines.push('فرق الأسعار المعلنة لنفس '+adultsLabel122(adults)+' فقط: '+fmt(cents*adults/100)+' (بدون الأطفال أو المصاريف غير المعلنة؛ مش إجمالي حجز مؤكد).');
+
  }
  if(!groups.length||new Set(groups.flatMap(g=>g.rows.map(o=>o.id))).size<rows.length)lines.push('لو المدة أو مكونات السعر مش متوافقة، أو بعض التكاليف لم تُذكر بالإعلان، قارن التفاصيل من غير ترتيب سعري مباشر.');
  if(groups.length>4)lines.push('فيه مجموعات تانية من نفس المدة؛ راجع التفاصيل في الجدول.');
  if(rows.length>1)for(const [label,key] of [['فنادق مكة','hotel'],['فنادق المدينة','madina'],['مطارات السفر','airport'],['شركات الطيران أو المسارات','flight']]){
   if(key==='hotel'||key==='madina'){const facts=rows.map(o=>hotelCompare122(o,key)),vals=[...new Map(facts.filter(x=>x.key!=='__unknown__').map(x=>[x.key,x])).values()];if(vals.length>1){const same=vals.some((a,i)=>vals.slice(i+1).some(b=>a.ids.some(id=>b.ids.includes(id))));lines.push(label+(same?' لها خيارات مشتركة ومختلفة حسب الإعلان؛ لا يعني ذلك تأكيد نفس الفندق: ':' مختلفة حسب الإعلان: ')+vals.slice(0,3).map(x=>x.display).join('، ')+(vals.length>3?' وغيرها.':'.'))}}else{const vals=[...new Set(rows.map(o=>o[key]).filter(known).map(x=>String(x).trim()))];if(vals.length>1)lines.push(label+' مختلفة حسب الإعلان: '+vals.slice(0,3).join('، ')+(vals.length>3?' وغيرها.':'.'))}
+ }
+ // Show factual differences even if two prices cannot be compared. Transport is
+ // quoted only from an explicit published inclusion; no guessed transfer route.
+ if(rows.length>1)for(const [label,field] of [
+  ['الوجبات المعلنة',o=>o.meals],
+  ['النقل والخدمات حسب الإعلان',o=>/قطار|انتقال|مواصلات|(?:^|[ ،])نقل|باص|أتوبيس/.test(String(o.included||''))?o.included:null]
+ ]){
+  const facts=rows.map(o=>{const v=typeof field(o)==='string'?safePublicText100(field(o)).trim():'';return known(v)&&v.length<=210?v:''});
+  if(!facts.some(Boolean))continue;
+  if(new Set(facts.filter(Boolean)).size>1||facts.some(v=>!v)){
+   lines.push(label+': '+facts.map((v,i)=>'البرنامج '+(i+1)+' ('+companyName(rows[i])+'): '+(v||'تحتاج تأكيدًا')).join('؛ ')+'.');
+  }
  }
  // Compare exact calendar dates separately; unknown is not evidence of equality.
  if(rows.length>1){
@@ -100,7 +118,7 @@ window.summary=function(a){
  if(!shared)return originalSummary(a);
  const {rows,unavailable}=resolve(shared.ids);
  return head('مقارنة مشتركة')+'<section class="card compareShared66"><p>المقارنة دي جت لك من رابط مشاركة. سلة المقارنة بتاعتك لسه محفوظة زي ما هي.</p>'+(shared.ids.length>4?'<p class="notice">ده رابط مقارنة قديم فيه أكتر من 4 برامج. احتفظنا بكل البرامج المتاحة زي ما وصلت لك؛ الاختيارات الجديدة بحد أقصى 4 برامج.</p>':'')+(unavailable?'<p class="sub">عدد البرامج المستبعدة لعدم التوفر أو الصلاحية: '+unavailable+'.</p>':'')+'<button data-compare-return66>ارجع لسلتي</button></section>'+
- (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+ '<label>عدد البالغين <input data-compare-adults66 aria-label="عدد البالغين في المقارنة المشتركة" type="number" min="1" max="50" value="'+shared.adults+'"></label><p class="sub">'+esc(occupancy66(shared.r,shared.adults)||'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.')+'</p>'+tradeoffs(rows,shared.r)+table(rows,shared.r,shared.diff,shared.adults)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+tripBadge115(o)+'</b><h3>'+esc(durationCopy122(o.title))+'</h3><a href="'+esc(sharedTripLink66(o,shared.r,shared.adults))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff,shared.adults):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
+ (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+ '<label>عدد البالغين <input data-compare-adults66 aria-label="عدد البالغين في المقارنة المشتركة" type="number" min="1" max="50" value="'+shared.adults+'"></label><p class="sub">'+esc(occupancy66(shared.r,shared.adults)||'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.')+'</p>'+tradeoffs(rows,shared.r,shared.adults)+table(rows,shared.r,shared.diff,shared.adults)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+tripBadge115(o)+'</b><h3>'+esc(durationCopy122(o.title))+'</h3><a href="'+esc(sharedTripLink66(o,shared.r,shared.adults))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff,shared.adults):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
 };
 let starting=!!shared;
 const oldRender=window.render;
@@ -114,7 +132,7 @@ window.render=function(...args){
  page.querySelectorAll('.compareTrade66,.compareShare66').forEach(el=>el.remove());
  const res=resolve(pair),rows=compareOrder102(res.rows),unavailable=res.unavailable;
  if(pair.length>4&&!page.querySelector('.compareLegacy156')){const note=document.createElement('p');note.className='notice compareLegacy156';note.textContent='سلتك فيها '+pair.length+' برامج محفوظة سابقًا. احتفظنا بيهم؛ للإضافة الجديدة قلّل العدد أو اختار الاستبدال حتى 4 برامج.';page.insertBefore(note,page.children[1]||null)}
- if(rows.length>=2&&active==='summary')page.querySelector('.webCompareScrollR2')?.insertAdjacentHTML('beforebegin',tradeoffs(rows,room));
+ if(rows.length>=2&&active==='summary')page.querySelector('.webCompareScrollR2')?.insertAdjacentHTML('beforebegin',tradeoffs(rows,room,count66(compareCount)));
  if(rows.length>=2)page.insertAdjacentHTML('beforeend',sharePanel(rows,room,unavailable,active==='summary'&&onlyDifferences102));
  if(active==='summary'&&rows.length>=2){const u=new URL(location.href),href=link(rows,room,onlyDifferences102);const params=new URL(href).searchParams;for(const k of ['compare','room','diff','adults']){if(params.has(k))u.searchParams.set(k,params.get(k));else u.searchParams.delete(k)}for(const k of ['trip','catalog','section','results'])u.searchParams.delete(k);u.searchParams.set('localcompare','1');if(u.href!==location.href)history.replaceState(history.state,'',u.href)}
  }

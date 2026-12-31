@@ -1,0 +1,26 @@
+.hotelMap221{margin:12px 0;min-width:0;scroll-margin-top:100px}
+.hotelMap221>summary{cursor:pointer;min-height:44px;padding:8px 2px;line-height:1.5;font-weight:bold}
+.hotelMapHelp221{font-size:.84rem;line-height:1.6}
+.hotelMapPlots221{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-width:0}
+.hotelMapPlot221{min-width:0;border:1px solid #d9cbb0;border-radius:12px;padding:8px}
+.hotelMapPlot221 h3{margin:0 0 6px}
+.hotelMapPlot221 svg{display:block;width:100%;height:auto;min-width:0}
+.hotelMapBackdrop221{fill:#f8f5ec;stroke:#d7c7a7}
+.hotelMapGrid221{stroke:#a8894e;opacity:.22;stroke-width:.6}
+.hotelMapNorth221{font-size:10px;fill:#745928}.hotelMapAnchor221{fill:#775b29}
+.hotelMapConnector221{stroke:#987642;stroke-width:1.3;fill:none}
+.hotelMapPoint221{cursor:pointer;outline:0}
+.hotelMapBubble221{fill:#fffdf6;stroke:#9a793e;stroke-width:1.4}
+.hotelMapPoint221 text{fill:#63491d;font-size:10px;font-weight:bold;pointer-events:none}
+.hotelMapPoint221.selected221 .hotelMapBubble221{fill:#795b2c;stroke:#382916;stroke-width:2}.hotelMapPoint221.selected221 text{fill:white}
+.hotelMapPoint221:focus-visible .hotelMapBubble221{stroke:#1760a5;stroke-width:3}
+.hotelMapLegend221,.hotelMapActions221{display:flex;flex-wrap:wrap;gap:5px;align-items:start}
+.hotelMapLegend221 button,.hotelMapActions221 button,.hotelMapPick221{min-height:44px;font-size:.81rem;max-width:100%;white-space:normal}
+.hotelMapLegendButton221.selected221,.hotelMapPick221[aria-pressed=true]{background:#795b2c;color:white}
+.hotelMapDetail221{margin-top:8px;min-width:0}.hotelMapDetail221 p,.hotelMapDetail221 small{display:block;margin:4px 0}
+.hotelMapDetail221 iframe{display:block;width:100%;height:280px;border:1px solid #d7c7a7;margin-top:8px}
+.hotel-directory-item.hotelMapSelected221{outline:2px solid #9a793e;outline-offset:-2px}
+[data-safir-theme218=dark] .hotelMapBackdrop221,.darkType .hotelMapBackdrop221{fill:#273230;stroke:#b8a17b}
+[data-safir-theme218=dark] .hotelMapNorth221,.darkType .hotelMapNorth221{fill:#f4dab0}
+[data-safir-theme218=dark] .hotelMapAnchor221,.darkType .hotelMapAnchor221{fill:#e2c594}
+@media(max-width:720px){.hotelMapPlots221{grid-template-columns:minmax(0,1fr)}.hotelMap221{scroll-margin-top:72px}}
