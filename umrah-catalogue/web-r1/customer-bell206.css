@@ -33,3 +33,21 @@ body.darkType .bell206Trigger,html.darkType .bell206Trigger{color:#ffe4ac!import
 /* Local events share the original notification dialog; no overlay or sound added. */
 .bell206Item .bell206RowActions button:last-child{margin-inline-start:0}
 .bell206Dialog .bell206Actions button[disabled]{cursor:not-allowed}
+
+/* R234 anchored, non-modal dropdown. */
+.bell234Popover{position:fixed!important;z-index:10000!important;margin:0!important;width:min(390px,calc(100vw - 16px))!important;max-width:none!important;padding:12px!important;overscroll-behavior:contain;max-height:55dvh!important}
+.bell234Popover[hidden]{display:none!important}.bell234Popover .bell206Head h2{font-size:18px!important}.bell234Popover .bell206List{margin:5px 0!important}
+.bell234Settings{border-top:1px solid #b48c4a55;padding-top:7px;font-size:13px}.bell234Settings summary{cursor:pointer;padding:8px}.bell234Settings>*:not(summary){margin:3px}
+html.safirHomeV1 body .webHeaderInnerR2 .appearanceHead122{display:flex!important;align-items:center;justify-content:center;gap:3px!important;order:98;margin-inline-start:auto!important;width:auto!important;min-width:0!important;padding:0!important;flex:none!important}
+html.safirHomeV1 body .webHeaderInnerR2 .entryMenu231{margin-inline-start:0!important}
+html.safirHomeV1 body .webHeaderInnerR2 .appearanceHead122>button{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0!important;padding:0!important}
+html.safirHomeV1 body .webHeaderInnerR2 .appearanceHead122>button:after{content:none!important}
+.entryBar231{align-items:center!important}.entryBar231 .serviceTheme207{min-width:44px;min-height:44px}
+@media(max-width:370px){html.safirHomeV1 body .webHeaderInnerR2 .appearanceHead122{gap:1px!important}}
+
+@media(max-width:1099px){html.safirHomeV1 .webHeaderR2 .v1HeaderTray .webContactR2{width:100%!important;font-size:14px!important;padding:8px!important}html.safirHomeV1 .webHeaderR2 .v1HeaderTray .webContactR2::before{display:none!important}}
+
+@media(max-width:1099px){html.safirHomeV1 body .webHeaderInnerR2 .webBrandR2>span:not(.safirBrand234){display:none!important}html.safirHomeV1 body .webHeaderInnerR2 .webBrandR2{min-width:0!important;max-width:92px!important}html.safirHomeV1 body .webHeaderInnerR2 .webBrandR2 .safirBrand234{width:88px!important;max-width:88px!important}html.safirHomeV1 body .webHeaderInnerR2 .entryMenu231{max-width:100px!important}html.safirHomeV1 body .webHeaderInnerR2 .entryMenuDetails231 summary{font-size:11px!important}}
+@media(max-width:350px){html.safirHomeV1 body .webHeaderInnerR2 .webBrandR2 .safirBrand234{width:72px!important;max-width:72px!important}html.safirHomeV1 body .webHeaderInnerR2 .entryMenu231{max-width:92px!important}}
+
+@media(max-width:1099px){html.safirHomeV1 body .webHeaderInnerR2 .webPrimary37{width:44px!important;flex:0 0 44px!important;min-width:44px!important;max-width:44px!important;gap:0!important;padding:0!important}html.safirHomeV1 body .webHeaderInnerR2 #v1HeaderMenu{width:44px!important;min-width:44px!important}html.safirHomeV1 body .webHeaderInnerR2{gap:3px!important}}

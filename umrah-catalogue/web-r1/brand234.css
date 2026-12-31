@@ -1,0 +1,27 @@
+/* R234: Safir's existing lockup, no redrawing or replacement of the original logo bitmap. */
+.safirBrand234{display:inline-flex!important;position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;align-items:center;justify-content:center;direction:ltr;line-height:1;background:#fffdf8;border-radius:7px;vertical-align:middle;width:118px;height:54px;box-sizing:border-box;padding:2px;max-width:100%}
+.safirBrandOriginal234,.safirBrandPieces234{height:100%;width:100%;align-items:center;justify-content:center;transform-origin:center;animation:safirBrandBreathe234 4.6s ease-in-out infinite}
+.safirBrandOriginal234{display:none!important}
+.safirBrand234[data-brand234="haramain"] .safirBrandOriginal234{display:flex!important}
+.safirBrand234[data-brand234="haramain"] .safirBrandPieces234{display:none!important}
+.safirBrand234 .safirBrandOriginal234 img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;animation:none!important;background:transparent!important}
+.safirBrandPieces234{display:flex!important;gap:4px}
+.safirBrandIcon234{display:block;flex:0 0 auto;width:41%;aspect-ratio:460/458;background-image:url("logowide.png");background-repeat:no-repeat;background-position:left center;background-size:auto 100%}
+.safirBrandWords234{display:flex!important;align-items:flex-end;justify-content:center;flex-direction:column;min-width:0;flex:1;gap:0;direction:rtl}
+.safirBrandWord234{display:block;width:100%;aspect-ratio:570/245;background-image:url("logowide.png");background-size:193% auto;background-position:right top;background-repeat:no-repeat}
+.safirBrandSub234{display:block;font:700 14px/1.05 Shamel,Arial,sans-serif;color:#bd9447;white-space:nowrap;text-align:center;width:100%;transform:none}
+.safirBrand234[data-brand234="home"] .safirBrandSub234{display:none}
+.safirBrand234[data-brand234="custom"] .safirBrandSub234{font-size:10px}
+.safirBrand234[data-brand234="partners"] .safirBrandSub234,.safirBrand234[data-brand234="companies"] .safirBrandSub234,.safirBrand234[data-brand234="visa"] .safirBrandSub234{font-size:12px}
+.safirBrand234::after{content:"";position:absolute;inset:-50% auto -50% -48%;width:42%;background:linear-gradient(90deg,transparent,#fff2bba8,#fff8dfc9,transparent);transform:translate3d(-45%,0,0) rotate(16deg);animation:safirBrandShine234 5.7s ease-in-out infinite;pointer-events:none}
+@keyframes safirBrandBreathe234{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-1px,0) scale(1.045)}}
+@keyframes safirBrandShine234{0%,28%{transform:translate3d(-45%,0,0) rotate(16deg);opacity:0}35%{opacity:.75}73%{transform:translate3d(340%,0,0) rotate(16deg);opacity:.7}83%,100%{transform:translate3d(385%,0,0) rotate(16deg);opacity:0}}
+html.safirHomeV1 .webBrandR2 .safirBrand234{width:108px!important;height:58px!important;max-width:108px!important}
+.webBrandR2:has(.safirBrand234)>span:last-child:not(.safirBrand234)>b,.serviceHeader37 .brand:has(.safirBrand234)>span:last-child:not(.safirBrand234)>b{display:none!important}
+.webBrandR2:has(.safirBrand234)>span:last-child:not(.safirBrand234)>small,.serviceHeader37 .brand:has(.safirBrand234)>span:last-child:not(.safirBrand234)>small{white-space:normal}
+@media(min-width:1100px){.serviceHeader37 .safirBrand234,.site-head .safirBrand234,.guide-head .safirBrand234{width:138px;height:62px}.serviceHeader37 .safirBrandSub234,.site-head .safirBrandSub234{font-size:16px}}
+@media(max-width:1099px){html.safirHomeV1 .webBrandR2 .safirBrand234{width:92px!important;height:48px!important;max-width:92px!important}.webBrandR2 .safirBrandSub234{font-size:11px}.webBrandR2 .safirBrand234[data-brand234="custom"] .safirBrandSub234{font-size:8px}.webBrandR2 .safirBrand234:is([data-brand234="companies"],[data-brand234="partners"],[data-brand234="visa"]) .safirBrandSub234{font-size:10px}}
+@media(max-width:650px){.serviceHeader37 .safirBrand234,.site-head .safirBrand234,.guide-head .safirBrand234{width:110px;height:52px}.serviceHeader37 .safirBrandSub234{font-size:12px}.serviceHeader37 .brand:has(.safirBrand234)>span:last-child:not(.safirBrand234)>small{font-size:10px}}
+@media(max-width:350px){html.safirHomeV1 .webBrandR2 .safirBrand234{width:82px!important;max-width:82px!important}.webBrandR2 .safirBrandSub234{font-size:10px}}
+html.home134-paused .safirBrand234::after,html.home134-paused .safirBrandOriginal234,html.home134-paused .safirBrandPieces234,html.r24Quiet .safirBrand234::after,html.r24Quiet .safirBrandOriginal234,html.r24Quiet .safirBrandPieces234{animation:none!important}
+@media(prefers-reduced-motion:reduce){.safirBrand234::after,.safirBrandOriginal234,.safirBrandPieces234{animation:none!important;transform:none!important}.safirBrand234::after{display:none!important}}

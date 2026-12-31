@@ -6,7 +6,7 @@ const mk=(tag,cls,text)=>{const n=D.createElement(tag);if(cls)n.className=cls;if
 let queued=false,lastWrap=null,lastRoom=null,lastFeed=null,lastReady=false,currentId187=null,holdUntil187=0;
 const clear=()=>{D.getElementById('earlyPrice112')?.remove();lastWrap=null;lastRoom=null;lastFeed=null;lastReady=false};
 function defaultContext(){
- return typeof active==='string'&&active==='home'&&!viewLocal&&!isDemo()&&!String(q||'').trim()&&chip==='الكل'&&payment154==='all'&&!area&&!airport&&!region&&!limit&&!dateFrom&&!dateTo&&!durationMin&&!durationMax&&!searchCompany&&sortMode==='default'&&resultCostFilter82==='all';
+ return typeof active==='string'&&active==='home'&&!viewLocal&&!isDemo()&&!String(q||'').trim()&&chip==='الكل'&&payment154==='all'&&!area&&!airport&&!region&&!limit&&!dateFrom&&!dateTo&&!durationMin&&!durationMax&&!searchCompany&&!month234&&!hotel234&&!madina234&&sortMode==='default'&&resultCostFilter82==='all';
 }
 function offers(r){
  // This is an announced-price advert, never a price ranking. Incomplete

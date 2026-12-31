@@ -1,0 +1,35 @@
+/* New card artwork: reusable original destination photo, fade into the fixed ivory text area. */
+html.safirHomeV1 #page .safirCard234{gap:9px!important}
+#page .safirCardArt234{position:relative;width:100%;overflow:hidden;background:#f7f3ea;color:#202b2b;min-height:180px;isolation:isolate}
+#page .safirCard234 .shopArtwork110{display:block!important;position:relative!important;height:180px!important;width:100%!important;padding:0!important;overflow:hidden!important;border:0!important;margin:0!important;min-height:180px!important;max-height:none!important;background:#f7f3ea!important}
+.safirCardPhoto234{position:absolute;left:0;top:0;bottom:0;width:65%;overflow:hidden;mask-image:linear-gradient(to right,#000 52%,#000c 70%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 52%,#000c 70%,transparent 100%)}
+#page .safirCardPhoto234 img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 50%;border:0!important}
+.safirCardSummary234{position:absolute;inset:8px 10px 53px 48%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:right;line-height:1.4;color:#202b2b;direction:rtl}
+.safirCardSummary234 strong{font-weight:700;font-size:clamp(15px,2vw,21px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.safirCardSummary234 span{font-size:12px;line-height:1.3}
+.safirCardRibbon234{font-size:11px!important;border-radius:99px;background:#efd9ad;color:#614519;padding:3px 9px;line-height:1.3;max-width:100%}
+.safirCardRibbon234:is([data-program-ribbon195="past"],[data-program-ribbon195="closed"]){color:white;background:#8b3135}
+html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180{position:absolute!important;inset:auto 0 5px!important;z-index:2;margin:0 auto!important;width:max-content;max-width:100%;gap:5px!important;background:#f9f5ebeb;border:1px solid #b48c4a55;border-radius:15px;padding:2px}
+html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180 button{min-height:44px!important;min-width:44px!important;padding:4px 8px!important;color:#202b2b!important;background:#fff!important;border-radius:11px!important}
+html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180 button[aria-pressed=true]{background:#eed6ae!important;color:#795b2c!important}
+#page .safirCard234 .program106price{text-align:center!important}
+#page .safirCard234 .program106price>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+#page .safirCard234 .program106amount{font-size:28px!important;line-height:1.25!important}
+#page .safirCard234 .program106price small{display:block!important;margin-top:4px}
+#page .safirLodgingThumb234{display:block;width:100%;height:52px;position:relative;overflow:hidden;border-radius:8px;margin-bottom:4px}
+#page .safirLodgingThumb234>*{height:100%!important;max-width:none!important;width:100%!important;overflow:hidden!important;display:block!important}
+#page .safirLodgingThumb234 img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+#page .safirLodgingThumb234 small{font-size:9px!important;position:absolute;bottom:0;right:0;background:#202b2bdf;color:white;padding:2px 4px}
+#page .safirInlineAssist234{grid-column:1/-1!important;padding:10px!important;margin:6px 0!important}
+#page .safirInlineAssist234 h2{font-size:18px}
+#page .safirInlineAssist234 .quickR4{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#page .safirInlineAssist234 .quickR4 button{flex:1 1 120px!important;min-height:44px!important;padding:5px!important;font-size:13px!important}
+#page .safirInlineAssist234 .webToolPair34{gap:6px}
+#page .safirInlineAssist234 .webToolPair34>button{min-height:44px;padding:8px!important}
+#page .resultsDisplay223{display:none!important}
+#page .quickQuote238 p,#page .trip72Totals p,#page .trip72Occupancy{white-space:pre-line}
+#comfortResume79 .safirCard234{width:100%;max-width:420px}
+@media(max-width:360px){.safirCardSummary234 strong{font-size:15px}.safirCardSummary234 span{font-size:11px}.safirCardSummary234{inset-inline-start:7px}}
+@media(prefers-reduced-motion:reduce){#page .safirCard234 *{transition:none!important;animation:none!important}}
+
+#page #homeSecondary73 .v1Assist[hidden]{display:none!important}

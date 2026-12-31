@@ -206,7 +206,7 @@ function hotelSuggestions(rows,s,max=6){
  const choices=(exact.length?exact:near).sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name,'ar'));
  return [...new Set(choices.map(x=>x.name))].slice(0,max)
 }
-function plainMatches(o,s){const preset=normalize(s);if(preset===normalize('المدينة أولًا'))return /^(?:المدينه|المدينه اولا|المدينه مباشره)$/.test(normalize(o.first));if(preset===normalize('طيران مباشر'))return /(?:^| )مباشر(?:ه|ا)?(?: |$)/.test(normalize(o.flight))&&!/غير مباشر|ليس مباشر/.test(normalize(o.flight));if(preset===normalize('أسبوع قصير')){const days=Number(o.days);return Number.isInteger(days)&&days>=6&&days<=8}const values=[areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(" ");return norm(values).includes(norm(s))||normalize(values).includes(normalize(s))}
+function plainMatches(o,s){const preset=normalize(s);if(preset===normalize('المدينة أولًا'))return /^(?:المدينه|المدينه اولا|المدينه مباشره)$/.test(normalize(o.first));if(preset===normalize('مكة أولًا'))return /^(?:مكه|مكه اولا)$/.test(normalize(o.first));if(preset===normalize('طيران مباشر'))return /(?:^| )مباشر(?:ه|ا)?(?: |$)/.test(normalize(o.flight))&&!/غير مباشر|ليس مباشر/.test(normalize(o.flight));if(preset===normalize('أسبوع قصير')){const days=Number(o.days);return Number.isInteger(days)&&days>=6&&days<=8}const values=[areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(" ");return norm(values).includes(norm(s))||normalize(values).includes(normalize(s))}
 const make=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!==undefined)x.textContent=txt;return x};
 function publicText(v){try{return safePublicText100(v)||''}catch(_){return String(v??'')}}
 function field(label,value){const v=publicText(value);if(!v)return null;const item=make('span','r25HotelField');item.append(make('small','',label),make('b','',v));return item}
@@ -285,10 +285,10 @@ function init(){
  const box=make('details',undefined,'r66Needs');box.append(make('summary','اختيار سريع حسب احتياجك'));
  const row=make('div',undefined,'r66NeedsGrid');box.append(row);
  const quick=(label,value)=>{const b=make('button',label,'minor');b.type='button';b.onclick=()=>{const input=search.querySelector('input');if(!input)return;q=value;input.value=value;shopPage110=1;showResults();requestAnimationFrame(()=>D.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'}))};row.append(b)};
- quick('المدينة أولًا','المدينة أولًا');quick('طيران مباشر معلن','طيران مباشر');quick('استقبال رمضان','استقبال رمضان');quick('أسبوع (٦–٨ أيام)','أسبوع قصير');
+ quick('عاوز المدينة الأول','المدينة أولًا');quick('عاوز مكة الأول','مكة أولًا');quick('طيران مباشر','طيران مباشر');quick('أيام من شعبان وأيام من رمضان','استقبال رمضان');quick('أسبوع (من ٦ لـ٨ أيام)','أسبوع قصير');
  const route=(label,fn)=>{let b=make('button',label,'minor');b.type='button';b.onclick=fn;row.append(b)};
- route('ميزانيتي',()=>go('matcher'));route('عمرتي في إجازتي',()=>go('leavePage102'));route('رحلات برج العرب',()=>go('borg102'));route('أسرة أو مجموعة',()=>{window.safirExplorerTab66='group';go('explorer118Page')});route('مسافر مع والديّ',()=>advisor117.start());
- box.append(make('small','الاختيارات من البرامج المعلنة فقط. لكبار السن، اسأل عن مسافة المشي والنقل وإمكانية الوصول؛ البيانات غير المؤكدة لا تُعتبر مناسبة تلقائيًا.','r66NeedsHint'));wrap.append(box);
+ route('على حسب الفلوس اللي معايا',()=>go('matcher'));route('طلّعني عمرة في إجازتي',()=>go('leavePage102'));route('رحلات برج العرب',()=>go('borg102'));route('مسافر مع عيلتي أو مع مجموعة',()=>{window.safirExplorerTab66='group';go('explorer118Page')});route('مسافر مع أبوي أو أمي',()=>advisor117.start());
+ box.append(make('small','لو مسافر مع أبويك، اسألنا عن مسافة المشي والمواصلات وسهولة الحركة قبل الحجز.','r66NeedsHint'));wrap.append(box);
  };
  window.safirMountNeeds119=mount;
  const queue=()=>{if(!pending){pending=true;requestAnimationFrame(mount)}};

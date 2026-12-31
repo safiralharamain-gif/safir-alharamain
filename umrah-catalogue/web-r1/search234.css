@@ -1,0 +1,26 @@
+#page>.webSearchWrapR2.searchReady234{padding:14px!important;min-height:0!important;margin-block:10px!important}
+.searchReady234>.homeValue174,.searchReady234>.shopSearch110,.searchReady234>.r25-airport,.searchReady234>.r66Needs,.searchReady234>#homeCustom228{display:none!important}
+#search234{margin:0;padding:0;display:grid;gap:10px}
+#search234 h2{margin:0;font-size:18px}
+.searchFields234{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#search234 label{display:grid;gap:4px;font-size:12px!important;line-height:1.5;min-width:0}
+#search234 input,#search234 select{height:44px!important;min-height:44px!important;padding:5px 8px!important;font-size:13px!important;width:100%;margin:0!important}
+#search234 [hidden]{display:none!important}
+.searchButtons234,.searchHelp234{display:flex;gap:8px;flex-wrap:wrap}
+.searchButtons234 button,.searchHelp234 button{min-height:44px;flex:1;padding:6px;font-size:13px}
+.searchHelp234 button{background:var(--card,#fff);color:inherit;border:1px solid #cbb795}
+#search234 #error234:empty{display:none}#search234 #error234{color:#a32132;margin:0}
+@media(max-width:900px){.searchFields234{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.searchFields234{grid-template-columns:repeat(2,minmax(0,1fr))}.searchHelp234 button{font-size:12px}}
+
+/* Tight grid, maintain 44px target; legacy global form label spacing must not expand cards. */
+#search234 label{margin:0!important;padding:0!important;align-content:start;gap:3px!important;background:none!important;min-height:0!important}
+#search234 .searchFields234{row-gap:9px!important}
+#search234 .searchButtons234{margin:0!important}
+@media(max-width:550px){#search234>.searchFields234>label:has(#budget234),#search234>.searchFields234>#customLabel234{grid-column:1/-1}#page>.webSearchWrapR2.searchReady234{padding:10px!important}#search234{gap:8px}}
+/* Only one public search form; legacy controls stay in DOM for existing APIs. */
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .homeValue174,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .shopSearch110,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .r25-airport,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .r66Needs,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 #homeCustom228{display:none!important}

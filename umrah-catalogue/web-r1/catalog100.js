@@ -123,8 +123,8 @@ function resultCostSet82(k){if(!resultCostKeys82.includes(k))return;resultCostFi
 function resultCostBar82(rows,r=room,key=resultCostFilter82,live=false,budgetMix=false){const names={all:budgetMix?'كل العروض والبدائل':'كل العروض',complete:'سعر قابل للمقارنة',variable:'سعر متغيّر',verify:'السعر أو المدة محتاج تأكيد',request:'سعر عند الطلب'};const counts=Object.fromEntries(resultCostKeys82.map(k=>[k,costFilter82(rows,r,k).length]));
  return '<section class="card" aria-label="حالة الأسعار"><div class="actions">'+resultCostKeys82.map(k=>'<button type="button" aria-pressed="'+(k===key)+'" onclick="'+(live?'liveCostSet82':'resultCostSet82')+'(&quot;'+k+'&quot;)">'+names[k]+' ('+counts[k]+')</button>').join('')+'</div><small>'+(budgetMix?'العدد هنا يجمع الأسعار المعلنة ضمن الحد، بما فيها البدائل غير المكتملة؛ عدد المطابقات الدقيقة موضح منفصلًا. ':'')+'بنقارن نفس المدة ونوع الغرفة فقط. أكّد السعر والتوفر مع الشركة.</small></section>'
 }
-function emptyFilter82(){return {q:'',season:'الكل',payment:'all',room:0,budget:'',area:'',airport:'',region:'',from:'',to:'',min:'',max:'',company:'',sort:'default',priceDays:15,cost:'all'}}
-function captureFilter82(){return {q,season:chip,payment:payment154,room,budget:String(limit||''),area,airport:airportChoice77(airport),region,from:dateFrom,to:dateTo,min:String(durationMin||''),max:String(durationMax||''),company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82}}
+function emptyFilter82(){return {q:'',season:'الكل',payment:'all',room:0,budget:'',area:'',airport:'',region:'',from:'',to:'',min:'',max:'',company:'',sort:'default',priceDays:15,cost:'all',month234:'',hotel234:'',madina234:''}}
+function captureFilter82(){return {q,season:chip,payment:payment154,room,budget:String(limit||''),area,airport:airportChoice77(airport),region,from:dateFrom,to:dateTo,min:String(durationMin||''),max:String(durationMax||''),company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82,month234,hotel234,madina234}}
 function publicFilterQuery82(q){
  const x=String(q||'').trim();if(!x)return '';const numeric=window.SafirProgramNumber206;if(numeric?.isQuery(x))return numeric.resolve(x)?x:null;const lic=numeric?.license(x);if(lic)return bundledFeed.offers.some(o=>String(o.license||companyLicense(o.company)||'')===lic)?x:null;const ref=window.SafirProgramReference173;if(ref?.isQuery(x)){const id=ref.resolve(x);return id&&bundledFeed.offers.some(o=>o.id===id)?x:null}if(x.length>80||!/^[-\p{L}\p{N}\p{M} .،()/]+$/u.test(x))return null;
  const known=bundledFeed.offers||[],nd=digits(x);if(/^\d{1,8}$/.test(nd))return known.some(o=>String(o.license||companyLicense(o.company)||'')===nd)?x:null;
@@ -134,6 +134,7 @@ function publicFilterQuery82(q){
 function validFilter82(raw){
  if(!raw||typeof raw!=='object')return null;
  const f={...emptyFilter82(),...raw},publicRows=bundledFeed.offers||[];
+ if(f.month234&&!/^(?:[1-9]|1[012])$/.test(f.month234))return null;for(const [k,city] of [['hotel234','hotel'],['madina234','madina']])if(f[k]&&!publicRows.some(o=>hotelMatches234(o,city,f[k])))return null;
  if(!Object.hasOwn(paymentLabels154,f.payment))return null;if(f.season==='تقسيط'){if(f.payment!=='all'&&f.payment!=='installments')return null;f.season='الكل';f.payment='installments'}
  if(!['الكل','رجب','شعبان','رمضان','العشر الأواخر','شوال'].includes(f.season)||![0,1,2].includes(f.room)||!airportChoices77().includes(f.airport)||!['default','price','date','latest60','days','dayPrice'].includes(f.sort)||!resultCostKeys82.includes(f.cost))return null;
  const query=publicFilterQuery82(f.q);if(query===null)return null;f.q=query;
@@ -154,8 +155,8 @@ function readLiveFilter82(p){
 function liveFilterSnapshot82(){return liveResultsState82?{...liveResultsState82}:null}
 function restoreLiveFilter82(s){liveResultsState82=validFilter82(s);liveResultsPage82=1}
 function filterWith82(f,callback){
- const old={q,season:chip,payment:payment154,room,budget:limit,area,airport,region,from:dateFrom,to:dateTo,min:durationMin,max:durationMax,company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82,hidden:hidden102,priceChoices:priceChoices119,priceUnranked:priceUnranked119,onlyCompanyFavorites};
- const apply=x=>{q=x.q;setSeasonPayment154(x.season,x.payment);room=x.room;limit=x.budget;area=x.area;airport=x.airport;region=x.region;dateFrom=x.from;dateTo=x.to;durationMin=x.min;durationMax=x.max;searchCompany=x.company;sortMode=x.sort;priceDuration119=x.priceDays;resultCostFilter82=x.cost};
+ const old={q,season:chip,payment:payment154,room,budget:limit,area,airport,region,from:dateFrom,to:dateTo,min:durationMin,max:durationMax,company:searchCompany,sort:sortMode,priceDays:priceDuration119,cost:resultCostFilter82,hidden:hidden102,priceChoices:priceChoices119,priceUnranked:priceUnranked119,onlyCompanyFavorites,month234,hotel234,madina234};
+ const apply=x=>{q=x.q;setSeasonPayment154(x.season,x.payment);room=x.room;limit=x.budget;area=x.area;airport=x.airport;region=x.region;dateFrom=x.from;dateTo=x.to;durationMin=x.min;durationMax=x.max;searchCompany=x.company;sortMode=x.sort;priceDuration119=x.priceDays;resultCostFilter82=x.cost;month234=x.month234||'';hotel234=x.hotel234||'';madina234=x.madina234||''};
  try{apply(f);hidden102=[];onlyCompanyFavorites=false;return callback()}finally{apply(old);hidden102=old.hidden;priceChoices119=old.priceChoices;priceUnranked119=old.priceUnranked;onlyCompanyFavorites=old.onlyCompanyFavorites}
 }
 function filterRows82(f){return filterWith82(f,()=>filteredOffers100())}

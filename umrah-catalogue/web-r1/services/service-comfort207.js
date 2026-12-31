@@ -49,16 +49,16 @@ if(header.classList.contains('serviceHeader37')){
   const uniqueUtility=extraUtility.filter(a=>!compactSelection(a));
   const layout=()=>{
    if(media.matches&&!D.documentElement.classList.contains('safirService43')){
-    if(themeBtn.parentElement!==utility)utility.insertBefore(themeBtn,status);
+    if(!D.querySelector('.entryBar231')&&themeBtn.parentElement!==utility)utility.insertBefore(themeBtn,status);
     for(const a of uniqueUtility)if(a.parentElement!==utility)utility.insertBefore(a,themeBtn);
    }else{
-    if(themeBtn.parentElement!==menuTools)menuTools.append(themeBtn);
+    if(!D.querySelector('.entryBar231')&&themeBtn.parentElement!==utility)utility.append(themeBtn);
     // A service-specific utility action has no saved-strip equivalent: move
     // the exact original node into the menu rather than hiding it.
     for(const a of uniqueUtility)if(a.parentElement!==menuTools)menuTools.append(a);
    }
   };
-  layout();media.addEventListener?.('change',layout);
+  layout();media.addEventListener?.('change',layout);const putTheme=()=>{const bar=D.querySelector('.entryBar231');if(!bar)return false;if(themeBtn.parentElement!==bar)bar.prepend(themeBtn);return true};if(!putTheme()){const mo=new MutationObserver(()=>{if(putTheme())mo.disconnect()});mo.observe(D.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),15000)}
   wrap.addEventListener('keydown',e=>{if(e.key==='Escape'&&wrap.open){e.preventDefault();wrap.open=false;summary.focus()}});
   // A different service can have a static generic Services active marker;
   // leave original nav active states but label this menu with the actual brand.
