@@ -194,7 +194,7 @@ body.darkType #location52Consent.loc201Welcome .locCookieMore220{color:#fff3d5!i
 @media(max-width:375px) and (max-height:700px){
  html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) .webHeaderR2 .webHeaderInnerR2{min-height:70px!important;height:70px!important;padding-block:5px!important;align-items:center!important}
  html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #control81-status:not([hidden]){padding-block:3px!important;font-size:11px;line-height:1.45}
- html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #page:has(#v1Opening){gap:6px!important;padding-top:5px!important}
+ html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #page:has(#v1Opening){gap:3px!important;padding-top:3px!important}
  html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #v1Opening .v1OpeningCopy{padding-block:5px!important}
- html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #page:has(#v1Opening) .webSearchWrapR2{padding-block:7px!important}
+ html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #page:has(#v1Opening) .webSearchWrapR2{padding-block:5px!important}
 }
