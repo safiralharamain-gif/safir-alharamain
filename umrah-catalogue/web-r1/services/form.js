@@ -40,23 +40,42 @@ window.SafirServicePhoto127=(()=>{
  function render(host,{brand,title,items,message,phone,valid,web=false,selectContact=false}){
   clear(host);host.hidden=false;const panel=el('section','','servicePhoto127'),st={panel,ready:false};state.set(host,st);host.append(panel);
   const current=()=>state.get(host)===st&&panel.isConnected&&!host.hidden&&valid();
-  const h=el('h3','معاينة صورة بيانات الطلب');panel.append(h,el('p','الصورة بطاقة بيانات واضحة وليست صورة فندق أو منتج. البيانات الشخصية تظل في نص الرسالة الذي راجعته فقط.'));
-  const contactLabel=el('label','جهة التواصل (المكتب افتراضيًا)');const target=el('select');target.setAttribute('aria-label','اختار جهة التواصل');const book=window.SafirBusinessContacts168;for(const c of book?.list||[]){const opt=el('option',c.label+' · '+c.phone);opt.value=c.id;target.append(opt)}const prior=contactChoice197.get(host)||'office';target.value=Array.from(target.options).some(o=>o.value===prior)?prior:'office';target.disabled=!target.value;target.addEventListener('change',()=>{if(target.value)contactChoice197.set(host,target.value)});contactLabel.append(target);if(selectContact)panel.append(contactLabel);const chosenPhone=()=>{const current=window.SafirBusinessContacts168;return selectContact?(current?.list?.find(c=>c.id===target.value)?.wa||''):phone()};const status=el('p','جاري تجهيز الصورة…','note');status.setAttribute('role','status');panel.append(status);
+  const h=el('h3','إرسال الاستفسار بعد المراجعة');panel.append(h,el('p','راجع الرسالة بالأعلى واختار جهة التواصل. فتح المحادثة لا يرسل الاستفسار تلقائيًا.'));
+  const contactLabel=el('label','جهة التواصل (المكتب افتراضيًا)');const target=el('select');target.setAttribute('aria-label','اختار جهة التواصل');const book=window.SafirBusinessContacts168;for(const c of book?.list||[]){const opt=el('option',c.label+' · '+c.phone);opt.value=c.id;target.append(opt)}const prior=contactChoice197.get(host)||'office';target.value=Array.from(target.options).some(o=>o.value===prior)?prior:'office';target.disabled=!target.value;target.addEventListener('change',()=>{if(target.value)contactChoice197.set(host,target.value)});contactLabel.append(target);if(selectContact)panel.append(contactLabel);const chosenPhone=()=>{const current=window.SafirBusinessContacts168;return selectContact?(current?.list?.find(c=>c.id===target.value)?.wa||''):phone()};
+  const status=el('p','','note');status.setAttribute('role','status');panel.append(status);
   const go=()=>{if(current())return true;status.textContent='الطلب اتغير. جهّزه من جديد قبل المشاركة.';return false};
-  artwork(safeBrand.has(brand)?brand:'سفير الحرمين',title,items).then(a=>{
-   if(!current())return;st.ready=true;const img=el('img');img.src=a.data;img.alt='بطاقة بيانات الاستفسار من سفير';img.width=a.width;img.height=a.height;panel.insertBefore(img,status);
-   const actions=el('div','','actions');const share=button('شارك الصورة والرسالة معًا'),save=button('احفظ الصورة'),copy=button('انسخ الرسالة'),copyNumber=button('انسخ الرقم'),open=button('افتح واتساب لإرفاق الصورة'),openWeb=button('افتح واتساب ويب لإرفاق الصورة');
-   open.disabled=openWeb.disabled=true;let saved=false,copied=false;
-   const fallback=()=>{open.disabled=openWeb.disabled=!(saved&&copied)};
-   const payload={files:[a.file],text:message};let supported=false;try{supported=!!navigator.share&&!!navigator.canShare?.(payload)}catch{}
-   share.hidden=!supported;share.addEventListener('click',async()=>{if(!go())return;try{await navigator.share(payload);if(current())status.textContent='تم فتح خيارات مشاركة الصورة والرسالة؛ لا نؤكد إرسالها.'}catch(e){if(current())status.textContent=e?.name==='AbortError'?'تم إلغاء المشاركة؛ لم نرسل شيئًا.':'المشاركة المباشرة لم تكتمل. احفظ الصورة وانسخ الرسالة وأرفقها بنفسك.'}});
-   save.addEventListener('click',()=>{if(!go())return;try{const ael=el('a');ael.href=a.data;ael.download=a.file.name;document.body.append(ael);ael.click();ael.remove();saved=true;fallback();status.textContent='طلبنا تنزيل الصورة. تأكد إنها اتحفظت قبل الإرفاق.'}catch{status.textContent='تعذر تجهيز تنزيل الصورة؛ جرّب تجهيز الطلب مرة أخرى.'}});
-   copy.addEventListener('click',async()=>{if(!go())return;try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(message);if(!current())return;copied=true;fallback();status.textContent='تم نسخ نص الرسالة الحالية.'}catch{if(!current())return;const ta=el('textarea');ta.value=message;ta.readOnly=true;ta.rows=5;ta.setAttribute('aria-label','نص الرسالة للنسخ اليدوي');panel.append(ta);ta.focus();ta.select();status.textContent='انسخ النص المحدد بنفسك. افتح واتساب بعد حفظ الصورة والنسخ.';const done=button('نسخت النص بنفسي');panel.append(done);done.onclick=()=>{if(go()){copied=true;fallback();done.remove()}}}});
-   copyNumber.addEventListener('click',async()=>{if(!go())return;const c=window.SafirBusinessContacts168?.list?.find(x=>x.wa===String(chosenPhone()));if(!c){status.textContent='جهة التواصل غير متاحة؛ راجع الاختيار.';return}try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(c.phone);if(current())status.textContent='تم نسخ رقم '+c.label+'، لم تُرسل رسالة.'}catch{if(!current())return;const field=el('input');field.value=c.phone;field.readOnly=true;field.dir='ltr';field.setAttribute('aria-label','رقم التواصل للنسخ اليدوي');status.replaceChildren(field);field.focus();field.select()}});
-   function chat(asWeb){if(!go()||!saved||!copied)return;const number=String(chosenPhone());if(!/^20\d{10}$/.test(number)){status.textContent='تعذر تحميل رقم التواصل. حدّث الصفحة وحاول مرة أخرى.';return;}const url=asWeb?'https://web.whatsapp.com/send?phone='+number:'https://wa.me/'+number;const link=el('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();status.textContent='افتح المحادثة، ألصق النص وأرفق الصورة المحفوظة يدويًا قبل الإرسال.'}
-   open.onclick=()=>chat(false);openWeb.onclick=()=>chat(true);openWeb.hidden=!web;
-   actions.append(share,save,copy,copyNumber,open,openWeb);panel.append(actions);status.textContent=supported?'اختار واتساب والموظف من قائمة المشاركة. لو عايز الرقم المحدد، احفظ الصورة وانسخ الرسالة وأرفقها يدويًا.':'جهازك لا يدعم مشاركة صورة ونص معًا مباشرة. احفظ الصورة وانسخ الرسالة، ثم افتح واتساب وأرفق الصورة بنفسك.';
-  }).catch(()=>{if(current())status.textContent='تعذر تجهيز الصورة. أعد تجهيز الطلب؛ لن نفتح رسالة بدون صورة.'});
+  const textActions=el('div','','actions'),openText=button('افتح واتساب بالرسالة'),openWebText=button('افتح واتساب ويب بالرسالة'),copy=button('انسخ الرسالة'),copyNumber=button('انسخ الرقم');
+  const manual=el('div');panel.append(textActions,manual);
+  function chat(asWeb,withImage=false){
+   if(!go())return;const number=String(chosenPhone());if(!/^20\d{10}$/.test(number)){status.textContent='تعذر تحميل رقم التواصل. حدّث الصفحة وحاول مرة أخرى.';return}
+   const url=(asWeb?'https://web.whatsapp.com/send?phone='+number+'&text=':'https://wa.me/'+number+'?text=')+encodeURIComponent(message);
+   const link=el('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();
+   status.textContent=withImage?'راجع النص في المحادثة وأرفق الصورة اللي حفظتها قبل الإرسال.':'راجع النص في المحادثة واضغط إرسال بنفسك لو مناسب.';
+  }
+  openText.onclick=()=>chat(false);openWebText.onclick=()=>chat(true);openWebText.hidden=!web;
+  copy.addEventListener('click',async()=>{if(!go())return;manual.replaceChildren();try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(message);if(current())status.textContent='تم نسخ نص الرسالة الحالية.'}catch{if(!current())return;const ta=el('textarea');ta.value=message;ta.readOnly=true;ta.rows=5;ta.setAttribute('aria-label','نص الرسالة للنسخ اليدوي');manual.append(ta);ta.focus();ta.select();status.textContent='انسخ النص المحدد بنفسك لو محتاجه.'}});
+  copyNumber.addEventListener('click',async()=>{if(!go())return;manual.replaceChildren();const c=window.SafirBusinessContacts168?.list?.find(x=>x.wa===String(chosenPhone()));if(!c){status.textContent='جهة التواصل غير متاحة؛ راجع الاختيار.';return}try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(c.phone);if(current())status.textContent='تم نسخ رقم '+c.label+'، لم تُرسل رسالة.'}catch{if(!current())return;const field=el('input');field.value=c.phone;field.readOnly=true;field.dir='ltr';field.setAttribute('aria-label','رقم التواصل للنسخ اليدوي');manual.append(field);field.focus();field.select()}});
+  textActions.append(openText,openWebText,copy,copyNumber);
+  const imagePanel=el('div');panel.append(imagePanel);
+  imagePanel.append(el('h3','صورة بيانات الاستفسار (اختيارية)'),el('p','الصورة بطاقة بيانات وليست صورة فندق أو منتج. البيانات الشخصية تظل في نص الرسالة الذي راجعته فقط.'));
+  const imageStatus=el('p','','note');imageStatus.setAttribute('role','status');imagePanel.append(imageStatus);
+  const output=el('div');imagePanel.append(output);
+  let busy=false;
+  function loadImage(){
+   if(busy||!go())return;busy=true;output.replaceChildren();imageStatus.textContent='جاري تجهيز الصورة…';
+   artwork(safeBrand.has(brand)?brand:'سفير الحرمين',title,items).then(a=>{
+    if(!current())return;st.ready=true;const img=el('img');img.src=a.data;img.alt='بطاقة بيانات الاستفسار من سفير';img.width=a.width;img.height=a.height;
+    const actions=el('div','','actions');const share=button('شارك الصورة والرسالة معًا'),save=button('احفظ الصورة'),open=button('افتح واتساب لإرفاق الصورة'),openWeb=button('افتح واتساب ويب لإرفاق الصورة');
+    open.disabled=openWeb.disabled=true;let saved=false;
+    const payload={files:[a.file],text:message};let supported=false;try{supported=!!navigator.share&&!!navigator.canShare?.(payload)}catch{}
+    share.hidden=!supported;share.addEventListener('click',async()=>{if(!go())return;try{await navigator.share(payload);if(current())imageStatus.textContent='تم فتح خيارات مشاركة الصورة والرسالة؛ لا نؤكد إرسالها.'}catch(e){if(current())imageStatus.textContent=e?.name==='AbortError'?'تم إلغاء المشاركة؛ لم نرسل شيئًا.':'المشاركة المباشرة لم تكتمل. احفظ الصورة وافتح المحادثة لإرفاقها بنفسك.'}});
+    save.addEventListener('click',()=>{if(!go())return;try{const ael=el('a');ael.href=a.data;ael.download=a.file.name;document.body.append(ael);ael.click();ael.remove();saved=true;open.disabled=openWeb.disabled=false;imageStatus.textContent='طلبنا تنزيل الصورة. افتح المحادثة بالنص الجاهز، وأرفق الصورة بعد التأكد من حفظها.'}catch{imageStatus.textContent='تعذر تنزيل الصورة؛ جرّب الحفظ مرة أخرى، أو استخدم الرسالة المراجعة بالأعلى.'}});
+    open.onclick=()=>{if(saved)chat(false,true)};openWeb.onclick=()=>{if(saved)chat(true,true)};openWeb.hidden=!web;
+    actions.append(share,save,open,openWeb);output.append(img,actions);
+    imageStatus.textContent=supported?'تقدر تشارك الصورة والرسالة معًا، أو تحفظ الصورة وتفتح المحادثة للرقم المحدد وترفقها يدويًا.':'احفظ الصورة ثم افتح المحادثة؛ النص جاهز فيها. أرفق الصورة بنفسك قبل الإرسال.';
+   }).catch(()=>{if(current()){imageStatus.textContent='تعذر تجهيز الصورة. تقدر تفتح واتساب بالرسالة اللي راجعتها بالأعلى، أو تحاول تجهيز الصورة مرة ثانية.';const retry=button('حاول تجهيز الصورة مرة ثانية');retry.onclick=loadImage;output.replaceChildren(retry)}}).finally(()=>{busy=false});
+  }
+  loadImage();
  }
  return Object.freeze({rows,fingerprint,clear,render});
 })();
