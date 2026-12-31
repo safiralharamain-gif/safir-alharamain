@@ -257,7 +257,7 @@
  }
  window.safirLocationBoot83=()=>firstPrompt195(); // First-home choice only; never automatic geolocation.
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=opening219';D.head.append(link)}
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=consent220';D.head.append(link)}
    refresh();firstPrompt195(); // Existing preferences restore; show only for first-home undecided visitors.
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();if(panel?.classList.contains('loc195First')&&typeof active==='string'&&active!=='home')close();else firstPrompt195()})});o.observe(root,{childList:true,subtree:true});
    if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}
