@@ -215,26 +215,14 @@
  function firstPrompt195(){
    if(!firstHome195())return;
    firstShown195=true;try{sessionStorage.setItem(firstKey195,'1')}catch(_){}
-   clearPanel('اختيارك بإيدك','قبول الكل هنا يعني الملفات اللازمة وتفضيلات السفر الاختيارية فقط. مش هنطلب موقعك تلقائيًا؛ اختار محافظتك بنفسك لو حابب. تسجيل Google منفصل، وموافقة الزيارات أو الفيديو ليها اختياراتها الخاصة.');
+   clearPanel('اختيارك بإيدك','اختار تفضيلات السفر أو كمّل بالملفات اللازمة فقط. التخصيص اختياري، ومش هنطلب موقعك تلقائيًا.');
    panel.classList.add('loc195First','loc201Welcome');placePanel();
    const actions=E('div','loc201Join locConsentActions220'),choices=E('div','locCookieChoices220');
-   const google=E('a','loc201Google locCookieGoogle220','سجّل بـ Google');google.setAttribute('aria-label','سجّل حسابًا مجانيًا بجوجل، إجراء منفصل عن ملفات تعريف الارتباط');
-   google.href='https://safir-accounts.web.app/?mode=customer';
-   // Use the existing account entry point (popup on web, account portal on native).
-   // This click does not grant cookie consent, geolocation or account access.
-   google.addEventListener('click',e=>{
-     const c=D.querySelector('.personal63-top-actions :is(button.account65-login,a.account65-native)');
-     if(c?.tagName==='BUTTON'&&c.disabled){e.preventDefault();return}
-     // Account entry never grants or dismisses the independent cookie choice.
-     set(welcomeKey201,'1');
-     if(c?.tagName==='BUTTON'&&c.textContent.includes('سجّل')){e.preventDefault();c.click()}
-     else if(c?.tagName==='A'){e.preventDefault();c.click()}
-   });
    const accept=button('قبول الكل','locCookieAccept220',()=>save('personal','',null,false,true));
    accept.setAttribute('aria-label','قبول ملفات تعريف الارتباط اللازمة وتفضيلات السفر الاختيارية من غير طلب الموقع تلقائيًا');
    const guest=button('كمّل كزائر','loc201Guest',()=>{set(welcomeKey201,'1');save('essential','',null,false)});
    guest.setAttribute('aria-label','كمّل كزائر بالملفات اللازمة فقط من غير تخصيص اختياري');
-   const contact=E('a','loc201Guest locGuestContactR224','سيب رقمك للتواصل من غير حساب');contact.href=ROOT+'services/account.html#guest-contact';contact.style.gridColumn='1 / -1';contact.addEventListener('click',()=>set(welcomeKey201,'1'));choices.append(accept,guest);actions.append(choices,google,contact);panel.append(actions);
+   choices.append(accept,guest);actions.append(choices);panel.append(actions);
    const prefs=E('details','loc201Prefs locCookieInfo220'),summary=E('summary','locCookieSummary220');
    summary.append(E('span','locCookiePurpose220','بنستخدم ملفات تعريف الارتباط عشان نرشّح لك أفضل البرامج من منطقتك وأقرب مطار لو اخترت محافظتك.'),E('span','locCookieMore220','مزيد من المعلومات'));
    prefs.append(summary);
@@ -257,7 +245,7 @@
  }
  window.safirLocationBoot83=()=>firstPrompt195(); // First-home choice only; never automatic geolocation.
  function init(){
-   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=consent220';D.head.append(link)}
+   if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=account231';D.head.append(link)}
    refresh();firstPrompt195(); // Existing preferences restore; show only for first-home undecided visitors.
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();if(panel?.classList.contains('loc195First')&&typeof active==='string'&&active!=='home')close();else firstPrompt195()})});o.observe(root,{childList:true,subtree:true});
    if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}

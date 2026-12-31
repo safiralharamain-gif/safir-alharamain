@@ -164,6 +164,7 @@ function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAni
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
 // R206: expose only the existing local account entry state, never credentials.
 window.SafirEntryState206=()=>NATIVE?'native':validUser(auth?.currentUser)||ready?'account':loading||!btn&&(local.get(FLAG)==='1'||session.get()==='1')?'pending':'guest';
+window.SafirAccountFirstName231=()=>ready&&currentAccount65()?cleanName(String(auth.currentUser.displayName||'').trim().split(/\s+/)[0]):'';
 /* R222 candidate: transfer one explicit saved guest choice into verified Google account only. */
 let transferBoxR222=null,transferR222=null,lastChoiceR222=null,privateModuleR222=null;
 const privateLoadR222=()=>privateModuleR222||(privateModuleR222=import('./account-choice-handoff65.mjs?site=release223').catch(e=>{privateModuleR222=null;throw e}));
@@ -213,27 +214,26 @@ let contactPaneR224=null,contactControllerR224=null,contactImportR224=null,conta
 const contactSessionR224=()=>ready&&currentAccount65()?{uid:user.uid,serial,ready:true}:null;
 const contactCurrentR224=s=>!!s&&ready&&s.serial===serial&&user?.uid===s.uid&&currentAccount65(user,s.serial);
 function contactPaintR224(s){
- const pane=contactPaneR224;if(!pane)return;pane.replaceChildren();pane.hidden=s.phase==='idle'||(['saved','skipped'].includes(s.phase)&&settings?.hidden&&!s.notice);
+ const pane=contactPaneR224;if(!pane)return;pane.replaceChildren();pane.hidden=s.phase==='idle'||!!settings?.hidden;
  if(s.phase==='idle')return;
  const label=(t)=>pane.append(el('p','account65-status',t));
  const button=(text,fn)=>{const b=el('button','account65-out',text);b.type='button';b.disabled=s.busy;b.onclick=fn;pane.append(b);return b};
- pane.append(el('h3','','رقم التواصل'));
+ pane.append(el('h3','','رقم الموبايل (اختياري)'));
  if(s.notice){const status=el('p','account65-status',s.notice);status.setAttribute('role','status');pane.append(status)}
  if(s.phase==='loading'||s.phase==='saving'){if(!s.notice)label('بنراجع بيانات التواصل…');return}
  if(s.phase==='error'){button('راجع بيانات التواصل',()=>contactControllerR224?.refresh());return}
  if(s.phase==='saved'){
   const n=s.record?.phone||'';const masked=n.slice(0,5)+'••••'+n.slice(-4);
-  label('رقم مضاف: '+masked+' · للتواصل فقط، ملكية الرقم مش مؤكدة.');
-  label(s.record?.followUp?'وافقت على تواصل الفريق بخصوص طلبك. مش موافقة على التسويق.':'مفيش موافقة محفوظة على تواصل الفريق.');
-  button('اعرض وعدّل الرقم أو الموافقة',()=>contactControllerR224?.edit());button('امسح الرقم والموافقة',()=>contactControllerR224?.remove());return;
+  label('رقمك: '+masked+' (للتواصل فقط، غير متحقق منه).');
+  label(s.record?.followUp?'التواصل بخصوص طلباتك فقط.':'محفوظ في حسابك فقط.');
+  button('عدّل الرقم',()=>contactControllerR224?.edit());button('امسح الرقم',()=>contactControllerR224?.remove());return;
  }
  if(s.phase==='skipped'){label('مفيش رقم تواصل مضاف. تقدر تكمّل بحسابك عادي.');button('إضافة رقم تواصل (اختياري)',()=>contactControllerR224?.edit());return}
  if(['offer','edit','retry'].includes(s.phase)){
-  if(s.phase==='offer')label('لو تحب، ضيف رقم موبايل للتواصل بخصوص رحلتك. مش لازم تضيفه علشان تتصفح أو تحفظ اختياراتك.');
-  label('ده رقم أنت بتضيفه بنفسك، مش تسجيل دخول بالموبايل ومش تحقق من ملكية الخط. مفيش كود أو رسالة SMS.');
-  const l=el('label','','رقم موبايل مصري (اختياري)');l.htmlFor='contactMobileR224';const phone=el('input');phone.type='tel';phone.id='contactMobileR224';phone.inputMode='tel';phone.maxLength=32;phone.autocomplete='off';phone.dir='ltr';phone.value=s.draft?.phone||'';pane.append(l,phone);
-  const consent=el('label','');const check=el('input');check.type='checkbox';check.checked=s.draft?.followUp===true;consent.append(check,D.createTextNode(' موافق إن فريق سفير يتواصل معايا بخصوص طلباتي فقط، مش للتسويق.'));pane.append(consent);
-  button('احفظ رقم التواصل',()=>contactControllerR224?.save(phone.value,check.checked));
+  label('لو حابب نتواصل معاك بخصوص طلباتك، سيب رقمك هنا. مش لازم، ومفيش كود تحقق.');
+  const l=el('label','','رقم موبايل مصري (اختياري)');l.htmlFor='contactMobileR224';const phone=el('input');phone.type='tel';phone.id='contactMobileR224';phone.inputMode='tel';phone.maxLength=32;phone.autocomplete='tel';phone.dir='ltr';phone.placeholder='01xxxxxxxxx';phone.value=s.draft?.phone||'';pane.append(l,phone);
+  button('احفظ الرقم للتواصل معايا بخصوص طلباتي',()=>contactControllerR224?.save(phone.value,true));
+  button('احفظ الرقم في حسابي فقط',()=>contactControllerR224?.save(phone.value,false));
   if(s.record?.status==='provided')button('إلغاء التعديل',()=>contactControllerR224?.cancelEdit());
   else button('كمّل من غير رقم',()=>contactControllerR224?.skip());return;
  }
@@ -259,10 +259,11 @@ async function contactStartR224(){
 
 function buttons(){
  if(!btn)return;
+ const identity=settings?.querySelector('.accountIdentity231');if(identity){const u=validUser(auth?.currentUser)&&ready?auth.currentUser:null;identity.textContent=u&&typeof u.email==='string'?u.email:'';identity.hidden=!identity.textContent;}
  if(guestContactR224)guestContactR224.hidden=ready;
  transferPaintR222();
  window.dispatchEvent(new Event('safir-entry-state206'));
- btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك مجانًا بـ Google';
+ btn.disabled=loading;btn.textContent=ready?'حسابي':loading?'بنجهّز دخولك…':'ادخل بحساب Google';if(ready&&portalLink)portalLink.hidden=true;
  if(settings&&!ready)settings.hidden=true;
  if(loginPane)loginPane.hidden=ready;if(sessionMode205){sessionMode205.disabled=loading;sessionMode205.textContent=persistLogin?'جهاز مشترك؟ احفظ الدخول للجلسة دي بس':'خلّي دخولي محفوظ على الجهاز'}if(sessionNote205)sessionNote205.textContent=persistLogin?'دخولك يفضل محفوظ على الجهاز لحد ما تسجّل خروج، طالما الجلسة صالحة.':'دخولك محفوظ في الجلسة دي بس. لو قفلتها هتحتاج تسجّل دخول تاني.';if(ready){btn.setAttribute('aria-expanded',String(!settings.hidden))}else btn.removeAttribute('aria-expanded')
 }
@@ -337,14 +338,18 @@ async function accept(u){
  if(!currentAccount65(u,ticket))return;
  // Pending changes already belong to the captured UID. Do not inherit another account's in-memory queue.
  pending=patch(local.json(key(u,'queue'))||(same?pending:{}));current=state({...next,...pending});ready=true;loading=false;if(persistLogin){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}persist();display(current);if(!currentAccount65(u,ticket))return;buttons();if(!currentAccount65(u,ticket))return;
- status(online?(Object.keys(pending).length?'بنزامن اختياراتك المحفوظة على الجهاز…':'اختياراتك محفوظة في حسابك ✓'):'اختياراتك من آخر نسخة محفوظة على الجهاز؛ المزامنة عند الاتصال.');
+ const first=cleanName(String(u.displayName||'').trim().split(/\s+/)[0]);const hello=first?'أهلًا بيك يا '+first+'!':'أهلًا بيك في سفير!';status(online?(Object.keys(pending).length?hello+' بنزامن اختياراتك…':hello):hello+' اختياراتك من آخر نسخة على الجهاز.');
  transferR222?.accountChanged();transferR222?.bind();transferPaintR222();if(online){contactStartR224();staffContactProbeR225()}if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>{if(currentAccount65(u,ticket))ownerRevoke81()});
 }
+/* R231: opening the explicit sign-in menu may fetch SDK modules only; no auth init, state read, or OAuth until login click. */
+let sdkModules231=null;
+function loadSdk231(){if(!sdkModules231)sdkModules231=Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]).catch(e=>{sdkModules231=null;throw e});return sdkModules231}
+if(!NATIVE)window.SafirPrewarmLoginSdk231=()=>{if(location.protocol==='https:'&&location.hostname==='safiralharamain.com'&&!ready&&!loading)loadSdk231().catch(()=>{})};
 async function init(){
  if(initPromise)return initPromise;
  initPromise=(async()=>{
   if(location.protocol!=='https:'||location.hostname!=='safiralharamain.com')throw Error('origin');
-  const [appSDK,authSDK,fireSDK]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);
+  const [appSDK,authSDK,fireSDK]=await loadSdk231();
   A=authSDK;F=fireSDK;const app=appSDK.initializeApp(CFG,'safir-catalog65');auth=A.getAuth(app);db=F.initializeFirestore(app,{localCache:F.memoryLocalCache()});provider=new A.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
   await A.setPersistence(auth,persistLogin?A.browserLocalPersistence:A.browserSessionPersistence);
   A.onAuthStateChanged(auth,u=>{const before=serial,task=accept(u),stamp=serial;task.catch(()=>{if(stamp!==before&&stamp===serial&&currentAccount65(u,stamp)){loading=false;buttons();status('تعذر فتح حسابك. حاول تاني.');}})});
@@ -466,9 +471,9 @@ function mountWelcome187(bar){
 function mount(){
  const bar=D.querySelector('.personal63'),actions=bar?.querySelector('.personal63-top-actions');if(!actions)return;
  const prev=actions.querySelector('a.personal63-link');if(prev)prev.remove();
- if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك مجانًا بـ Google');a.href=PORTAL;actions.append(a);const guest=el('a','personal63-link','تواصل كزائر');guest.href=ROOT+'services/account.html#guest-contact';actions.append(guest);mountWelcome187(bar);return}
- btn=el('button','account65-login','سجّل حسابك مجانًا بـ Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));if(contactControllerR224){const cs=contactControllerR224.state();contactPaintR224(settings.hidden&&['saved','skipped'].includes(cs.phase)?{...cs,notice:''}:cs)}return}if(loading)return;dismissWelcome187();login()});
- actions.append(btn);guestContactR224=el('a','personal63-link','تواصل كزائر');guestContactR224.href=ROOT+'services/account.html#guest-contact';actions.append(guestContactR224);
+ if(NATIVE){const a=el('a','personal63-link account65-native','ادخل بحساب Google');a.href=PORTAL;actions.append(a);return}
+ btn=el('button','account65-login','ادخل بحساب Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));if(contactControllerR224){const cs=contactControllerR224.state();contactPaintR224(settings.hidden&&['saved','skipped'].includes(cs.phase)?{...cs,notice:''}:cs)}return}if(loading)return;dismissWelcome187();login()});
+ actions.append(btn);
  const box=el('div','account65-box');transferBoxR222=el('section','account65-transferR222');if(CUSTOMER_CONTACT_R224_ENABLED){contactPaneR224=el('section','account65-contactR224');contactPaneR224.hidden=true;}out=el('p','account65-status','');out.setAttribute('role','status');
  sessionNote205=el('p','account65-status','');sessionMode205=el('button','account65-out','جهاز مشترك؟ احفظ الدخول للجلسة دي بس');sessionMode205.type='button';sessionMode205.addEventListener('click',changeSessionMode205);
  portalLink=el('a','personal63-link','بوابة الحساب');portalLink.href=PORTAL;portalLink.hidden=true;
@@ -476,8 +481,8 @@ function mount(){
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,transferBoxR222,settings);if(contactPaneR224)box.insertBefore(contactPaneR224,settings);bar.append(box);transferPaintR222();const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
- if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}else mountWelcome187(bar);
+ const identity=el('p','account65-status accountIdentity231','');identity.hidden=true;settings.append(identity,account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,transferBoxR222,settings);if(contactPaneR224)box.insertBefore(contactPaneR224,settings);bar.append(box);transferPaintR222();const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
+ if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

@@ -198,3 +198,6 @@ body.darkType #location52Consent.loc201Welcome .locCookieMore220{color:#fff3d5!i
  html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #v1Opening .v1OpeningCopy{padding-block:5px!important}
  html.safirHomeV1 body:not(.largeType):has(#location52Consent .locConsentActions220) #page:has(#v1Opening) .webSearchWrapR2{padding-block:5px!important}
 }
+
+/* R231 cookie choices are independent from account login and use their full reserved row. */
+#location52Consent.loc201Welcome .locConsentActions220{grid-template-columns:minmax(0,1fr)!important}

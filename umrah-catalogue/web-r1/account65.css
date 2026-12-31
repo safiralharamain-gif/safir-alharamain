@@ -28,3 +28,6 @@ body.darkType .account65-welcome187{border-color:#536067;color:#f1e2c4}
 
 /* R193: remember preference and privacy separated from the explicit Google CTA. */
 .account65-loginPane117{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;min-width:0;line-height:1.45}.account65-loginPane117 label{min-height:30px;cursor:pointer}.account65-privacy193{color:inherit;text-decoration:underline;white-space:normal}.account65-box .account65-status{flex-basis:100%}
+
+/* R231 simple customer entry; no forced overlay. */
+.account65-company231{font-weight:600!important;min-height:38px}.account65-contactR224{max-width:100%;box-sizing:border-box}.account65-contactR224 h3{font-size:14px;margin:0 0 4px}.account65-contactR224 p{font-size:12px;line-height:1.55}.account65-contactR224 input[type=tel]{width:100%;max-width:300px;min-height:44px;font:inherit}.account65-contactR224 button{min-height:40px;margin:3px 4px 0 0;white-space:normal;max-width:100%}.account65-company231:focus-visible,.account65-contactR224 :is(button,input):focus-visible{outline:2px solid #a8792c;outline-offset:2px}

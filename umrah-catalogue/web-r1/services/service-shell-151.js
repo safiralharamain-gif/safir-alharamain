@@ -183,10 +183,10 @@
 ;(()=>{const base='/umrah-catalogue/web-r1/comments199/';const d=document;if(!d.querySelector('link[data-comments199-css]')){const l=d.createElement('link');l.rel='stylesheet';l.href=base+'comments.css?v=comment205auto';l.dataset.comments199Css='1';d.head.append(l)}import(base+'mount.mjs?v=domestic221').catch(()=>{})})();
 
 /* R206 independent entry rail: same-origin UI assets only, no campaign or account data. */
-;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=207';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();
+;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=account231';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();
 
 /* Shared service theme and compact service navigation (separate from accounts/bell). */
-;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathname===ROOT+'index.html'||d.querySelector('script[data-safir-comfort207]'))return;const s=d.createElement('script');s.src=ROOT+'services/service-comfort207.js?v=release223';s.dataset.safirComfort207='1';s.defer=true;d.head.append(s)})();
+;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||location.pathname===ROOT||location.pathname===ROOT+'index.html'||d.querySelector('script[data-safir-comfort207]'))return;const s=d.createElement('script');s.src=ROOT+'services/service-comfort207.js?v=account231';s.dataset.safirComfort207='1';s.defer=true;d.head.append(s)})();
 
 /* Optional, scoped local planner; single shared loader across catalogue and services. */
 ;(()=>{const D=document,ROOT="/umrah-catalogue/web-r1/";if(!location.pathname.startsWith(ROOT)||D.querySelector("script[data-tripfile-loader230]"))return;const s=D.createElement("script");s.src=ROOT+"trip-file230.js?v=release223";s.defer=true;s.dataset.tripfileLoader230="1";D.head.append(s)})();

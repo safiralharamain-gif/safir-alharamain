@@ -27,7 +27,7 @@ if(header.classList.contains('serviceHeader37')){
   D.documentElement.classList.add('safirServiceV1');
   // Keep optional account/app invitations in normal flow near the footer, not
   // above the current service form. Never remove or disable the controls.
-  const moveRail=()=>{const rail=D.getElementById('safirEntryRail206'),footer=D.querySelector('body > footer');if(rail&&footer&&rail.nextElementSibling!==footer){footer.before(rail);return true}return !!(rail&&footer)};
+  const moveRail=()=>{const rail=D.getElementById('safirEntryRail206'),footer=D.querySelector('body > footer');if(rail?.closest('.entryBar231'))return true;if(rail&&footer&&rail.nextElementSibling!==footer){footer.before(rail);return true}return !!(rail&&footer)};
   if(!moveRail()){const observer=new MutationObserver(()=>{if(moveRail())observer.disconnect()});observer.observe(D.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000)}
   // Preserve every original nav node and listener within the existing disclosure.
   // Desktop shortcuts are ordinary links to exact existing destinations only.

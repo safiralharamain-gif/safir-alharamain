@@ -9,7 +9,7 @@
 
 /* R52 service pages share the same local consent and location controls. */
 (()=>{if(!location.pathname.startsWith('/umrah-catalogue/web-r1/services/'))return;
- function start(){if([...document.scripts].some(s=>s.src.includes('/location52.js')))return;const script=document.createElement('script');script.src='/umrah-catalogue/web-r1/location52.js?site=release225';document.head.append(script)}
+ function start(){if([...document.scripts].some(s=>s.src.includes('/location52.js')))return;const script=document.createElement('script');script.src='/umrah-catalogue/web-r1/location52.js?site=account231';document.head.append(script)}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
 })();
 
