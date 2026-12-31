@@ -234,7 +234,7 @@
    accept.setAttribute('aria-label','قبول ملفات تعريف الارتباط اللازمة وتفضيلات السفر الاختيارية من غير طلب الموقع تلقائيًا');
    const guest=button('كمّل كزائر','loc201Guest',()=>{set(welcomeKey201,'1');save('essential','',null,false)});
    guest.setAttribute('aria-label','كمّل كزائر بالملفات اللازمة فقط من غير تخصيص اختياري');
-   choices.append(accept,guest);actions.append(choices,google);panel.append(actions);
+   const contact=E('a','loc201Guest locGuestContactR224','سيب رقمك للتواصل من غير حساب');contact.href=ROOT+'services/account.html#guest-contact';contact.style.gridColumn='1 / -1';contact.addEventListener('click',()=>set(welcomeKey201,'1'));choices.append(accept,guest);actions.append(choices,google,contact);panel.append(actions);
    const prefs=E('details','loc201Prefs locCookieInfo220'),summary=E('summary','locCookieSummary220');
    summary.append(E('span','locCookiePurpose220','بنستخدم ملفات تعريف الارتباط عشان نرشّح لك أفضل البرامج من منطقتك وأقرب مطار لو اخترت محافظتك.'),E('span','locCookieMore220','مزيد من المعلومات'));
    prefs.append(summary);

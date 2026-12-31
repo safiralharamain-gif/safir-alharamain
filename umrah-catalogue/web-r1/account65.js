@@ -14,7 +14,7 @@ const state=v=>({version:1,favorites:ids(v?.favorites,500),compare:ids(v?.compar
 const FIELDS=['favorites','compare','recent','followedCompanies','prefs'];
 const patch=v=>Object.fromEntries(FIELDS.filter(k=>Object.hasOwn(v||{},k)).map(k=>[k,state(v)[k]]));
 const local={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch{return false}},json(k){try{return JSON.parse(this.get(k)||'null')}catch{return null}}};
-let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=new Map(),timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,sessionMode205,sessionNote205,loginPane,guestUi=null;
+let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=new Map(),timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,sessionMode205,sessionNote205,loginPane,guestUi=null,guestContactR224=null;
 const el=(tag,cls,t)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
 const session={get(){try{return sessionStorage.getItem(FLAG)}catch{return null}},set(v){try{v?sessionStorage.setItem(FLAG,v):sessionStorage.removeItem(FLAG)}catch{}}};
 let persistLogin=local.get(FLAG)==='1'||!session.get();
@@ -167,6 +167,7 @@ window.SafirAccountChoicePromptR222=(id,heart,added)=>{
 
 function buttons(){
  if(!btn)return;
+ if(guestContactR224)guestContactR224.hidden=ready;
  transferPaintR222();
  window.dispatchEvent(new Event('safir-entry-state206'));
  btn.disabled=loading;btn.textContent=ready?'حسابي · Google':loading?'لحظة بنجهّز دخولك…':'سجّل حسابك مجانًا بـ Google';
@@ -365,7 +366,7 @@ function mountWelcome187(bar){
  const next=NATIVE?el('a','personal63-link account65-native','سجّل بحساب Google'):el('button','account65-login','سجّل بحساب Google');
  if(NATIVE){next.href=PORTAL;next.addEventListener('click',dismissWelcome187)}
  else{next.type='button';next.addEventListener('click',()=>{dismissWelcome187();if(ready||loading)return;login()})}
- const later=el('button','minor','كمل كزائر');later.type='button';later.addEventListener('click',dismissWelcome187);actions.append(next,later);aside.append(words,actions);bar.append(aside);
+ const later=el('button','minor','كمل كزائر');later.type='button';later.addEventListener('click',dismissWelcome187);const contact=el('a','personal63-link','سيب رقمك للتواصل من غير حساب');contact.href=ROOT+'services/account.html#guest-contact';contact.addEventListener('click',dismissWelcome187);actions.append(next,later,contact);aside.append(words,actions);bar.append(aside);
  const update=()=>{if(!aside.isConnected){observer.disconnect();return}if(!welcomeAllowed187()||D.body.dataset.view&&D.body.dataset.view!=='home'){aside.remove();welcome187=null;observer.disconnect()}};
  const observer=new MutationObserver(update);observer.observe(D.body,{attributes:true,attributeFilter:['data-view']});
  update();
@@ -373,9 +374,9 @@ function mountWelcome187(bar){
 function mount(){
  const bar=D.querySelector('.personal63'),actions=bar?.querySelector('.personal63-top-actions');if(!actions)return;
  const prev=actions.querySelector('a.personal63-link');if(prev)prev.remove();
- if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك مجانًا بـ Google');a.href=PORTAL;actions.append(a);mountWelcome187(bar);return}
+ if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك مجانًا بـ Google');a.href=PORTAL;actions.append(a);const guest=el('a','personal63-link','تواصل كزائر');guest.href=ROOT+'services/account.html#guest-contact';actions.append(guest);mountWelcome187(bar);return}
  btn=el('button','account65-login','سجّل حسابك مجانًا بـ Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));return}if(loading)return;dismissWelcome187();login()});
- actions.append(btn);
+ actions.append(btn);guestContactR224=el('a','personal63-link','تواصل كزائر');guestContactR224.href=ROOT+'services/account.html#guest-contact';actions.append(guestContactR224);
  const box=el('div','account65-box');transferBoxR222=el('section','account65-transferR222');out=el('p','account65-status','');out.setAttribute('role','status');
  sessionNote205=el('p','account65-status','');sessionMode205=el('button','account65-out','جهاز مشترك؟ احفظ الدخول للجلسة دي بس');sessionMode205.type='button';sessionMode205.addEventListener('click',changeSessionMode205);
  portalLink=el('a','personal63-link','بوابة الحساب');portalLink.href=PORTAL;portalLink.hidden=true;
