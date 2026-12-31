@@ -29,7 +29,7 @@ const ownerValidId81=x=>typeof x==='string'&&/^[A-Za-z0-9_-]{1,120}$/.test(x);
 function ownerSession81(){return OWNER_INLINE_ENABLED81&&!NATIVE&&ready&&!!user&&validUser(auth?.currentUser)&&auth.currentUser.uid===user.uid}
 function ownerCurrentOffer81(id){return ownerValidId81(id)&&typeof activeBooking112==='function'&&!!activeBooking112(id)}
 function ownerClearGear81(){D.querySelectorAll('[data-owner-gear81]').forEach(n=>n.remove())}
-function ownerRevoke81(){ownerProbe81++;ownerGranted81=false;ownerMode81=false;ownerToggle81?.remove();ownerToggle81=null;ownerClearGear81();previewGrant148=false;previewCheckAt148=0;previewToggle148?.remove();previewToggle148=null;preview148?.dispose()}
+function ownerRevoke81(){ownerContactClearR224();ownerProbe81++;ownerGranted81=false;ownerMode81=false;ownerToggle81?.remove();ownerToggle81=null;ownerClearGear81();previewGrant148=false;previewCheckAt148=0;previewToggle148?.remove();previewToggle148=null;preview148?.dispose()}
 function ownerGate81(){return ownerGranted81&&ownerSession81()&&navigator.onLine!==false}
 async function ownerCheck81(){
  const check=++ownerProbe81,ticket=serial;
@@ -57,7 +57,7 @@ function ownerGear81(target,id){
  button.setAttribute('aria-label','تعديل البرنامج في لوحة الإدارة الآمنة');button.addEventListener('click',()=>ownerEdit81(id,button));target.append(button)
 }
 function ownerScan81(){
- ownerScanQueued81=false;previewScan148();if(!ownerGate81()){ownerClearGear81();return}
+ ownerScanQueued81=false;previewScan148();ownerContactScanR224();if(!ownerGate81()){ownerClearGear81();return}
  const actions=D.querySelector('.personal63-top-actions');
  if(actions&&!ownerToggle81?.isConnected){ownerToggle81=el('button','account65-login','وضع الإدارة');ownerToggle81.type='button';ownerToggle81.setAttribute('aria-pressed','false');ownerToggle81.addEventListener('click',async()=>{
   if(!ownerGate81()){ownerRevoke81();return}if(ownerMode81){ownerMode81=false;ownerToggle81.setAttribute('aria-pressed','false');ownerToggle81.textContent='وضع الإدارة';ownerClearGear81();return}
@@ -119,6 +119,47 @@ function openVisual148(){
  close.focus({preventScroll:true})
 }
 
+/* PRIVATE owner queue gate off; requires reviewed contact rules and explicit owner approval. */
+const OWNER_CONTACT_QUEUE_R224_ENABLED=false;
+let ownerContactButtonR224=null,ownerContactHostR224=null,ownerContactDisposeR224=null;
+function ownerContactClearR224(){ownerContactDisposeR224?.();ownerContactDisposeR224=null;ownerContactHostR224?.remove();ownerContactHostR224=null;ownerContactButtonR224?.remove();ownerContactButtonR224=null}
+function ownerContactScanR224(){
+ if(!OWNER_CONTACT_QUEUE_R224_ENABLED||!previewGrant148||!ownerSession81()){ownerContactClearR224();return}
+ const actions=D.querySelector('.personal63-top-actions');if(!actions||ownerContactButtonR224?.isConnected)return;
+ const b=el('button','account65-login','طلبات متابعة الزوار');b.type='button';ownerContactButtonR224=b;
+ b.onclick=async()=>{if(!ownerSession81())return;const u=user?.uid,ticket=serial;b.disabled=true;try{
+  await ownerCheck81();if(ticket!==serial||user?.uid!==u||!previewGrant148||!ownerSession81()||b!==ownerContactButtonR224)return;
+  const m=await import('./owner-guest-lead-queue65.mjs');if(ticket!==serial||user?.uid!==u||!previewGrant148||!ownerSession81())return;
+  ownerContactDisposeR224?.();ownerContactHostR224?.remove();ownerContactHostR224=el('section','account65-options');actions.closest('.personal63')?.append(ownerContactHostR224);const queueRoot=el('div');ownerContactHostR224.append(queueRoot);let assignmentControl=null,onAssignLead=null;
+  const ownerGate=()=>ticket===serial&&user?.uid===u&&previewGrant148&&ownerSession81();
+  if(CONTACT_ASSIGNMENT_R225_ENABLED){const ui=await import('./assigned-contact-ui.mjs');if(!ownerGate())return;const assignmentRoot=el('div');ownerContactHostR224.append(assignmentRoot);assignmentControl=ui.createOwnerAssignmentControl({root:assignmentRoot,enabled:CONTACT_ASSIGNMENT_R225_ENABLED,auth,db,F,ownerGate});if(assignmentControl)onAssignLead=({source,leadUid})=>assignmentControl.open({source,leadUid})}
+  const disposeQueue=m.mountOwnerGuestLeadQueue(queueRoot,{auth,db,F,...(onAssignLead?{onAssignLead}:{})});ownerContactDisposeR224=()=>{disposeQueue();assignmentControl?.destroy()}
+ }catch{status('تعذر فتح طلبات المتابعة للحساب الحالي.')}finally{if(b.isConnected)b.disabled=false}};
+ actions.append(b)
+}
+
+
+
+/* PRIVATE separate assignment and employee entry gates. False means no role read or UI. */
+const CONTACT_ASSIGNMENT_R225_ENABLED=false;
+const EMPLOYEE_CONTACT_R225_ENABLED=false;
+let staffContactButtonR225=null,staffContactHostR225=null,staffContactViewR225=null,staffContactTicketR225=0,staffContactAllowedR225=false;
+function staffContactClearR225(){staffContactTicketR225++;staffContactAllowedR225=false;staffContactViewR225?.clear();staffContactViewR225=null;staffContactHostR225?.remove();staffContactHostR225=null;staffContactButtonR225?.remove();staffContactButtonR225=null}
+const staffContactCurrentR225=(uid,s)=>EMPLOYEE_CONTACT_R225_ENABLED&&staffContactAllowedR225&&ready&&user?.uid===uid&&serial===s&&currentAccount65(user,s)&&navigator.onLine!==false;
+async function staffContactProbeR225(){
+ if(!EMPLOYEE_CONTACT_R225_ENABLED||NATIVE||!ready||!currentAccount65()||navigator.onLine===false)return;const uid=user.uid,s=serial,t=++staffContactTicketR225;
+ try{const snap=await F.getDocFromServer(F.doc(db,'contactFollowupStaff',uid));if(t!==staffContactTicketR225||serial!==s||user?.uid!==uid||!currentAccount65())return;
+  const role=snap.exists()?snap.data():null;if(!role||snap.metadata?.fromCache!==false||role.version!==1||role.scope!=='assigned_contact_followup'||role.active!==true){staffContactClearR225();return}
+  staffContactAllowedR225=true;const actions=D.querySelector('.personal63-top-actions');if(!actions||staffContactButtonR225?.isConnected)return;
+  const b=el('button','account65-login','استفساراتي المعيّنة');b.type='button';staffContactButtonR225=b;
+  b.onclick=async()=>{if(!staffContactCurrentR225(uid,s))return;b.disabled=true;try{const check=await F.getDocFromServer(F.doc(db,'contactFollowupStaff',uid));if(!staffContactCurrentR225(uid,s)||!check.exists()||check.metadata?.fromCache!==false||check.data().active!==true||check.data().scope!=='assigned_contact_followup'){staffContactClearR225();return}
+   const mod=await import('./assigned-contact-ui.mjs');if(!staffContactCurrentR225(uid,s))return;staffContactViewR225?.clear();staffContactHostR225?.remove();staffContactHostR225=el('section','account65-options');actions.closest('.personal63')?.append(staffContactHostR225);const view=await mod.mountEmployeeAssignmentInbox({root:staffContactHostR225,enabled:EMPLOYEE_CONTACT_R225_ENABLED,auth,db,F,staffGate:()=>staffContactCurrentR225(uid,s)});
+   if(!staffContactCurrentR225(uid,s)){view?.clear();return}staffContactViewR225=view
+  }catch{staffContactClearR225();status('تعذر فتح التعيينات المصرح بها.')}finally{if(b.isConnected)b.disabled=false}};
+  actions.append(b)
+ }catch{if(t===staffContactTicketR225&&serial===s&&user?.uid===uid)staffContactClearR225()}
+}
+
 function ownerQueue81(){if(!ownerScanQueued81){ownerScanQueued81=true;requestAnimationFrame(ownerScan81)}}
 function status(t){if(out&&out.textContent!==t)out.textContent=t}
 // R206: expose only the existing local account entry state, never credentials.
@@ -164,6 +205,57 @@ window.SafirAccountChoicePromptR222=(id,heart,added)=>{
  if(!added){if(lastChoiceR222?.ref===id&&lastChoiceR222.type===type){lastChoiceR222=null;transferR222?.cancel()}transferPaintR222();return}
  if(!exactPublicR222(id))return;lastChoiceR222={type,ref:id};transferPaintR222()
 };
+
+/* PRIVATE candidate. Enable only after separately approved customerContacts rule deployment+verification.
+   No SMS, phone-based auth, role changes, or unsupported controls when off. */
+const CUSTOMER_CONTACT_R224_ENABLED=false;
+let contactPaneR224=null,contactControllerR224=null,contactImportR224=null,contactGenerationR224=0;
+const contactSessionR224=()=>ready&&currentAccount65()?{uid:user.uid,serial,ready:true}:null;
+const contactCurrentR224=s=>!!s&&ready&&s.serial===serial&&user?.uid===s.uid&&currentAccount65(user,s.serial);
+function contactPaintR224(s){
+ const pane=contactPaneR224;if(!pane)return;pane.replaceChildren();pane.hidden=s.phase==='idle'||(['saved','skipped'].includes(s.phase)&&settings?.hidden&&!s.notice);
+ if(s.phase==='idle')return;
+ const label=(t)=>pane.append(el('p','account65-status',t));
+ const button=(text,fn)=>{const b=el('button','account65-out',text);b.type='button';b.disabled=s.busy;b.onclick=fn;pane.append(b);return b};
+ pane.append(el('h3','','رقم التواصل'));
+ if(s.notice){const status=el('p','account65-status',s.notice);status.setAttribute('role','status');pane.append(status)}
+ if(s.phase==='loading'||s.phase==='saving'){if(!s.notice)label('بنراجع بيانات التواصل…');return}
+ if(s.phase==='error'){button('راجع بيانات التواصل',()=>contactControllerR224?.refresh());return}
+ if(s.phase==='saved'){
+  const n=s.record?.phone||'';const masked=n.slice(0,5)+'••••'+n.slice(-4);
+  label('رقم مضاف: '+masked+' · للتواصل فقط، ملكية الرقم مش مؤكدة.');
+  label(s.record?.followUp?'وافقت على تواصل الفريق بخصوص طلبك. مش موافقة على التسويق.':'مفيش موافقة محفوظة على تواصل الفريق.');
+  button('اعرض وعدّل الرقم أو الموافقة',()=>contactControllerR224?.edit());button('امسح الرقم والموافقة',()=>contactControllerR224?.remove());return;
+ }
+ if(s.phase==='skipped'){label('مفيش رقم تواصل مضاف. تقدر تكمّل بحسابك عادي.');button('إضافة رقم تواصل (اختياري)',()=>contactControllerR224?.edit());return}
+ if(['offer','edit','retry'].includes(s.phase)){
+  if(s.phase==='offer')label('لو تحب، ضيف رقم موبايل للتواصل بخصوص رحلتك. مش لازم تضيفه علشان تتصفح أو تحفظ اختياراتك.');
+  label('ده رقم أنت بتضيفه بنفسك، مش تسجيل دخول بالموبايل ومش تحقق من ملكية الخط. مفيش كود أو رسالة SMS.');
+  const l=el('label','','رقم موبايل مصري (اختياري)');l.htmlFor='contactMobileR224';const phone=el('input');phone.type='tel';phone.id='contactMobileR224';phone.inputMode='tel';phone.maxLength=32;phone.autocomplete='off';phone.dir='ltr';phone.value=s.draft?.phone||'';pane.append(l,phone);
+  const consent=el('label','');const check=el('input');check.type='checkbox';check.checked=s.draft?.followUp===true;consent.append(check,D.createTextNode(' موافق إن فريق سفير يتواصل معايا بخصوص طلباتي فقط، مش للتسويق.'));pane.append(consent);
+  button('احفظ رقم التواصل',()=>contactControllerR224?.save(phone.value,check.checked));
+  if(s.record?.status==='provided')button('إلغاء التعديل',()=>contactControllerR224?.cancelEdit());
+  else button('كمّل من غير رقم',()=>contactControllerR224?.skip());return;
+ }
+}
+function contactClearR224(){contactGenerationR224++;contactControllerR224?.clear();contactControllerR224=null;if(contactPaneR224){contactPaneR224.replaceChildren();contactPaneR224.hidden=true}}
+async function contactStartR224(){
+ if(!CUSTOMER_CONTACT_R224_ENABLED||NATIVE||!contactPaneR224)return;
+ const session=contactSessionR224();if(!session){contactClearR224();return}
+ const generation=++contactGenerationR224;
+ try{
+  if(!contactImportR224)contactImportR224=import('./customer-contact65.mjs').catch(e=>{contactImportR224=null;throw e});
+  const api=await contactImportR224;if(generation!==contactGenerationR224||!contactCurrentR224(session))return;
+  contactControllerR224?.clear();
+  const controller=api.createCustomerContact({
+    session:contactSessionR224,
+    read:async s=>{if(!contactCurrentR224(s))throw Error('session changed');const snap=await F.getDocFromServer(F.doc(db,'customerContacts',s.uid));if(!contactCurrentR224(s))throw Error('session changed');return snap.exists()?snap.data():null},
+    write:async(s,v)=>{if(!contactCurrentR224(s))throw Error('session changed');await F.setDoc(F.doc(db,'customerContacts',s.uid),{...v,updatedAt:F.serverTimestamp()});if(!contactCurrentR224(s))throw Error('session changed')},
+    onChange:s=>{if(generation===contactGenerationR224&&contactCurrentR224(session))contactPaintR224(s)}
+  });contactControllerR224=controller;await controller.refresh();
+ }catch{if(generation===contactGenerationR224&&contactCurrentR224(session)){contactPaneR224.replaceChildren();contactPaneR224.hidden=false;const p=el('p','account65-status','تعذر مراجعة بيانات التواصل. حاول تاني.');const b=el('button','account65-out','حاول تاني');b.type='button';b.onclick=contactStartR224;contactPaneR224.append(p,b)}}
+}
+
 
 function buttons(){
  if(!btn)return;
@@ -228,7 +320,7 @@ async function accept(u){
  const actual=auth?.currentUser;
  if(!!validUser(u)!==!!validUser(actual)||validUser(u)&&u.uid!==actual.uid)return;
  const same=validUser(u)&&user?.uid===u.uid,prior=same?current:null;
- const ticket=++serial;clearTimeout(timer);timer=null;ownerRevoke81();loading=true;ready=false;
+ const ticket=++serial;contactClearR224();staffContactClearR225();clearTimeout(timer);timer=null;ownerRevoke81();loading=true;ready=false;
  // Detach the previous account synchronously, before any server read. Keep its device
  // queue/cache unchanged; guest() uses the existing scope restoration and invalidates
  // the richer favorite snapshots. New UID never reads or displays the previous UID.
@@ -246,7 +338,7 @@ async function accept(u){
  // Pending changes already belong to the captured UID. Do not inherit another account's in-memory queue.
  pending=patch(local.json(key(u,'queue'))||(same?pending:{}));current=state({...next,...pending});ready=true;loading=false;if(persistLogin){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}persist();display(current);if(!currentAccount65(u,ticket))return;buttons();if(!currentAccount65(u,ticket))return;
  status(online?(Object.keys(pending).length?'بنزامن اختياراتك المحفوظة على الجهاز…':'اختياراتك محفوظة في حسابك ✓'):'اختياراتك من آخر نسخة محفوظة على الجهاز؛ المزامنة عند الاتصال.');
- transferR222?.accountChanged();transferR222?.bind();transferPaintR222();if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>{if(currentAccount65(u,ticket))ownerRevoke81()});
+ transferR222?.accountChanged();transferR222?.bind();transferPaintR222();if(online){contactStartR224();staffContactProbeR225()}if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>{if(currentAccount65(u,ticket))ownerRevoke81()});
 }
 async function init(){
  if(initPromise)return initPromise;
@@ -285,7 +377,7 @@ async function logout(){
  if(!ready||!currentAccount65())return;const u=user,ticket=serial;loading=true;buttons();const ok=await flush();
  if(!currentAccount65(u,ticket))return;
  if((!ok||Object.keys(pending).length)&&!confirm('في اختيارات لسه ما اتزامنتش. تخرج من الحساب من غير حفظها على الإنترنت؟')){loading=false;buttons();return}
- if(!currentAccount65(u,ticket))return;transferR222?.cancel();lastChoiceR222=null;ownerRevoke81();try{await A.signOut(auth);
+ if(!currentAccount65(u,ticket))return;contactClearR224();staffContactClearR225();transferR222?.cancel();lastChoiceR222=null;ownerRevoke81();try{await A.signOut(auth);
   // Explicit logout retains prior cache cleanup, but a concurrent new session must not
   // lose its flags or fresh same-UID cache. accept(null) handles the usual flag reset.
   if(auth.currentUser?.uid!==u.uid){local.set(key(u,'cache'),null);local.set(key(u,'queue'),null)}
@@ -343,7 +435,7 @@ D.addEventListener('change',e=>{if(!ready||!current)return;const v=e.target;
  else if(v.matches('select')&&v.closest('#page')&&rooms.includes(v.value))setField('prefs',{...current.prefs,room:v.value});
  else if(v.type==='number'&&v.closest('#page')&&D.body.dataset.view==='calc'&&Number.isInteger(persons)&&persons>=1&&persons<=20)setField('prefs',{...current.prefs,partySize:persons});
 });
-addEventListener('online',()=>{flush().catch(()=>{});if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())});addEventListener('offline',ownerRevoke81);addEventListener('pageshow',e=>{if(e.persisted){ownerRevoke81();if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())}});D.addEventListener('visibilitychange',()=>{if(D.hidden){ownerRevoke81();if(ready)flush().catch(()=>{})}else if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())});
+addEventListener('online',()=>{flush().catch(()=>{});if(ready)staffContactProbeR225();if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())});addEventListener('offline',()=>{ownerRevoke81();staffContactClearR225()});addEventListener('pageshow',e=>{if(e.persisted){ownerRevoke81();staffContactClearR225();if(ready)staffContactProbeR225();if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())}});D.addEventListener('visibilitychange',()=>{if(D.hidden){ownerRevoke81();staffContactClearR225();if(ready)flush().catch(()=>{})}else{if(ready)staffContactProbeR225();if(ownerSession81())ownerCheck81().catch(()=>ownerRevoke81())}});
 /* First visit onboarding: a compact, non-blocking choice, no automatic OAuth. */
 const WELCOME187='safir-account65-onboarding-dismissed-v1';
 let welcome187=null,welcomeDismissed187=false;
@@ -375,16 +467,16 @@ function mount(){
  const bar=D.querySelector('.personal63'),actions=bar?.querySelector('.personal63-top-actions');if(!actions)return;
  const prev=actions.querySelector('a.personal63-link');if(prev)prev.remove();
  if(NATIVE){const a=el('a','personal63-link account65-native','سجّل حسابك مجانًا بـ Google');a.href=PORTAL;actions.append(a);const guest=el('a','personal63-link','تواصل كزائر');guest.href=ROOT+'services/account.html#guest-contact';actions.append(guest);mountWelcome187(bar);return}
- btn=el('button','account65-login','سجّل حسابك مجانًا بـ Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));return}if(loading)return;dismissWelcome187();login()});
+ btn=el('button','account65-login','سجّل حسابك مجانًا بـ Google');btn.type='button';btn.addEventListener('click',()=>{if(ready){settings.hidden=!settings.hidden;btn.setAttribute('aria-expanded',String(!settings.hidden));if(contactControllerR224){const cs=contactControllerR224.state();contactPaintR224(settings.hidden&&['saved','skipped'].includes(cs.phase)?{...cs,notice:''}:cs)}return}if(loading)return;dismissWelcome187();login()});
  actions.append(btn);guestContactR224=el('a','personal63-link','تواصل كزائر');guestContactR224.href=ROOT+'services/account.html#guest-contact';actions.append(guestContactR224);
- const box=el('div','account65-box');transferBoxR222=el('section','account65-transferR222');out=el('p','account65-status','');out.setAttribute('role','status');
+ const box=el('div','account65-box');transferBoxR222=el('section','account65-transferR222');if(CUSTOMER_CONTACT_R224_ENABLED){contactPaneR224=el('section','account65-contactR224');contactPaneR224.hidden=true;}out=el('p','account65-status','');out.setAttribute('role','status');
  sessionNote205=el('p','account65-status','');sessionMode205=el('button','account65-out','جهاز مشترك؟ احفظ الدخول للجلسة دي بس');sessionMode205.type='button';sessionMode205.addEventListener('click',changeSessionMode205);
  portalLink=el('a','personal63-link','بوابة الحساب');portalLink.href=PORTAL;portalLink.hidden=true;
  settings=el('div','account65-options');settings.hidden=true;
  const account=el('a','personal63-link','بيانات حسابي واستفساراتي');account.href=PORTAL;
  const signout=el('button','account65-out','تسجيل الخروج');signout.type='button';signout.addEventListener('click',logout);
  const retry=el('button','account65-out','مزامنة اختياراتي');retry.type='button';retry.addEventListener('click',()=>flush().catch(()=>{}));
- settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,transferBoxR222,settings);bar.append(box);transferPaintR222();const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
+ settings.append(account,retry,sessionNote205,sessionMode205,signout);settings.hidden=true;box.append(out,portalLink,transferBoxR222,settings);if(contactPaneR224)box.insertBefore(contactPaneR224,settings);bar.append(box);transferPaintR222();const ownerPage=D.getElementById('page');if(ownerPage)new MutationObserver(ownerQueue81).observe(ownerPage,{childList:true,subtree:true});
  if(local.get(FLAG)==='1'||session.get()==='1'){loading=true;buttons();status('بنتأكد من جلسة حسابك…');init().catch(()=>{loading=false;buttons();status('تعذر فتح جلسة حسابك، جرّب تسجيل الدخول.')})}else mountWelcome187(bar);
 }
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
