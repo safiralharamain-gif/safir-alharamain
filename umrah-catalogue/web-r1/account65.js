@@ -14,7 +14,7 @@ const state=v=>({version:1,favorites:ids(v?.favorites,500),compare:ids(v?.compar
 const FIELDS=['favorites','compare','recent','followedCompanies','prefs'];
 const patch=v=>Object.fromEntries(FIELDS.filter(k=>Object.hasOwn(v||{},k)).map(k=>[k,state(v)[k]]));
 const local={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return true}catch{return false}},json(k){try{return JSON.parse(this.get(k)||'null')}catch{return null}}};
-let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=null,timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,sessionMode205,sessionNote205,loginPane,guestUi=null;
+let initPromise=null,auth,db,A,F,provider,user=null,ref=null,current=null,pending={},inflight=new Map(),timer=null,serial=0,ready=false,loading=false,guestAction,btn,out,settings,portalLink,sessionMode205,sessionNote205,loginPane,guestUi=null;
 const el=(tag,cls,t)=>{const n=D.createElement(tag);if(cls)n.className=cls;if(t!==undefined)n.textContent=t;return n};
 const session={get(){try{return sessionStorage.getItem(FLAG)}catch{return null}},set(v){try{v?sessionStorage.setItem(FLAG,v):sessionStorage.removeItem(FLAG)}catch{}}};
 let persistLogin=local.get(FLAG)==='1'||!session.get();
@@ -130,54 +130,79 @@ function buttons(){
  if(settings&&!ready)settings.hidden=true;
  if(loginPane)loginPane.hidden=ready;if(sessionMode205){sessionMode205.disabled=loading;sessionMode205.textContent=persistLogin?'جهاز مشترك؟ احفظ الدخول للجلسة دي بس':'خلّي دخولي محفوظ على الجهاز'}if(sessionNote205)sessionNote205.textContent=persistLogin?'دخولك يفضل محفوظ على الجهاز لحد ما تسجّل خروج، طالما الجلسة صالحة.':'دخولك محفوظ في الجلسة دي بس. لو قفلتها هتحتاج تسجّل دخول تاني.';if(ready){btn.setAttribute('aria-expanded',String(!settings.hidden))}else btn.removeAttribute('aria-expanded')
 }
-function persist(){if(!user||!current)return;local.set(key(user,'cache'),JSON.stringify(current));local.set(key(user,'queue'),Object.keys(pending).length?JSON.stringify(pending):null)}
+// A verified UID and epoch own every active choice/cache operation.
+function currentAccount65(u=user,ticket=serial){return ticket===serial&&!!u&&user?.uid===u.uid&&validUser(auth?.currentUser)&&auth.currentUser.uid===u.uid}
+function persist(){if(!currentAccount65()||!current)return;local.set(key(user,'cache'),JSON.stringify(current));local.set(key(user,'queue'),Object.keys(pending).length?JSON.stringify(pending):null)}
 function display(s,cb){
+ if(!currentAccount65())return;const u=user,ticket=serial;
  window.safirAccountStore65.enter({fav:s.favorites,liveCart:s.compare,pair:s.compare,r27RecentPublicOfferIds:s.recent,companyFav09:s.followedCompanies});if(user&&auth?.currentUser?.uid===user.uid)window.SafirFavorites128?.account(user.uid);
  fav=s.favorites.slice();pair=s.compare.slice();companyFavorites=s.followedCompanies.slice();
  if(!guestUi)guestUi={room,persons,chip,payment154};
  if(['رباعي','ثلاثي','ثنائي'].includes(s.prefs.room))room=rooms.indexOf(s.prefs.room);
  if(s.prefs.partySize>0)persons=s.prefs.partySize;
- window.safirPersonal65?.enter({name:s.prefs.displayName,style:'neutral'},x=>setField('prefs',{...current.prefs,displayName:x.name,addressStyle:'neutral'}));
- window.safirAccountLocation65?.enter(s.prefs.province,g=>setField('prefs',{...current.prefs,province:g}));
+ window.safirPersonal65?.enter({name:s.prefs.displayName,style:'neutral'},x=>{if(currentAccount65(u,ticket)&&current)setField('prefs',{...current.prefs,displayName:x.name,addressStyle:'neutral'})});
+ window.safirAccountLocation65?.enter(s.prefs.province,g=>{if(currentAccount65(u,ticket)&&current)setField('prefs',{...current.prefs,province:g})});
  const y=scrollY;try{render();scrollTo(0,y)}catch{}if(cb)cb();
 }
 function guest(){
  if(!window.safirAccountStore65.active())return;
- window.safirAccountStore65.leave();window.SafirFavorites128?.resetGuest();fav=read('fav',[]);pair=getCart();companyFavorites=read('companyFav09',[]);
- if(guestUi){room=guestUi.room;persons=guestUi.persons;setSeasonPayment154(guestUi.chip,guestUi.payment154);guestUi=null}
- window.safirPersonal65?.leave();window.safirAccountLocation65?.leave();try{render()}catch{}
+ // Fail closed even if a guest render or optional personalization component throws:
+ // the old account's scoped variables/DOM must never stay active for a new UID.
+ window.safirAccountStore65.leave();fav=[];pair=[];companyFavorites=[];
+ let failed=false;try{window.SafirFavorites128?.resetGuest();fav=read('fav',[]);pair=getCart();companyFavorites=read('companyFav09',[])}catch{failed=true}
+ if(guestUi){const prior=guestUi;guestUi=null;room=prior.room;persons=prior.persons;try{setSeasonPayment154(prior.chip,prior.payment154)}catch{failed=true}}
+ try{window.safirPersonal65?.leave()}catch{failed=true;for(const el of D.querySelectorAll('.personal63-title,.personal63-context'))el.textContent='أهلًا بيك في سفير'}
+ try{window.safirAccountLocation65?.leave()}catch{failed=true}
+ try{render()}catch{failed=true}
+ if(failed){const page=D.getElementById('page');if(page)page.replaceChildren(el('p','sub','تعذر عرض الاختيارات دلوقتي؛ جرّب تحديث الصفحة.'))}
 }
 function setField(k,v){
- if(!ready||!current||!FIELDS.includes(k))return;
+ if(!ready||!currentAccount65()||!current||!FIELDS.includes(k))return;
  const next=state({...current,[k]:v})[k];if(JSON.stringify(next)===JSON.stringify(current[k]))return;
  current[k]=next;pending[k]=next;persist();status('اختياراتك محفوظة على جهازك، بنزامنها مع حسابك…');
  clearTimeout(timer);timer=setTimeout(()=>flush().catch(()=>{}),350);
 }
 async function flush(){
- clearTimeout(timer);if(inflight)return inflight;
- if(!ready||!user||!ref||!Object.keys(pending).length)return true;
- const stamp=serial,u=user,r=ref,sent={...pending};persist();
- inflight=(async()=>{try{
+ if(!ready||!currentAccount65()||!ref)return false;
+ clearTimeout(timer);timer=null;
+ const stamp=serial,u=user,r=ref;
+ const previous=inflight.get(u.uid);if(previous){if(previous.stamp===stamp)return previous.promise;await previous.promise;if(!currentAccount65(u,stamp))return false;return flush()}
+ if(!Object.keys(pending).length)return true;
+ const sent={...pending},job={stamp,uid:u.uid,promise:null};persist();
+ inflight.set(u.uid,job);
+ job.promise=(async()=>{try{
+  if(!currentAccount65(u,stamp))return false;
   await F.setDoc(r,{...sent,updatedAt:F.serverTimestamp()},{merge:true});
-  if(stamp!==serial||user?.uid!==u.uid)return false;
+  if(!currentAccount65(u,stamp))return false;
   for(const k of Object.keys(sent))if(JSON.stringify(pending[k])===JSON.stringify(sent[k]))delete pending[k];persist();status(Object.keys(pending).length?'بنحفظ اختياراتك…':'اختياراتك محفوظة في حسابك ✓');return true
- }catch(e){if(stamp===serial&&user?.uid===u.uid){persist();status('اختياراتك محفوظة مؤقتًا على الجهاز؛ المزامنة لسه ما تمتّش.')}return false}
- finally{inflight=null;if(stamp===serial&&Object.keys(pending).length&&navigator.onLine&&JSON.stringify(pending)!==JSON.stringify(sent))timer=setTimeout(()=>flush().catch(()=>{}),600)}})();
- return inflight;
+ }catch(e){if(currentAccount65(u,stamp)){persist();status('اختياراتك محفوظة مؤقتًا على الجهاز؛ المزامنة لسه ما تمتّش.')}return false}
+ finally{if(inflight.get(u.uid)===job)inflight.delete(u.uid);if(currentAccount65(u,stamp)&&Object.keys(pending).length&&navigator.onLine&&JSON.stringify(pending)!==JSON.stringify(sent))timer=setTimeout(()=>flush().catch(()=>{}),600)}})();
+ return job.promise;
 }
 async function accept(u){
- const ticket=++serial;ownerRevoke81();loading=true;ready=false;buttons();
- if(!validUser(u)){guest();user=null;ref=null;current=null;pending={};loading=false;local.set(FLAG,null);session.set(null);status('');buttons();return}
- user=u;ref=F.doc(db,'customerState',u.uid);
+ // Ignore callbacks that are already stale relative to Firebase's current identity.
+ const actual=auth?.currentUser;
+ if(!!validUser(u)!==!!validUser(actual)||validUser(u)&&u.uid!==actual.uid)return;
+ const same=validUser(u)&&user?.uid===u.uid,prior=same?current:null;
+ const ticket=++serial;clearTimeout(timer);timer=null;ownerRevoke81();loading=true;ready=false;
+ // Detach the previous account synchronously, before any server read. Keep its device
+ // queue/cache unchanged; guest() uses the existing scope restoration and invalidates
+ // the richer favorite snapshots. New UID never reads or displays the previous UID.
+ if(!same){guest();user=null;ref=null;current=null;pending={};status('');}
+ buttons();if(!validUser(u)){loading=false;local.set(FLAG,null);session.set(null);buttons();return}
+ user=u;ref=F.doc(db,'customerState',u.uid);const target=ref;
  let next,online=true;
- try{const snap=await F.getDocFromServer(ref);if(ticket!==serial)return;
+ try{const snap=await F.getDocFromServer(target);if(!currentAccount65(u,ticket))return;
   if(snap.exists())next=state(snap.data());
-  else{const first=cleanName(String(u.displayName||'').trim().split(/\s+/)[0]);next=state({prefs:{displayName:first}});await F.setDoc(ref,{...next,updatedAt:F.serverTimestamp()});}
- }catch(err){online=false;const cache=local.json(key(u,'cache'));if(!cache||cache.version!==1){if(ticket!==serial)return;loading=false;status('دخلت Google، لكن تعذر فتح اختيارات حسابك. جرّب تاني من حسابي.');buttons();return}next=state(cache)}
- if(ticket!==serial)return;
- pending=patch(local.json(key(u,'queue'))||{});current=state({...next,...pending});ready=true;loading=false;if(persistLogin){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}persist();display(current);buttons();
- status(online?'اختياراتك محفوظة في حسابك ✓':'اختياراتك من آخر نسخة محفوظة على الجهاز؛ المزامنة عند الاتصال.');
- if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>ownerRevoke81());
+  else{const first=cleanName(String(u.displayName||'').trim().split(/\s+/)[0]);next=state({prefs:{displayName:first}});if(!currentAccount65(u,ticket))return;await F.setDoc(target,{...next,updatedAt:F.serverTimestamp()});}
+ }catch(err){online=false;if(!currentAccount65(u,ticket))return;const cache=local.json(key(u,'cache'));if(cache?.version===1)next=state(cache);
+  else if(same&&prior?.version===1)next=state(prior);
+  else{loading=false;status('دخلت Google، لكن تعذر فتح اختيارات حسابك. جرّب تاني من حسابي.');buttons();return}}
+ if(!currentAccount65(u,ticket))return;
+ // Pending changes already belong to the captured UID. Do not inherit another account's in-memory queue.
+ pending=patch(local.json(key(u,'queue'))||(same?pending:{}));current=state({...next,...pending});ready=true;loading=false;if(persistLogin){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}persist();display(current);if(!currentAccount65(u,ticket))return;buttons();if(!currentAccount65(u,ticket))return;
+ status(online?(Object.keys(pending).length?'بنزامن اختياراتك المحفوظة على الجهاز…':'اختياراتك محفوظة في حسابك ✓'):'اختياراتك من آخر نسخة محفوظة على الجهاز؛ المزامنة عند الاتصال.');
+ if(Object.keys(pending).length&&online)flush().catch(()=>{});if(online)ownerCheck81().catch(()=>{if(currentAccount65(u,ticket))ownerRevoke81()});
 }
 async function init(){
  if(initPromise)return initPromise;
@@ -186,7 +211,7 @@ async function init(){
   const [appSDK,authSDK,fireSDK]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-auth.js'),import(SDK+'firebase-firestore.js')]);
   A=authSDK;F=fireSDK;const app=appSDK.initializeApp(CFG,'safir-catalog65');auth=A.getAuth(app);db=F.initializeFirestore(app,{localCache:F.memoryLocalCache()});provider=new A.GoogleAuthProvider();provider.setCustomParameters({prompt:'select_account'});
   await A.setPersistence(auth,persistLogin?A.browserLocalPersistence:A.browserSessionPersistence);
-  A.onAuthStateChanged(auth,u=>accept(u).catch(()=>{loading=false;buttons();status('تعذر فتح حسابك. حاول تاني.');}));
+  A.onAuthStateChanged(auth,u=>{const before=serial,task=accept(u),stamp=serial;task.catch(()=>{if(stamp!==before&&stamp===serial&&currentAccount65(u,stamp)){loading=false;buttons();status('تعذر فتح حسابك. حاول تاني.');}})});
   if(auth.authStateReady)await auth.authStateReady();
  })().catch(e=>{initPromise=null;throw e});
  return initPromise
@@ -209,13 +234,19 @@ async function changeSessionMode205(){
    persistLogin=next;
    if(next){local.set(FLAG,'1');session.set(null)}else{local.set(FLAG,null);session.set('1')}
    status(next?'دخولك محفوظ على الجهاز.':'دخولك محفوظ للجلسة الحالية بس.');
- }catch{status('تعذر تغيير طريقة حفظ الدخول. جرّب مرة تانية.')}
+ }catch{if(ticket===serial&&auth.currentUser?.uid===uid)status('تعذر تغيير طريقة حفظ الدخول. جرّب مرة تانية.')}
  finally{if(ticket===serial){loading=false;buttons()}}
 }
 async function logout(){
- if(!user||!auth)return;loading=true;buttons();const ok=await flush();
+ if(!ready||!currentAccount65())return;const u=user,ticket=serial;loading=true;buttons();const ok=await flush();
+ if(!currentAccount65(u,ticket))return;
  if((!ok||Object.keys(pending).length)&&!confirm('في اختيارات لسه ما اتزامنتش. تخرج من الحساب من غير حفظها على الإنترنت؟')){loading=false;buttons();return}
- const u=user;ownerRevoke81();try{await A.signOut(auth);local.set(key(u,'cache'),null);local.set(key(u,'queue'),null);local.set(FLAG,null);session.set(null)}catch{loading=false;buttons();status('تعذر تسجيل الخروج، حاول تاني.')}
+ if(!currentAccount65(u,ticket))return;ownerRevoke81();try{await A.signOut(auth);
+  // Explicit logout retains prior cache cleanup, but a concurrent new session must not
+  // lose its flags or fresh same-UID cache. accept(null) handles the usual flag reset.
+  if(auth.currentUser?.uid!==u.uid){local.set(key(u,'cache'),null);local.set(key(u,'queue'),null)}
+  if(!validUser(auth.currentUser)){local.set(FLAG,null);session.set(null)}
+ }catch{if(currentAccount65(u,ticket)){loading=false;buttons();status('تعذر تسجيل الخروج، حاول تاني.')}}
 }
 /* R66: existing private request schema, one outstanding request per verified UID. */
 window.SafirAccountRequest66={
