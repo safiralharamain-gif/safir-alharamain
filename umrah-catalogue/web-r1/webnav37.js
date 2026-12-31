@@ -157,6 +157,7 @@ function paint(){paintPending=false;if(typeof active==='undefined')return;const 
  const program=nav?.querySelector('button[onclick="goProgramsWebR2()"]'),home=nav?.querySelector('button[onclick="goHomeWebR2()"]');
  if(active==='home'&&program&&home){const yes=homeTab==='programs';if(program.classList.contains('sel')!==yes)program.classList.toggle('sel',yes);if(home.classList.contains('sel')===yes)home.classList.toggle('sel',!yes)}
  const activeNav=[...(nav?.querySelectorAll('button.sel')||[])].find(visible),headActive=[...(head?.querySelectorAll('.webPrimary37 [aria-current="page"]')||[])].find(visible);
+ nav?.querySelectorAll('button').forEach(n=>{if(n===activeNav){if(n.getAttribute('aria-current')!=='page')n.setAttribute('aria-current','page')}else if(n.hasAttribute('aria-current'))n.removeAttribute('aria-current')});
  if(desktop){positionMark(nav,null,'');positionMark(head,activeNav||headActive,'sectionMarkerHeader218')}else{positionMark(head,null,'');positionMark(nav,activeNav,'sectionMarkerBottom218')}
  if(typeof syncActiveFacets218==='function')syncActiveFacets218();
 }

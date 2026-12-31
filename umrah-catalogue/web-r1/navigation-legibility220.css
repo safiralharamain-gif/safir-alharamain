@@ -1,0 +1,19 @@
+/* The existing five destinations, not a new navigation system. */
+@media(max-width:1099px){
+html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button:not([hidden]){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;font-size:13px!important;line-height:1.3!important;min-height:54px!important;min-width:44px!important;padding:3px 1px!important;white-space:normal!important;text-align:center!important}
+html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button .symbol{display:block!important;width:24px!important;height:24px!important;flex:0 0 24px!important;position:relative}
+html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button .symbol svg{display:block!important;width:24px!important;height:24px!important;margin:0!important}
+html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button>span:last-child{max-width:100%;overflow-wrap:anywhere;min-width:0}
+html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button .counter{font-size:11px!important}
+html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button:focus-visible{outline:2px solid currentColor!important;outline-offset:-2px!important}
+html.safirHomeV1 body.largeType:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button{font-size:16px!important;min-height:66px!important}
+html.safirHomeV1 body.largeType{padding-bottom:calc(154px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(min-width:1100px){
+html.safirHomeV1 body .webHeaderR2 #nav button .symbol svg{width:24px!important;height:24px!important}
+html.safirHomeV1 body .webHeaderR2 #nav button:focus-visible{outline:2px solid currentColor!important;outline-offset:-2px!important}
+}
+
+@media(max-width:1099px){html.safirHomeV1 body:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav{padding-block:5px!important}html.safirHomeV1 body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))!important}}
+@media(max-width:370px){html.safirHomeV1 body:not(.largeType):has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button{font-size:12px!important}}
+@media(max-width:600px){html.safirHomeV1 body.largeType:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-rows:minmax(64px,auto);gap:2px!important}html.safirHomeV1 body.largeType:has(.webHeaderR2) .webHeaderR2 #nav.r24-nav button{width:100%!important;max-width:none!important;white-space:normal!important}html.safirHomeV1 body.largeType{padding-bottom:calc(154px + env(safe-area-inset-bottom,0px))!important}}
