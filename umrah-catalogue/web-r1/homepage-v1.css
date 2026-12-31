@@ -226,3 +226,45 @@ html.safirHomeV1 #v1Opening .v1FeaturePause219:focus-visible{outline:2px solid #
 @media(prefers-reduced-motion:reduce){.v1FeatureCycle219 *{animation:none!important;transition:none!important}}
 
 @media(min-width:768px){html.safirHomeV1 #v1Opening .v1OpeningCopy{padding-block:clamp(24px,3vw,40px)}}
+
+/* R219 opening refinement: the original, unretouched Ihram photograph
+   extends to the outer edge, instead of appearing as a small inset card. */
+html.safirHomeV1 #page #v1Opening{
+ --v1HeroBleed:clamp(14px,calc((100vw - 1180px)/2 - 8px),130px);
+ width:calc(100% + var(--v1HeroBleed))!important;
+ max-width:none!important;margin-inline-start:0!important;
+ margin-inline-end:calc(-1 * var(--v1HeroBleed))!important;
+ border-start-end-radius:0;border-end-end-radius:0;
+}
+html.safirHomeV1 #v1Opening figure{
+ background:transparent;justify-items:left;align-items:stretch;
+}
+html.safirHomeV1 #v1Opening figure img{
+ position:absolute;inset:auto;inset-block:0;left:0;
+ width:min(100%,420px);height:100%;max-height:none;min-height:0;
+ aspect-ratio:auto;object-fit:cover;object-position:50% 0%;border-radius:0;
+ -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);
+ mask-image:linear-gradient(90deg,#000 0%,#000 88%,transparent 100%);
+}
+@media(min-width:768px){
+ html.safirHomeV1 #page #v1Opening{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+ html.safirHomeV1 #v1Opening figure{min-height:340px}
+}
+@media(max-width:767px){
+ html.safirHomeV1 body:not(.largeType) #page #v1Opening{
+  --v1HeroBleed:min(var(--v1-edge),14px);
+  grid-template-columns:minmax(0,1.38fr) minmax(118px,1fr);
+ }
+ html.safirHomeV1 body:not(.largeType) #v1Opening figure{min-height:0}
+ html.safirHomeV1 body:not(.largeType) #v1Opening figure img{
+  width:100%;height:100%;object-fit:cover;object-position:48% 0%;
+ }
+}
+/* Only the home view allows the intentional, in-viewport edge bleed. */
+html.safirHomeV1 body:not(.bookingOpen126) #viewport:has(#v1Opening),
+html.safirHomeV1 body:not(.bookingOpen126) #page:has(#v1Opening){
+ overflow:visible!important;
+}
+html.safirHomeV1 body.largeType #page #v1Opening{
+ width:100%!important;margin-inline:0!important;border-radius:var(--v1-radius);
+}
