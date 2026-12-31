@@ -48,7 +48,7 @@ function fareTerms66(o){return ['license','company','title','period','start','re
 function serviceBasis222(o){
  const clause=x=>typeof x==='string'?x.normalize('NFKC').replace(/[ـ\u064b-\u065f]/g,'').replace(/\s+/g,' ').trim():'';
  const values=[o?.included,o?.excluded,o?.meals].map(clause);
- if(values.some(x=>!x||/^(?:غير (?:معلن|محدد|معروف|متاح|مذكور)|لم يذكر|يحتاج تاكيد|[-—؟]+)$/.test(norm(x))))return null;
+ if(values.some(x=>!x||/^(?:غير (?:معلن|محدد|معروف|متاح|مذكور|معلوم|معلنه|محدده|موضح)(?: بالاعلان)?|لم يذكر|لم يعلن|(?:يحتاج|تحتاج) تاكيد(?:ا)?|[-—؟]+)$/.test(norm(x))))return null;
  return JSON.stringify(values);
 }
 function comparableSample222(rows){return rows.length>0&&rows.every(r=>typeof r.serviceBasis222==='string'&&r.serviceBasis222===rows[0].serviceBasis222)}
@@ -56,7 +56,7 @@ function fareIdentity66(o){return JSON.stringify([o.id,...fareTerms66(o),String(
 function isComplete(o,opts){
  const now=nowOf(opts);
  if(typeof DurationPrice119!=='undefined'&&!DurationPrice119.duration(o))return false;
- if(!o||!fixedFare66(o)||!validID(o.id)||o.paused||o.demo||o.estimateOnly106||o.flightExcluded105||o.airfareUnknown108||o.central107&&!o.flightIncluded||!Number.isFinite(Date.parse(o.until))||Date.parse(o.until)<=now||!Number.isInteger(o.days)||o.days<1||o.days>99||!Array.isArray(o.prices)||o.prices.length!==3||!String(o.hotel||'').trim()||!String(o.madina||'').trim())return false;
+ if(!o||!fixedFare66(o)||fareRisk95(o).fees||!validID(o.id)||o.paused||o.demo||o.estimateOnly106||o.flightExcluded105||o.airfareUnknown108||o.central107&&!o.flightIncluded||!Number.isFinite(Date.parse(o.until))||Date.parse(o.until)<=now||!Number.isInteger(o.days)||o.days<1||o.days>99||!Array.isArray(o.prices)||o.prices.length!==3||!String(o.hotel||'').trim()||!String(o.madina||'').trim())return false;
  if(!day(o.start)||o.start<new Date(now).toISOString().slice(0,10))return false;
  const end=o.returnDate||o.end;if(end&&(!day(end)||o.start&&(end<o.start||(Date.parse(end)-Date.parse(o.start))/86400000+1!==o.days)))return false;
  // A known public row source is mandatory. The app's owner-brand approved asset can be recognized by caller's explicit adapter only.
@@ -88,6 +88,17 @@ function rows(opts){
 const groupKey=r=>JSON.stringify([r.room,r.currency,r.season,r.airport,r.days]);
 function statistical(a){const sorted=a.map(x=>x.price).sort((a,b)=>a-b),n=sorted.length;if(!n)return null;const m=Math.floor(n/2),dates=a.map(x=>x.verified).filter(Boolean).sort();return {count:n,providers:new Set(a.map(x=>x.provider)).size,min:sorted[0],max:sorted[n-1],median:n%2?sorted[m]:(sorted[m-1]+sorted[m])/2,mean:sorted.reduce((s,x)=>s+x,0)/n,oldest:dates[0]||'',newest:dates.at(-1)||'',freshnessKnown:dates.length,ids:a.map(x=>x.id).sort()}}
 function groups(rs){const m=new Map();for(const r of rs){const k=groupKey(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return [...m].map(([key,rows])=>({key,room:rows[0].room,currency:rows[0].currency,season:rows[0].season,airport:rows[0].airport,days:rows[0].days,rows,stats:statistical(rows),comparable:comparableSample222(rows)})).sort((a,b)=>a.room-b.room||a.currency.localeCompare(b.currency)||SEASONS.indexOf(a.season)-SEASONS.indexOf(b.season)||a.airport.localeCompare(b.airport)||a.days-b.days)}
+// Partition exact documented terms within the existing category without changing
+// its persisted criterion or mixing unknown terms. Unknown rows remain browsable.
+function cohorts234(group){
+ if(!group)return [];
+ if(group.comparable)return [{...group,basis:group.rows[0].serviceBasis222,cohortId:'only'}];
+ const known=new Map(),unknown=[];
+ for(const r of group.rows){const basis=typeof r.serviceBasis222==='string'&&r.serviceBasis222?r.serviceBasis222:null;if(!basis)unknown.push(r);else{if(!known.has(basis))known.set(basis,[]);known.get(basis).push(r)}}
+ const cohorts=[...known].map(([basis,rows])=>({...group,key:JSON.stringify([group.key,basis]),basis,cohortId:basis,rows,stats:statistical(rows),comparable:true})).sort((a,b)=>b.stats.count-a.stats.count||b.stats.providers-a.stats.providers||a.basis.localeCompare(b.basis));
+ if(unknown.length)cohorts.push({...group,key:JSON.stringify([group.key,null]),basis:null,cohortId:'unknown',rows:unknown,stats:statistical(unknown),comparable:false});
+ return cohorts
+}
 function quote(group,value){if(!group||!isPrice(value))return {status:'invalid',label:'أدخل سعر الفرد والتسكين والموسم والمطار والمدة المطابقة.'};const s=group.stats;if(group.comparable!==true)return {status:'insufficient',label:'المكونات المعلنة أو الإضافات والوجبات مختلفة أو ناقصة؛ مش هنحكم على السعر بالمقارنة بين خدمات غير متطابقة.'};if(s.count<3||s.providers<2)return {status:'insufficient',label:'العينة قليلة ولا تكفي للحكم على مناسبة السعر.',stats:s};const status=value<s.min?'below':value>s.max?'above':'within';return {status,label:{below:'السعر أقل من أسعار العينة المطابقة؛ راجع المكونات والتوفر.',above:'السعر أعلى من نطاق العينة المطابقة؛ راجع تفاصيل الخدمة.',within:'السعر داخل نطاق العينة المطابقة؛ قارن المكونات والفندق قبل الحجز.'}[status],deltaMedian:value-s.median,stats:s}}
 function validCriterion(c){return obj(c)&&validID(c.id)&&!['__proto__','constructor','prototype'].includes(c.id)&&Number.isInteger(c.room)&&c.room>=0&&c.room<3&&/^[A-Z]{3}$/.test(c.currency)&&SEASONS.includes(c.season)&&!!airportOf(c.airport)&&Number.isInteger(c.days)&&c.days>=1&&c.days<=99&&isPrice(c.budget)&&typeof c.paused==='boolean'&&(!c.from||day(c.from))&&(!c.to||day(c.to))&&(!c.from||!c.to||c.from<=c.to)}
 function criterion(input,id){const c={id,room:Number(input.room),currency:String(input.currency||''),season:String(input.season||''),airport:airportOf(input.airport),days:Number(input.days),budget:Number(input.budget),paused:!!input.paused,from:String(input.from||''),to:String(input.to||'')};return validCriterion(c)?c:null}
@@ -114,7 +125,7 @@ function pauseWatch(opts,id){const {state,error}=readState(opts.storage);if(erro
 // Local price-change history: compare exact unchanged offer identity, only complete active fares.
 // Keep the latest real catalogue change on the device; first view creates a baseline without claiming changes.
 const PRICE_KEY66='safir-market-prices66-v1';
-function controlDocumented66(r){try{const o=typeof g.activeBooking112==='function'?g.activeBooking112(r.id):g.SafirControl81.getFeed().offers.find(x=>x.id===r.id);return !!o&&!o.paused&&fixedFare66(o)&&!g.SafirControl81.hasChanged(o)&&o.prices?.[r.room]===r.price&&r.identity===JSON.stringify([fareIdentity66(o),airportOf(o.airport),seasonOf(o),String(o.currency||'EGP').toUpperCase(),r.room])}catch(_){return false}}
+function controlDocumented66(r){try{const o=typeof g.activeBooking112==='function'?g.activeBooking112(r.id):g.SafirControl81.getFeed().offers.find(x=>x.id===r.id);return !!o&&!o.paused&&fixedFare66(o)&&!fareRisk95(o).fees&&!g.SafirControl81.hasChanged(o)&&o.prices?.[r.room]===r.price&&r.identity===JSON.stringify([fareIdentity66(o),airportOf(o.airport),seasonOf(o),String(o.currency||'EGP').toUpperCase(),r.room])}catch(_){return false}}
 function priceChanges66(opts,rs){
  if(g.SafirControl81&&!g.SafirControl81.fresh())return [];
  if(g.SafirControl81)rs=rs.filter(controlDocumented66);
@@ -173,7 +184,7 @@ function history(opts,group){
 function label(group){return ROOMS[group.room]+' · '+group.currency+' · '+group.season+' · '+group.airport+' · '+group.days+' يوم'}
 function mount(root,opts){
  if(!root||!root.ownerDocument)return;const doc=root.ownerDocument,elem=(tag,text,attrs={})=>{const e=doc.createElement(tag);if(text!==undefined)e.textContent=text;for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));return e},append=(n,...a)=>{n.append(...a);return n};
- let selected='',editID='',msg='',quoteValue='',dateFrom='',dateTo='',budgetValue='',watchSpec=null,calendarMonth='',calendarDate='';
+ let selected='',selectedCohort='',editID='',msg='',quoteValue='',dateFrom='',dateTo='',budgetValue='',watchSpec=null,calendarMonth='',calendarDate='';
  const makeBtn=(s,f)=>{const b=elem('button',s,{type:'button'});b.onclick=f;return b};
  const section=(title)=>append(elem('section',undefined,{class:'card market117-card'}),elem('h3',title));
  const input=(id,type,placeholder,value)=>elem('input',undefined,{id,type,placeholder,value:value||'',...(type==='number'?{min:1,max:100000000,step:'any'}:{})});
@@ -182,26 +193,32 @@ function mount(root,opts){
  function render(){
   if(g.SafirControl81&&!g.SafirControl81.fresh()){if(!root.querySelector('[data-market-control-stale]'))root.prepend(elem('p',g.SafirControl81.staleNote(),{class:'notice',role:'status','data-market-control-stale':''}));return}
   const gs=groups(rows(opts));if(!gs.some(g=>g.key===selected))selected=gs[0]?.key||'';
-  const current=gs.find(g=>g.key===selected),result=scan(opts);
+  const baseGroup=gs.find(g=>g.key===selected),cohorts=cohorts234(baseGroup),result=scan(opts);
+  if(!cohorts.some(g=>g.cohortId===selectedCohort))selectedCohort=cohorts[0]?.cohortId||'';
+  const current=cohorts.find(g=>g.cohortId===selectedCohort);
   root.replaceChildren(elem('h2','مؤشر أسعار العمرة وصياد الفرص'),elem('p','مقارنة عينة من الأسعار المعلنة للخدمات الموضحة، التي ذكرت شمول الطيران من غير أساس تذكرة متغير، حسب نفس التسكين والعملة والموسم والمطار والمدة. بنعرض المؤشر بس لما بنود الشمول والإضافات والوجبات المعلنة تتطابق. السعر النهائي والتوفر حسب تأكيد الشركة؛ مش تقييم نهائي للجودة.',{class:'sub'}));
-  const pick=elem('select',undefined,{id:'market117-group','aria-label':'فئة المقارنة'});for(const x of gs){const o=elem('option',label(x),{value:x.key});o.selected=x.key===selected;pick.append(o)}pick.onchange=()=>{selected=pick.value;calendarMonth=calendarDate='';quoteValue='';if(!editID)watchSpec=null;render();root.querySelector('#market117-group')?.focus()};
-  const shared=elem('div',undefined,{class:'planning201-shared'});if(!gs.length){const unavailable=elem('option','لا توجد فئات متجانسة حاليًا',{value:''});pick.append(unavailable);pick.disabled=true}shared.append(field('اختر فئة متجانسة',pick));root.append(shared);
+  const pick=elem('select',undefined,{id:'market117-group','aria-label':'فئة المقارنة'});for(const x of gs){const o=elem('option',label(x),{value:x.key});o.selected=x.key===selected;pick.append(o)}pick.onchange=()=>{selected=pick.value;selectedCohort='';calendarMonth=calendarDate='';quoteValue='';if(!editID)watchSpec=null;render();root.querySelector('#market117-group')?.focus()};
+  const shared=elem('div',undefined,{class:'planning201-shared'});if(!gs.length){const unavailable=elem('option','لا توجد فئات متجانسة حاليًا',{value:''});pick.append(unavailable);pick.disabled=true}shared.append(field('اختر الفئة حسب الموسم والمطار والمدة',pick));
+  if(cohorts.length>1){const basisSelect=select('market234-cohort',cohorts.map((g,i)=>[g.cohortId,(g.comparable?'مجموعة شروط معلنة '+(i+1):'المكونات تحتاج تأكيدًا')+' · '+g.stats.count+' عرض']),selectedCohort);basisSelect.onchange=()=>{selectedCohort=basisSelect.value;calendarMonth=calendarDate=quoteValue='';render();root.querySelector('#market234-cohort')?.focus()};shared.append(field('مكونات السعر داخل الفئة',basisSelect),elem('small','قسمنا '+baseGroup.stats.count+' عرض حسب مكونات السعر المعلنة، من غير جمع الشروط المختلفة. اختر المجموعة اللي تناسبك.'))}
+  root.append(shared);
   const board=section('لوحة الأسعار المعلنة');if(!gs.length)board.append(elem('p','مفيش حاليًا عينة كافية بأساس تكلفة ثابت وموسم ومطار ومدة محددة. باقي العروض متاحة في الكتالوج بأسعارها المعلنة مع توضيح التكاليف المتغيرة أو الناقصة.'),makeBtn('استعرض كل البرامج',()=>{if(typeof g.go==='function')g.go('home')}));
   if(!current)board.append(elem('small','عدم وجود عينة لا يعني عدم وجود برامج أو أن سعرها صفر.'));
   else{
    const t=current.stats,enough=current.comparable&&t.count>=3&&t.providers>=2;
    board.append(elem('p','عينة من كتالوج سفير: '+t.count+' عرض · '+t.providers+' جهة معلنة'));
-   if(current.comparable)board.append(elem('p','الأدنى '+fmt(t.min)+' · الأعلى '+fmt(t.max)+' '+current.currency+(enough?' · الوسيط '+fmt(t.median)+' · المتوسط '+fmt(t.mean):' · عينة محدودة، لا تكفي لمؤشر سعري عام')));
-   else board.append(elem('p','بنود الشمول أو الإضافات والوجبات مختلفة أو ناقصة. مش هنجمع الأسعار في أقل سعر أو نطاق أو وسيط يوحي إنها متساوية؛ تقدر تراجع كل عرض بنفسه.'));
+   if(enough)board.append(elem('p','الأدنى '+fmt(t.min)+' · الأعلى '+fmt(t.max)+' '+current.currency+' · الوسيط '+fmt(t.median)+' · المتوسط '+fmt(t.mean)));
+   else if(current.comparable)board.append(elem('p','العينة محدودة. بنعرض الأسعار الفردية المعلنة فقط؛ مش هنطلع أقل سعر عام أو نطاق أو وسيط من عدد غير كافٍ.'));
+   else board.append(elem('p','بنود الشمول أو الإضافات والوجبات ناقصة. مش هنجمع الأسعار في أقل سعر أو نطاق أو وسيط يوحي إنها متساوية؛ تقدر تراجع كل عرض بنفسه.'));
+   if(current.basis){try{const terms=JSON.parse(current.basis);if(Array.isArray(terms)&&terms.length===3){const details=elem('details');details.append(elem('summary','مكونات السعر المعلنة في المجموعة'),...terms.map((v,i)=>elem('p',['المشمول','غير المشمول والإضافات','الوجبات'][i]+': '+(typeof g.safePublicText100==='function'?g.safePublicText100(v):String(v).replace(/https?:\/\/\S+|www\.\S+/gi,'').replace(/(?:\+?20|0)[0-9٠-٩]{9,12}/g,'')).trim())));board.append(details)}}catch(_){}}
    board.append(elem('small',t.freshnessKnown?'رصد المصدر بتاريخ بين '+t.oldest+' و'+t.newest+' · '+t.freshnessKnown+' من '+t.count+' عرض لها تاريخ مراجعة':'تواريخ المصادر غير مؤرخة؛ لا يُفترض أنها حديثة'),elem('small','الوسيط يظهر من 3 عروض متوافقة على الأقل ومن جهتين مختلفتين؛ الأرقام ليست متوسط سوق مصر كله.'));
-   if(!current.comparable)for(const r of current.rows.slice(0,10)){const row=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency+' للفرد حسب الإعلان'));if(typeof opts.openOffer==='function')row.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id,r.room)));board.append(row)}
+   if(!enough)for(const r of current.rows.slice(0,10)){const row=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency+' للفرد حسب الإعلان'));if(typeof opts.openOffer==='function')row.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id,r.room)));board.append(row)}
    if(enough){const hist=history(opts,current);board.append(elem('p',hist.label+(hist.date?' · '+hist.date+' · فرق '+fmt(hist.delta)+' '+current.currency:''),{class:'sub'}))}
   }
   if(g.SafirControl81&&g.SafirControl81.getFeed().offers.some(o=>g.SafirControl81.hasChanged(o)))board.append(elem('p','الأسعار التي عدلتها الإدارة تظهر في الكتالوج؛ لا تدخل مؤشر الأسعار الموثقة لحين مراجعة شروط السعر والطيران.',{class:'sub'}));
   const panels=[['index','مؤشر الأسعار',board]];
   // One shared exact category selector drives the calendar, price indicator and review.
   const cal=section('تقويم أسعار السفر');
-  cal.append(elem('p','المواعيد المعلنة في الفئة المختارة؛ يظهر أقل سعر للفرد فقط عند تطابق مكونات السعر المعلنة. اليوم الفاضي لا يعني إن مفيش رحلات، بس مفيش سعر مكتمل مطابق في بياناتنا.',{class:'sub'}));
+  cal.append(elem('p','المواعيد المعلنة في الفئة المختارة؛ الرقم في يوم فيه عرض واحد هو سعره المعلن؛ يظهر أقل سعر في يوم متعدد العروض فقط عند تطابق المكونات المعلنة. اليوم الفاضي لا يعني إن مفيش رحلات، بس مفيش سعر مكتمل مطابق في بياناتنا.',{class:'sub'}));
   const months=[...new Set((current?.rows||[]).filter(r=>day(r.start)).map(r=>r.start.slice(0,7)))].sort();
   if(!months.length)cal.append(elem('p','مفيش مواعيد معلنة بتاريخ محدد في الفئة دي.'));
   else{
@@ -217,7 +234,7 @@ function mount(root,opts){
    const days=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
    for(let j=1;j<=days;j++){const date=calendarMonth+'-'+String(j).padStart(2,'0'),item=by.get(date);
     if(!item){holder.append(elem('div',String(j),{class:'market66-noDate','aria-label':date+' لا يوجد سعر مطابق معلن'}));continue}
-    const b=makeBtn('',()=>{calendarDate=date;render();document.getElementById('market66-date-results')?.scrollIntoView({block:'nearest'});});b.className='market66-date';b.setAttribute('aria-pressed',String(calendarDate===date));b.setAttribute('aria-label',date+' '+(item.min!==null?'أقل سعر '+fmt(item.min)+' '+current.currency:item.rows.length+' عرض، راجع التفاصيل')+'، '+item.rows.length+' عرض');
+    const b=makeBtn('',()=>{calendarDate=date;render();document.getElementById('market66-date-results')?.scrollIntoView({block:'nearest'});});b.className='market66-date';b.setAttribute('aria-pressed',String(calendarDate===date));b.setAttribute('aria-label',date+' '+(item.min!==null?(item.rows.length===1?'سعر معلن ':'أقل سعر ')+fmt(item.min)+' '+current.currency:item.rows.length+' عرض، راجع التفاصيل')+'، '+item.rows.length+' عرض');
     b.append(elem('b',String(j)),elem('small',item.min!==null?fmt(item.min):item.rows.length+' عرض'));holder.append(b)
    }
    cal.append(holder);
@@ -233,7 +250,7 @@ function mount(root,opts){
 
   const calc=section('هل السعر ده مناسب؟'),val=input('market117-quote','number','سعر الفرد',quoteValue),out=elem('p','',{role:'status'});
   calc.append(field('سعر الفرد في نفس الفئة والعملة',val),makeBtn('راجع السعر',()=>{quoteValue=val.value;const r=quote(current,Number(quoteValue));out.textContent=r.label+(Number.isFinite(r.deltaMedian)?' فرق الوسيط: '+fmt(r.deltaMedian)+' '+current.currency:'')}),out);panels.push(['review','تقييم عرض',calc]);
-  const watch=section('صياد الفرص على جهازك');watch.append(elem('p','اختر نفس الفئة وحد أقصى لسعر الفرد. المطابقة من آخر كتالوج محمّل عند فتح الموقع أو التطبيق أو تحديثه. ده تنبيه داخل الجهاز فقط؛ مفيش إرسال بريد أو واتساب أو إشعار في الخلفية.',{class:'sub'}));
+  const watch=section('صياد الفرص على جهازك');watch.append(elem('p','اختر نفس الفئة وحد أقصى لسعر الفرد. المطابقة من آخر كتالوج محمّل عند فتح الموقع أو التطبيق أو تحديثه. ده تنبيه داخل الجهاز فقط؛ مفيش إرسال بريد أو واتساب أو إشعار في الخلفية. المكونات قد تختلف بين نتائج التنبيه؛ راجع كل عرض بنفسه.',{class:'sub'}));
   const wspec=watchSpec||current||{room:0,currency:opts.defaultCurrency||'EGP',season:'شعبان',airport:'برج العرب',days:15};
   const wr=select('market117-watchroom',ROOMS.map((v,i)=>[i,v]),wspec.room),wc=select('market117-watchcurrency',[...new Set([opts.defaultCurrency||'EGP',...gs.map(x=>x.currency),wspec.currency])].map(x=>[x,x]),wspec.currency),ws=select('market117-watchseason',SEASONS.map(x=>[x,x]),wspec.season),wa=select('market117-watchairport',AIRPORTS.map(x=>[x,x]),wspec.airport),wd=input('market117-watchdays','number','عدد الأيام',wspec.days);
   const b=input('market117-budget','number','الميزانية للفرد',budgetValue),df=input('market117-from','date','',dateFrom),dt=input('market117-to','date','',dateTo);
@@ -244,8 +261,12 @@ function mount(root,opts){
   for(const c of s.state.watches){const item=append(elem('div',undefined,{class:'market117-watch'}),elem('b',label(c)+' · حد '+fmt(c.budget)+(c.paused?' · موقوف':'')),elem('small',(c.from||c.to)?'تاريخ السفر: '+(c.from||'أي تاريخ')+' – '+(c.to||'أي تاريخ'):'أي تاريخ سفر معلوم داخل الفئة'));
    const hit=result.matches.find(m=>m.criterion.id===c.id)?.rows||[];
    item.append(elem('p',c.paused?'البحث متوقف':hit.length+' عرض مطابق حاليًا'));
-   for(const r of hit.slice(0,6)){const line=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency));if(typeof opts.openOffer==='function')line.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id,r.room)));item.append(line)}
-   if((s.state.watchAlerts134||[]).some(a=>a.watchId===c.id))item.append(makeBtn('تمت مراجعة التنبيهات',()=>{msg=ackWatch134(opts,c.id)?'تمت مراجعة التنبيهات المحلية.':'تعذر الحفظ.';render()}));item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);budgetValue=String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
+   const notifications=new Map(result.alerts.filter(a=>a.watchId===c.id).map(a=>[a.offer.id+'|'+a.offer.room,a]));
+   const ordered=hit.filter(r=>notifications.has(r.id+'|'+r.room)).concat(hit.filter(r=>!notifications.has(r.id+'|'+r.room)));
+   const addHit=(container,r)=>{const line=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency));const update=notifications.get(r.id+'|'+r.room);if(update)line.append(elem('small',Number.isFinite(update.from)&&update.from>r.price?'السعر المعلن انخفض من '+fmt(update.from)+' إلى '+fmt(r.price)+' '+r.currency:'عرض مطابق جديد في آخر بيانات محمّلة',{class:'notice'}));if(typeof opts.openOffer==='function')line.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id,r.room)));container.append(line)};
+   for(const r of ordered.slice(0,6))addHit(item,r);
+   if(ordered.length>6){const extra=elem('details');extra.append(elem('summary','اعرض باقي النتائج ('+(ordered.length-6)+')'));for(const r of ordered.slice(6))addHit(extra,r);item.append(extra)}
+   if((s.state.watchAlerts134||[]).some(a=>a.watchId===c.id))item.append(makeBtn('تمت مراجعة التنبيهات',()=>{msg=ackWatch134(opts,c.id)?'تمت مراجعة التنبيهات المحلية.':'تعذر الحفظ.';render()}));item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);selectedCohort='';budgetValue=String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
   }
   panels.push(['watch','صياد الفرص',watch]);
   const box=section('بحث بالمصري');
@@ -258,6 +279,6 @@ function mount(root,opts){
  if(g.SafirControl81)root.addEventListener('click',e=>{if(!g.SafirControl81.fresh()&&e.target?.closest?.('button')){e.preventDefault();e.stopImmediatePropagation();if(!root.querySelector('[data-market-control-stale]'))root.prepend(elem('p',g.SafirControl81.staleNote(),{class:'notice',role:'status','data-market-control-stale':''}))}},true);
  root.setAttribute('dir','rtl');root.classList.add('market117');render();return {refresh:render}
 }
-g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,serviceBasis222,comparableSample222,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,ackWatch134,scan,history,mount});
+g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,serviceBasis222,comparableSample222,cohorts234,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,ackWatch134,scan,history,mount});
 if(typeof module==='object'&&module.exports)module.exports=g.UmrahMarket117;
 })(typeof window==='object'?window:globalThis);

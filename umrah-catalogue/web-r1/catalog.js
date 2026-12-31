@@ -61,13 +61,42 @@ function moreLegacy200(){
 function cartKey(){return viewLocal?'localCart':isDemo()?'demoCart':'liveCart'}
 function getCart(){return read(cartKey(),read('pair',[]))}
 function persistCart(){save(cartKey(),pair);save('pair',pair)}
-function clearCart(){if(confirm('تفريغ سلة المقارنة؟')){pair=[];persistCart();go('compare')}}
+// The existing cart keys stay unchanged. Undo is ephemeral, scoped to that exact
+// cart/account instance, and cannot overwrite new choices or a different account.
+let compareClearUndo234=null;
+function invalidateCompareClear234(){compareClearUndo234=null}
+function compareCartWrite234(next){
+ const old=pair.slice(),key=cartKey(),expected=JSON.stringify(next);
+ try{for(const k of new Set([key,'pair'])){save(k,next);if(JSON.stringify(read(k,[]))!==expected||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+k)!==expected))throw Error('cart write')}}
+ catch(_){try{save(key,old);save('pair',old)}catch(_){}notice('تعذر حفظ التغيير؛ اختياراتك ما زالت زي ما هي.');return false}
+ pair.splice(0,pair.length,...next);return true
+}
+function clearCart(){
+ if(!pair.length||!confirm('تفريغ سلة المقارنة؟'))return;
+ const old=pair.slice(),ref=pair,key=cartKey(),accountRef=typeof accountStore65!=='undefined'?accountStore65:null;
+ if(!compareCartWrite234([]))return;
+ compareClearUndo234={old,ref,key,accountRef};go('compare');
+}
+function canUndoCompareClear234(){
+ const u=compareClearUndo234;return !!u&&active==='compare'&&pair===u.ref&&!pair.length&&cartKey()===u.key&&(typeof accountStore65!=='undefined'?accountStore65:null)===u.accountRef&&JSON.stringify(read(u.key,[]))==='[]'&&JSON.stringify(read('pair',[]))==='[]'
+}
+function undoCompareClear234(){
+ if(!canUndoCompareClear234()){invalidateCompareClear234();render();return notice('الاختيارات اتغيرت؛ مش هنستبدل السلة الحالية.')}
+ const old=compareClearUndo234.old.slice();if(!compareCartWrite234(old))return;invalidateCompareClear234();render();notice('رجعنا اختيارات المقارنة السابقة.')
+}
+function comparisonPrice234(o,r){
+ const n=o?.prices?.[r],currency=DurationPrice119.currency(o);
+ if(!Number.isFinite(n)||n<=0)return 'السعر عند الطلب';
+ if(currency==='EGP')return priceDisplay106(o,r);
+ if(!/^[A-Z]{3}$/.test(currency))return 'السعر أو العملة تحتاج تأكيدًا';
+ return (startPrice95(o)?'يبدأ من ':'')+n.toLocaleString('ar-EG',{maximumFractionDigits:2})+' '+currency
+}
 function compare(a){
  const rows=compareOrder102(pair.map(id=>a.find(o=>o.id===id)).filter(Boolean))
  let top=head('المقارنة')+savedUnavailableNotice105(unavailableSaved105(pair,a))
- if(!rows.length)return top+'<section class="card empty"><h3>لسه ما اخترتش برامج للمقارنة</h3><p class="sub space">اضغط «قارن» في أي برنامج لتضيفه للمقارنة، حتى لو من شركة تانية.</p>'+navigate('companies','شوف الشركات','primary')+navigate('home','كل البرامج','full')+'</section>'+navigate('ad','قارن بصورة إعلان','full')
+ if(!rows.length)return top+(canUndoCompareClear234()?'<section class="card" role="status"><p>فرّغنا سلة المقارنة.</p><button type="button" class="minor" onclick="undoCompareClear234()">تراجع عن التفريغ</button></section>':'')+'<section class="card empty"><h3>لسه ما اخترتش برامج للمقارنة</h3><p class="sub space">اضغط «قارن» في أي برنامج لتضيفه للمقارنة، حتى لو من شركة تانية.</p>'+navigate('companies','شوف الشركات','primary')+navigate('home','كل البرامج','full')+'</section>'+(pair.length?btn('تفريغ السلة','clearCart()','full danger'):'')+navigate('ad','قارن بصورة إعلان','full')
  return top+roomSelect('render()')+compareOriginMarkup122()+'<label>عدد البالغين في المقارنة<input type="number" min="1" max="50" value="'+compareCount+'" onchange="setCompareCount(this.value)"></label><div class="actions space">'+(rows.length>1?navigate('summary','قارن الآن ('+rows.length+')','primary'):navigate('home','أضف برنامجًا','primary'))+navigate('companies','شركات أخرى','minor')+'</div>'+
- '<div class="webCompareGridR2">'+rows.map(o=>`<section class="card picked"><span class="sub">${esc(companyName(o))}${tripBadge115(o)}</span><h3>${esc(durationCopy122(o.title))}</h3><p class="sub">${esc(durationCopy122(o.period))} · ${esc(hotelCompare122(o,"hotel").display)}</p><strong class="price">${priceDisplay106(o,room)}</strong><small> ${esc(roomPriceLabel114(room))}</small>${priceCaution95(o)?'<p class="sub">'+esc(priceCaution95(o))+'</p>':''}<div class="actions"><button onclick="go('details','${o.id}')">التفاصيل</button><button class="danger" onclick="toggle('${o.id}')">إزالة</button></div><button class="full" onclick="pinCompare102('${o.id}')">${pin102===o.id?'إلغاء تثبيت المرجع':'ثبّت كمرجع للمقارنة'}</button></section>`).join('')+'</div>'+btn('تفريغ السلة','clearCart()','full danger')+navigate('ad','قارن بصورة إعلان','full')
+ '<div class="webCompareGridR2">'+rows.map(o=>`<section class="card picked"><span class="sub">${esc(companyName(o))}${tripBadge115(o)}</span><h3>${esc(durationCopy122(o.title))}</h3><p class="sub">${esc(durationCopy122(o.period))} · ${esc(hotelCompare122(o,"hotel").display)}</p><strong class="price">${comparisonPrice234(o,room)}</strong><small> ${esc(roomPriceLabel114(room))}</small>${priceCaution95(o)?'<p class="sub">'+esc(priceCaution95(o))+'</p>':''}<div class="actions"><button onclick="go('details','${o.id}')">التفاصيل</button><button class="danger" onclick="toggle('${o.id}')">إزالة</button></div><button class="full" onclick="pinCompare102('${o.id}')">${pin102===o.id?'إلغاء تثبيت المرجع':'ثبّت كمرجع للمقارنة'}</button></section>`).join('')+'</div>'+btn('تفريغ السلة','clearCart()','full danger')+navigate('ad','قارن بصورة إعلان','full')
 }
 function webCompareTableR2(rows){
  const cols=[[roomPriceLabel114(room),o=>priceDisplay106(o,room)],['موعد السفر',o=>o.period],['مدة الرحلة',o=>o.days?daysLabel122(o.days):'غير معلن'],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments?'تقسيط معلن':'لم يُعلن تقسيط']];
@@ -81,7 +110,7 @@ function summary(a){
  const roomRows=rooms.map((r,i)=>[r,i]).filter(([r,i])=>!onlyDifferences102||new Set(rows.map(o=>compareValue102(o.prices?.[i]))).size>1);
 
  return head('مقارنة البرامج')+roomSelect('render()')+compareOriginMarkup122()+'<label><input type="checkbox" '+(onlyDifferences102?'checked':'')+' onchange="toggleDiff102(this.checked)"> اعرض اختلافات التفاصيل فقط</label>'+compareNotice119(rows)+
- webCompareTableR2(rows)+'<div class="webCompareGridR2">'+rows.map((o,i)=>`<section class="card"><span class="sub">${i+1} · ${esc(companyName(o))}${tripBadge115(o)}</span><h3>${esc(durationCopy122(o.title))}</h3><div class="sub">${esc(hotelCompare122(o,"hotel").display)} · ${esc(durationCopy122(o.period))}</div><strong class="price">${priceDisplay106(o,room)}</strong> ${compareBadge119(o,rows)}${priceCaution95(o)?'<p class="sub">'+esc(priceCaution95(o))+'</p>':''}${pin102===o.id?'<span class="pill">مرجع مثبت</span>':pinDifference102(o,rows)}</section>`).join('')+'</div>'+
- (roomRows.length?'<details><summary>أسعار التسكين للفرد</summary>'+rows.map(o=>'<div class="wide">'+esc(o.title)+' · '+esc(companyName(o))+'</div>'+roomRows.map(([r,i])=>line(r,fmt(o.prices[i]))).join('')).join('')+'</details>':'')+
+ webCompareTableR2(rows)+'<div class="webCompareGridR2">'+rows.map((o,i)=>`<section class="card"><span class="sub">${i+1} · ${esc(companyName(o))}${tripBadge115(o)}</span><h3>${esc(durationCopy122(o.title))}</h3><div class="sub">${esc(hotelCompare122(o,"hotel").display)} · ${esc(durationCopy122(o.period))}</div><strong class="price">${comparisonPrice234(o,room)}</strong> ${compareBadge119(o,rows)}${priceCaution95(o)?'<p class="sub">'+esc(priceCaution95(o))+'</p>':''}${pin102===o.id?'<span class="pill">مرجع مثبت</span>':pinDifference102(o,rows)}</section>`).join('')+'</div>'+
+ (roomRows.length?'<details><summary>أسعار التسكين للفرد</summary>'+rows.map(o=>'<div class="wide">'+esc(o.title)+' · '+esc(companyName(o))+'</div>'+roomRows.map(([r,i])=>line(r,comparisonPrice234(o,i))).join('')).join('')+'</details>':'')+
  familyCompareRows(rows)+breakdown('المواعيد والسفر',['period','days','airport','flight','first'])+breakdown('الفنادق والإقامة',['hotel','area','distance','mekkaDays','madina','madinaDays','meals'])+breakdown('السداد والخدمات',['plan','deposit','months','included','excluded'])+breakdown('ملاحظات الإعلانات',['notes'])+btn('شارك المقارنة','compare71OpenLocal()','primary')+navigate('compare','تعديل السلة','full')
 }

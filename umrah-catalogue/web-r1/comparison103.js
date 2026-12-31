@@ -55,8 +55,9 @@ function reel(rows,r){
 }
 function priceKey79(o,r){
  if(typeof eligiblePrice95!=='function'||!eligiblePrice95(o,r))return null;
- const basis=global.UmrahMarket117?.serviceBasis222(o);if(!basis)return null;
- return [r,DurationPrice119.currency(o),DurationPrice119.duration(o),basis,'included'].join('|')
+ const market=global.UmrahMarket117,basis=market?.serviceBasis222(o),season=market?.seasonOf(o),airport=market?.airportOf(o.airport);
+ if(!basis||!season||!airport||market.fareRisk95(o).fees)return null;
+ return [r,DurationPrice119.currency(o),DurationPrice119.duration(o),season,airport,basis,'included'].join('|')
 }
 function samePrice79(a,b,r){const k=priceKey79(a,r);return !!k&&k===priceKey79(b,r)}
 function groups79(rows,r){const map=new Map;for(const o of rows){const key=priceKey79(o,r);if(!key)continue;if(!map.has(key))map.set(key,[]);map.get(key).push(o)}return [...map].map(([key,rows])=>({key,rows:rows.slice().sort((a,b)=>a.prices[r]-b.prices[r])})).sort((a,b)=>a.key.localeCompare(b.key))}
