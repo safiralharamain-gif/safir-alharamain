@@ -1,1 +1,11 @@
 .request66-empty{padding:10px;background:#fbf3df;color:#3c2a17;border:1px solid #dfc58e;border-radius:12px;margin-bottom:12px;text-align:center}.request66-empty strong{font-size:1.15em}.request66-empty p{line-height:1.65;margin:6px 0}.request66-empty .primary{margin-top:5px}.request66-intro{font-size:1.04em;line-height:1.7}.request66-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.request66 label{display:flex;flex-direction:column;min-width:0}.request66-account{margin-top:14px;border:1px solid #d1bc95;padding:10px;border-radius:11px}.request66-account summary{font-weight:700;cursor:pointer}.request66 .request66-consent{display:flex;flex-direction:row;align-items:center;gap:6px;line-height:1.6}.request66 .request66-consent input{width:21px;height:21px;min-height:0}.request66-account p{line-height:1.6}.request66 a{color:inherit;text-decoration:underline} @media(max-width:360px){.request66-pair{grid-template-columns:1fr}} 
+
+/* Compact, opt-in home entry, in the existing search panel (no floating overlay). */
+.homeCustom228{margin-top:8px;border-top:1px solid var(--v1-line,#e0e5e0);padding-top:3px;color:var(--v1-ink,inherit)}
+.homeCustom228 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:var(--v1-gold-dark,inherit);list-style:none}
+.homeCustom228 summary::-webkit-details-marker{display:none}.homeCustom228 summary::after{content:'＋';margin-inline-start:auto}.homeCustom228[open] summary::after{content:'−'}
+.homeCustom228 summary svg{flex:none}.homeCustom228 p{margin:4px 0 10px;line-height:1.6;font-size:14px}
+.homeCustom228 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:8px}
+.homeCustom228 label{display:flex;flex-direction:column;min-width:0;gap:4px;font-size:14px}.homeCustom228 select,.homeCustom228 input,.homeCustom228 button{min-height:44px;max-width:100%;font-size:16px}.homeCustom228 form button{white-space:normal}
+.homeCustom228 .homeCustomReset228{margin-top:6px;background:transparent;color:inherit;border:none;text-decoration:underline}.homeCustom228 [hidden]{display:none!important}
+@media(max-width:550px){.homeCustom228 form{grid-template-columns:repeat(2,minmax(0,1fr))}.homeCustom228 form button{grid-column:1/-1}.homeCustom228 summary{font-size:14px}}
