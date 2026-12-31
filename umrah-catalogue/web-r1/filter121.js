@@ -87,7 +87,7 @@ function commitToggle156(a,next,id,heart,had,message,focusOverride=null){
  const key=heart?'fav':cartKey(),saved=JSON.stringify(next);
  try{save(key,next);if(JSON.stringify(read(key,[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+key)!==saved))throw Error();if(!heart){save('pair',next);if(JSON.stringify(read('pair',[]))!==saved||(!window.safirAccountStore65?.active()&&typeof WEB_PREFIX!=='undefined'&&localStorage.getItem(WEB_PREFIX+'pair')!==saved))throw Error()}}
  catch(e){try{save(key,old);if(!heart)save('pair',old)}catch(_){}notice('تعذر حفظ التغيير؛ جرّب تاني');return false}
- a.splice(0,a.length,...next);if(heart)window.SafirFavorites128?.onToggle(id,had);if(!heart&&!had)compareFromTrip122(id);
+ a.splice(0,a.length,...next);if(heart)window.SafirFavorites128?.onToggle(id,had);if(!heart&&!had)compareFromTrip122(id);try{window.SafirLocalBell206?.choice({heart:!!heart,had:!!had,count:next.length,previous:old.length})}catch(_){}
  const focus=focusOverride||document.activeElement?.getAttribute('onclick');const y=scrollY,v=$('viewport'),vy=v?.scrollTop||0;render();
  if(message){if(typeof renderStories121==='function'&&$('stories121Overlay'))renderStories121();if(v)v.scrollTop=vy;window.scrollTo(0,y)}
  const feedbackText=message||(heart?(had?'اتشال من المفضلة':'اتضاف للمفضلة'):(had?'اتشال من السلة':'اتضاف لسلة المقارنة'));
