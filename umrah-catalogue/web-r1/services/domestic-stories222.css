@@ -67,3 +67,25 @@ body.safirDomestic206 .dxStoryChoice222{flex:0 0 auto;min-width:0}
 body.safirDomestic206 .dxStoryScene222{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-inline:3px}
 body.safirDomestic206 .dxStoryNav222{display:grid!important;flex:0 0 auto;min-width:0}
 body.safirDomestic206 .dxStoryDialog222 .dxStoryNav222[hidden]{display:none!important}
+
+/* Published departure context only: no inferred meeting coordinates or time. */
+body.safirDomestic206 .dxMeeting223{box-sizing:border-box;background:var(--dx-card,#fff);color:var(--dx-ink,#202b2b);border:1px solid var(--dx-line,#e0e5e0);border-radius:12px;padding:9px;margin:8px 0;min-width:0;line-height:1.55}
+body.safirDomestic206 .dxMeeting223 h4{font-size:15px!important;margin:0 0 6px!important}
+body.safirDomestic206 .dxMeeting223 p{font-size:13px;line-height:1.55;margin:4px 0;overflow-wrap:anywhere}
+body.safirDomestic206 .dxMeeting223 .dxMeetingPublished223{font-weight:700}
+body.safirDomestic206 .dxMeeting223 .dxMeetingNote223{background:var(--dx-beige,#f3eadb);border-radius:8px;padding:6px}
+body.safirDomestic206 .dxMeeting223 .dxMeetingAsk223{box-sizing:border-box;min-height:44px;width:100%;font:inherit;font-size:13px;line-height:1.45;padding:7px 8px;border:1px solid var(--dx-line,#e0e5e0);border-radius:10px;background:var(--dx-beige,#f3eadb);color:var(--dx-ink,#202b2b);cursor:pointer;white-space:normal}
+body.safirDomestic206 .dxMeeting223 .dxMeetingAsk223:focus-visible{outline:3px solid #b48c4a;outline-offset:2px}
+body.safirDomestic206 .dxMeeting223 .dxMeetingStatus223:empty{display:none}
+
+/* Offer-specific published terms stay apart from child/room conditions. */
+body.safirDomestic206 .dxPolicy224{margin:7px 0!important;padding:0 8px!important;border:1px solid var(--dx-line,#e0e5e0)!important;border-radius:12px;background:var(--dx-card,#fff);color:var(--dx-ink,#202b2b);min-width:0}
+body.safirDomestic206 .dxPolicy224>summary{display:list-item;min-height:44px;padding:10px 0!important;font-size:14px;color:var(--dx-gold,#795b2c);cursor:pointer;line-height:1.45}
+body.safirDomestic206 .dxPolicy224>summary:focus-visible,body.safirDomestic206 .dxPolicyAsk224:focus-visible{outline:3px solid #b48c4a;outline-offset:2px}
+body.safirDomestic206 .dxPolicy224[open]{padding-bottom:9px!important}
+body.safirDomestic206 .dxPolicy224:not([open])>:not(summary){display:none!important}
+body.safirDomestic206 .dxPolicyBody224 p{font-size:13px;line-height:1.6;margin:7px 0;overflow-wrap:anywhere}
+body.safirDomestic206 .dxPolicyBody224 .dxPolicyIntro224{font-weight:700;color:var(--dx-ink,#202b2b);margin:0 0 4px}
+body.safirDomestic206 .dxPolicyBody224 .dxPolicyClarify224{padding:7px;background:var(--dx-beige,#f3eadb);border-radius:8px}
+body.safirDomestic206 .dxPolicyAsk224{box-sizing:border-box;min-height:44px;width:100%;font:inherit;font-size:13px;line-height:1.45;padding:7px 8px;border:1px solid var(--dx-line,#e0e5e0);border-radius:10px;background:var(--dx-beige,#f3eadb);color:var(--dx-ink,#202b2b);cursor:pointer;white-space:normal}
+body.safirDomestic206 .dxPolicyAsk224[hidden],body.safirDomestic206 .dxPolicyStatus224:empty{display:none!important}

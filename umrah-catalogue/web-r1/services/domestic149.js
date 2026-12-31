@@ -15,7 +15,7 @@ function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillS
 
  const clearDraft=()=>{if(priorDraft&&notes.value.startsWith(priorDraft)){notes.value=notes.value.slice(priorDraft.length).replace(/^\n+/,'')}resetFamily();priorDraft='';priorOffer=''};
  for(const control of [dest,date,duration])control.addEventListener('input',()=>{if(!applying&&priorDraft){if(control!==date&&date.value===priorDate)date.value='';if(control!==duration&&duration.value===priorDuration)duration.value='';clearDraft();priorDate=priorDuration=priorDest=''}});
- function applyRequest(b,selection=null){
+ function applyRequest(b,selection=null,context=''){
    applying=true;clearDraft();
    if(![...dest.options].some(o=>o.value===b.dataset.dest)){const o=document.createElement('option');o.value=o.textContent=b.dataset.dest;dest.append(o);}
    dest.value=b.dataset.dest;date.value=b.dataset.date;duration.value=b.dataset.duration;
@@ -23,7 +23,7 @@ function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillS
    const link=b.closest('[data-dx-card]').querySelector('[data-dx-link]')?.href||'',url=link?new URL(link):null;
    const tierLabel=selection?selection.tierLabel:$('dx-budget-tier').selectedOptions[0].textContent;
    if(selection&&url)url.searchParams.set('room',selection.tier);
-   priorDraft=b.dataset.draft+'\nالتسكين المختار للاستفسار: '+tierLabel+'؛ السعر النهائي حسب تأكيد الشركة.\nرابط البرنامج: '+(url?.href||'');
+   priorDraft=b.dataset.draft+'\nالتسكين المختار للاستفسار: '+tierLabel+'؛ السعر النهائي حسب تأكيد الشركة.\nرابط البرنامج: '+(url?.href||'')+context;
    if(selection){
      const set=(name,value)=>{const el=get(name);if(!el)return;familyFields.push({el,old:el.value,generated:String(value)});el.value=String(value);el.dispatchEvent(new Event('input',{bubbles:true}))};
      set('عدد الكبار',selection.adults);set('عدد الأطفال',selection.ages.length);
@@ -35,6 +35,33 @@ function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillS
    $('request').scrollIntoView({block:'start'});notes.focus({preventScroll:true});
  }
  for(const b of document.querySelectorAll('[data-dx-request]'))b.addEventListener('click',()=>applyRequest(b));
+ function applyInquiryContext224(b,id,context){
+   if(priorDraft&&priorOffer===id&&notes.value.startsWith(priorDraft)){
+     // Keep an already transferred family, room, prior explicit questions
+     // and customer-authored notes; preserve the managed family suffix.
+     if(!priorDraft.includes(context)){
+       const old=priorDraft,base=familyDraft?priorDraft.slice(0,-familyDraft.length):priorDraft;
+       priorDraft=base+context+familyDraft;notes.value=priorDraft+notes.value.slice(old.length);
+       notes.dispatchEvent(new Event('input',{bubbles:true}));
+     }
+     $('request').scrollIntoView({block:'start'});notes.focus({preventScroll:true});return;
+   }
+   applyRequest(b,null,context);
+ }
+ document.addEventListener('dx:departure-request223',e=>{
+   const d=e.detail,card=cards.find(c=>c.dataset.id===d?.id),b=card?.querySelector('[data-dx-request]');
+   const published=window.SafirDomesticStory222?.forCard(d?.id)?.meetingPoint;
+   if(!b||!published||published!==d?.published)return;
+   const context='\nالانطلاق كما هو منشور للبرنامج: '+published+'\nاستفساري: من فضلكم أكدوا نقطة التجمع الدقيقة والموعد ووقت الوصول.';
+   applyInquiryContext224(b,d.id,context);
+ });
+ document.addEventListener('dx:policy-request224',e=>{
+   const id=e.detail?.id,card=cards.find(c=>c.dataset.id===id),b=card?.querySelector('[data-dx-request]');
+   const published=card?[...card.querySelectorAll('.dxPolicy224 [data-dx-policy-published]')].map(el=>el.textContent.trim()).filter(Boolean):[];
+   if(!b||!published.length)return;
+   const context='\nشروط السداد والإلغاء المنشورة للبرنامج:\n'+published.join('\n')+'\nاستفساري: من فضلكم أكدوا شروط السداد والتعديل والإلغاء وأي رسوم أو استرداد غير مذكور.';
+   applyInquiryContext224(b,id,context);
+ });
  document.addEventListener('dx:family-request',e=>{
    const d=e.detail,b=cards.find(c=>c.dataset.id===d?.id)?.querySelector('[data-dx-request]');
    if(!b||!Number.isInteger(d.adults)||d.adults<1||d.adults>1000||!['single','double','triple'].includes(d.tier)||!Array.isArray(d.ages)||d.ages.length>2||!d.ages.every(a=>Number.isInteger(a)&&a>=0&&a<=17))return;
@@ -219,7 +246,7 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
    const card=cards.find(c=>c.dataset.id===r.id);if(!card)return null;
    const field=name=>{const row=[...card.querySelectorAll('dl div')].find(x=>x.querySelector('dt')?.textContent.trim().startsWith(name));return row?.querySelector('dd')?.textContent.trim()||''};
    const included=Array.isArray(r.included)?r.included.map(String):[],excluded=Array.isArray(r.excluded)?r.excluded.map(String):[];
-   return Object.freeze({id:r.id,title:r.title,destination:r.destination,property:r.property,departureDate:r.departureDate,start:r.start,end:r.end,days:r.days,nights:r.nights,origin:r.originLocationPublished||r.origin,transport:field('النقل'),board:field('الوجبات'),included:Object.freeze(included),excluded:Object.freeze(excluded),
+   return Object.freeze({id:r.id,title:r.title,destination:r.destination,property:r.property,departureDate:r.departureDate,start:r.start,end:r.end,days:r.days,nights:r.nights,origin:r.originLocationPublished||r.origin,baseOrigin:r.origin,meetingPoint:typeof r.originLocationPublished==='string'?r.originLocationPublished:'',transport:field('النقل'),board:field('الوجبات'),included:Object.freeze(included),excluded:Object.freeze(excluded),
      explicitReturn:included.find(x=>/العودة/.test(x)&&/[0-9٠-٩]/.test(x)&&/طيران|قطار|أتوبيس/.test(x))||'',variableTransport:!!r.priceBasis});
  }
  window.SafirDomesticStory222=Object.freeze({
@@ -227,6 +254,15 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
    offersFor(destination){
      const matches=records.filter(r=>current(r)&&(r.destination===destination||(r.destination==='الأقصر وأسوان'&&['الأقصر','أسوان'].includes(destination))));
      return matches.sort((a,b)=>Number(b.destination===destination)-Number(a.destination===destination)).map(storyRecord222).filter(Boolean);
+   },
+   askDeparture(id){
+     const r=byId.get(id);if(!r||!current(r)||typeof r.originLocationPublished!=='string'||!r.originLocationPublished)return false;
+     document.dispatchEvent(new CustomEvent('dx:departure-request223',{detail:{id:r.id,published:r.originLocationPublished}}));return true;
+   },
+   askPolicy(id){
+     const r=byId.get(id),card=cards.find(c=>c.dataset.id===id);
+     if(!r||!current(r)||!card?.querySelector('.dxPolicy224 [data-dx-policy-published]'))return false;
+     document.dispatchEvent(new CustomEvent('dx:policy-request224',{detail:{id:r.id}}));return true;
    },
    openOffer(id){
      const r=byId.get(id),card=cards.find(c=>c.dataset.id===id);if(!r||!card||!current(r))return false;

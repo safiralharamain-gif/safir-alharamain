@@ -8,7 +8,7 @@ const date=iso=>{
  try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric',timeZone:'Africa/Cairo'}).format(new Date(iso+'T12:00:00Z'))}catch{return iso}
 };
 const list=items=>{const u=n('ul');for(const item of items)u.append(n('li',item));return u};
-function timeline(r){
+function timeline(r,compactOrigin=false){
  const box=n('section',null,'dxTimeline222');box.setAttribute('aria-label','مسار الرحلة حسب المواعيد المنشورة');
  box.append(n('h4','مسار الرحلة المنشور'));
  const ol=n('ol');
@@ -17,7 +17,7 @@ function timeline(r){
    const content=n('div');content.append(n('strong',title),n('p',when,'dxTimelineDate222'));
    if(desc)content.append(n('p',desc));li.append(dot,content);ol.append(li);
  }
- stage('الانطلاق المعلن',date(r.departureDate),[r.origin,r.transport].filter(Boolean).join(' · '));
+ stage('الانطلاق المعلن',date(r.departureDate),[compactOrigin?r.baseOrigin:r.origin,r.transport].filter(Boolean).join(' · '));
  stage('الإقامة المنشورة',date(r.start)+' – '+date(r.end),[r.property,r.board,Number.isInteger(r.nights)?(r.nights===2?'ليلتان إقامة':r.nights===1?'ليلة إقامة':r.nights+' ليالٍ إقامة'):''].filter(Boolean).join(' · '));
  if(r.explicitReturn)stage('العودة المعلنة',r.explicitReturn,'توقيت الوصول يحتاج تأكيدًا.');
  else stage('نهاية الإقامة المعلنة',date(r.end),'توقيت العودة والوصول يحتاج تأكيدًا.');
@@ -25,10 +25,21 @@ function timeline(r){
  if(r.variableTransport)box.append(n('p','تكلفة وسيلة النقل تحتاج تأكيدًا حسب تفاصيل العرض.','dxTimelineNote222'));
  return box;
 }
+function meetingCard(r){
+ const box=n('section',null,'dxMeeting223');box.setAttribute('aria-label','نقطة التجمع والانطلاق');
+ box.append(n('h4','نقطة التجمع والانطلاق'),n('p',r.meetingPoint||'مكان الانطلاق الدقيق غير منشور.','dxMeetingPublished223'),n('p','نقطة التجمع الدقيقة وموعدها ووقت الوصول يحتاجوا تأكيد من الشركة.','dxMeetingNote223'));
+ const ask=n('button','اسأل عن نقطة التجمع والموعد','dxMeetingAsk223');ask.type='button';
+ const status=n('p',null,'dxMeetingStatus223');status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+ ask.addEventListener('click',()=>{if(!source.askDeparture(r.id))status.textContent='البرنامج ده مش موجود حاليًا ضمن العروض المنشورة. اطلب استفسارًا جديدًا.';else status.textContent=''});
+ if(!r.meetingPoint)ask.disabled=true;
+ box.append(ask,status);return box;
+}
 for(const card of D.querySelectorAll('[data-dx-card][data-id]')){
  const detail=card.querySelector('.dxMore221'),r=source.forCard(card.dataset.id);
  if(!detail||!r||detail.querySelector('.dxTimeline222'))continue;
- const summary=detail.querySelector(':scope > summary');if(summary)summary.after(timeline(r));else detail.prepend(timeline(r));
+ const summary=detail.querySelector(':scope > summary'),steps=timeline(r,true),meeting=meetingCard(r);if(summary)summary.after(meeting,steps);else detail.prepend(meeting,steps);
+ const policy=detail.querySelector('.dxPolicy224'),ask=policy?.querySelector('.dxPolicyAsk224'),status=policy?.querySelector('.dxPolicyStatus224');
+ if(ask&&status){ask.hidden=false;ask.addEventListener('click',()=>{if(!source.askPolicy(r.id))status.textContent='البرنامج ده مش موجود حاليًا ضمن العروض المنشورة. اطلب استفسارًا جديدًا.';else status.textContent=''})}
 }
 // Each existing photograph is the story entry. The existing carousel is not
 // duplicated; previous/next/play, caption and attribution remain in place.
