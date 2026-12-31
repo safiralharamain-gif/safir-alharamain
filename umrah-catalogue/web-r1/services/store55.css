@@ -33,3 +33,13 @@ html.safirService43 .storeFloatCart57{bottom:calc(78px + env(safe-area-inset-bot
 .storeListItem>div:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .storeProductArt.detail{min-height:140px}
 @media(max-width:650px){.storeProductArt{min-height:100px;padding:10px 6px}.storeProductArt svg{width:78px;height:78px}.storeProductText{padding:8px;gap:2px}.storeCurrent205{font-size:17px}.storeFormer205{gap:4px}.storeQuote205{font-size:12px}.storePriceBlock205{margin-top:6px}.storeProductArt.detail{min-height:130px}}
+
+/* Scope to future documented variants. Generic inquiry cards stay unchanged. */
+.storeVariant222{display:grid;gap:8px;min-width:0;padding:12px;margin:12px 0;border:1px solid var(--line,#e0e5e0);border-radius:12px;color:inherit}
+.storeVariant222 label{display:grid;gap:5px;min-width:0;margin:0;font-weight:bold}
+.storeVariant222 select{width:100%;max-width:100%;min-width:0;min-height:44px;padding:8px;color:inherit;font:inherit;border:1px solid var(--line,#e0e5e0);border-radius:8px;background:var(--surface,#fff)}
+.darkType .storeVariant222 select{background:#302b23;color:#f8f4e8}
+.storeVariant222 button,.storeVariantLine222 .storeQty button{min-height:44px}
+.storeVariant222 button:disabled{opacity:.65;cursor:not-allowed}
+#cartList [data-v-clear222]{margin:8px 0;min-height:44px}
+.storeVariantLine222 b,.storeVariantLine222 small{overflow-wrap:anywhere}
