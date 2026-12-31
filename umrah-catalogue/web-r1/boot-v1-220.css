@@ -1,0 +1,90 @@
+/* R220 initial V1 shell: scoped to the existing boot marker only.
+ * The real catalogue owns data, search, signup, motion and navigation after render. */
+#bootStatusBar220,#bootWelcome220{display:none}
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #bootPersonal117,
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #bootUtility117{display:none!important}
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27):not(:has(#control81-status:not([hidden]))) #bootStatusBar220{
+ display:block;background:var(--v1-beige)!important;color:var(--v1-ink)!important;max-width:1180px;margin:8px auto!important;padding:8px 14px;font-size:13px;text-align:center
+}
+html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220{
+ display:grid!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(76px,auto);align-items:center;gap:5px;
+ min-height:71px;width:100%;padding:2px 4px;margin:0 0 3px;border:1px solid var(--v1-line);border-inline-start:4px solid var(--v1-gold);
+ border-radius:14px;background:var(--v1-surface);color:var(--v1-ink);direction:rtl
+}
+#bootWelcome220 .bootJoin220{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5px;min-width:0}
+#bootWelcome220 .bootJoin220 button,#bootWelcome220 .bootPrefs220{
+ display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;min-width:0;
+ padding:4px 5px;margin:0;border:1px solid #88632a;border-radius:10px;background:var(--v1-surface);color:var(--v1-gold-dark);font-family:inherit;font-weight:700;font-size:13px;line-height:1.4;text-align:center;white-space:normal
+}
+#bootWelcome220 .bootJoin220 button:first-child{background:#88632a;color:#fff}
+body.darkType #bootWelcome220 .bootJoin220 button:first-child{background:#d4b070;color:#30271b;border-color:#d4b070}
+#bootWelcome220 .bootPrefs220{border-color:var(--v1-line);font-size:12px;white-space:nowrap}
+@media(min-width:768px){
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220{
+ grid-template-columns:minmax(0,460px) minmax(90px,auto);justify-content:center;gap:8px;padding:4px 8px;min-height:75px
+ }
+}
+@media(max-width:767px){
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27):not(:has(#control81-status:not([hidden]))) #bootStatusBar220{margin:5px auto!important;padding:5px 10px;font-size:12px;line-height:1.5}
+ #bootWelcome220 .bootJoin220 button{font-size:12px}
+ #bootWelcome220 .bootPrefs220{font-size:11px}
+}
+/* Preserve the final header height and compact nav before its real handlers exist. */
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37::after{
+ content:"☰ القائمة";display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid var(--v1-line);border-radius:12px;color:var(--v1-ink);font-size:14px;font-weight:700;white-space:nowrap
+}
+@media(min-width:1100px){
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37>*:nth-child(n+4){display:none!important}
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #nav button[data-boot-compare220],html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #nav button[data-boot-fav220]{display:flex!important;align-items:center;justify-content:center;min-width:44px!important;min-height:44px!important;font-size:0!important;background:transparent!important;border:0!important}
+ #nav button[data-boot-compare220]::before{content:"🛒";font-size:19px;line-height:1}
+ #nav button[data-boot-fav220]::before{content:"♡";font-size:23px;line-height:1}
+}
+@media(max-width:1099px){
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37>*{display:none!important}
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #page>#v1Opening{color:white}
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #page .bootSearchControls220{display:grid!important}
+body:has(#portalBootR27) .v1FeaturePause219:disabled{cursor:wait}
+@media(prefers-reduced-motion:reduce){body:has(#portalBootR27) .v1FeaturePause219:disabled{display:none!important}}
+/* The disabled airport/needs controls reserve the real search area's space.
+ * They contain labels, not data, prices, results or availability claims. */
+body:has(#portalBootR27) #page .bootAirport220{box-sizing:border-box;margin:0 0 10px;padding:13px 13px 11px;border:1px solid var(--v1-line);border-radius:16px;background:var(--v1-surface);color:var(--v1-ink);min-width:0;direction:rtl;text-align:right}
+body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px}
+body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head strong{font-size:16px;font-weight:800}
+body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head small{font-size:11px;color:var(--v1-muted)}
+body:has(#portalBootR27) #page .bootAirport220 .r25-airport-choices{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+body:has(#portalBootR27) #page .bootAirport220 .r25-airport-btn{box-sizing:border-box;width:auto;min-height:44px;height:auto;padding:6px 4px;border:1px solid #bda67b;border-radius:11px;background:var(--v1-surface);color:var(--v1-gold-dark);font-size:13px;line-height:1.45;font-weight:700;box-shadow:none}
+body:has(#portalBootR27) #page .bootAirport220 .r25-airport-btn[aria-pressed=true]{background:#82602b;color:#fff}
+body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports{display:flex;align-items:center;gap:7px;margin:9px 0 0!important;min-width:0;flex-wrap:wrap}
+body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports span{font-size:11px;white-space:nowrap}
+body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports select{flex:1 1 175px;min-width:0;width:auto;height:39px;padding:4px 6px;border:1px solid #c9b78f;border-radius:9px;color:var(--v1-ink);background:var(--v1-surface);font-size:12px}
+body:has(#portalBootR27) #page .bootNeeds220{min-height:36px;padding:6px 8px;border:1px solid var(--v1-line);border-radius:10px;background:var(--v1-surface);font-weight:700;color:var(--v1-ink);text-align:start}
+@media(min-width:1000px){
+ body:has(#portalBootR27) #page .bootAirport220{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 20px;padding:18px;margin-bottom:14px;align-items:center}
+ body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head{grid-column:1/-1;margin:0}
+ body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head strong{font-size:25px}
+ body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head small{font-size:17px}
+ body:has(#portalBootR27) #page .bootAirport220 .r25-airport-btn{font-size:19px;min-height:60px}
+ body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports span{font-size:16px}
+ body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports select{font-size:17px;min-height:60px}
+}
+/* Existing slow-recovery status and links stay usable. Don't switch back to old
+ * skeleton layout when the boot watchdog fires. */
+html.safirHomeV1[data-boot117="home"][data-safir-boot-slow219] body:has(#portalBootR27) #page>#v1Opening{display:grid!important}
+html.safirHomeV1[data-boot117="home"][data-safir-boot-slow219] body:has(#portalBootR27) #page>#bootServices220{display:block!important}
+html.safirHomeV1[data-boot117="home"][data-safir-boot-slow219] body:has(#portalBootR27) #page .bootSearchControls220{display:grid!important}
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #page>#bootServices220{max-width:100%;margin:0!important;padding:18px!important;background:var(--v1-surface)!important;border:1px solid var(--v1-line)!important;border-radius:var(--v1-radius)!important}
+
+/* Match measured V1 mobile header and bottom tab bar before their real modules. */
+html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37::after{box-sizing:border-box;height:44px;min-height:44px}
+@media(max-width:1099px){
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webHeaderInnerR2{min-height:91px!important}
+ html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220{margin-bottom:7px}
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav{
+  position:fixed!important;inset:auto 9px 6px 9px!important;width:calc(100vw - 18px)!important;max-width:none!important;min-height:60px!important;height:60px!important;box-sizing:border-box!important;gap:2px!important;
+  margin:0!important;padding:4px!important;background:var(--v1-surface)!important;border:1px solid #d3b780!important;border-radius:18px!important;box-shadow:0 2px 12px #202b2b1a!important;z-index:65!important
+ }
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav button{font-size:10px!important;line-height:1.25!important;padding:4px 1px!important;width:auto!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important;border-radius:12px!important;box-shadow:none!important}
+ html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav button.sel{background:var(--v1-beige)!important;border-color:var(--v1-gold)!important;color:var(--v1-ink)!important}
+}
