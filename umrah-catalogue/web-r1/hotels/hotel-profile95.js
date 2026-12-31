@@ -463,7 +463,7 @@ function hotelHeroMedia165(api){
 // Shared exact-property photo registry: no effect when no approved local media.
 function loadHotelMedia115(){
  const loadScript=name=>new Promise((ok,no)=>{const x=D.createElement('script');x.src=new URL(name,ROOT).href;x.onload=ok;x.onerror=no;D.head.append(x)});
- loadScript('hotel-media115.js?site=release220').then(()=>loadScript('hotel-photo115.js?site=release220')).then(()=>loadScript('hotel-share116.js?site=portrait219')).then(()=>{
+ loadScript('hotel-media115.js?site=release223').then(()=>loadScript('hotel-photo115.js?site=release220')).then(()=>loadScript('hotel-share116.js?site=portrait219')).then(()=>{
   const api=g.SafirHotelPhoto115;if(!api)return;
   const css=D.createElement('link');css.rel='stylesheet';css.href=new URL('hotel-photo115.css?site=release220',ROOT).href;D.head.append(css);
   if(TARGET){const anchor=D.querySelector('.facts')||D.getElementById('programmes'),gallery=api.profileGallery(TARGET),legacy=D.querySelector('main .hotel-media-section#photo');if(anchor&&gallery&&!(legacy&&gallery.includes('hotelCitySection189')))api.appendMarkup(anchor,gallery,'beforebegin');const loc=D.querySelector('.official');if(loc&&!(["madina:موفنبيك انوار المدينه","hotel:موفنبيك هاجر مكه","hotel:سويس اوتيل المقام","madina:اركان المنار"].includes(TARGET)&&D.querySelector('script[src*="operator179.js"]')))api.appendMarkup(loc,api.locationMarkup(TARGET));hotelHeroMedia165(api)}

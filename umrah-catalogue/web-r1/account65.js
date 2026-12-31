@@ -125,7 +125,7 @@ function status(t){if(out&&out.textContent!==t)out.textContent=t}
 window.SafirEntryState206=()=>NATIVE?'native':validUser(auth?.currentUser)||ready?'account':loading||!btn&&(local.get(FLAG)==='1'||session.get()==='1')?'pending':'guest';
 /* R222 candidate: transfer one explicit saved guest choice into verified Google account only. */
 let transferBoxR222=null,transferR222=null,lastChoiceR222=null,privateModuleR222=null;
-const privateLoadR222=()=>privateModuleR222||(privateModuleR222=import('./account-choice-handoff65.mjs').catch(e=>{privateModuleR222=null;throw e}));
+const privateLoadR222=()=>privateModuleR222||(privateModuleR222=import('./account-choice-handoff65.mjs?site=release223').catch(e=>{privateModuleR222=null;throw e}));
 const verifiedSessionR222=()=>ready&&currentAccount65()?{uid:user.uid,serial,ready:true}:null;
 const exactPublicR222=id=>ownerValidId81(id)&&typeof data==='function'&&data().some(o=>o.id===id&&publicEligibleOffer105(o)&&!isHidden102(o));
 function transferCurrentR222(s){return !!s&&ready&&s.serial===serial&&user?.uid===s.uid&&currentAccount65(user,s.serial)}
