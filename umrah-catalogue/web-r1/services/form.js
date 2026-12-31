@@ -92,10 +92,11 @@ window.SafirServicePhoto127=(()=>{
   const go=()=>{if(current())return true;status.textContent='الطلب اتغير. جهّزه من جديد قبل المشاركة.';return false};
   const textActions=el('div','','actions'),openText=button('افتح واتساب بالرسالة'),openWebText=button('افتح واتساب ويب بالرسالة'),copy=button('انسخ الرسالة'),copyNumber=button('انسخ الرقم');
   const manual=el('div');panel.append(textActions,manual);
+  let localHistory230=null;const attachHistory230=()=>{if(current()&&!localHistory230)localHistory230=window.SafirTripFile230?.mountServiceReview(panel,host,current)};attachHistory230();if(!window.SafirTripFile230)document.addEventListener('safir-tripfile-ready230',attachHistory230,{once:true});
   function chat(asWeb,withImage=false){
    if(!go())return;const number=String(chosenPhone());if(!/^20\d{10}$/.test(number)){status.textContent='تعذر تحميل رقم التواصل. حدّث الصفحة وحاول مرة أخرى.';return}
    const url=(asWeb?'https://web.whatsapp.com/send?phone='+number+'&text=':'https://wa.me/'+number+'?text=')+encodeURIComponent(message);
-   const link=el('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();
+   const link=el('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();localHistory230?.opened();
    status.textContent=withImage?'راجع النص في المحادثة وأرفق الصورة اللي حفظتها قبل الإرسال.':'راجع النص في المحادثة واضغط إرسال بنفسك لو مناسب.';
   }
   openText.onclick=()=>chat(false);openWebText.onclick=()=>chat(true);openWebText.hidden=!web;
