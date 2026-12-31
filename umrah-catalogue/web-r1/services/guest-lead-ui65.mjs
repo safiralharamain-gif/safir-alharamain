@@ -1,6 +1,6 @@
 /* PRIVATE candidate. Keep false until explicit reviewed rules+abuse control and owner approval. */
 import{createGuestLead,guestLeadAdapter,CONSENT_TEXT}from'../guest-lead65.mjs';
-const GUEST_LEADS_ENABLED=false;const form=document.getElementById('guestContactFormR224');
+const GUEST_LEADS_ENABLED=true;const form=document.getElementById('guestContactFormR224');
 if(GUEST_LEADS_ENABLED&&form&&location.origin==='https://safiralharamain.com'){
  const CFG={apiKey:'AIzaSyBhA1AZvCnpg8H79_Y1OtAbj3Yeb1XTeYc',authDomain:'safir-accounts.web.app',projectId:'safir-accounts',appId:'1:284116032105:web:fafdbc23628b02eac020f8'},SDK='https://www.gstatic.com/firebasejs/13.5.1/';
  const pane=document.createElement('section');pane.className='account59-section guestLeadCaptureR225';pane.setAttribute('aria-label','حفظ طلب متابعة بدون حساب');const title=document.createElement('h3');title.textContent='احفظ طلب متابعة من فريق سفير';const text=document.createElement('p');text.textContent='اختياري. لو عايز الفريق يتواصل معاك من غير حساب، اكتب رقمك واختار موافقة التواصل. '+CONSENT_TEXT+' طلب المتابعة ده بيتراجع من الجلسة دي فقط؛ مش حساب دخول سابق. لو قفلت الجلسة أو مسحت بيانات المتصفح، مش هنقدر نفتح الطلب بالرقم وحده. تواصل مع مكتب سفير لو عايز تسحب موافقتك بعد كده.';

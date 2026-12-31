@@ -142,7 +142,7 @@ function ownerContactScanR224(){
 
 /* PRIVATE separate assignment and employee entry gates. False means no role read or UI. */
 const CONTACT_ASSIGNMENT_R225_ENABLED=false;
-const EMPLOYEE_CONTACT_R225_ENABLED=false;
+const EMPLOYEE_CONTACT_R225_ENABLED=true;
 let staffContactButtonR225=null,staffContactHostR225=null,staffContactViewR225=null,staffContactTicketR225=0,staffContactAllowedR225=false;
 function staffContactClearR225(){staffContactTicketR225++;staffContactAllowedR225=false;staffContactViewR225?.clear();staffContactViewR225=null;staffContactHostR225?.remove();staffContactHostR225=null;staffContactButtonR225?.remove();staffContactButtonR225=null}
 const staffContactCurrentR225=(uid,s)=>EMPLOYEE_CONTACT_R225_ENABLED&&staffContactAllowedR225&&ready&&user?.uid===uid&&serial===s&&currentAccount65(user,s)&&navigator.onLine!==false;
@@ -208,7 +208,7 @@ window.SafirAccountChoicePromptR222=(id,heart,added)=>{
 
 /* PRIVATE candidate. Enable only after separately approved customerContacts rule deployment+verification.
    No SMS, phone-based auth, role changes, or unsupported controls when off. */
-const CUSTOMER_CONTACT_R224_ENABLED=false;
+const CUSTOMER_CONTACT_R224_ENABLED=true;
 let contactPaneR224=null,contactControllerR224=null,contactImportR224=null,contactGenerationR224=0;
 const contactSessionR224=()=>ready&&currentAccount65()?{uid:user.uid,serial,ready:true}:null;
 const contactCurrentR224=s=>!!s&&ready&&s.serial===serial&&user?.uid===s.uid&&currentAccount65(user,s.serial);
