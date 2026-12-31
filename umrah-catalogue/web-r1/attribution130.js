@@ -20,4 +20,4 @@ window.SafirAttribution130=Object.freeze({keys:Object.freeze(K.slice()),field,de
 })()
 
 /* R206 independent entry rail: same-origin UI assets only, no campaign or account data. */
-;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=account231';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();
+;(()=>{const d=document,base='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(base)||d.querySelector('script[data-safir-entry206]'))return;const s=d.createElement('script');s.src=base+'entry-rail206.js?v=account232';s.dataset.safirEntry206='1';s.defer=true;d.head.append(s)})();

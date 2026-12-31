@@ -268,3 +268,6 @@ html.safirHomeV1 body:not(.bookingOpen126) #page:has(#v1Opening){
 html.safirHomeV1 body.largeType #page #v1Opening{
  width:100%!important;margin-inline:0!important;border-radius:var(--v1-radius);
 }
+
+/* R232 desktop opening has breathing room without pushing the search off screen. */
+@media(min-width:768px){html.safirHomeV1 #v1Opening figure{min-height:278px}html.safirHomeV1 #v1Opening .v1OpeningCopy{padding:24px clamp(24px,3.2vw,46px);gap:10px}html.safirHomeV1 #v1Opening .v1OpeningCopy h1{font-size:clamp(30px,3.1vw,44px);line-height:1.3}html.safirHomeV1 #v1Opening .v1OpeningCopy p{line-height:1.65}html.safirHomeV1 #v1Opening figure img{width:min(100%,420px)}}

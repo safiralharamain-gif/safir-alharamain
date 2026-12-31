@@ -224,7 +224,7 @@
    guest.setAttribute('aria-label','كمّل كزائر بالملفات اللازمة فقط من غير تخصيص اختياري');
    choices.append(accept,guest);actions.append(choices);panel.append(actions);
    const prefs=E('details','loc201Prefs locCookieInfo220'),summary=E('summary','locCookieSummary220');
-   summary.append(E('span','locCookiePurpose220','بنستخدم ملفات تعريف الارتباط عشان نرشّح لك أفضل البرامج من منطقتك وأقرب مطار لو اخترت محافظتك.'),E('span','locCookieMore220','مزيد من المعلومات'));
+   summary.append(E('span','locCookiePurpose220','ملفات تعريف الارتباط بتساعدنا نرشّح لك برامج من منطقتك.'),E('span','locCookieMore220','مزيد من المعلومات'));
    prefs.append(summary);
    const explanation=E('p','loc201Explain','هنحفظ اسم المحافظة فقط على جهازك بعد موافقتك. تقدر تغيّره أو تلغيه في أي وقت.');
    const row=E('div','loc52Entry');const lab=E('label','', 'المحافظة');select=E('select','');select.id='loc195Province';select.setAttribute('aria-label','اختار محافظتك');select.append(new Option('اختار المحافظة',''));for(const g of govOrder(PROVINCES))select.append(new Option(g,g));lab.append(select);row.append(lab);

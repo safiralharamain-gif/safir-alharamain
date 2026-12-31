@@ -37,7 +37,7 @@ function sync(){
  a.append(visual,copy,amount,note);
  a.addEventListener('click',e=>{if(!freshCurrent()||!defaultContext()){e.preventDefault();clear();return}const now=offers(r).find(x=>x.id===o.id);if(!now||snapshot115(now)!==leadSnapshot||priceDisplay106(now,r)!==price||priceCaution95(now)!==warning||room!==r){e.preventDefault();lastReady=false;sync();if(typeof notice==='function')notice('تم تحديث العرض، راجع السعر الحالي قبل المتابعة.');return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||typeof go!=='function'||!activeBooking112(o.id))return;e.preventDefault();const old=trip72States.get(o.id);trip72States.set(o.id,trip81Norm(old?{...old,r,quote:null,fromLink:false}:{r,a:1,pay:'ask',quote:null,fromLink:false}));go('details',o.id)});
  a.addEventListener('pointerdown',()=>{holdUntil187=Date.now()+15000});a.addEventListener('focusin',()=>{holdUntil187=Date.now()+15000});
- wrap.append(a)
+ const anchor=D.querySelector('#page > .v1HomeControlRow')||D.querySelector('#page > #serviceStrip139');if(anchor)anchor.after(a);else wrap.append(a)
 }
 window.safirMountLead119=sync;
 // Replace only the existing teaser; no home render, no network, no animation
