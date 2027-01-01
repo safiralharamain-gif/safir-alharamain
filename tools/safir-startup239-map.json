@@ -64,9 +64,10 @@
         "cards234.css",
         "cards-detail238.css",
         "layout238.css",
-        "theme-accessibility238.css"
+        "theme-accessibility238.css",
+        "cards-actions292.css"
       ],
-      "sha256": "4e5b22fd72929a77e54b300b11fe35931944fd9211d15c03e6ffa9fd8b72b6d0"
+      "sha256": "6d3f9c995446fd2f7bffce7ed344cc1b7c8632b7c8fdfb52c8874fa16ad5aa15"
     }
   ],
   "scripts": [
@@ -100,7 +101,7 @@
     },
     {
       "src": "profiles.js?site=release229",
-      "sha256": "ab63b181801cd36f162992f433e9b218cf5ccf8717acc9e5643bec37f7aff9dc"
+      "sha256": "55b299b1bc60b9420a06945c414553e9c2fa7dff00c54ec6efde6693111b6b0c"
     },
     {
       "src": "seed.js?site=share203",

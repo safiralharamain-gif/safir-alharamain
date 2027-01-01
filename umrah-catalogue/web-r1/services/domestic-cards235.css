@@ -91,3 +91,14 @@ html body.safirDomestic206 .dxArtSummary235 h3,html body.safirDomestic206 .dxArc
 .dxIslamicDetails282{margin:8px 0;padding:0 10px;border:1px solid var(--dx-line,#e0e5e0);border-radius:12px;color:var(--dx-ink,#202b2b)}
 .dxIslamicDetails282>summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}
 .dxIslamicDetails282[open]{padding-bottom:10px}.dxIslamicDetails282 ul{padding-inline-start:20px}.dxIslamicDetails282 li{margin:8px 0;overflow-wrap:anywhere}
+
+/* R293: same four visible artwork actions and top-aligned facts as Umrah. */
+html body.safirDomestic206 .dxArtSummary235{justify-content:flex-start!important;align-items:flex-start!important;padding:12px 10px 56px 2px!important;gap:5px!important}
+html body.safirDomestic206 .dxArchiveSummary235{justify-content:flex-start!important;padding-top:12px!important}
+html body.safirDomestic206 .dxArt235{--art-h:255px}
+html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{--art-h:clamp(275px,36vw,350px)}
+html body.safirDomestic206 .dxArtActions235{left:50%!important;right:auto!important;bottom:4px!important;transform:translateX(-50%)!important;max-width:calc(100% - 12px)!important;padding:2px 5px!important;gap:2px!important;border-radius:16px!important;background:#fffdf8f4!important}
+html body.safirDomestic206 .dxArtActions235 .safirCardAction220{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;width:46px!important;min-width:44px!important;max-width:46px!important;flex:0 0 46px!important;height:46px!important;min-height:46px!important;max-height:46px!important;padding:2px!important;border-radius:12px!important;color:#795b2c!important;background:transparent!important}
+html body.safirDomestic206 .dxArtActions235 .safirCardAction220:before{inset:2px 9px 17px!important;background:#fff!important}
+html body.safirDomestic206 .dxArtActions235 .safirActionLabel220{position:relative!important;z-index:1;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;white-space:nowrap!important;font-size:11px!important;line-height:1.15!important;font-weight:700!important;color:inherit!important}
+@media(max-width:650px){html body.safirDomestic206 .dxArt235{--art-h:clamp(278px,76vw,308px)}html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{--art-h:clamp(300px,82vw,360px)}}

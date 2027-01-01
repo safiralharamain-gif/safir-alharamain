@@ -662,6 +662,8 @@ html body.darkType #location52Consent.loc195First .loc195Links>a{background:#fff
 [data-contact-id="ahmed"]{border:2px solid #C2A46C!important;box-shadow:0 3px 12px #C2A46C38!important}[data-contact-id="ahmed"] h3{font-weight:800!important}[data-contact-id="ahmed"] p[dir="ltr"]{font-size:1.35rem!important;font-weight:800!important}.bookingNumber112:has(bdi[dir="ltr"]):first-child{border-color:#C2A46C!important}.bookingNumber112:first-child bdi{font-weight:800!important}
 
 
+/* cards-actions292.css */
+
 /* R292: fixed top alignment and clearly labelled actions on the artwork. */
 html.safirHomeV1 body #page .safirCard235 .safirCardSummary234{
  justify-content:flex-start!important;align-items:flex-start!important;padding:12px 10px 54px 2px!important;gap:6px!important;
