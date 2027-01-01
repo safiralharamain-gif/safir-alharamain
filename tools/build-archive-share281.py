@@ -29,7 +29,7 @@ def visual(out,src):
 original=Image.open(root/'logowide.png').convert('RGBA')
 logo=original.crop((0,0,455,458));logo.thumbnail((66,66),Image.Resampling.LANCZOS)
 word=original.crop((530,0,1100,245));word.thumbnail((91,36),Image.Resampling.LANCZOS)
-owner=Image.open(root/'media/ahmed-ihram-original.webp').convert('RGB');owner.thumbnail((100,100),Image.Resampling.LANCZOS)
+owner=Image.open(root/'media/ahmed-suit-share289.webp').convert('RGB');owner.thumbnail((100,100),Image.Resampling.LANCZOS)
 owner_mask=Image.new('L',owner.size);ImageDraw.Draw(owner_mask).ellipse((0,0,owner.width-1,owner.height-1),fill=255)
 def header(img):
  img.paste(logo,(1000,13),logo);img.paste(word,(1069,15),word)
@@ -59,7 +59,7 @@ for path in sorted((root/'services').glob('trip-*.html')):
  d.text((912,553),'مش عرض متاح دلوقتي',font=font(32,True),fill='white',anchor='ma',direction='rtl',language='ar')
  fit(d,'صورة توضيحية للوجهة',(646,477),630,23,gold,True)
  footer(img)
- target='media/og/archive-'+path.stem.removeprefix('trip-')+'-286.jpg'
+ target='media/og/archive-'+path.stem.removeprefix('trip-')+'-289.jpg'
  img.save(root/target,quality=94,subsampling=0,optimize=True,progressive=True)
  manifest[path.name]={'image':target,'source':shown,'originalPagePhoto':source,'title':title,'date':date,'width':1200,'height':630,'sha256':hashlib.sha256((root/target).read_bytes()).hexdigest()}
-(root/'services/archive-share286-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
+(root/'services/archive-share289-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')

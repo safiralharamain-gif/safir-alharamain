@@ -40,7 +40,7 @@ def visual(out,src):
 original=Image.open(root/'logowide.png').convert('RGBA')
 logo=original.crop((0,0,455,458));logo.thumbnail((66,66),Image.Resampling.LANCZOS)
 word=original.crop((530,0,1100,245));word.thumbnail((91,36),Image.Resampling.LANCZOS)
-owner=Image.open(root/'media/ahmed-ihram-original.webp').convert('RGB');owner.thumbnail((100,100),Image.Resampling.LANCZOS)
+owner=Image.open(root/'media/ahmed-suit-share289.webp').convert('RGB');owner.thumbnail((100,100),Image.Resampling.LANCZOS)
 owner_mask=Image.new('L',owner.size);ImageDraw.Draw(owner_mask).ellipse((0,0,owner.width-1,owner.height-1),fill=255)
 def header(img):
  img.paste(logo,(1000,13),logo);img.paste(word,(1069,15),word)

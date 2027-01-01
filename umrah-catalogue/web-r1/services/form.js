@@ -1,5 +1,5 @@
 'use strict';
-async function ownerPortrait220(){const i=new Image;i.src='/umrah-catalogue/web-r1/media/ahmed-ihram-original.webp';await Promise.race([i.decode(),new Promise((_,r)=>setTimeout(()=>r(Error('portrait')),3500))]);if(i.naturalWidth!==272||i.naturalHeight!==270)throw Error('portrait');return i}
+async function ownerPortrait220(brand,items=[]){const slug=location.pathname.split('/').pop(),haramPages=new Set(['hajj.html','umrah-enquiry.html','gift.html','barcode.html','haramain-guide.html','guides.html']),haramHotel=slug==='hotels.html'&&items.some(([k,v])=>k==='مكان الإقامة'&&['مكة المكرمة','المدينة المنورة'].includes(v));const i=new Image;i.src='/umrah-catalogue/web-r1/media/'+(haramPages.has(slug)||haramHotel?'ahmed-ihram-original.webp':'ahmed-suit-share289.webp');await Promise.race([i.decode(),new Promise((_,r)=>setTimeout(()=>r(Error('portrait')),3500))]);if(i.naturalWidth!==272||i.naturalHeight!==270)throw Error('portrait');return i}
 function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillStyle=frame;ctx.fillRect(x-4,y-4,size+8,size+8);ctx.fillStyle='#fffdfa';ctx.fillRect(x,y,size,size);const k=Math.min(size/img.naturalWidth,size/img.naturalHeight);ctx.drawImage(img,x+(size-img.naturalWidth*k)/2,y+(size-img.naturalHeight*k)/2,img.naturalWidth*k,img.naturalHeight*k);ctx.restore()}
 
 
@@ -66,7 +66,7 @@ window.SafirServicePhoto127=(()=>{
  const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
  const button=(text)=>{const b=el('button',text,'btn light');b.type='button';return b};
  async function artwork(brand,title,items){
-  const portrait=await ownerPortrait220();
+  const portrait=await ownerPortrait220(brand,items);
   const domesticFont=brand==='سفير الرحلات';if(domesticFont){await document.fonts.load('400 28px Shamel');await document.fonts.load('700 32px Shamel')}
   const c=document.createElement('canvas');c.width=1000;c.height=460+Math.max(1,items.length)*49;
   const x=c.getContext('2d');if(!x)throw Error('canvas');
