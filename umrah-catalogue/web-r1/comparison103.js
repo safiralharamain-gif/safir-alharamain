@@ -24,7 +24,8 @@ function hotelStatus(v,notes){
 function missing(o,r){
  const questions=[];
  if(!known(o.start))questions.push('ما تاريخ السفر والعودة بالميلادي بالضبط؟');
- else if(!known(o.end)&&!known(o.returnDate)&&!(typeof confirmedDates102==='function'&&confirmedDates102(o)))questions.push('ما تاريخ العودة النهائي؟');
+ else if(global.DurationPrice119?.dateDurationIssue(o))questions.push('محتاجين نراجع التعارض بين المدة وتواريخ السفر والعودة مع الشركة.');
+ else if(!global.DurationPrice119?.dates(o)?.end&&!known(o.end)&&!known(o.returnDate)&&!(typeof confirmedDates102==='function'&&confirmedDates102(o)))questions.push('ما تاريخ العودة النهائي؟');
  if(!known(o.airport)||!known(o.flight))questions.push('ما مطار المغادرة والطيران وهل التذكرة مؤكدة؟');
  if(!known(o.hotel)||!known(o.madina)||[hotelStatus(o.hotel,o.notes),hotelStatus(o.madina,o.notes)].some(x=>/بديل|تحديد/.test(x)))questions.push('هل تؤكدون اسمي فندقي مكة والمدينة؟ وهل يجوز الاستبدال؟');
  const itinerary=global.Itinerary121?.itinerary(o),nights=itinerary?.nights||nightSplit(o);if(!nights||nights.conflict)questions.push('كم ليلة إقامة في مكة والمدينة؟');if(!itinerary?.order)questions.push('هل تبدأ الرحلة بمكة أم المدينة؟');

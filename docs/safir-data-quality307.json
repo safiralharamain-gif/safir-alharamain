@@ -1,0 +1,76 @@
+{
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "count": 397,
+  "fields": {
+    "startMissing": 16,
+    "directReturnMissing": 262,
+    "airportMissing": 21,
+    "airportEmptyOrExplicitlyUnknown": 75,
+    "airportQualifiedNeedsReview": 24,
+    "durationMissing": 9,
+    "quadPriceMissing": 0,
+    "triplePriceMissing": 3,
+    "doublePriceMissing": 4
+  },
+  "effective": {
+    "dateInRecordedAd": [
+      {
+        "id": "beh2297_101_0",
+        "sourceLabel": "4safar – إعلان البيه",
+        "period": "2–16 فبراير 2027 · استقبال رمضان",
+        "start": "2027-02-02",
+        "return": "2027-02-16",
+        "duration": 15
+      },
+      {
+        "id": "beh2297_101_1",
+        "sourceLabel": "4safar – إعلان البيه",
+        "period": "2–16 فبراير 2027 · استقبال رمضان",
+        "start": "2027-02-02",
+        "return": "2027-02-16",
+        "duration": 15
+      },
+      {
+        "id": "branch167_107_0",
+        "sourceLabel": "الموقع الرسمي للشركة – عرض منشور",
+        "period": "2026-12-30 · 13 يومًا · العودة 2027-01-11",
+        "start": "2026-12-30",
+        "return": "2027-01-11",
+        "duration": 13
+      },
+      {
+        "id": "branch167_107_1",
+        "sourceLabel": "الموقع الرسمي للشركة – عرض منشور",
+        "period": "2026-12-30 · 13 يومًا · العودة 2027-01-11",
+        "start": "2026-12-30",
+        "return": "2027-01-11",
+        "duration": 13
+      },
+      {
+        "id": "branch167_107_2",
+        "sourceLabel": "الموقع الرسمي للشركة – عرض منشور",
+        "period": "2026-12-30 · 13 يومًا · العودة 2027-01-11",
+        "start": "2026-12-30",
+        "return": "2027-01-11",
+        "duration": 13
+      },
+      {
+        "id": "branch525_107_0",
+        "sourceLabel": "زوار النبي – إعلان عبر وسيط، يحتاج تأكيد سيلفر",
+        "period": "2027-01-21 · 10 يومًا · العودة 2027-01-31",
+        "start": "2027-01-21",
+        "return": "2027-01-31",
+        "duration": null
+      }
+    ],
+    "returnStillMissing": 256,
+    "conflicts": [
+      {
+        "id": "branch525_107_0",
+        "period": "2027-01-21 · 10 يومًا · العودة 2027-01-31",
+        "days": 10,
+        "issue": "مدة الإعلان 10 يوم، لكن تاريخ السفر والعودة بيغطّي 11 يوم. محتاجين نراجع المدة مع الشركة."
+      }
+    ]
+  }
+}

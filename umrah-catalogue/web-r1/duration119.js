@@ -1,13 +1,27 @@
 (function(g){'use strict';
 const n=x=>String(x||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c));
 function iso(s){if(typeof s!=='string'||!/^\d{4}-\d\d-\d\d$/.test(s))return NaN;const t=Date.parse(s+'T00:00:00Z');return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===s?t:NaN}
+// Explicit Gregorian ranges already written in the reviewed period (e.g.
+// 2–16 February 2027). Require the stored departure and written trip length
+// to agree. Never derive an end from start+duration or convert Hijri dates.
+const months307={يناير:1,فبراير:2,مارس:3,ابريل:4,مايو:5,يونيو:6,يوليو:7,اغسطس:8,سبتمبر:9,اكتوبر:10,نوفمبر:11,ديسمبر:12};
+function explicitRange307(o,start){
+ if(!start||!Number.isInteger(o.days)||o.days<3||!String(o.sourceLabel||'').trim()||!Number.isFinite(iso(o.verified)))return '';
+ const p=n(o.period).replace(/[أإآ]/g,'ا').replace(/[\u0640\u064b-\u065f]/g,'');
+ const ranges=[...p.matchAll(/(?:^|[·|؛]\s*)(\d{1,2})\s*[-–—]\s*(\d{1,2})\s+(يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)\s+(20\d{2})(?=\s*(?:$|[·|؛]))/g)];
+ if(ranges.length!==1)return '';
+ const [,a,b,month,y]=ranges[0],ym=y+'-'+String(months307[month]).padStart(2,'0')+'-',first=ym+String(a).padStart(2,'0'),last=ym+String(b).padStart(2,'0');
+ if(first!==start||!Number.isFinite(iso(last))||iso(last)<iso(first)||(iso(last)-iso(first))/86400000+1!==o.days)return '';
+ return last;
+}
 // One reviewed calendar-fact resolver: never infer a date from nights or duration.
 function dates(o){
  if(!o)return {start:'',end:'',source:'',conflict:false};
  const start=Number.isFinite(iso(o.start))?o.start:'';
  const direct=[o.returnDate,o.end].filter(v=>v!==undefined&&v!==null&&v!=='');
  const labeled=[...n(o.period).matchAll(/(?:العودة|الرجوع)\s*[:：]?\s*(\d{4}-\d\d-\d\d)(?![\d-])/g)].map(m=>m[1]);
- const candidates=[...new Set([...direct,...labeled])],invalid=!!o.start&&!start||candidates.some(v=>!Number.isFinite(iso(v)));
+ const range=explicitRange307(o,start);
+ const candidates=[...new Set([...direct,...labeled,...(range?[range]:[])])],invalid=!!o.start&&!start||candidates.some(v=>!Number.isFinite(iso(v)));
  const end=!invalid&&candidates.length===1&&(!start||candidates[0]>=start)?candidates[0]:'';
  const conflict=invalid||candidates.length>1||(!!start&&candidates.length===1&&Number.isFinite(iso(candidates[0]))&&candidates[0]<start);
  return {start,end,source:end?(direct.length?'field':'period'):'',conflict};

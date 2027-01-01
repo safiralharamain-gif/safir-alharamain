@@ -10,7 +10,7 @@ function bookingDetails114(o,index=room){
  if(record)parts.push('ترخيص الشركة: '+record.license+' · المقر: '+safe(record.gov));
  else if(isAslBrand105(o.company))parts.push('الجهة المسوّقة: أصل المقام – سفير الحرمين؛ اسم الشركة المنفذة غير معلن.');
  const add=(label,value)=>{if(value!==null&&value!==undefined&&String(value).trim())parts.push(label+': '+safe(value))};
- add('الموعد',o.period);add('الذهاب',o.start);add('العودة',o.returnDate||o.end);add('المدة بالأيام',o.days);add('مطار السفر',o.airport);add('الطيران والمسار',o.flight);add('بداية الرحلة',o.first);
+ add('الموعد',o.period);add('الذهاب',o.start);const dates=DurationPrice119.dates(o);add(dates.source==='period'?'العودة حسب الإعلان':'العودة',dates.end);if(DurationPrice119.dateDurationIssue(o))add('مراجعة المواعيد',DurationPrice119.dateDurationIssue(o));add('المدة بالأيام',o.days);add('مطار السفر',o.airport);add('الطيران والمسار',o.flight);add('بداية الرحلة',o.first);
  add('فندق مكة',o.hotel);add('المنطقة',o.area);add('المسافة',o.distance);add('أيام مكة',o.mekkaDays);add('فندق المدينة',o.madina);add('أيام المدينة',o.madinaDays);add('الوجبات',o.meals);if(reviewedPublicNotes50.has(o.id)){add('ليالي مكة',o.makkahNights);add('ليالي المدينة',o.medinaNights)}
  parts.push('التسكين المطلوب: '+rooms[index]);parts.push('أسعار الفرد بالجنيه المصري: '+rooms.map((label,i)=>label+' '+(Number.isFinite(o.prices?.[i])&&o.prices[i]>0?priceDisplay106(o,i):'غير معلن')).join(' | '));
  if(o.kid>0)add('سعر الطفل بالجنيه',fmt(o.kid));if(o.baby>0)add('سعر الرضيع بالجنيه',fmt(o.baby));

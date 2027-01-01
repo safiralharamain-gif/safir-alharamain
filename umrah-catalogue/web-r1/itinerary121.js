@@ -14,6 +14,7 @@ function daysBetween(a,b){return isDate(a)&&isDate(b)?Math.round((Date.parse(b+'
 function dateTokens(p){p=normal(p);const re=/\b(20\d\d)-(\d\d)-(\d\d)\b|(\d{1,2})\s+(يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)\s+(20\d\d)(?!\d)/g;return [...p.matchAll(re)].map(m=>({value:m[1]?iso(m[1],m[2],m[3]):iso(m[6],months[m[5]],m[4]),at:m.index,end:m.index+m[0].length})).filter(x=>x.value)}
 function schedule(o){
  if(!o||!sourceOK(o)||!isDate(o.start))return {start:null,end:null};
+ const resolved=g.DurationPrice119?.dates(o);if(resolved?.source==='period'&&resolved.start===o.start&&resolved.end&&!resolved.conflict&&!g.DurationPrice119.dateDurationIssue(o))return {start:resolved.start,end:resolved.end};
  const period=normal(o.period),tokens=dateTokens(period);if(!tokens.length||tokens[0].value!==o.start)return {start:null,end:null};
  // Reject ambiguous day ranges before first full date, e.g. 22–23 يناير 2027.
  if(/\d{1,2}\s*[-–—/]|\d{1,2}\s*(?:او|الى|الي)\s*$/.test(period.slice(0,tokens[0].at).trim()))return {start:null,end:null};
