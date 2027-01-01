@@ -4,12 +4,24 @@ Uses the exact current stable card photo and source data identity pins. No netwo
 """
 from pathlib import Path
 from PIL import Image,ImageOps,ImageDraw,ImageFont,ImageFilter
-import json,hashlib,re,io
+import json,hashlib,re,io,sys
 ROOT=Path(__file__).resolve().parents[1]
 P=ROOT/'umrah-catalogue/web-r1'
 models=json.loads((ROOT/'tools/trip-art-models269.json').read_text())
 assert models['schema']==1
 assert hashlib.sha256((P/'data.js').read_bytes()).hexdigest()==models['dataSha256']
+logoManifest=ROOT/'tools/company-logo-pins288.json'
+logoPins={}
+if logoManifest.exists():
+ doc=json.loads(logoManifest.read_text());assert doc['schema']==1 and doc['dataSha256']==models['dataSha256']
+ logoPins=doc['pins']
+ for id,v in logoPins.items():
+  assert re.fullmatch(r'firm[0-9]+\.png',v['logo']) and hashlib.sha256((P/v['logo']).read_bytes()).hexdigest()==v['sha256']
+def verified_stamp(id):
+ v=logoPins.get(id)
+ if not v:return None
+ src=Image.open(P/v['logo']).convert('RGBA');src.thumbnail((100,40),Image.Resampling.LANCZOS);return src
+
 W,H=1200,630;BG='#f7f3ea';INK='#202b2b';GOLD='#795b2c'
 fonts={}
 def font(n,b=True):
@@ -58,6 +70,7 @@ def render(o):
  if date and re.search(r'[0-9٠-٩]{1,2}\s*[-]\s*[0-9٠-٩]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)',title):date=''
  makkah=known(o['makkah']);madina=known(o['madina']);company=known(o['company'])
  if company=='أصل المقام - سفير الحرمين':company='أصل المقام'
+ stamp=verified_stamp(o['id']) if company and company!='أصل المقام' else None
  rows=[(title,42,True,INK,7)]
  if date:rows.append((date,30,True,GOLD,5))
  if duration:rows.append((duration,27,True,INK,6))
@@ -67,19 +80,29 @@ def render(o):
  layout=None
  for k in range(100,60,-2):
   allrows=[];height=0
-  for text,n,b,c,gap in rows:
-   n=max(15,round(n*k/100));f=font(n,b);ls=lines(d,text,f,488)
-   lineh=round(n*1.25);height+=len(ls)*lineh+gap
-   if any(d.textlength(l,font=f,direction='rtl',language='ar')>488 for l in ls):height=9999
-   allrows.append((ls,f,lineh,c,gap))
+  for i,(text,n,b,c,gap) in enumerate(rows):
+   badge=stamp is not None and company and i==len(rows)-1
+   maxw=375 if badge else 488
+   n=max(15,round(n*k/100));f=font(n,b);ls=lines(d,text,f,maxw)
+   lineh=round(n*1.25)
+   if badge:lineh=max(lineh,(-(-stamp.height//len(ls))))
+   height+=len(ls)*lineh+gap
+   if any(d.textlength(l,font=f,direction='rtl',language='ar')>maxw for l in ls):height=9999
+   allrows.append((ls,f,lineh,c,gap,badge))
   if height<=414:layout=(allrows,height);break
  if layout is None:raise ValueError('text layout overflow '+o['id'])
  y=95+(414-layout[1])//2
- for ls,f,lineh,c,gap in layout[0]:
+ for ls,f,lineh,c,gap,badge in layout[0]:
+  left=1160;ystart=y
   for line in ls:
    box=d.textbbox((1160,y),line,font=f,anchor='ra',direction='rtl',language='ar')
    if not(660<=box[0]<=box[2]<=1164 and 85<=box[1]<=box[3]<=521):raise ValueError(('text overflow',o['id'],line,box))
+   left=min(left,box[0])
    d.text((1160,y),line,font=f,fill=c,anchor='ra',direction='rtl',language='ar');y+=lineh
+  if badge:
+   sx=left-10-stamp.width;sy=ystart+(y-ystart-stamp.height)//2
+   assert sx>=660 and sy>=85 and sy+stamp.height<=521,(o['id'],sx,sy)
+   im.paste(stamp,(sx,sy),stamp)
   y+=gap
  d.rounded_rectangle((660,525,1165,610),radius=20,fill=INK)
  label='سعر الفرد في الغرفة الرباعية'
@@ -97,10 +120,12 @@ def render(o):
  d.text((646,576),'رقم البرنامج '+str(o['number']),font=font(24),fill=INK,anchor='ra',direction='rtl',language='ar')
  stream=io.BytesIO();im.save(stream,'JPEG',quality=92,subsampling=0,optimize=True);b=stream.getvalue();h=hashlib.sha256(b).hexdigest()
  dest=P/'trip'/o['id']/f'preview-{h[:16]}.jpg';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
- return {'identityPin':o['identityPin'],'pricePin':o['pricePin'],'quad':o['quad'],'number':o['number'],'starting':o['starting'],'path':'/'+str(dest.relative_to(ROOT)),'sha256':h,'width':W,'height':H,'bytes':len(b),'source':o['file'],'ref':o['ref']}
-pins={}
+ return {'identityPin':o['identityPin'],'pricePin':o['pricePin'],'quad':o['quad'],'number':o['number'],'starting':o['starting'],'path':'/'+str(dest.relative_to(ROOT)),'sha256':h,'width':W,'height':H,'bytes':len(b),'source':o['file'],'ref':o['ref'],'companyLogo':logoPins[o['id']]['logo'] if stamp else ''}
+only='--logos-only' in sys.argv
+pins=json.loads((ROOT/'tools/trip-og-pins269.json').read_text())['pins'] if only else {}
 for o in models['programs']:
  assert isinstance(o['quad'],(int,float)) and o['quad']>0 and re.fullmatch(r'[a-f0-9]{16}',o['pricePin'])
+ if only and o['id'] not in logoPins:continue
  pins[o['id']]=render(o)
 (ROOT/'tools/trip-og-pins269.json').write_text(json.dumps({'schema':1,'pins':pins},ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(pins),sum(x['bytes'] for x in pins.values()))
