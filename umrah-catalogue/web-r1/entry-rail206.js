@@ -54,4 +54,4 @@ function mount(){
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
 /* R206 independent customer notification header, same-origin static assets. */
-;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||d.querySelector('script[data-safir-bell206]'))return;const s=d.createElement('script');s.src=ROOT+'customer-bell206.js?site=release235';s.dataset.safirBell206='1';s.defer=true;d.head.append(s)})();
+;(()=>{const d=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT)||d.querySelector('script[data-safir-bell206]'))return;const s=d.createElement('script');s.src=ROOT+'customer-bell206.js?site=release240';s.dataset.safirBell206='1';s.defer=true;d.head.append(s)})();

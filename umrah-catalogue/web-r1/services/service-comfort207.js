@@ -104,4 +104,4 @@ if(header.classList.contains('serviceHeader37')){
 ;(()=>{const D=document,ROOT='/umrah-catalogue/web-r1/';if(!location.pathname.startsWith(ROOT+'services/')||D.querySelector('script[data-editorial-tips219]'))return;const s=D.createElement('script');s.src=ROOT+'editorial-tips219.js?v=1';s.defer=true;s.dataset.editorialTips219='1';D.head.append(s)})();
 
 /* Optional, scoped local planner; single shared loader across catalogue and services. */
-;(()=>{const D=document,ROOT="/umrah-catalogue/web-r1/";if(!location.pathname.startsWith(ROOT)||D.querySelector("script[data-tripfile-loader230]"))return;const s=D.createElement("script");s.src=ROOT+"trip-file230.js?v=release223";s.defer=true;s.dataset.tripfileLoader230="1";D.head.append(s)})();
+;(()=>{const D=document,ROOT="/umrah-catalogue/web-r1/";if(!location.pathname.startsWith(ROOT)||D.querySelector("script[data-tripfile-loader230]"))return;const s=D.createElement("script");s.src=ROOT+"trip-file230.js?v=release240";s.defer=true;s.dataset.tripfileLoader230="1";D.head.append(s)})();

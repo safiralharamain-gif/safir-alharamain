@@ -361,7 +361,7 @@ async function login(){
  if(loading||ready)return;loading=true;status('بنفتح تسجيل دخول Google الرسمي…');buttons();
  try{await init();if(validUser(auth.currentUser)){if(!ready)await accept(auth.currentUser);return}
   loading=true;buttons();await A.setPersistence(auth,persistLogin?A.browserLocalPersistence:A.browserSessionPersistence);
-  await A.signInWithPopup(auth,provider);
+  const credential=await A.signInWithPopup(auth,provider);try{if(A.getAdditionalUserInfo?.(credential)?.isNewUser===true&&validUser(credential.user)&&auth.currentUser?.uid===credential.user.uid)window.dispatchEvent(new Event('safir-new-member240'))}catch(_){}
  }catch(e){loading=false;buttons();status('ما قدرناش نفتح نافذة Google. اضغط تسجيل الدخول مرة تانية، أو افتح بوابة الحساب.');if(portalLink)portalLink.hidden=false}
 }
 /* R205: persistent by default; explicit shared-device choice stays in account settings.

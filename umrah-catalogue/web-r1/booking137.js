@@ -70,7 +70,7 @@ function fastInquiry137(o,s,topic180='general',callbackPref223=null){
  const title=durationCopy122(safe(o.title)),hotel=safe(o.hotel),madina=safe(o.madina),airport=safe(o.airport),flight=safe(o.flight),t=s.pay==='installment'&&installmentTerms137(o,s);
  const known=v=>v&&!/^(?:غير (?:معلن|محدد|مذكور|معروف)|لم يُ?علن)$/.test(v)&&!/الشركة والمطار غير مذكورين|الطيران غير معلن|شركة الطيران غير مذكورة/.test(v);
  const lines=['السلام عليكم 🌹','البرنامج: '+title,owner?'أصل المقام – سفير الحرمين (تسويق؛ المنفذة تحتاج تأكيدًا)':'الشركة: '+safe(companyName(o)),travelDate116(o)];
- const lodging=[known(hotel)&&!title.includes(hotel)?'مكة: '+hotel:'',!known(hotel)&&known(madina)&&!title.includes(madina)?'المدينة: '+madina:''].filter(Boolean).join(' · ');
+ const lodging=[known(hotel)&&!title.includes(hotel)?'مكة: '+hotel:'',known(madina)&&!title.includes(madina)?'المدينة: '+madina:''].filter(Boolean).join(' · ');
  if(lodging)lines.push(lodging);
  const transport=[known(airport)?airport:'',known(flight)?flight:''].filter(Boolean).join(' · ');if(transport)lines.push('السفر من: '+transport);
  lines.push('التسكين: '+rooms[s.r]+' · '+trip81CountText(s));
@@ -84,7 +84,7 @@ function fastInquiry137(o,s,topic180='general',callbackPref223=null){
   if(minor)lines.push('تكاليف معلنة: '+minor);
   if(s.c>f.ck||s.i>f.ik)lines.push('تكلفة '+[s.c>f.ck?'الأطفال':'',s.i>f.ik?'الرضّع':''].filter(Boolean).join(' و')+' تحتاج تأكيد العمر وشروط السعر؛ الإجمالي غير مكتمل.');
  }
- if(t)lines.push('السداد: تقسيط (للبالغين فقط).');
+ if(t)lines.push('السداد: تقسيط (للبالغين فقط).',...installmentLines137(o,s));
  else if(s.pay==='installment')lines.push(o.installments===true?'السداد: تقسيط؛ الشروط تحتاج تأكيدًا.':'السداد: طلب تقسيط؛ غير معلن.');
  else lines.push(s.pay==='cash'?'السداد: كاش':'السداد: استفسار.');
  let confirm='برجاء تأكيد السعر والتوفر.';

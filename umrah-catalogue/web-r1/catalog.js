@@ -102,6 +102,27 @@ function webCompareTableR2(rows){
  const cols=[[roomPriceLabel114(room),o=>priceDisplay106(o,room)],['موعد السفر',o=>o.period],['مدة الرحلة',o=>o.days?daysLabel122(o.days):'غير معلن'],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments?'تقسيط معلن':'لم يُعلن تقسيط']];
  return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+cols.map(([name,get])=>'<tr><th scope="row">'+name+'</th>'+rows.map(o=>'<td>'+esc(get(o)||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
+function comparisonDecision240(rows){
+ const api=window.UmrahComparison103,groups=api?.groups79(rows,room)||[],lines=[];
+ const names=rs=>rs.map(o=>esc((window.SafirProgramReference173?.display?.(o)||o.id)+' · '+durationCopy122(o.title))).join(' / ');
+ for(const g of groups.filter(g=>g.rows.length>=2)){
+   const first=g.rows[0],lowest=g.rows.filter(o=>o.prices[room]===first.prices[room]);
+   lines.push(['الأوفر لنفس المدة والشروط ('+daysLabel122(DurationPrice119.duration(first))+')',names(lowest)+' · '+esc(fmt(first.prices[room]))+' للفرد']);
+ }
+ if(!lines.length)lines.push(['السعر','الأسعار مش على نفس المدة والشروط، أو فيه تفاصيل ناقصة؛ مفيش ترتيب سعر عادل.']);
+ // Only compare direct, source-backed distances of the same kind for exact, non-alternative Makkah properties.
+ const verifiedDistance=o=>{const matches=window.HotelSearch135?.records?.(o)?.filter(h=>h.city==='hotel')||[];if(matches.length!==1||matches[0].conditional||matches[0].group)return null;const facts=window.SafirHotelMedia115?.officialFacts143?.[matches[0].identity];if(!facts?.source||!Array.isArray(facts.rows))return null;for(const row of facts.rows){const m=row.match(/المشغّل يذكر (\d+(?:\.\d+)?) (كم|متر(?:ًا)?) خطًا مستقيمًا/);if(m)return Number(m[1])*(m[2]==='كم'?1000:1)}return null};
+ const distances=rows.map(o=>({o,d:verifiedDistance(o)}));
+ if(distances.every(x=>Number.isFinite(x.d)&&x.d>0)){
+  const min=Math.min(...distances.map(x=>x.d));lines.push(['أقرب مسافة للحرم حسب المصدر',names(distances.filter(x=>x.d===min).map(x=>x.o))+' · '+min+' متر خط مستقيم (مش مسافة مشي)']);
+ }else lines.push(['القرب من الحرم','المسافات المتوثقة بنفس طريقة القياس مش متاحة لكل البرامج؛ هنساعدك تتأكد منها.']);
+ const lo=Number(durationMin)||0,hi=Number(durationMax)||0;
+ if(lo||hi){const match=rows.filter(o=>{const d=DurationPrice119.duration(o);return Number.isInteger(d)&&d>0&&(!lo||d>=lo)&&(!hi||d<=hi)});lines.push(['المدة اللي طلبتها',match.length?names(match):'مفيش مدة موثقة مطابقة للاختيار.'])}
+ const ceiling=Number(limit)||0;
+ if(ceiling>0){const match=rows.filter(o=>eligiblePrice95(o,room)&&DurationPrice119.currency(o)==='EGP'&&o.prices[room]<=ceiling);lines.push(['في حدود ميزانيتك للفرد',match.length?names(match):'مفيش سعر مكتمل داخل الحد؛ راجع البدائل المعلنة.'])}
+ return '<section class="card compareDecision240" aria-label="ملخص يساعدك تختار"><h2>خلّينا نسهّل عليك الاختيار</h2>'+lines.map(([k,v])=>'<div><strong>'+esc(k)+'</strong><span>'+v+'</span></div>').join('')+'<button type="button" class="minor full" onclick="comparisonHelp240()">أحمد شريف وفريق سفير يساعدوك تختار</button></section>';
+}
+function comparisonHelp240(){const rows=compareOrder102(pair.map(id=>activeBooking112(id)).filter(Boolean));if(rows.length<2)return notice('اختار برنامجين الأول');const text='السلام عليكم، محتاج مساعدتكم أختار من البرامج دي:\n'+rows.map(o=>durationCopy122(o.title)+' · '+publicTripURL49(o)).join('\n');openBooking112('',text)}
 function summary(a){
  const rows=compareOrder102(pair.map(id=>a.find(o=>o.id===id)).filter(Boolean))
  if(rows.length<2)return compare(a)
@@ -109,7 +130,7 @@ function summary(a){
  const breakdown=(title,keys)=>{const kept=keys.filter(k=>rows.some(o=>o[k])&&(['hotel','madina'].includes(k)?(!onlyDifferences102||new Set(rows.map(o=>hotelCompare122(o,k).key)).size>1):differenceField102(rows,k)));return kept.length?'<details><summary>'+title+'</summary>'+kept.map(k=>'<div class="wide">'+esc(fields[k])+'</div>'+rows.map((o,i)=>line((i+1)+' · '+o.title+' / '+companyName(o),['hotel','madina'].includes(k)?hotelCompare122(o,k).display:k==='days'&&+o[k]>0?daysLabel122(+o[k]):fareCopy79(o[k]||'غير معلن'))).join('')).join('')+'</details>':''};
  const roomRows=rooms.map((r,i)=>[r,i]).filter(([r,i])=>!onlyDifferences102||new Set(rows.map(o=>compareValue102(o.prices?.[i]))).size>1);
 
- return head('مقارنة البرامج')+roomSelect('render()')+compareOriginMarkup122()+'<label><input type="checkbox" '+(onlyDifferences102?'checked':'')+' onchange="toggleDiff102(this.checked)"> اعرض اختلافات التفاصيل فقط</label>'+compareNotice119(rows)+
+ return head('مقارنة البرامج')+roomSelect('render()')+compareOriginMarkup122()+'<label><input type="checkbox" '+(onlyDifferences102?'checked':'')+' onchange="toggleDiff102(this.checked)"> اعرض اختلافات التفاصيل فقط</label>'+comparisonDecision240(rows)+compareNotice119(rows)+
  webCompareTableR2(rows)+'<div class="webCompareGridR2">'+rows.map((o,i)=>`<section class="card"><span class="sub">${i+1} · ${esc(companyName(o))}${tripBadge115(o)}</span><h3>${esc(durationCopy122(o.title))}</h3><div class="sub">${esc(hotelCompare122(o,"hotel").display)} · ${esc(durationCopy122(o.period))}</div><strong class="price">${comparisonPrice234(o,room)}</strong> ${compareBadge119(o,rows)}${priceCaution95(o)?'<p class="sub">'+esc(priceCaution95(o))+'</p>':''}${pin102===o.id?'<span class="pill">مرجع مثبت</span>':pinDifference102(o,rows)}</section>`).join('')+'</div>'+
  (roomRows.length?'<details><summary>أسعار التسكين للفرد</summary>'+rows.map(o=>'<div class="wide">'+esc(o.title)+' · '+esc(companyName(o))+'</div>'+roomRows.map(([r,i])=>line(r,comparisonPrice234(o,i))).join('')).join('')+'</details>':'')+
  familyCompareRows(rows)+breakdown('المواعيد والسفر',['period','days','airport','flight','first'])+breakdown('الفنادق والإقامة',['hotel','area','distance','mekkaDays','madina','madinaDays','meals'])+breakdown('السداد والخدمات',['plan','deposit','months','included','excluded'])+breakdown('ملاحظات الإعلانات',['notes'])+btn('شارك المقارنة','compare71OpenLocal()','primary')+navigate('compare','تعديل السلة','full')

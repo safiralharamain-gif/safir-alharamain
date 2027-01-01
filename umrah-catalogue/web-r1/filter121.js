@@ -7,7 +7,7 @@ function filterDraft121(){let v=id=>$(id)?.value||'';return {region:v('governora
 function countDraft121(x){
  if(x.room<0||x.limit!==''&&(!Number.isFinite(+x.limit)||+x.limit<0)||x.dateFrom&&x.dateTo&&x.dateFrom>x.dateTo||x.durationMin&&x.durationMax&&+x.durationMin>+x.durationMax)return null;
  let old=[region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119];
- try{({region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany}=x);let count=filteredOffers100().length;return {count,days:sortMode==='price'||sortMode==='dayPrice'?priceDuration119:0}}
+ try{({region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany}=x);let count=filteredOffers100().length,review=x.limit!==''&&resultCostFilter82==='all'?uncertainFacet109().length:0;return {count,review,days:sortMode==='price'||sortMode==='dayPrice'?priceDuration119:0}}
  finally{[region,chip,payment154,room,limit,area,airport,dateFrom,dateTo,durationMin,durationMax,searchCompany,priceDuration119,priceChoices119,priceUnranked119]=old}
 }
 // Keep the existing per-person filter contract for saved links and older clients.
@@ -57,7 +57,7 @@ function budgetSlider121(){
   if(value.error){output.textContent=value.error;return}
   const result=countDraft121(draft);
   const hint=group?'للبالغين فقط، من غير تكلفة الأطفال.'+(value.count?' حد الفرد '+Number(value.limit).toLocaleString('ar-EG')+' جنيه. ':' '):'';
-  output.textContent=hint+(result?'النتائج والبدائل: '+result.count+(result.days?' · '+result.days+' يومًا':''):'راجع الميزانية ونطاق المدة والتواريخ');
+  output.textContent=hint+(result?'مطابقة: '+result.count+(result.review?' · سعر معلن محتاج تأكيد: '+result.review:'')+(result.days?' · '+result.days+' يومًا':''):'راجع الميزانية ونطاق المدة والتواريخ');
  }
  slider.addEventListener('input',()=>{cost.value=slider.value});
  $('budgetAny121').onclick=()=>{cost.value='';update()};

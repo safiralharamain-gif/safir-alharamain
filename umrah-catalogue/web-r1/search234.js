@@ -114,7 +114,7 @@ function attach(){
   homeReset109();q=val('query234').trim();region=val('gov234');durationMin=durationMax=val('duration234');airport=val('airport234');const season=val('season234');month234=/^m\d+$/.test(season)?season.slice(1):'';setSeasonPayment154(month234?'الكل':season,val('pay234'));dateFrom=start;dateTo=end;hotel234=val('hotel234');madina234=val('madina234');room=r;limit=b;group180=null;if(b&&basis==='total'){limit=String(Math.floor(Number(b)*100/party)/100);group180={count:party,total:b,room:r,limit}}shopPage110=1;
   $('error234').textContent='';return true;
  }
- form.addEventListener('submit',e=>{e.preventDefault();if(apply()){go('home');requestAnimationFrame(()=>document.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'}))}});
+ form.addEventListener('submit',e=>{e.preventDefault();if(apply()){go('home');requestAnimationFrame(()=>{document.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'});if(window.SafirControl81?.fresh()===true&&!filteredOffers100().length&&!document.querySelector('#results .other138 .safirCard235'))window.SafirLocalBell206?.empty()})}});
  $('advisor234').addEventListener('click',()=>advisor117.start());
  $('custom234').addEventListener('click',()=>{if(apply())window.SafirRequest66?.startSearch234?.()});
 }
