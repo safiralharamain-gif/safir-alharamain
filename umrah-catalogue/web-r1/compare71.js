@@ -7,9 +7,7 @@ const clean=x=>safePublicText100(String(x??''));
 // duration or a Ramadan range as a different confirmed departure date.
 const compareISO166=v=>typeof v==='string'&&/^20\d{2}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T00:00:00Z'))&&new Date(v+'T00:00:00Z').toISOString().slice(0,10)===v?v:'';
 function compareDates166(o){
- const start=compareISO166(o?.start),a=compareISO166(o?.returnDate),b=compareISO166(o?.end);
- const end=(a&&b&&a!==b)?'':(a||b);
- return {start,end:end&&(!start||end>=start)?end:''}
+ const d=DurationPrice119.dates(o);return {start:d.start,end:d.end};
 }
 window.compareDates166=compareDates166;
 window.compare71Date=o=>share69Date(compareDates166(o).start)||'';

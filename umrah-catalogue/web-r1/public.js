@@ -39,7 +39,7 @@ function priceCaution95(o,{proof=true,hotel=true}={}){
  if(r.starting)out.push('سعر يبدأ من؛ التفاصيل والتسكين حسب التأكيد.');
  if(airfareUnclear106(o)||o.estimateOnly106)out.push('في تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.');
  if(proof&&!fixedPublishedFare119(o)&&!out.length)out.push('السعر للخدمات المذكورة بس. أكّد إجمالي التكلفة مع الشركة.');
- if(proof&&!DurationPrice119.duration(o))out.push('مدة الرحلة تحتاج تحديدًا؛ لا تدخل مقارنة السعر لنفس المدة.');
+ if(proof&&!DurationPrice119.duration(o))out.push(DurationPrice119.dateDurationIssue(o)||'مدة الرحلة محتاجة تحديد؛ مش بتدخل في مقارنة السعر لنفس المدة.');
  if(hotel){const h=hotelCaution95(o);if(h)out.push(h)}
  return out.join(' ')
 }

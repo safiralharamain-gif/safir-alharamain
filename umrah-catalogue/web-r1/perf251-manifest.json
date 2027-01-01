@@ -48,7 +48,7 @@
     },
     {
       "pack": "perf251-compare.js",
-      "sha256": "9a517f71092ef654d08421d793ec80c96964ec5646894c1cc792d93560d55c7b",
+      "sha256": "1ec8eb9b1fdc5c2a7f4acf5c81a9a20d3c9228d46cbf4548da39e756b0c32f83",
       "defer": false,
       "sources": [
         {
@@ -57,7 +57,7 @@
         },
         {
           "path": "compare71.js",
-          "sha256": "0e6f067a1b26f2deaf640df22d3f38f0f24858d6f99507dba2966c1fa9da9804"
+          "sha256": "bd7456b637a94eb5309cb1eb85fdf43134ce0724c1d49b14f20bab55f132ffca"
         },
         {
           "path": "compare66.js",

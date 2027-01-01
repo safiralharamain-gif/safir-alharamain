@@ -59,7 +59,7 @@ function timelineMarkup(o){const i=itinerary(o);if(!i)return '';
  // Use the same published travel-date label as the details header. A date in `start` is
  // not automatically a fully corroborated schedule: the stricter schedule/countdown
  // gate stays untouched (e.g. day+month without a year, a date range, an edited row).
- const dateLabel=travelDate116(o),hasStart=isDate(o.start),hasReturn=hasStart&&isDate(o.returnDate||o.end);
+ const dateLabel=travelDate116(o),hasStart=isDate(o.start),hasReturn=hasStart&&!!DurationPrice119.dates(o).end;
  const startMarkup=hasStart?'<p class="it121-travel-date">'+e(dateLabel)+'</p>'+(!i.start?'<small>التاريخ حسب بيانات البرنامج؛ يُرجى تأكيد الموعد النهائي وخط السير قبل الحجز.</small>':''):'<p class="it121-travel-date">'+e(dateLabel)+'</p><small>موعد السفر الميلادي الدقيق يحتاج تأكيدًا.</small>';
  // An explicit structured return is already shown in the shared label. Never contradict
  // it with a second "not mentioned" row; don't infer a return from the trip length.

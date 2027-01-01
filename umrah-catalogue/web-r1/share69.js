@@ -7,8 +7,9 @@ const share69Months=['يناير','فبراير','مارس','أبريل','ماي
 // Public export formatting only; never changes the offer, calculation, or detailed warning.
 function publicShareKnown203(v){const t=safePublicText100(String(v||'')).trim();return t&&!/^(?:[-—–]+|غير\s|غيرمعلن|لم\s|يحتاج\s|تحتاج\s|مطلوب تأكيد|السعر عند الطلب|حسب التأكيد|الشركة والمطار غير)/.test(t)&&!/(?:غير (?:مؤكد|مذكور|محدد|معلن)|يحتاج(?:ان)? تأكيد|تحتاج تأكيد|لم يُعلن|لم يعلن|لم يُذكر|لم يذكر)/.test(t)?t:''}
 function publicSharePriceHint203(o){const r=fareRisk95(o),out=[];if(partialFlight105(o))out.push('الطيران غير مشمول');else if(r.air)out.push(r.basis?'التذكرة تقديرية '+fmt(r.basis):'التذكرة تقديرية');if(r.fx)out.push('سعر الصرف متغير');if(r.fees)out.push('رسوم محتملة');if(r.air||r.fx||r.fees)out.push('السعر متغير');if(!fixedPublishedFare119(o)&&!out.length)out.push('السعر للخدمات المعلنة');return out.join(' · ')}
-function share69Date(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return '';const a=s.split('-').map(Number);return a[2]+' '+(share69Months[a[1]-1]||'')+' '+a[0]}
-function travelDate116(o){const start=share69Date(o?.start),end=share69Date(o?.returnDate||o?.end),period=safePublicText100(String(o?.period||'')).trim();return start?'موعد السفر: '+start+(end?' · العودة: '+end:''):period&&!/^(?:غير (?:مذكور|محدد|معلن)|الموعد غير|[-—]+$)/.test(period)?'موعد السفر حسب الإعلان: '+period:'موعد السفر غير معلن'}
+function share69Date(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s||'')))return '';const dt=Date.parse(s+'T00:00:00Z');if(!Number.isFinite(dt)||new Date(dt).toISOString().slice(0,10)!==s)return '';const a=s.split('-').map(Number);return a[2]+' '+share69Months[a[1]-1]+' '+a[0]}
+function share69Return276(o){const d=DurationPrice119.dates(o);return d.end?(d.source==='period'?'العودة حسب الإعلان: ':'العودة: ')+share69Date(d.end):''}
+function travelDate116(o){const d=DurationPrice119.dates(o),start=share69Date(d.start),end=share69Return276(o),period=safePublicText100(String(o?.period||'')).trim();return start?'موعد السفر: '+start+(end?' · '+end:''):period&&!/^(?:غير (?:مذكور|محدد|معلن)|الموعد غير|[-—]+$)/.test(period)?'موعد السفر حسب الإعلان: '+period:'موعد السفر غير معلن'}
 function share69URL(o){return trip72Share(o)}
 function share69Image(o){return share69IDS.has(o.id)&&(!window.SafirControl81||window.SafirControl81.allowImage(o))?'trip/'+encodeURIComponent(o.id)+'/program.jpg?v=r95':''}
 function share69PhotoAvailable(o){return !!o&&!!activeBooking112(o.id)&&trip81CanAct(o.id)}
@@ -53,7 +54,7 @@ function share69LoadModule251(){
   const script=document.createElement('script');let done=false;
   const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);script.onload=script.onerror=null;if(ok&&ready())resolve(window.SafirProgramShare129);else{script.remove();reject(Error('share module unavailable'))}};
   const timer=setTimeout(()=>finish(false),8000);
-  script.src='/umrah-catalogue/web-r1/program-share129.js?site=copy264';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
+  script.src='/umrah-catalogue/web-r1/program-share129.js?site=dates276-4c5782534079';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
  }).finally(()=>{share69LoadJob251=null});
  return share69LoadJob251
 }

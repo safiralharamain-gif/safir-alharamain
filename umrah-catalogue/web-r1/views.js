@@ -146,7 +146,7 @@ const more138=new Map();
 function reason138(o){
  const risk=fareRisk95(o),a=[];
  if(!(o.prices?.[room]>0))a.push('سعر الغرفة دي غير معلن');
- if(!DurationPrice119.duration(o))a.push('مدة الرحلة محتاجة تأكيد');
+ if(!DurationPrice119.duration(o))a.push(DurationPrice119.dateDurationIssue(o)||'مدة الرحلة محتاجة تأكيد');
  if(partialFlight105(o))a.push('تذكرة الطيران مش مشمولة');else if(risk.air)a.push('سعر التذكرة ممكن يتغير');
  if(risk.fx)a.push('السعر مرتبط بسعر الصرف');if(risk.fees)a.push('رسوم إضافية محتملة');if(airfareUnclear106(o))a.push('شمول بعض التكاليف غير مؤكد');
  if(startPrice95(o))a.push('السعر بيبدأ من مبلغ مبدئي');

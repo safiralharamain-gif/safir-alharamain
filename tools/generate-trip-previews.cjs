@@ -1,6 +1,7 @@
 /* Deterministic Safir public Open Graph pages. No credentials, prices, personal data or network. */
 'use strict';
 const SITE='https://safiralharamain.com',ROOT='/umrah-catalogue/web-r1/',ID=/^[A-Za-z0-9_-]{1,120}$/;
+const DateFacts276=require('../umrah-catalogue/web-r1/duration119.js');
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function hash64(value){let h=14695981039346656037n;for(let i=0;i<value.length;i++)h=BigInt.asUintN(64,(h^BigInt(value.charCodeAt(i)))*1099511628211n);return h}
 function shortRef(id){if(!ID.test(id))return '';let v=hash64(id)&((1n<<50n)-1n),out='';const abc='0123456789ABCDEFGHJKMNPQRSTVWXYZ';for(let i=0;i<10;i++){out=abc[Number(v&31n)]+out;v>>=5n}return 'SF-'+out}
@@ -21,8 +22,8 @@ function known(v){const s=publicText(v);return s&&!/^(?:[-—–]+|غير\s|لم
 function date(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';const t=Date.parse(s+'T00:00:00Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==s)return '';let [y,m,d]=s.split('-').map(Number);return d+' '+MONTHS[m-1]+' '+y}
 function days(v){return Number.isInteger(v)&&v>0&&v<=365?v===1?'يوم واحد':v===2?'يومان':v+' '+(v<=10?'أيام':'يومًا'):''}
 function safeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function metadata(o){const t=publicText(o.title)||'عمرة',label=/^برنامج(?:\s|$)/.test(t)?t:'برنامج '+t,company=known(o.company),when=date(o.start)||known(o.period),end=date(o.returnDate||o.end);
- const title=[label,when].filter(Boolean).join(' | '),desc=[numbers269.number(o)?'رقم البرنامج: '+numbers269.number(o):'',company,when?'السفر حسب الإعلان: '+when:'',end?'العودة: '+end:'',days(o.days),known(o.hotel)?'مكة حسب الإعلان: '+known(o.hotel):'',known(o.madina)?'المدينة حسب الإعلان: '+known(o.madina):'','افتح البرنامج لمعرفة الأسعار والتفاصيل الحالية.'].filter(Boolean).join(' · ');
+function metadata(o){const t=publicText(o.title)||'عمرة',label=/^برنامج(?:\s|$)/.test(t)?t:'برنامج '+t,company=known(o.company),when=date(o.start)||known(o.period),facts=DateFacts276.dates(o),end=date(facts.end);
+ const title=[label,when].filter(Boolean).join(' | '),desc=[numbers269.number(o)?'رقم البرنامج: '+numbers269.number(o):'',company,when?'السفر حسب الإعلان: '+when:'',end?(facts.source==='period'?'العودة حسب الإعلان: ':'العودة: ')+end:'',days(o.days),DateFacts276.dateDurationIssue(o),known(o.hotel)?'مكة حسب الإعلان: '+known(o.hotel):'',known(o.madina)?'المدينة حسب الإعلان: '+known(o.madina):'','افتح البرنامج لمعرفة الأسعار والتفاصيل الحالية.'].filter(Boolean).join(' · ');
  return {title,desc,company,when};
 }
 const PINNED_IMAGE={
