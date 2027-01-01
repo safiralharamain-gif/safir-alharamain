@@ -36,7 +36,7 @@ function v48Draw(){
  v48('v48External').href=v48ExternalUrl(o);
  v48('v48Official').hidden=!(o.official||o.channel);v48('v48Broadcaster').hidden=!o.live;if(o.live)v48('v48Broadcaster').href=o.official;if(o.official||o.channel){v48('v48Official').href=o.channel||o.official;v48('v48Official').textContent=o.live?'صفحة بث القناة على يوتيوب ↗':'قائمة التحميلات الأصلية ↗'}
  if(v48Native2){v48('v48Play').querySelector('b').textContent='شاهد داخل سفير';v48('v48Play').setAttribute('aria-label','تشغيل الفيديو داخل تطبيق سفير');v48('v48Status').textContent='اضغط تشغيل للمشاهدة داخل سفير من المصدر الرسمي.'}
- else if(v48Native){v48('v48Play').querySelector('b').textContent=o.live?'شاهد على الأولى':'شاهد على يوتيوب';v48('v48Play').setAttribute('aria-label',o.live?'فتح صفحة بث القناة الرسمية على الأولى':'فتح الفيديو على يوتيوب');v48('v48Status').textContent=o.live?'اضغط لفتح صفحة البث الرسمية على منصة الأولى. التوفر عند القناة نفسها.':'اضغط للمشاهدة على يوتيوب.'}
+ else if(v48Native){v48('v48Play').querySelector('b').textContent='اختيارات المشاهدة';v48('v48Play').setAttribute('aria-label','شوف اختيارات المشاهدة من غير ما تخرج من سفير');v48('v48Status').textContent='النسخة دي من التطبيق مش بتدعم المشغّل الداخلي. لو حابب تشوف الفيديو من المصدر، اختار الرابط بنفسك تحت المشغّل.'}
  else{v48('v48Play').querySelector('b').textContent='شاهد الفيديو';v48('v48Play').setAttribute('aria-label','شاهد الفيديو');v48('v48Status').textContent='اختار الفيديو من القائمة واضغط تشغيل.'}
  v48DrawList()
 }
@@ -56,7 +56,7 @@ function v48FallbackText(o){return o.live?'لو الشاشة سوداء أو ا�
 function v48Play(){
  const o=v48Selected;
  if(v48Native2){location.href='../native-video2?key='+encodeURIComponent(o.key);return}
- if(v48Native){location.href=o.live&&o.official?o.official:v48ExternalUrl(o);return}
+ if(v48Native){const link=o.live&&o.official?v48('v48Broadcaster'):v48('v48External');v48('v48Status').textContent='المشغّل الداخلي مش متاح في النسخة دي. مش هنطلّعك برّه سفير من غير اختيارك.';link.scrollIntoView({block:'center',behavior:'auto'});link.focus({preventScroll:true});return}
  if(v48Frame)return;
  if(!/^[A-Za-z0-9_-]{11}$/.test(o.id)||o.playlist&&!/^UU[A-Za-z0-9_-]{22}$/.test(o.playlist))return;
  const u=new URL('https://www.youtube-nocookie.com/embed/'+o.id);
