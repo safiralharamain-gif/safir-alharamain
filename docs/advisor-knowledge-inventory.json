@@ -333,6 +333,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/madinah/arjwan-al-dhahabi/index.html",
+      "title": "فندق أرجوان الذهبي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/madinah/arkan-al-manar/index.html",
       "title": "فندق أركان المنار | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -417,6 +427,16 @@
       "title": "فندق جوار الأندلس | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": true,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/gewar-taiba/index.html",
+      "title": "فندق جوار طيبة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 0,
@@ -613,6 +633,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/madinah/roya-al-andalus-elite/index.html",
+      "title": "فندق رؤيا الأندلس النخبة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/madinah/sama-al-dhahabi/index.html",
       "title": "فندق سما الذهبي | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -683,6 +713,36 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/madinah/zowar-al-alami/index.html",
+      "title": "فندق زوار العالمي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/abraj-al-baw-tayseer/index.html",
+      "title": "فندق أبراج البو بالتيسير | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/abraj-al-hashimiyah-khalidiya/index.html",
+      "title": "فندق أبراج الهاشمية بالخالدية | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/abraj-al-nawazi/index.html",
       "title": "فندق أبراج النوازي | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -697,6 +757,16 @@
       "title": "فندق أبراج القصواء | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": true,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/abraj-al-wahda/index.html",
+      "title": "فندق أبراج الوحدة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 0,
@@ -745,6 +815,16 @@
     {
       "path": "hotels/makkah/al-ardh-al-mutamyzah-advertised/index.html",
       "title": "الأرض المتميزة – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-jaad-mahbas/index.html",
+      "title": "فندق الجاد المحبس | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": false,
       "selfCanonical": true,
@@ -883,6 +963,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/makkah/al-zair-plaza/index.html",
+      "title": "فندق الزائر بلازا | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/anjum-advertised/index.html",
       "title": "فندق أنجم | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -973,6 +1063,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/makkah/concorde-makkah-mahbas/index.html",
+      "title": "فندق كونكورد مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/durrat-al-munawwarah/index.html",
       "title": "فندق درة المنورة | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -1043,6 +1143,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/makkah/jawharat-al-mahaba-1/index.html",
+      "title": "فندق جوهرة المحبة 1 | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/jawharat-diyar-al-matar-advertised/index.html",
       "title": "جوهرة ديار المطر – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -1103,6 +1213,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/makkah/makarem-al-hijra/index.html",
+      "title": "فندق مكارم الهجرة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/makkah-towers/index.html",
       "title": "فندق أبراج مكة | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -1117,6 +1237,16 @@
       "title": "فندق منازل العين | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": true,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/maysan-al-mahbas/index.html",
+      "title": "فندق ميسان المحبس | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 0,
@@ -1153,10 +1283,50 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/makkah/nasaim-al-jouri/index.html",
+      "title": "فندق نسائم الجوري | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/nasamat-al-khair-mahbas/index.html",
+      "title": "فندق نسمات الخير محبس الجن | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/nawazi-towers/index.html",
       "title": "فندق أبراج نوازي | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": true,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/orinz-al-shisha/index.html",
+      "title": "فندق أورينز الششة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/orouq-al-dhahab/index.html",
+      "title": "فندق عروق الذهب | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 0,
@@ -1187,6 +1357,16 @@
       "title": "فندق قصر العليان | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": true,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/rawad-al-bait-mahbas/index.html",
+      "title": "فندق رواد البيت محبس الجن | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 0,
@@ -1323,6 +1503,16 @@
       "sourceSha256": null
     },
     {
+      "path": "hotels/makkah/snood-al-rawda/index.html",
+      "title": "فندق سنود الروضة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
       "path": "hotels/makkah/snood-al-rayyan/index.html",
       "title": "فندق سنود الريان | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
@@ -1377,6 +1567,16 @@
       "title": "فندق ياقوتة الطلائع | دليل فنادق الحرمين – سفير الحرمين",
       "coverage": "needs-knowledge-review",
       "indexable": true,
+      "selfCanonical": true,
+      "pendingRegistryReview": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/zowar-al-talayie/index.html",
+      "title": "فندق زوار الطلائع | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 0,
@@ -2074,8 +2274,8 @@
     }
   ],
   "counts": {
-    "total": 207,
+    "total": 227,
     "reviewedSources": 13,
-    "needsReview": 194
+    "needsReview": 214
   }
 }

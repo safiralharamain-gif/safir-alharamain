@@ -1,0 +1,823 @@
+{
+  "date": "2027-01-02",
+  "source": "https://zuwaralnabiumrah.com/hotels.html",
+  "status": "unverified public directory facts; photographs linked, not locally copied",
+  "matched": 17,
+  "new": 20,
+  "records": [
+    {
+      "position": 1,
+      "name": "ميسان المقام",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ميسان المقام",
+      "slug": "makkah/maysan-al-maqam",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/mysan-almqam.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515550980-57096.jpg",
+        "https://zuwaralnabiumrah.com/assets/hotels/maysan-almqam.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-maysan-1796341838692-0.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع اجياد",
+        "المسافة التقريبية المعلنة": "400 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، خدمة غرف، مرافق لذوي الاحتياجات، غرف لغير المدخنين، أمن ٢٤ ساعة"
+      },
+      "verified": false
+    },
+    {
+      "position": 2,
+      "name": "الماسة جراند",
+      "city": "مكة المكرمة",
+      "identity": "hotel:الماسه جراند",
+      "slug": "makkah/al-massa-grand",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/almasa-jrand.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-f88538c6-4189-4b04-b9d9-6e664dc254b3.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-44954897-844c-4220-9002-2c119de5e6df.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797384609921-157966.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع أجياد بمكة المكرمة",
+        "المسافة التقريبية المعلنة": "500 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، كافيه، غسيل، تنظيف يومي، مصعد"
+      },
+      "verified": false
+    },
+    {
+      "position": 3,
+      "name": "الماسة الأيام",
+      "city": "مكة المكرمة",
+      "identity": "hotel:الماسه الايام",
+      "slug": "makkah/al-massa-alayam",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-almasa-alayam.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515865607-605830.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515864382-856837.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515864889-267604.jpg"
+      ],
+      "facts": {
+        "المنطقة": "شارع 24 بئر بليلة، حي أجياد، مكة المكرمة",
+        "المسافة التقريبية المعلنة": "650 – 900 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، كافيه، تنظيف يومي، تكييف، تلفزيون، مصلى"
+      },
+      "verified": false
+    },
+    {
+      "position": 4,
+      "name": "الماسة بدر",
+      "city": "مكة المكرمة",
+      "identity": "hotel:الماسه بدر",
+      "slug": "makkah/al-massa-bader",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-almasa-bdr.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797448016692-593838.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797448018556-798002.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797448019633-884176.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع إبراهيم الخليل بمنطقة المسفلة بمكة المكرمة",
+        "المسافة التقريبية المعلنة": "650 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، غرف لغير المدخنين، تنظيف يومي، خزنة، مصعد، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 5,
+      "name": "مكارم الهجرة",
+      "city": "مكة المكرمة",
+      "identity": "hotel:مكارم الهجره",
+      "slug": "makkah/makarem-al-hijra",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/mkarm-alhjra.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-4252a95d-c7b1-4c36-afc6-6ae2491e22f0.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-b1bcb3bd-7602-41b6-98cb-32cca72dbb77.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-21356fa2-5690-4463-bb67-f4f2d16cf20b.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع ابراهيم الخليل",
+        "المسافة التقريبية المعلنة": "700 – 800 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "مرافق لذوي الاحتياجات، حمام خاص، خزنة، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 6,
+      "name": "ريحان المشاعر",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ريحان المشاعر",
+      "slug": "makkah/rayhan-al-mashaer",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/ryhan-almshaar.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-25805863-1022-4850-905b-5b240361b51e.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-49ea7227-07f1-414b-92a2-8f3b110ac488.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-1648effd-7c5e-492a-b97d-4d1f3f177879.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع أجياد",
+        "المسافة التقريبية المعلنة": "800 – 1300 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، مطعم، خدمة غرف، مصعد، تكييف، تلفزيون، مصلى"
+      },
+      "verified": false
+    },
+    {
+      "position": 7,
+      "name": "سدرة العالمي",
+      "city": "مكة المكرمة",
+      "identity": "hotel:سدره العالمي",
+      "slug": "makkah/sedra-alalami-advertised",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/sdra-alaalmy.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798333782296-277617.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798333784723-499181.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798333785941-746670.jpg"
+      ],
+      "facts": {
+        "المنطقة": "أجياد، بئر بليلة، خلف فندق الشهداء",
+        "المسافة التقريبية المعلنة": "850 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 8,
+      "name": "أبراج البو بالتيسير",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ابراج البو بالتيسير",
+      "slug": "makkah/abraj-al-baw-tayseer",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-abraj-albw-baltysyr.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796700086326-145214.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796700083976-505673.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796700085177-680855.jpg"
+      ],
+      "facts": {
+        "المنطقة": "حي التيسير مكة المكرمة",
+        "المسافة التقريبية المعلنة": "1000 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": ""
+      },
+      "verified": false
+    },
+    {
+      "position": 9,
+      "name": "أبراج الوحدة",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ابراج الوحده",
+      "slug": "makkah/abraj-al-wahda",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/abraj-alwhda.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/assets/hotels/abraj-alwahda.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-e4e375dc-9d99-4268-940c-19086942aa4e.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-23b4987f-3e2d-46ba-aabb-0b39e373dec8.webp"
+      ],
+      "facts": {
+        "المنطقة": "التيسير، شارع المنصور، مكة",
+        "المسافة التقريبية المعلنة": "1200 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": ""
+      },
+      "verified": false
+    },
+    {
+      "position": 10,
+      "name": "بتول أجياد",
+      "city": "مكة المكرمة",
+      "identity": "hotel:بتول اجياد",
+      "slug": "makkah/batoul-ajyad",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/btwl-ajyad.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-b7a0b074-fd56-4685-a355-6e8c983d539e.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-ce982ba0-a3a2-4bf6-bc5c-a698d9ff5c81.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-c4b33383-b460-4f80-9680-5f71ae9aab51.webp"
+      ],
+      "facts": {
+        "المنطقة": "مكة المكرمة",
+        "المسافة التقريبية المعلنة": "1200 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، كافيه، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 11,
+      "name": "جوهرة المحبة 1",
+      "city": "مكة المكرمة",
+      "identity": "hotel:جوهره المحبه 1",
+      "slug": "makkah/jawharat-al-mahaba-1",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/jwhra-almhba-1.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-80f90b82-26af-4de9-baa0-241aeb21d983-1.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-80f90b82-26af-4de9-baa0-241aeb21d983-2.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-80f90b82-26af-4de9-baa0-241aeb21d983-3.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع إبراهيم الخليل بمكة المكرمة",
+        "المسافة التقريبية المعلنة": "1.2 كم",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، خدمة غرف، غرف عائلية، مرافق لذوي الاحتياجات، كافيه"
+      },
+      "verified": false
+    },
+    {
+      "position": 12,
+      "name": "كونكورد مكة",
+      "city": "مكة المكرمة",
+      "identity": "hotel:كونكورد مكه",
+      "slug": "makkah/concorde-makkah-mahbas",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/kwnkwrd-mka.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-4c35a525-99d7-414d-8fb1-f4f16ecfedd8.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-aeeb38eb-851d-49ea-9cce-1d68776de886.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-9d262e9f-7e83-4a79-bd9e-787ffd9cc9de.webp"
+      ],
+      "facts": {
+        "المنطقة": "شارع العزيزية الرئيسي (محبس الجن) بمكة المكرمة",
+        "المسافة التقريبية المعلنة": "1200 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مواقف سيارات، مطعم، غرف عائلية، توصيل للحرم، صرافة، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 13,
+      "name": "العليان جراند",
+      "city": "مكة المكرمة",
+      "identity": "hotel:العليان جراند",
+      "slug": "makkah/al-olayan-grand",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-alalyan-jrand.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798334332129-900333.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798334333474-275907.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798334334905-493161.jpg"
+      ],
+      "facts": {
+        "المنطقة": "شارع أجياد بحي الروابي / ريع بخش في مكة",
+        "المسافة التقريبية المعلنة": "1400 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، غسيل، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 14,
+      "name": "أرض الجمان",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ارض الجمان",
+      "slug": "makkah/ard-al-juman-advertised",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/ard-aljman-mnazl-alayn-sabqa.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796516214470-69427.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-d79a3ee0-b2e7-44cf-a17f-df3ebe874f7f.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796516212419-660544.jpg"
+      ],
+      "facts": {
+        "المنطقة": "شارع أجياد بمنطقة ريع بخش",
+        "المسافة التقريبية المعلنة": "1500 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، مرافق لذوي الاحتياجات، كافيه، غسيل"
+      },
+      "verified": false
+    },
+    {
+      "position": 15,
+      "name": "نسائم الجوري",
+      "city": "مكة المكرمة",
+      "identity": "hotel:نسائم الجوري",
+      "slug": "makkah/nasaim-al-jouri",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-nsam-aljwry.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796870070416-597495.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796870068436-646842.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796870069061-657858.jpg"
+      ],
+      "facts": {
+        "المنطقة": "شارع أجياد بمنطقة ريع بخش",
+        "المسافة التقريبية المعلنة": "1500 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، مرافق لذوي الاحتياجات، كافيه، غسيل"
+      },
+      "verified": false
+    },
+    {
+      "position": 16,
+      "name": "الزائر بلازا",
+      "city": "مكة المكرمة",
+      "identity": "hotel:الزائر بلازا",
+      "slug": "makkah/al-zair-plaza",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/alzar-blaza.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796699605398-859495.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796699602696-758482.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796699604899-453302.webp"
+      ],
+      "facts": {
+        "المنطقة": "مكة المكرمة",
+        "المسافة التقريبية المعلنة": "1600 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": ""
+      },
+      "verified": false
+    },
+    {
+      "position": 17,
+      "name": "زوار الطلائع",
+      "city": "مكة المكرمة",
+      "identity": "hotel:زوار الطلائع",
+      "slug": "makkah/zowar-al-talayie",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/zwar-altlaa.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-31bdf7f1-a68d-49e5-9ad3-e37f81aee194.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-68128c5e-fcfd-4855-b773-1fba749c1e0b.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-a22cb13f-f03b-4f3f-8c5e-66674b12d860.webp"
+      ],
+      "facts": {
+        "المنطقة": "بمكة المكرمة-محبس الجن",
+        "المسافة التقريبية المعلنة": "1800 – 2200 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، خدمة غرف"
+      },
+      "verified": false
+    },
+    {
+      "position": 18,
+      "name": "نسمات الخير محبس الجن",
+      "city": "مكة المكرمة",
+      "identity": "hotel:نسمات الخير محبس الجن",
+      "slug": "makkah/nasamat-al-khair-mahbas",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/nsmat-alkhyr-mhbs-aljn.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515721807-601716.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515720980-179492.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796515722936-175244.jpg"
+      ],
+      "facts": {
+        "المنطقة": "محبس الجن (حي العزيزية)",
+        "المسافة التقريبية المعلنة": "1900 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، حمام خاص، تكييف، تلفزيون، مصلى"
+      },
+      "verified": false
+    },
+    {
+      "position": 19,
+      "name": "الجاد المحبس",
+      "city": "مكة المكرمة",
+      "identity": "hotel:الجاد المحبس",
+      "slug": "makkah/al-jaad-mahbas",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/aljad-almhbs.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-cf2e34f6-d49c-4c52-9284-87d3745409f9.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-d651a6ed-3f8c-4758-bb04-8fb64594c185.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-08812298-dc5b-41b2-a3f6-a6aad7a948f0.webp"
+      ],
+      "facts": {
+        "المنطقة": "حي العزيزية - محبس الجن، مكة المكرمة",
+        "المسافة التقريبية المعلنة": "2100 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، خدمة غرف، مرافق لذوي الاحتياجات، كافيه، ميني بار، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 20,
+      "name": "ميسان المحبس",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ميسان المحبس",
+      "slug": "makkah/maysan-al-mahbas",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/mysan-almhbs.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796649893930-975127.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-046908bf-13e0-463d-9444-6df8221713e1.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-eb6175ee-34a0-4d46-a7cd-c2699fc64262.webp"
+      ],
+      "facts": {
+        "المنطقة": "محبس الجن (أنفاق أجياد، حي الروضة/الخنساء)",
+        "المسافة التقريبية المعلنة": "2200 – 2700 متر",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، حمام خاص، تنظيف يومي، مصعد، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 21,
+      "name": "رواد البيت محبس الجن",
+      "city": "مكة المكرمة",
+      "identity": "hotel:رواد البيت محبس الجن",
+      "slug": "makkah/rawad-al-bait-mahbas",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/rwad-albyt-mhbs-aljn.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-rowad-albayt-2.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-rowad-albayt-1.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-rowad-albayt-3.webp"
+      ],
+      "facts": {
+        "المنطقة": "حي العزيزية / امتداد محبس الجن بمكة المكرمة",
+        "المسافة التقريبية المعلنة": "2.7 – 3.9 كم",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، حمام خاص، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 22,
+      "name": "أبراج الهاشمية بالخالدية",
+      "city": "مكة المكرمة",
+      "identity": "hotel:ابراج الهاشميه بالخالديه",
+      "slug": "makkah/abraj-al-hashimiyah-khalidiya",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/abraj-alhashmya-alkhaldya.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797019622238-22585.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797019620638-28765.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797019621602-139258.webp"
+      ],
+      "facts": {
+        "المنطقة": "حي الخالدية بمكة المكرمة",
+        "المسافة التقريبية المعلنة": "2.8 – 3.2 كم",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": ""
+      },
+      "verified": false
+    },
+    {
+      "position": 23,
+      "name": "سدرة الإحسان",
+      "city": "مكة المكرمة",
+      "identity": "hotel:سدره الاحسان",
+      "slug": "makkah/sidrat-al-ehsan",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/sdra-alihsan.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796518244677-666130.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796518243647-625261.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1796518246047-120097.webp"
+      ],
+      "facts": {
+        "المنطقة": "محبس الجن بمكة المكرمة مقابل المسجد القطري",
+        "المسافة التقريبية المعلنة": "2.94 كم",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، خدمة غرف، مرافق لذوي الاحتياجات، غسيل، مصعد"
+      },
+      "verified": false
+    },
+    {
+      "position": 24,
+      "name": "أورينز الششة",
+      "city": "مكة المكرمة",
+      "identity": "hotel:اورينز الششه",
+      "slug": "makkah/orinz-al-shisha",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-awrynz-alshsha.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798333552210-330824.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798333553521-786407.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1798333554755-691856.webp"
+      ],
+      "facts": {
+        "المنطقة": "حي الروضة",
+        "المسافة التقريبية المعلنة": "٣ كم — ٢٠ دقيقة",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، خدمة غرف، مرافق لذوي الاحتياجات، غرف لغير المدخنين، حمام خاص، مصعد، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 25,
+      "name": "عروق الذهب",
+      "city": "مكة المكرمة",
+      "identity": "hotel:عروق الذهب",
+      "slug": "makkah/orouq-al-dhahab",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/arwq-aldhhb.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-9819262f-0965-40ef-ba6b-7dfcd1181750-1.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-9819262f-0965-40ef-ba6b-7dfcd1181750-2.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-9819262f-0965-40ef-ba6b-7dfcd1181750-3.webp"
+      ],
+      "facts": {
+        "المنطقة": "حي العزيزية (شارع ابن باز / محبس الجن)",
+        "المسافة التقريبية المعلنة": "3.3 – 3.8 كم",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، خدمة غرف، غسيل، مصعد، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 26,
+      "name": "سنود الروضة",
+      "city": "مكة المكرمة",
+      "identity": "hotel:سنود الروضه",
+      "slug": "makkah/snood-al-rawda",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-snwd-alrwda.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797197400194-793922.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797197399548-601380.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-makkah-1797197400854-833207.webp"
+      ],
+      "facts": {
+        "المنطقة": "فرع حي الروضة – مقابل كوبري الروضة بجوار البنك الأهلي",
+        "المسافة التقريبية المعلنة": "7 كم",
+        "طريقة الوصول المعلنة": "مواصلات",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مواقف سيارات، خدمة غرف، مرافق لذوي الاحتياجات، كافيه، ميني بار، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 27,
+      "name": "مجموعة المختارة",
+      "city": "المدينة المنورة",
+      "identity": "madina:المختاره",
+      "slug": "madinah/mokhtara-advertised",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/mjmwaa-almkhtara-alfndqy.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-9a4a0162-30c9-4909-a88b-db8d13d0f36e.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-198ae1dc-97a1-4cb9-bbe7-1f25ada53a28.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-2a51a90e-6255-4589-83b2-6f038f1c796e.webp"
+      ],
+      "facts": {
+        "المنطقة": "طريق الملك فيصل، المنطقة المركزية الشمالية في المدينة المنورة",
+        "المسافة التقريبية المعلنة": "100 – 800 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مطعم، كافيه، غسيل، تنظيف يومي، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 28,
+      "name": "زوار العالمي",
+      "city": "المدينة المنورة",
+      "identity": "madina:زوار العالمي",
+      "slug": "madinah/zowar-al-alami",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-zwar-alaalmy.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-zowar-1796347791318-0.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-zowar-1796347793230-5.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-zowar-1796347793715-6.webp"
+      ],
+      "facts": {
+        "المنطقة": "المنطقة المركزية الشمالية",
+        "المسافة التقريبية المعلنة": "180 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، إفطار، مواقف سيارات، مطعم، خدمة غرف، غرف عائلية، مصعد"
+      },
+      "verified": false
+    },
+    {
+      "position": 29,
+      "name": "المختارة الغربي",
+      "city": "المدينة المنورة",
+      "identity": "madina:المختاره الغربي",
+      "slug": "madinah/al-mokhtara-western",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-almkhtara-alghrby-almdyna-almnwra.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1797532825178-429610.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1797532822949-899303.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1797532824310-582417.webp"
+      ],
+      "facts": {
+        "المنطقة": "المنطقة المركزية الغربية بالمدينة المنورة",
+        "المسافة التقريبية المعلنة": "200 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، مرافق لذوي الاحتياجات، غسيل، حمام خاص، تنظيف يومي، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 30,
+      "name": "جوار طيبة",
+      "city": "المدينة المنورة",
+      "identity": "madina:جوار طيبه",
+      "slug": "madinah/gewar-taiba",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/fndq-jwar-tyba.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798332987408-103795.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798332989288-569846.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798332990469-998180.webp"
+      ],
+      "facts": {
+        "المنطقة": "المركزية الغربية",
+        "المسافة التقريبية المعلنة": "200 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، غسيل، حمام خاص، تكييف، تلفزيون"
+      },
+      "verified": false
+    },
+    {
+      "position": 31,
+      "name": "سدرة المدينة",
+      "city": "المدينة المنورة",
+      "identity": "madina:سدره المدينه",
+      "slug": "madinah/sedra-madinah",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/sdra-almdyna.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-af5bf698-283b-40aa-9781-ca6dab8a028c.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-7ed3f71f-bafa-4e5f-a8be-8a1a0370f59c.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-278309b6-eaf2-43c9-beee-cb6ba17b45d8.webp"
+      ],
+      "facts": {
+        "المنطقة": "المدينة المنورة",
+        "المسافة التقريبية المعلنة": "250 – 300 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، تكييف"
+      },
+      "verified": false
+    },
+    {
+      "position": 32,
+      "name": "أرجوان الذهبي",
+      "city": "المدينة المنورة",
+      "identity": "madina:ارجوان الذهبي",
+      "slug": "madinah/arjwan-al-dhahabi",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/arjwan-aldhhby.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798763608086-58033.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798763620343-473345.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798763621475-160666.jpg"
+      ],
+      "facts": {
+        "المنطقة": "المنطقة المركزية الغربية بالمدينة المنورة",
+        "المسافة التقريبية المعلنة": "300 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، حمام خاص"
+      },
+      "verified": false
+    },
+    {
+      "position": 33,
+      "name": "جوهرة الرشيد",
+      "city": "المدينة المنورة",
+      "identity": "madina:جوهره الرشيد",
+      "slug": "madinah/jawharat-al-rasheed",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/jwhra-alrshyd.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1796520018242-670298.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1796520016466-572685.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1796520017465-717526.webp"
+      ],
+      "facts": {
+        "المنطقة": "المنطقة المركزية الغربية بالمدينة المنورة",
+        "المسافة التقريبية المعلنة": "310 – 650 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، إفطار، مواقف سيارات، مطعم، خدمة غرف، كافيه، غسيل، ميني بار"
+      },
+      "verified": false
+    },
+    {
+      "position": 34,
+      "name": "ديار المدينة",
+      "city": "المدينة المنورة",
+      "identity": "madina:ديار المدينه",
+      "slug": "madinah/diyar-al-madina",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/dyar-almdyna.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-5af85c1a-d630-4ee4-ad46-3009539b4e15.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-f69c2c3d-7829-47c8-bed4-5823b26b5723.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-e6f3dd03-7d30-441d-8386-d0bc89fda6a8.webp"
+      ],
+      "facts": {
+        "المنطقة": "المنطقة المركزية بالمدينة المنورة",
+        "المسافة التقريبية المعلنة": "450 – 600 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مطعم، خدمة غرف، غرف عائلية، مرافق لذوي الاحتياجات، كافيه، غسيل"
+      },
+      "verified": false
+    },
+    {
+      "position": 35,
+      "name": "رؤيا الأندلس النخبة",
+      "city": "المدينة المنورة",
+      "identity": "madina:رؤيا الاندلس النخبه",
+      "slug": "madinah/roya-al-andalus-elite",
+      "existing": false,
+      "source": "https://zuwaralnabiumrah.com/hotels/rya-alandls-alnkhba.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/assets/hotels/roya-andalus-elite.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-584aa485-174f-4ae8-bbfa-e6dcbfc4a87a.webp",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-f925e616-a847-4e07-ad01-19d21701605b.webp"
+      ],
+      "facts": {
+        "المنطقة": "مركز المدينة المنورة (المنطقة المركزية الجنوبية)",
+        "المسافة التقريبية المعلنة": "500 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "استقبال ٢٤ ساعة، مطعم، خدمة غرف، كافيه، تكييف، تلفزيون، أمن ٢٤ ساعة"
+      },
+      "verified": false
+    },
+    {
+      "position": 36,
+      "name": "المختارة العالمي",
+      "city": "المدينة المنورة",
+      "identity": "madina:المختاره العالمي",
+      "slug": "madinah/al-mokhtara-international",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/almkhtara-alaalmy.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1796515247625-551235.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1796515243939-12378.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1796515246697-195389.jpg"
+      ],
+      "facts": {
+        "المنطقة": "المنطقه المركزية",
+        "المسافة التقريبية المعلنة": "600 – 720 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "4 نجوم",
+        "المرافق المعلنة": "واي فاي، إفطار، مطعم، خدمة غرف، مرافق لذوي الاحتياجات، كافيه، غسيل، خزنة"
+      },
+      "verified": false
+    },
+    {
+      "position": 37,
+      "name": "ندى السلام",
+      "city": "المدينة المنورة",
+      "identity": "madina:ندي السلام",
+      "slug": "madinah/nada-al-salam",
+      "existing": true,
+      "source": "https://zuwaralnabiumrah.com/hotels/ndy-alslam.html",
+      "photoLinks": [
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798334644159-249657.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798334646204-792357.jpg",
+        "https://zuwaralnabiumrah.com/img/flyers/hotel-madinah-1798334648299-376343.jpg"
+      ],
+      "facts": {
+        "المنطقة": "حي النقاء، المنطقة المركزية الغربية، قرب طريق السلام",
+        "المسافة التقريبية المعلنة": "700 متر",
+        "طريقة الوصول المعلنة": "مشي",
+        "التصنيف المعلن": "3 نجوم",
+        "المرافق المعلنة": "واي فاي، استقبال ٢٤ ساعة، مواقف سيارات، مطعم، غسيل، حمام خاص، مصعد، تكييف"
+      },
+      "verified": false
+    }
+  ]
+}
