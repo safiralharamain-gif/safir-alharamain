@@ -31,12 +31,14 @@
  // Account personal fragments contain private payloads and must never be forwarded here.
  const gateway=document.getElementById('rootGateway235');
  const nav=performance.getEntriesByType('navigation')[0]?.type;
- if(gateway&&['/','/index.html'].includes(path)&&!location.search&&!hash&&nav==='navigate'&&!history.state){
+ let seen=false,internal=false;try{seen=sessionStorage.getItem('safir-gateway-seen250')==='1';internal=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(_){}
+ if(gateway&&['/','/index.html'].includes(path)&&!location.search&&!hash&&nav==='navigate'&&!history.state&&!seen&&!internal){
   document.documentElement.dataset.rootGateway235='1';
   let timer=0,paused=false;
-  const mark=()=>{try{sessionStorage.setItem('safir-gateway-handoff235','1')}catch(_){}};
+  try{sessionStorage.setItem('safir-gateway-seen250','1')}catch(_){}
+  const mark=()=>{try{sessionStorage.setItem('safir-gateway-seen250','1');sessionStorage.setItem('safir-gateway-handoff235','1')}catch(_){}};
   const enter=()=>{if(paused||document.hidden)return;mark();location.replace(dest.pathname+dest.search+dest.hash)};
-  const schedule=()=>{clearTimeout(timer);if(!paused&&!document.hidden)timer=setTimeout(enter,2600)};
+  const schedule=()=>{clearTimeout(timer);if(!paused&&!document.hidden)timer=setTimeout(enter,2000)};
   gateway.addEventListener('pointerdown',()=>{paused=true;clearTimeout(timer)},{once:true});
   gateway.addEventListener('focusin',()=>{paused=true;clearTimeout(timer)},{once:true});
   gateway.addEventListener('click',e=>{if(e.target.closest('a[href]')){paused=true;clearTimeout(timer);mark()}});
@@ -45,6 +47,6 @@
  }
  // Reload/back from a plain root entry goes straight through without offering
  // a second chooser during the catalogue's real load.
- if(gateway&&['/','/index.html'].includes(path)&&!location.search&&!hash)try{sessionStorage.setItem('safir-gateway-handoff235','1')}catch(_){}
+ if(gateway&&['/','/index.html'].includes(path)&&!location.search&&!hash)try{sessionStorage.setItem('safir-gateway-seen250','1');sessionStorage.setItem('safir-gateway-handoff235','1')}catch(_){}
  location.replace(dest.pathname+dest.search+dest.hash);
 })();
