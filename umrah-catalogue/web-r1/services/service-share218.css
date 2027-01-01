@@ -5,3 +5,7 @@
 .safirPublicShareDialog218{width:min(92vw,480px);box-sizing:border-box;max-height:86vh;padding:18px;border-radius:16px;border:1px solid var(--line,#d8cfbf);background:var(--panel,var(--paper,#fff));color:var(--ink,#20372e);overflow:auto}
 .safirPublicShareDialog218::backdrop{background:#0009}.safirPublicShareDialog218 h2{font-size:20px;margin:0 0 12px;line-height:1.4}.safirPublicShareDialog218 input,.safirPublicShare218 input{width:100%;box-sizing:border-box;padding:10px;font:inherit;overflow:hidden;text-overflow:ellipsis}
 .safirPublicShareActions218{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.safirPublicShareStatus218{font-size:14px}.safirContextContact218{max-width:100%;margin:3px}.safirPublicShareButton218:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
+
+.safirSharePreview254 img{display:block;width:100%;height:auto;max-height:45vh;object-fit:contain;border-radius:12px;margin:0 auto 12px}
+.safirSharePreview254:empty{min-height:0}
+.safirPublicShareDialog218 p{line-height:1.55}

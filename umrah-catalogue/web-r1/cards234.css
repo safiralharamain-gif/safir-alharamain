@@ -129,25 +129,25 @@ html.safirHomeV1 #page .safirCard235 .safirCardArt234>.safirTools235 button,#pag
 /* R253: keep the existing fixed stage, but fit the complete original photo.
    The cloud follows the actual image edges rather than cropping the media slot. */
 #page .safirCard235 .shopArtwork110{
-  --art-bg:#f7f3ea; --art-h:208px;
+  --art-bg:var(--safir-tone238,#f7f3ea); --art-h:208px;
   background:var(--art-bg)!important; min-height:var(--art-h)!important;
   position:relative!important; isolation:isolate;
 }
 #page .safirCard235 .safirCardPhoto234{
   position:absolute!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:59%!important;
   display:flex!important;align-items:center!important;justify-content:center!important;
-  background:radial-gradient(ellipse at 38% 49%,#fff 35%,#ffffffa0 57%,#f7f3ea 76%)!important;overflow:hidden!important;
+  background:radial-gradient(ellipse at 39% 53%,#5c462c15 30%,var(--art-bg) 76%)!important;overflow:hidden!important;
   -webkit-mask-image:none!important;mask-image:none!important;
 }
 #page .safirCard235 .safirCardPhoto234 img{
   display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;
   object-fit:contain!important;object-position:center!important;
-  -webkit-mask-image:url("guides/guide-cloud247.svg")!important;mask-image:url("guides/guide-cloud247.svg")!important;
+  -webkit-mask-image:url("guides/guide-cloud254.svg")!important;mask-image:url("guides/guide-cloud254.svg")!important;
   -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
 }
 #page .safirCard235 .safirCardPhoto234:after{
   content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,transparent 50%,#fffdf74a 68%,#f7f3ea 96%);
+  background:linear-gradient(90deg,transparent 72%,var(--art-bg) 100%);
 }
 #page .safirCard235 .safirCardSummary234{
   z-index:1;width:55%!important;min-height:var(--art-h,208px)!important;gap:3px!important;
@@ -171,3 +171,8 @@ html.safirHomeV1 #page .safirCard235 .safirCardArt234>.safirTools235 button,#pag
 /* Small rails have only ~145px for the title; retain its complete wording when it fits. */
 #page :is(.discoverRail101,.home134-rail,.r27rail) .safirCard235 .safirCardSummary234 strong{font-size:15px!important}
 #page :is(.discoverRail101,.home134-rail,.r27rail) .safirCard235 .safirCardSummary234 .safirPrice235{font-size:21px!important}
+
+/* Match every card's own tint, including night mode. */
+#page .safirCard235 .safirCardArt234{background:var(--safir-tone238,#f7f3ea)!important}
+.darkType #page .safirCard235 .safirCardSummary234,.darkType #page .safirCard235 .safirCardSummary234 strong,.darkType #page .safirCard235 .safirCardSummary234>small:not(.safirCardRibbon234){color:#f7f2e9!important}
+.darkType #page .safirCard235 .safirCardSummary234 .safirPrice235{color:#e4cd9c!important}

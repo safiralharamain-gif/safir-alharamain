@@ -164,5 +164,5 @@ document.body.append(n)
 
 
 /* Public sharing is optional and scoped by the module's exact route allowlist. */
-(()=>{const base='/umrah-catalogue/web-r1/services/';if(!location.pathname.startsWith(base)||document.getElementById('safirServiceShare218'))return;const script=document.createElement('script');script.id='safirServiceShare218';script.src=base+'service-share218.js?site=language249';document.head.append(script)})();
+(()=>{const base='/umrah-catalogue/web-r1/services/';if(!location.pathname.startsWith(base)||document.getElementById('safirServiceShare218'))return;const script=document.createElement('script');script.id='safirServiceShare218';script.src=base+'service-share218.js?site=share254';document.head.append(script)})();
 
