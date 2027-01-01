@@ -20,3 +20,5 @@ The original January 2027 audit reproduction uses public programme IDs alex415_1
 Check the reproducible pack sources too: `python tools/safir-startup239.py --check` and `python tools/build-safir-packs251.py --check`.
 
 A failed scenario must be investigated and fixed or explicitly identified as a stale data-specific fixture before release. Also verify the exact production deployment hash, validate actual low-end Android device when available, and run authenticated scenarios separately under the existing permissions.
+
+R294: the price and room basis share one high-contrast artwork panel; the cards scenario also checks panel bounds, price, and action overlap. Run `--scenario reload --old-ref HEAD` before release to exercise a real version-triggered reload with a 2-person EGP 120,000 group budget (no real account or network writes). After release the test simulates the previous marker when the baseline matches the current marker.

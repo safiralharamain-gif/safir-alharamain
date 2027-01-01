@@ -1,13 +1,14 @@
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 from playwright.sync_api import sync_playwright
-import mimetypes,json,argparse,os
+import mimetypes,json,argparse,os,hashlib,re,subprocess
 
 # All HTTP requests use local checkout bytes or explicitly empty fixture control state.
 # No real accounts, comments, WhatsApp sends, bookings, or remote data writes.
 parser=argparse.ArgumentParser(description='Safir January 2027 regression fixture: run before publishing code changes')
 parser.add_argument('--chrome',default=os.environ.get('SAFIR_CHROME',''),help='Path to installed Chromium or Chrome for Testing headless shell')
-parser.add_argument('--scenario',choices=['all','cards','rooms','search','domestic','share'],default='all')
+parser.add_argument('--scenario',choices=['all','cards','rooms','search','domestic','share','reload'],default='all')
+parser.add_argument('--old-ref',default='HEAD',help='Git baseline for the release-refresh regression')
 args=parser.parse_args()
 if not args.chrome:parser.error('Supply --chrome or SAFIR_CHROME')
 CHROME=Path(args.chrome).resolve()
@@ -62,7 +63,7 @@ def cards():
    cards=pg.evaluate('''()=>{const p=document.getElementById('page'),rows=data();p.innerHTML='<div id="test292"></div>';const host=p.querySelector('#test292');host.style.display='grid';host.style.gridTemplateColumns='repeat(1,minmax(0,1fr))';host.innerHTML=rows.map(o=>SafirCompactCard235(o,0)).join('');return rows.length}''')
    assert cards>0
    for w in (278,332,362,375):
-    result=pg.evaluate('''w=>{const h=document.getElementById('test292');h.style.width=w+'px';const out=[];for(const c of h.querySelectorAll('.safirCard235')){const a=c.querySelector('.shopArtwork110').getBoundingClientRect(),t=c.querySelector('.safirCardSummary234'),bar=c.querySelector('.safirTools235').getBoundingClientRect(),price=t.querySelector('.safirPrice235').getBoundingClientRect(),basis=t.querySelector('small:not(.safirCardRibbon234):not(.safirCardRibbonSpace292)').getBoundingClientRect(),title=t.querySelector('strong').getBoundingClientRect();if(basis.bottom>bar.top+1||bar.left<a.left-1||bar.right>a.right+1||price.top<title.bottom-1||title.top<a.top-1||t.scrollHeight>t.clientHeight+2)out.push({id:c.dataset.offer234,a:a.height,bar:bar.top-a.top,basis:basis.bottom-a.top,overflow:t.scrollHeight-t.clientHeight, title:title.top-a.top})}return out}''',w)
+    result=pg.evaluate('''w=>{const h=document.getElementById('test292');h.style.width=w+'px';const out=[];for(const c of h.querySelectorAll('.safirCard235')){const a=c.querySelector('.shopArtwork110').getBoundingClientRect(),t=c.querySelector('.safirCardSummary234'),bar=c.querySelector('.safirTools235').getBoundingClientRect(),price=t.querySelector('.safirPrice235').getBoundingClientRect(),basis=t.querySelector('.safirPricePanel294>small').getBoundingClientRect(),panel=t.querySelector('.safirPricePanel294').getBoundingClientRect(),title=t.querySelector('strong').getBoundingClientRect();if(panel.bottom>bar.top+1||basis.bottom>panel.bottom+1||price.top<panel.top-1||bar.left<a.left-1||bar.right>a.right+1||price.top<title.bottom-1||title.top<a.top-1||t.scrollHeight>t.clientHeight+2)out.push({id:c.dataset.offer234,a:a.height,bar:bar.top-a.top,basis:basis.bottom-a.top,overflow:t.scrollHeight-t.clientHeight, title:title.top-a.top})}return out}''',w)
     print(viewport,w,cards,'bad',len(result),result[:5],flush=True);assert not result
    assert not errs,errs;print(viewport,'PASS',errs,flush=True)
    c.close()
@@ -198,8 +199,54 @@ def share():
   assert not errors,errors
   c.close();b.close()
 
+def reload():
+ old_html=subprocess.check_output(['git','-C',str(P),'show',args.old_ref+':umrah-catalogue/web-r1/index.html'])
+ new_html=(P/'umrah-catalogue/web-r1/index.html').read_bytes()
+ old_marker=json.loads(subprocess.check_output(['git','-C',str(P),'show',args.old_ref+':umrah-catalogue/web-r1/site-live.json']))
+ new_marker=json.loads((P/'umrah-catalogue/web-r1/site-live.json').read_text())
+ if old_marker==new_marker:
+  old_marker={**new_marker,'build':new_marker['build']-1,'revision':hashlib.sha256(b'fixture-previous-release'+new_html).hexdigest()}
+  old_html=re.sub(rb'(name="safir-site-build" content=")'+str(new_marker['build']).encode()+rb'(")',lambda m:m[1]+str(old_marker['build']).encode()+m[2],new_html)
+ print('builds',old_marker,new_marker,flush=True)
+ state={'new':False,'navs':0}
+ def route_live(r):
+  u=urlsplit(r.request.url);path=u.path
+  if u.hostname=='safiralharamain.com' and path.endswith('/site-live.json'):
+   return r.fulfill(json=new_marker if state['new'] else old_marker)
+  if u.hostname=='safiralharamain.com' and path in ['/umrah-catalogue/web-r1/','/umrah-catalogue/web-r1/index.html']:
+   if r.request.is_navigation_request():state['navs']+=1
+   is_new=state['new'] and 'live='+new_marker['revision'] in u.query
+   return r.fulfill(body=new_html if is_new else old_html,content_type='text/html')
+  return route(r)
+ with sync_playwright() as p:
+  b=p.chromium.launch(executable_path=str(CHROME),args=['--no-sandbox','--disable-dev-shm-usage'])
+  c=b.new_context(viewport={'width':390,'height':900},service_workers='block',reduced_motion='reduce');c.route('**/*',route_live);pg=c.new_page();pg.goto(U+'?section=programs',wait_until='domcontentloaded',timeout=60000);pg.wait_for_function('()=>window.safirReady83===true',timeout=60000)
+  pg.wait_for_selector('#search234')
+  pg.locator('#moreSearch234').click()
+  for k,v in [('room234','2'),('basis234','total'),('budget234','custom'),('customBudget234','120000'),('count234','2')]:pg.locator('#'+k).evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}',v)
+  for key,selector in [('season234','option[value^="m"]'),('hotel234','option[value]:not([value=""])'),('madina234','option[value]:not([value=""])')]:
+   opt=pg.locator('#'+key+' '+selector).first
+   assert opt.count()==1
+   value=opt.get_attribute('value')
+   pg.locator('#'+key).evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}',value)
+  pg.locator('#search234 > .searchButtons234 button[type=submit]').click();pg.wait_for_function('currentGroup180()?.count===2')
+  before=pg.evaluate('({group:currentGroup180(),month:month234,hotel:hotel234,madina:madina234})')
+  assert before['month'] and before['hotel'] and before['madina'],before
+  pg.evaluate("document.activeElement?.blur();scrollTo(0,400)")
+  pg.wait_for_timeout(3000);state['new']=True;pg.evaluate("window.dispatchEvent(new Event('focus'))")
+  try:pg.wait_for_url('**live='+new_marker['revision']+'**',timeout=40000)
+  except Exception as e:
+   print('no refresh',pg.url,pg.evaluate('({busy:safirEditBusy50(),pending:safirRevisionPending50(),nav:window.safirCaptureReload121?.()})'),flush=True);raise
+  pg.wait_for_function('()=>window.safirReady83===true',timeout=60000)
+  x=pg.evaluate('({group:currentGroup180(),room,limit,month:month234,hotel:hotel234,madina:madina234,scroll:scrollY,build:document.querySelector("meta[name=safir-site-build]").content})')
+  print('after update',x,'navs',state['navs'],flush=True)
+  assert x['build']==str(new_marker['build']) and x['group']['count']==2 and x['group']['total']=='120000' and x['room']==2
+  assert x['limit']=='60000' and state['navs']==2 and x['group']==before['group']
+  assert all(x[k]==before[k] for k in ('month','hotel','madina'))
+  c.close();b.close()
+
 if __name__=='__main__':
- for name,fn in [('cards',cards),('rooms',rooms),('search',search),('domestic',domestic),('share',share)]:
+ for name,fn in [('cards',cards),('rooms',rooms),('search',search),('domestic',domestic),('share',share),('reload',reload)]:
   if args.scenario in ('all',name):
    print('Running',name,flush=True)
    fn()

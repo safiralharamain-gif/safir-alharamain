@@ -666,11 +666,26 @@ html body.darkType #location52Consent.loc195First .loc195Links>a{background:#fff
 
 /* R292: fixed top alignment and clearly labelled actions on the artwork. */
 html.safirHomeV1 body #page .safirCard235 .safirCardSummary234{
- justify-content:flex-start!important;align-items:flex-start!important;padding:12px 10px 54px 2px!important;gap:6px!important;
+ justify-content:space-between!important;align-items:flex-start!important;padding:12px 10px 58px 2px!important;gap:5px!important;
 }
-html.safirHomeV1 body #page .safirCard235 .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]){padding:12px 10px 54px 2px!important;gap:3px!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]){padding:12px 10px 58px 2px!important;gap:3px!important}
 #page .safirCard235 .safirCardSummary234>.safirCardRibbonSpace292{height:19px!important;min-height:19px!important;visibility:hidden!important;padding:0!important}
-#page .safirCard235 .safirCardSummary234>.safirPrice235{margin-top:3px!important}
+/* R294: one visibly distinct, compact price panel with its exact room basis. */
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>.safirPricePanel294{
+ align-self:stretch!important;box-sizing:border-box!important;min-width:0!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ flex-shrink:0!important;gap:3px!important;padding:9px 5px!important;border:1px solid #a98647!important;
+ border-radius:12px!important;background:#202c2c!important;box-shadow:0 3px 8px #202c2c20!important;text-align:center!important;
+}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>.safirPricePanel294>.safirPrice235{
+ margin:0!important;padding:0!important;color:#f4dba7!important;font-weight:900!important;line-height:1.2!important;text-align:center!important;max-width:100%!important;
+}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>.safirPricePanel294>small{
+ display:block!important;margin:0!important;padding:0!important;color:#fff!important;font-size:11px!important;line-height:1.35!important;font-weight:700!important;white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"])>.safirPricePanel294{padding:7px 4px!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirCardSummary234>.safirPricePanel294{padding:12px 6px!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirCardSummary234>.safirPricePanel294>small{font-size:12px!important}
 #page .safirCard235 .shopArtwork110{--art-h:260px;height:auto!important;min-height:var(--art-h)!important}
 #page .safirCard235 .safirCardSummary234{height:auto!important;min-height:var(--art-h)!important}
 #page .safirDetailArt237 .shopArtwork110{--art-h:clamp(285px,36vw,350px)}
