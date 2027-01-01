@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "groups": [
+    {
+      "file": "perf239-group1.css",
+      "sources": [
+        "status60.css",
+        "download62.css",
+        "advertise62.css"
+      ],
+      "sha256": "e4b6281095c4a138a4aed6b816aa93c164f70ac2c7d7c8b615bf0d04d59f6182"
+    },
+    {
+      "file": "perf239-group2.css",
+      "sources": [
+        "personal63.css",
+        "account65.css",
+        "compare66.css",
+        "request66.css",
+        "cost66.css",
+        "visit66.css",
+        "design95.css",
+        "home-utility205.css",
+        "catalog-ui205.css",
+        "section-nav206.css",
+        "talbiyah111.css",
+        "layout109.css",
+        "home-quick192.css",
+        "hotel-photo115.css"
+      ],
+      "sha256": "b6c872ff5e0d4e94770f0bf793e783dfa04903c060e6a5e774dad98b89944616"
+    },
+    {
+      "file": "perf239-group3.css",
+      "sources": [
+        "booking126.css",
+        "favorites128.css",
+        "watch134.css"
+      ],
+      "sha256": "3ce54e074ea75947a9ad5712cb52d2076aaa389ff341baf39f7fe4653ab81581"
+    },
+    {
+      "file": "perf239-group4.css",
+      "sources": [
+        "home-hotels194.css",
+        "services-hub200.css",
+        "homepage-v1.css",
+        "boot-v1-220.css",
+        "catalog-section218.css",
+        "results-compact219.css",
+        "safir-action-icons220.css",
+        "navigation-legibility220.css",
+        "results-display223.css",
+        "shared-card223.css"
+      ],
+      "sha256": "6174e61bb34f5519ffe5e5fd9f335de8ee1040b61fda4d2dab07e2c7320f5118"
+    },
+    {
+      "file": "perf239-group5.css",
+      "sources": [
+        "brand234.css",
+        "search234.css",
+        "feature-hero234.css",
+        "cards234.css",
+        "cards-detail238.css",
+        "layout238.css",
+        "theme-accessibility238.css"
+      ],
+      "sha256": "3560aad6de11e8b3b0d0b037fff640c9c290e3ed5f3be3a646078f1e4bd0943d"
+    }
+  ],
+  "scripts": [
+    {
+      "src": "download62.js?site=r107",
+      "sha256": "929e719f602b5ebf5f8ac205a657df89c5bb049ddee13fe753df1c79aca2b043"
+    },
+    {
+      "src": "directory45.js?site=r67",
+      "sha256": "e1dbf0a75864cdc42a108fdd9cf6a3318f6c73066f2e5faaf853b2f71204304b"
+    },
+    {
+      "src": "national46.js?site=r115",
+      "sha256": "8927fd4739281190bd6046d1282a6877cda43f4a8c0da77c7c5269de8ce60c47"
+    },
+    {
+      "src": "planning-tabs201.js?site=planning201",
+      "sha256": "1ddaf44de8e6df7971dc6f9bf6bda7bd161f6a7f6347288b7ee2844a934fa3bc"
+    },
+    {
+      "src": "common.js?site=program-ref174",
+      "sha256": "1057b73f8be110585b5d03c0b962add1f3ae84808ae85b14bb68d4246ed93538"
+    },
+    {
+      "src": "program-number-ledger206.js?site=number206",
+      "sha256": "042aa644bfdc9146cd47d59ddf0ce2e094971cf66cf784668c02f10ec9559ca9"
+    },
+    {
+      "src": "program-number206.js?site=number206",
+      "sha256": "78d75568cb4b9de9c467fb3d592107c983aa15c2209201496e4f104d5fb9a491"
+    },
+    {
+      "src": "profiles.js?site=release229",
+      "sha256": "ab63b181801cd36f162992f433e9b218cf5ccf8717acc9e5643bec37f7aff9dc"
+    },
+    {
+      "src": "seed.js?site=share203",
+      "sha256": "19c07699d779f4d16ac93e15ed7a2fe143f9132b54f51a22497424f787379e55"
+    },
+    {
+      "src": "directory.js?site=r115",
+      "sha256": "1346381265359faf2c999367dafaefd6668cad5012ae4e4c995aec8a771773ea"
+    },
+    {
+      "src": "guide08.js?site=release221",
+      "sha256": "4fbd1b8c8ae003703d6141bd26b00abac2c671499e67c43f42d03e808d58ce03"
+    },
+    {
+      "src": "public.js?site=jan16r200",
+      "sha256": "261dc1d64fe7d0d7793683c7bcb44c43a5770f89e04a418b95c268199a23e69f"
+    },
+    {
+      "src": "travel103.js?site=r7",
+      "sha256": "bba7ba6fa3e58d2f5ba7957a58a27d5df14ef25a4dc29dce6930dd79f8bca894"
+    },
+    {
+      "src": "majlis106.js?site=r116",
+      "sha256": "9eff80c0a5f47ba835b5f7abd53c8683c7db029ff804ae4e1f0b9be2b43a0a1f"
+    },
+    {
+      "src": "offerThumb106.js?site=v1-design211",
+      "sha256": "6066dd7d406980b930c9e70317bb6d19e7cb950d3399f447cd70f7a3e5e611b9"
+    },
+    {
+      "src": "form-callback127.js?site=r127",
+      "sha256": "c1bc883ba6e53334337821f74312c3143f21a35bf776ab988f8a73cd9f4c5527"
+    },
+    {
+      "src": "duration119.js?site=review183",
+      "sha256": "f6b4dd477e4fe30717059a7b67cfd4a436478842045422c1c0218f0a03572fba"
+    },
+    {
+      "src": "stories121.js?site=release222",
+      "sha256": "8cb0cb26dabc5e16da44a58cbf9c382a0791d41d7c199f1bb1c935c83e700d49"
+    },
+    {
+      "src": "visual122.js?site=r95",
+      "sha256": "59e2ce166285584c3702dbe37f6ebad2fb5f4efae40b9f168a439e6872a52a31"
+    },
+    {
+      "src": "customer127.js?site=review196",
+      "sha256": "792a45a46ef5b4cd9537e9031d61d8816c13a062a654237902ebf955ceb31c5c"
+    },
+    {
+      "src": "group66.js?site=release205",
+      "sha256": "6eab102766ca4fa0980045a368f3ec13a35250757464d2e5e1aeda270c8775ab"
+    },
+    {
+      "src": "share69-ids.js?site=r125",
+      "sha256": "615ea47d7a3b0c25b567a1a0119d11e5036e1dd641f3aa7580bd81e792651321"
+    },
+    {
+      "src": "native-photo44.js?site=r140share",
+      "sha256": "e34b1630302dd8f973af5a0d659e75efff9f78859ecb5780b1b39b3ebc4ef1d6"
+    },
+    {
+      "src": "qr129.js?site=qr-lazy208",
+      "sha256": "414283fe3a0346a82f2958550cd4fa20d4b020715f26d7b0f88584be81aac7a5"
+    },
+    {
+      "src": "return-card227.js?site=r227",
+      "sha256": "2a0856e727c285990e08550950cc222a53808d0d457e671acfc70c058d0f28f8"
+    },
+    {
+      "src": "seasons.js?site=archive206",
+      "sha256": "88352fc4e19b78216b06883ab32b5cd8ace3eed03419123edd7b97f0ede13508"
+    },
+    {
+      "src": "academy118.js?site=r7",
+      "sha256": "4fa3989ab78d43384406605b62d1b99bbe828be09618c410eb32bddfcaefb70e"
+    },
+    {
+      "src": "polish121.js?site=r158-compare-limit",
+      "sha256": "2801e398176f75c39b988736c47588baf498191e2432bdba92b306975344e09b"
+    },
+    {
+      "src": "appearance121.js?site=review188",
+      "sha256": "27a106c0a72441b863f6441fb812039520ccd8b6b83f984ec64381118ee0e836"
+    },
+    {
+      "src": "itinerary121.js?site=release238",
+      "sha256": "5b1faf094741607741d2c3b042166fe81894d51af315b409908431ceb65d3a37"
+    },
+    {
+      "src": "renderPerf127.js?site=r17",
+      "sha256": "e85999e3fe39b68258184f879c5fb589b60a432464901134e5ff86d81accab0b"
+    },
+    {
+      "src": "hero31-hd.js?site=release205",
+      "sha256": "78ea8a536f37577f9188c98cb5bbc411615ec32dd6cf5debb53ddff3670155d6"
+    },
+    {
+      "src": "status60.js?site=release238",
+      "sha256": "f892cf06d1266284529b9fac4841c3d6dcb3e2ee71ea31b4041584772cdf5908"
+    },
+    {
+      "src": "advertise62.js?site=r154-reviewed",
+      "sha256": "0654953def18fe7edd386fa8ab5dac57e24b345f2abecf1439f178f08f5c7820"
+    },
+    {
+      "src": "home-utility205.js?site=release205",
+      "sha256": "17d38710a7acf690d01bb0f708b0a4a7d1c384f4f78f7f03c8c9e08bf896e929"
+    },
+    {
+      "src": "cost66.js?site=r139",
+      "sha256": "31e42466d609aa6f817880900357362f5b4606acc582513ef33a24612bd96318"
+    },
+    {
+      "src": "visit66.js?site=r130",
+      "sha256": "84833d6d4afb64f7d0a0342f53b47bc20af6c9a7e5939be886201e154ebbf317"
+    }
+  ]
+}

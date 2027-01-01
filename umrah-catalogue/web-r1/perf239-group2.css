@@ -1,0 +1,1048 @@
+/* personal63.css */
+.personal63{box-sizing:border-box;max-width:1600px;margin:8px auto;padding:10px 16px;background:var(--card,#fffaf0);border:1px solid #dbc497;border-radius:12px;color:var(--ink,#392b20);font-size:clamp(12px,1.1vw,16px);line-height:1.65}
+.personal63-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.personal63-words{min-width:0}.personal63-title{display:block;font-size:clamp(15px,1.5vw,21px);overflow-wrap:anywhere;color:inherit}.personal63-context,.personal63-trust{margin:2px 0;color:inherit}.personal63-trust{font-size:.94em;border-top:1px solid #dbc49780;padding-top:5px}.personal63 button,.personal63-link{font:inherit;min-height:38px;border-radius:10px;padding:5px 10px;background:#f2e5ca;color:#5b401c;border:1px solid #b9995c;cursor:pointer;flex:0 0 auto;text-decoration:none;white-space:normal}.personal63-edit[hidden]{display:none}.personal63-edit{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:10px}.personal63-edit>p,.personal63-controls{grid-column:1/-1;margin:0}.personal63-edit label{display:grid;gap:4px;min-width:0}.personal63-edit input,.personal63-edit select{box-sizing:border-box;width:100%;min-width:0;padding:8px;border:1px solid #b9995c;border-radius:8px;font:inherit;background:#fff;color:#282017}.personal63-controls{display:flex;flex-wrap:wrap;gap:6px}.personal63-controls .personal63-save{background:#77531e;color:white}.personal63-status:empty{display:none}
+@media(max-width:650px){.personal63{margin:5px 9px;padding:7px 10px}.personal63-row{gap:6px}.personal63-title{font-size:15px}.personal63-context{font-size:11.5px}.personal63-trust{font-size:11px}.personal63 button{font-size:12px;min-height:38px}.personal63-edit{grid-template-columns:1fr}.personal63-edit label{grid-column:1/-1}}
+.personal63-top-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;flex:0 0 auto}.personal63-top-actions a{font-size:12px;display:inline-flex;align-items:center}@media(max-width:390px){.personal63-top-actions{flex-direction:column;align-items:stretch}.personal63-top-actions a{min-height:31px;justify-content:center}.personal63-top-actions button{min-height:31px}}
+
+/* Compact opt-in account and travel preferences. Non-blocking utility row, no fixed overlay. */
+.personal63 .personal63-namePref[hidden],.personal63 .personal63-edit[hidden],#safirUtility143[hidden],#safirDownloadNudge143[hidden]{display:none!important}
+.personal63 .personal63-travel{color:#694d26;border:1px solid #dfd5c4;background:#fff;border-radius:10px;font:inherit;padding:7px 10px;min-height:44px;cursor:pointer}
+.darkType .personal63 .personal63-travel{background:#283239;color:#f1e2c4;border-color:#536067}
+#safirUtility143{display:flex;flex-wrap:wrap;align-items:stretch;gap:7px;margin:4px max(12px,calc((100% - 1388px)/2)) 0;color:#22272b;box-sizing:border-box;font:inherit}
+#safirUtility143 .safirDate143{display:flex;align-items:center;flex:1 1 320px;flex-wrap:wrap;gap:5px 14px;border:1px solid #e5ded1;border-radius:12px;background:#fff;padding:7px 10px;min-width:0;line-height:1.55}
+#safirUtility143 .safirDate143 strong{font-size:1em;color:#896326}
+#safirUtility143 small{font-size:.8em;color:#695a42;line-height:1.5}
+#safirUtility143 a{color:#694d26;text-decoration:underline;text-underline-offset:2px}
+#safirUtility143 .safirDownloadNudge143{display:flex;align-items:center;justify-content:space-between;flex:0 1 auto;gap:10px;min-width:0;padding:4px 10px;border:1px solid #e5ded1;border-radius:12px;background:#fff}
+#safirUtility143 .safirDownloadNudge143 a{font-size:.95em;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+#safirUtility143 .safirDownloadNudge143 button{font:inherit;font-weight:600;color:#594c39;background:#faf8f3;border:1px solid #dfd5c4;border-radius:10px;min-height:44px;min-width:44px;cursor:pointer}
+.darkType #safirUtility143{color:#f7f1e6}.darkType #safirUtility143 :is(.safirDate143,.safirDownloadNudge143){background:#232c30;border-color:#4d5b62}.darkType #safirUtility143 :is(strong,small,a){color:#efdbb1}.darkType #safirUtility143 .safirDownloadNudge143 button{background:#2c373e;color:#efdbb1;border-color:#4d5b62}
+@media(max-width:650px){#safirUtility143{gap:5px}#safirUtility143 .safirDate143{flex-basis:100%;gap:3px 8px;padding:6px 8px}#safirUtility143 .safirDownloadNudge143{flex:1 1 100%;padding:2px 8px}.personal63 .personal63-travel{padding:5px 8px}}
+/* Keep date metadata unobtrusive rather than inheriting the large website button style. */
+#safirUtility143 .safirDate143 a{display:inline!important;padding:0!important;border:0!important;background:transparent!important;min-height:0!important;line-height:inherit!important;font-size:inherit!important;box-shadow:none!important}
+#safirUtility143 .safirDownloadNudge143 a{font-size:14px!important;padding:2px 4px!important;min-height:44px!important;box-shadow:none!important;border:0!important;background:transparent!important;text-decoration:underline}
+@media(max-width:650px){
+ body:not(.largeType) #safirUtility143 .safirDate143{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px 7px;font-size:12px;line-height:1.4}
+ body:not(.largeType) #safirUtility143 .safirDate143 strong:first-child{grid-column:1;grid-row:1;line-height:1.5}
+ body:not(.largeType) #safirUtility143 .safirDate143 small:nth-child(2){grid-column:1;grid-row:2;line-height:1.4;font-size:10px}
+ body:not(.largeType) #safirUtility143 .safirDate143 strong:nth-child(3){grid-column:2;grid-row:1;line-height:1.5}
+ body:not(.largeType) #safirUtility143 .safirDate143 small:nth-child(4){grid-column:2;grid-row:2;line-height:1.4;font-size:10px}
+}
+/* Large-text night mode must not put pale location labels on ivory surfaces. */
+body.darkType .personal63{background:#232c30!important;color:#f7f1e6!important;border-color:#4d5b62!important}
+body.darkType .personal63 :is(.personal63-title,.personal63-context,.personal63-trust,.account65-remember){color:#f1e2c4!important}
+body.darkType #page #r25AirportChooser .loc52Spot,.darkType #loc52ServiceSpot{background:#263239!important;color:#f7f1e6!important;border-color:#536067!important}
+body.darkType #page #r25AirportChooser .loc52Spot :is(strong,small),.darkType #loc52ServiceSpot :is(strong,small){color:#f1e2c4!important}
+
+
+/* account65.css */
+.account65-box{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:11px;margin-top:3px}.account65-status{margin:0;line-height:1.5}.account65-status:empty{display:none}.account65-login{font-weight:700!important;background:#fff!important;color:#473521!important;border:1px solid #b9995c!important}.account65-remember{display:inline-flex;align-items:center;gap:4px}.account65-remember input{width:17px;height:17px;accent-color:#9b7240}.account65-options{display:flex;flex-wrap:wrap;gap:5px}.account65-options[hidden],.account65-box [hidden]{display:none!important}.account65-box a,.account65-box button{font-size:11px}.account65-native{color:#604318!important;background:#fff!important}
+
+/* Compact first-visit nudge; no overlay, no page lock or autoscroll. */
+.account65-welcome187{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid #dbc497;margin-top:7px;padding-top:7px}
+.account65-welcome187 p{margin:0;flex:1 1 240px;font-size:13px;line-height:1.55}
+.account65-welcomeActions187{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.account65-welcomeActions187>a,.account65-welcomeActions187>button{min-height:40px;padding:5px 9px;border-radius:9px;font:inherit;display:inline-flex;align-items:center;justify-content:center}
+body.darkType .account65-welcome187{border-color:#536067;color:#f1e2c4}
+@media(max-width:440px){.account65-welcome187{gap:4px}.account65-welcomeActions187{flex:1 1 100%}.account65-welcomeActions187>*{flex:1 1 auto}.account65-welcome187 p{font-size:12px}}
+
+/* Account welcome is a full-width grid row, never an auto-width sidebar.
+   Native omits account65-box, leaving its implicit grid track vacant. */
+.personal63 > .account65-welcome187{grid-column:1/-1!important;grid-row:auto;min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+.personal63 > .account65-welcome187 > p{min-width:0;max-width:100%;overflow-wrap:break-word;word-break:normal}
+.personal63 .account65-welcomeActions187{min-width:0;max-width:100%;box-sizing:border-box}
+.personal63 .account65-welcomeActions187>*{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:break-word}
+@media(max-width:799px){
+ body .personal63{display:block!important;min-width:0;box-sizing:border-box}
+ body .personal63 > .personal63-row,body .personal63 > .personal63-trust,body .personal63 > .personal63-edit,body .personal63 > .account65-box,body .personal63 > .account65-welcome187{grid-column:1/-1!important;grid-row:auto!important;min-width:0;max-width:100%;box-sizing:border-box}
+ body .personal63 > .personal63-trust{width:100%;word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
+ body .personal63 .personal63-words,body .personal63 .personal63-top-actions{min-width:0;max-width:100%;box-sizing:border-box}
+ body .personal63 .personal63-top-actions>*{min-width:0;max-width:100%;box-sizing:border-box;white-space:normal}
+ body .personal63 > .account65-welcome187{display:block;padding-top:5px;margin-top:5px}
+ body .personal63 > .account65-welcome187 > p{margin-block:0 5px}
+ body .personal63 .account65-welcomeActions187{display:flex;gap:5px;flex-wrap:wrap}
+ body .personal63 .account65-welcomeActions187>a,body .personal63 .account65-welcomeActions187>button{flex:1 1 120px;min-height:40px;text-align:center}
+}
+
+/* R193: remember preference and privacy separated from the explicit Google CTA. */
+.account65-loginPane117{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;width:100%;min-width:0;line-height:1.45}.account65-loginPane117 label{min-height:30px;cursor:pointer}.account65-privacy193{color:inherit;text-decoration:underline;white-space:normal}.account65-box .account65-status{flex-basis:100%}
+
+/* R231 simple customer entry; no forced overlay. */
+.account65-company231{font-weight:600!important;min-height:38px}.account65-contactR224{max-width:100%;box-sizing:border-box}.account65-contactR224 h3{font-size:14px;margin:0 0 4px}.account65-contactR224 p{font-size:12px;line-height:1.55}.account65-contactR224 input[type=tel]{width:100%;max-width:300px;min-height:44px;font:inherit}.account65-contactR224 button{min-height:40px;margin:3px 4px 0 0;white-space:normal;max-width:100%}.account65-company231:focus-visible,.account65-contactR224 :is(button,input):focus-visible{outline:2px solid #a8792c;outline-offset:2px}
+
+
+/* compare66.css */
+.compareTrade66 p{margin:.45em 0;line-height:1.65}.compareTrade66 small,.compareShare66 .sub{line-height:1.6}.compareShare66 input{width:100%;min-width:0;box-sizing:border-box;margin:8px 0;font-size:.84rem}.compareShare66 button{width:100%}.compareShared66 button{margin-top:8px}.bookingReview66{padding:12px;border:1px solid #d8c8a4;border-radius:12px;margin:12px 0;min-width:0}.bookingFields66{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bookingFields66 label{display:flex;flex-direction:column;gap:4px;min-width:0}.bookingFields66 label:last-child{grid-column:1/-1}.bookingFields66 input,.bookingFields66 select,.bookingReview66 textarea{width:100%;box-sizing:border-box;min-width:0}.bookingReview66 textarea{height:160px;resize:vertical;line-height:1.5}.bookingReview66 button{margin-top:8px}.bookingActions112 button:disabled{opacity:.55;cursor:not-allowed}
+
+.compare71Mode128{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.compare71Mode128 button{flex:1 1 140px;min-height:44px}.compare71Mode128 button[aria-pressed=true]{outline:2px solid #a77c31;outline-offset:-2px;font-weight:700}.compare71Actions button{min-height:44px}.compare71Dialog textarea{width:100%;max-width:100%;box-sizing:border-box;resize:vertical}
+
+
+/* request66.css */
+.request66-empty{padding:10px;background:#fbf3df;color:#3c2a17;border:1px solid #dfc58e;border-radius:12px;margin-bottom:12px;text-align:center}.request66-empty strong{font-size:1.15em}.request66-empty p{line-height:1.65;margin:6px 0}.request66-empty .primary{margin-top:5px}.request66-intro{font-size:1.04em;line-height:1.7}.request66-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.request66 label{display:flex;flex-direction:column;min-width:0}.request66-account{margin-top:14px;border:1px solid #d1bc95;padding:10px;border-radius:11px}.request66-account summary{font-weight:700;cursor:pointer}.request66 .request66-consent{display:flex;flex-direction:row;align-items:center;gap:6px;line-height:1.6}.request66 .request66-consent input{width:21px;height:21px;min-height:0}.request66-account p{line-height:1.6}.request66 a{color:inherit;text-decoration:underline} @media(max-width:360px){.request66-pair{grid-template-columns:1fr}} 
+
+/* Compact, opt-in home entry, in the existing search panel (no floating overlay). */
+.homeCustom228{margin-top:8px;border-top:1px solid var(--v1-line,#e0e5e0);padding-top:3px;color:var(--v1-ink,inherit)}
+.homeCustom228 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:7px;font-weight:700;font-size:15px;color:var(--v1-gold-dark,inherit);list-style:none}
+.homeCustom228 summary::-webkit-details-marker{display:none}.homeCustom228 summary::after{content:'＋';margin-inline-start:auto}.homeCustom228[open] summary::after{content:'−'}
+.homeCustom228 summary svg{flex:none}.homeCustom228 p{margin:4px 0 10px;line-height:1.6;font-size:14px}
+.homeCustom228 form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:8px}
+.homeCustom228 label{display:flex;flex-direction:column;min-width:0;gap:4px;font-size:14px}.homeCustom228 select,.homeCustom228 input,.homeCustom228 button{min-height:44px;max-width:100%;font-size:16px}.homeCustom228 form button{white-space:normal}
+.homeCustom228 .homeCustomReset228{margin-top:6px;background:transparent;color:inherit;border:none;text-decoration:underline}.homeCustom228 [hidden]{display:none!important}
+@media(max-width:550px){.homeCustom228 form{grid-template-columns:repeat(2,minmax(0,1fr))}.homeCustom228 form button{grid-column:1/-1}.homeCustom228 summary{font-size:14px}}
+
+
+/* cost66.css */
+.cost66-box h3{margin:8px 0}.cost66-box .rate{padding:11px;margin:8px 0}.cost66-plan{padding:9px;border:1px solid #dbc69a;border-radius:10px;margin:9px 0}.cost66-plan summary{cursor:pointer;font-weight:700}.cost66-plan small{display:block;line-height:1.6}.cost66-stamp{font-size:.83em;color:inherit;opacity:.9;border-radius:7px;padding:3px 5px;background:#d7bd7e22;white-space:normal}.cost66-box .notice{line-height:1.6}
+
+
+/* visit66.css */
+.safirVisit66{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;margin:6px auto 8px;padding:5px 12px;width:max-content;max-width:calc(100% - 20px);border-radius:999px;background:#f7edda;color:#5b4023;border:1px solid #d4bd8b;font-size:clamp(11px,1.15vw,15px);line-height:1.5;text-align:center}.safirVisit66[hidden]{display:none!important}.safirVisit66 strong{font-weight:800;color:#704d21;white-space:nowrap;font-variant-numeric:tabular-nums}.safirVisit66 .visit66dot{width:8px;height:8px;border-radius:50%;background:#307858;flex:0 0 auto}.safirVisit66 small{font-size:.76em}
+
+
+/* design95.css */
+/* R95 visual-only polish. Native and website use the same real catalogue; no data,
+   pricing, routing, consent, or motion policy changes. Larger text remains available. */
+body:not(.largeType) header.webHeaderR2 .webHeaderInnerR2{padding-block:5px!important;gap:3px 14px;min-height:0}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2{top:-50px;transform:none!important;transition:none!important}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2 .brandWide{width:clamp(78px,10vw,128px);max-width:128px;height:52px}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2 b{font-size:clamp(16px,1.6vw,23px)}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37{padding:3px 0 0;gap:4px;scrollbar-width:thin;overflow:auto}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37>*{min-height:44px;padding:5px 8px;font-size:clamp(12px,1.1vw,16px)}
+@media(max-width:800px){
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2{top:-56px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webHeaderInnerR2{gap:3px 5px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37{display:flex;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:2px;grid-template-columns:none}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37>*{flex:0 0 auto;white-space:nowrap;font-size:12px;scroll-snap-align:start}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2 .brandWide{width:78px;max-width:78px;height:47px}
+}
+@media(max-width:360px){html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2 .brandWide{width:62px;max-width:62px}html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2 b{font-size:14px}}
+
+/* Keep every login, consent and preference control reachable; reduce wasted padding only. */
+body:not(.largeType) .personal63{padding:7px 12px!important;margin-block:5px!important;border-radius:12px}
+body:not(.largeType) .personal63-row{gap:8px;align-items:center}
+body:not(.largeType) .personal63-words{min-width:0}
+body:not(.largeType) .personal63-title{font-size:clamp(15px,1.3vw,20px)!important;line-height:1.45}
+body:not(.largeType) .personal63-context,body:not(.largeType) .personal63-trust{font-size:clamp(12px,1vw,14px)!important;line-height:1.5!important;margin:2px 0!important}
+body:not(.largeType) .personal63-trust{border-top:0;padding-top:2px}
+body:not(.largeType) .personal63-top-actions button,body:not(.largeType) .personal63-top-actions a{min-height:44px!important;padding:5px 8px!important;font-size:12px!important}
+body:not(.largeType) .account65-box{margin:0;gap:3px 12px}
+body:not(.largeType) .account65-remember{min-height:30px;margin:0;padding:0;line-height:1.3}
+body:not(.largeType) .account65-remember input{min-height:17px;height:17px;width:17px;min-width:17px}
+@media(min-width:800px){
+ body:not(.largeType) .personal63{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:18px;align-items:center}
+ body:not(.largeType) .personal63-row{grid-column:1/-1}
+ body:not(.largeType) .personal63-trust{grid-column:1}
+ body:not(.largeType) .personal63-edit{grid-column:1/-1;grid-row:3}
+ body:not(.largeType) .account65-box{grid-column:2;grid-row:2;justify-content:flex-end}
+}
+@media(max-width:799px){body:not(.largeType) .personal63-top-actions{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;gap:5px}body:not(.largeType) .personal63-row{flex-wrap:wrap}body:not(.largeType) .personal63-words{flex:1 1 100%}body:not(.largeType) .personal63-top-actions{flex:1 1 100%}}
+body:not(.largeType) #location52Consent{padding:7px 10px;margin-block:5px 8px}
+body:not(.largeType) #location52Consent .loc53Description{margin-bottom:4px;line-height:1.45}
+body:not(.largeType) #location52Consent .loc53Heading{margin:0 0 2px}
+body:not(.largeType) #location52Consent .loc53Foot{gap:2px 8px;margin-top:2px}
+body:not(.largeType) #location52Consent .loc53Note{margin:3px 0}
+body:not(.largeType) #location52Consent .loc53Foot .loc53TextBtn,body:not(.largeType) #location52Consent .loc53Foot a{padding:4px!important;min-height:30px!important}
+@media(min-width:800px){body:not(.largeType) #location52Consent{max-width:min(100% - 52px,1388px);display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,auto);gap:3px 15px;align-items:center;text-align:start}body:not(.largeType) #location52Consent .loc53Heading,body:not(.largeType) #location52Consent .loc53Description{grid-column:1}body:not(.largeType) #location52Consent .loc53Confirm,body:not(.largeType) #location52Consent .loc53Manual{grid-column:2;grid-row:1/span 2}body:not(.largeType) #location52Consent .loc53Note,body:not(.largeType) #location52Consent .loc53Foot{grid-column:1/-1}}
+
+/* Search before the decorative hero; slim the pre-result filters while keeping labels. */
+body[data-view=home]:not(.largeType) #page .webSearchWrapR2{margin-block:5px 8px!important;padding:8px!important}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser{margin-block:4px!important;padding:8px!important;gap:5px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .loc52Spot{margin:0 0 4px;padding:4px 7px;gap:6px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-airport-head{margin:0 0 3px;gap:4px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-airport-head strong{font-size:16px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-airport-head small{font-size:12px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-airport-btn{min-height:44px;font-size:14px;padding:5px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-other-airports{margin-top:3px!important;gap:4px}
+body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-other-airports select{min-height:44px;font-size:13px}
+body[data-view=home]:not(.largeType) #page .r66Needs{margin:4px 0!important;padding:0!important}
+@media(min-width:820px){
+ body[data-view=home]:not(.largeType) #page #r25AirportChooser{display:grid;grid-template-columns:minmax(190px,1fr) minmax(230px,1.6fr) minmax(190px,1fr);align-items:center;gap:5px 12px}
+ body[data-view=home]:not(.largeType) #page #r25AirportChooser .loc52Spot{grid-column:1/-1}
+ body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-airport-head{grid-column:1;margin:0}
+ body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-airport-choices{grid-column:2}
+ body[data-view=home]:not(.largeType) #page #r25AirportChooser .r25-other-airports{grid-column:3}
+}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132{min-height:0;grid-template-rows:auto minmax(315px,auto)}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132 .heroTextR4{min-height:0;padding:14px;gap:7px}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero133 .hero132-owner{min-height:46px;padding-block:5px}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132 .hero131-pictures{min-height:0}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132 .hero132-feature{max-width:480px}
+@media(max-width:819px){html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132{grid-template-rows:auto minmax(340px,auto)}}
+body[data-view=home]:not(.largeType) #page .statsR4{margin:5px 0!important;padding:6px!important;gap:4px}
+body[data-view=home]:not(.largeType) #page .statsR4 b{font-size:clamp(18px,1.6vw,24px)}
+body[data-view=home]:not(.largeType) #page .statsR4 span{gap:1px;font-size:12px}
+body[data-view=home]:not(.largeType) #page .quickR4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:5px 0!important;padding:0!important}
+body[data-view=home]:not(.largeType) #page .quickR4>button{min-height:48px;font-size:13px;padding:5px 6px}
+@media(max-width:820px){body[data-view=home]:not(.largeType) #page .quickR4{display:flex;overflow-x:auto;scrollbar-width:thin;scroll-snap-type:x proximity}body[data-view=home]:not(.largeType) #page .quickR4>button{flex:0 0 auto;min-width:104px;max-width:160px;font-size:12px;scroll-snap-align:start}}
+
+body:not(.largeType) #page #results .status60{gap:4px;margin:5px 0}
+body:not(.largeType) #page #results .status60Switch{padding:3px;gap:4px;border-radius:10px}
+body:not(.largeType) #page #results .status60Tab,body:not(.largeType) #page #results .status60Month{min-height:44px;padding:4px 7px;gap:1px;font-size:13px}
+body:not(.largeType) #page #results .status60Months{padding:1px 0;gap:4px}
+body:not(.largeType) #page #results .status60Note{font-size:12px;line-height:1.45}
+body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]{margin:3px 0;padding:6px 8px;border-radius:10px}
+body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]>.actions{display:flex!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:4px;margin:0 0 4px}
+body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]>.actions>button{flex:0 0 auto;min-height:44px;font-size:12px;padding:5px 8px;white-space:nowrap}
+body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]>small{display:block;font-size:12px;line-height:1.45;margin:0}
+body:not(.largeType) #page #results .group66toggle{margin-block:3px;min-height:44px}
+
+/* Align card footers and price treatment without hiding cost warnings or clipping hotel names. */
+#page .shopGrid110>.shopTrip110{display:flex;flex-direction:column;align-self:stretch;gap:5px;border-radius:14px}
+#page .shopGrid110>.shopTrip110>.shopArtwork110{display:flex;flex:1 1 auto;min-width:0}
+#page .shopGrid110>.shopTrip110>.shopArtwork110>.programCard106{display:flex;flex-direction:column;flex:1 1 auto;min-width:0;width:100%;gap:7px}
+#page .shopGrid110>.shopTrip110 .program106price{margin-top:auto;min-height:60px;background:#795a2c;color:white;font-variant-numeric:tabular-nums}
+#page .shopGrid110>.shopTrip110 .program106price small,#page .shopGrid110>.shopTrip110 .program106amount{color:#fff!important}
+#page .shopGrid110>.shopTrip110 .program106price>.program106flight{color:inherit}
+#page .shopGrid110>.shopTrip110 .program106amount{font-size:clamp(23px,1.9vw,30px);line-height:1.25}
+#page .shopGrid110>.shopTrip110>.shopMeta110{margin:0;align-items:flex-start;min-height:42px;line-height:1.45}
+#page .shopGrid110>.shopTrip110>.cardActions73{margin:0}
+#page .shopGrid110>.shopTrip110>.shopBook112{margin:0}
+#page .shopGrid110>.shopTrip110 .cardActions73 button,#page .shopGrid110>.shopTrip110 .shopBook112{min-height:46px}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29{background-color:#fff!important;border-inline-start:4px solid hsl(var(--tone29),36%,66%)!important}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{background:hsl(var(--tone29),30%,95%);border-radius:8px}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .programCard106{background:#faf8f3;border:1px solid #ede7dc;box-shadow:none}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106lodging{background:transparent;border:0;border-top:1px solid #e9e2d7;border-radius:0}
+body.darkType #page .shopGrid110>.shopTrip110.tint29{background-color:var(--ap121-surface,#332d24)!important;border-inline-start:4px solid hsl(var(--tone29),30%,58%)!important}
+body.darkType #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{background:var(--ap121-surface,#332d24);color:var(--ap121-ink,#f6ead6)}
+#page [data-design95-duplicate]{display:none!important}
+/* A location choice is offered only once while the consent panel is in view.
+   If it is dismissed, the unobstructed airport card retains its own choice control. */
+body[data-view=home]:has(#location52Consent:not([hidden])) #page #r25AirportChooser .loc52Spot{display:none!important}
+@media(min-width:1050px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive):has(>#heroR4):has(>.webSearchWrapR2){display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1fr);column-gap:12px;align-items:start}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive):has(>#heroR4):has(>.webSearchWrapR2)>*{grid-column:1/-1}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive):has(>#heroR4):has(>.webSearchWrapR2)>.webSearchWrapR2{grid-column:1;grid-row:1;align-self:start}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive):has(>#heroR4):has(>.webSearchWrapR2)>#heroR4{grid-column:2;grid-row:1;margin-block:5px 8px;align-self:stretch}
+ body[data-view=home]:not(.largeType) #page:not(.r25SearchActive) #r25AirportChooser{grid-template-columns:minmax(0,1fr);gap:5px}
+ body[data-view=home]:not(.largeType) #page:not(.r25SearchActive) #r25AirportChooser .r25-airport-head,
+ body[data-view=home]:not(.largeType) #page:not(.r25SearchActive) #r25AirportChooser .r25-airport-choices,
+ body[data-view=home]:not(.largeType) #page:not(.r25SearchActive) #r25AirportChooser .r25-other-airports{grid-column:1}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive) #heroR4.hero132 .heroTextR4 h2{font-size:clamp(23px,2.2vw,32px)}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive) #heroR4.hero132 .heroTextR4 p{font-size:clamp(14px,1.3vw,18px)}
+}
+@media(max-width:799px){
+ body:not(.largeType) .personal63{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 6px}
+ body:not(.largeType) .personal63-row{grid-column:1/-1}
+ body:not(.largeType) .personal63-trust{grid-column:1}
+ body:not(.largeType) .account65-box{grid-column:2;align-self:center}
+ body:not(.largeType) .personal63-edit{grid-column:1/-1;grid-row:3}
+ /* Authenticated account status and settings may require the full width. */
+ body:not(.largeType) .personal63:has(.account65-status:not(:empty)) .account65-box,
+ body:not(.largeType) .personal63:has(.account65-options:not([hidden])) .account65-box{grid-column:1/-1}
+}
+@media(max-width:650px){#page .shopGrid110>.shopTrip110>.shopMeta110{min-height:24px}}
+@media(max-width:390px){html:not(.safirNative43) body:not(.largeType):has(.webHeaderR2) .webHeaderR2 #nav.r24-nav>button{font-size:10px!important;line-height:1.3!important;padding-inline:2px!important;white-space:nowrap!important}}
+/* Web phone/tablet hero: the image and text slots do not change the page height
+   when the original carousel switches between photos and feature illustrations. */
+@media(max-width:819px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132{height:440px;min-height:440px;max-height:440px;grid-template-rows:auto minmax(0,1fr)}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132:not([data-slide="0"]):not([data-slide="1"]):not([data-slide="2"]){grid-template-rows:auto minmax(0,195px) minmax(0,1fr)}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132:not([data-slide="0"]):not([data-slide="1"]):not([data-slide="2"]) .heroTextR4{padding:8px 12px;gap:4px;min-height:0;justify-content:center}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132:not([data-slide="0"]):not([data-slide="1"]):not([data-slide="2"]) .hero131-pictures{min-height:0;height:100%;padding:4px 8px 6px}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132:not([data-slide="0"]):not([data-slide="1"]):not([data-slide="2"]) .hero132-feature{height:100%;max-height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #heroR4.hero132:not([data-slide="0"]):not([data-slide="1"]):not([data-slide="2"]) .hero132-feature img{height:100%;width:100%;min-height:0;max-height:100%;aspect-ratio:auto;object-fit:contain}
+}
+/* Desktop direct navigation uses scrollIntoView, so reserve the sticky header.
+   The phone's existing exact offset and filter-alignment logic stay unchanged. */
+@media(min-width:801px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #results{scroll-margin-top:165px}
+}
+@media(min-width:1000px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #results{scroll-margin-top:132px}
+}
+
+/* Recovery: the featured shelf is always navigable even with no strict comparable price. */
+.featuredNoticeRecovery99,.featuredEmptyRecovery99{margin:4px 0 8px;font-size:13px;line-height:1.5;color:inherit}
+.featuredEmptyRecovery99{padding:10px;border:1px solid currentColor;border-radius:8px}
+.webCatalogueR2 .shopMini110 .featuredCautionRecovery99{white-space:normal;overflow:visible;display:block;line-height:1.35;color:inherit;font-size:11px;font-weight:bold}
+.webCatalogueR2 .discoverCard101:has(.featuredCautionRecovery99){height:auto;min-height:142px;align-self:stretch}
+@media(max-width:820px){.webCatalogueR2 .discoverCard101:has(.featuredCautionRecovery99){min-height:118px}}
+/* Keep the five existing desktop shortcuts readable and distinct without moving the early search. */
+@media(min-width:1050px){body[data-view=home]:not(.largeType) #page .quickR4>button{min-height:88px;font-size:21px;padding:10px 8px}}
+
+/* R100 visual-polish candidate: palette, contrast, typography and surfaces only.
+   No visibility, ordering, motion, data, routes, storage, or control changes. */
+:root{
+ --safir-polish-gold:#C6A15B;--safir-polish-deep:#896326;
+ --safir-polish-ink:#22272B;--safir-polish-ivory:#FAF8F3;
+ --safir-polish-white:#FFFFFF;--safir-polish-line:#E0D7C7;
+ --safir-polish-muted:#625A4D;--safir-polish-red:#AB2430;
+ --safir-polish-green:#176B52;
+}
+body:not(.darkType) #page,body:not(.darkType) .webHeaderR2{color:var(--safir-polish-ink)}
+body:not(.darkType){background-color:var(--safir-polish-ivory)}
+body:not(.darkType) .webHeaderR2{
+ background-color:var(--safir-polish-white);border-bottom-color:var(--safir-polish-line);
+ box-shadow:0 3px 12px #22272B0A;
+}
+body:not(.darkType) .webHeaderR2 .webPrimary37>*[aria-current="page"]{
+ background:#F1E8D5;color:#69491C;box-shadow:inset 0 -2px var(--safir-polish-gold)
+}
+body:not(.darkType) .webHeaderR2 .webContactR2{
+ background:var(--safir-polish-gold);color:var(--safir-polish-ink);border-color:var(--safir-polish-gold)
+}
+body:not(.darkType) .personal63,body:not(.darkType) #page .webSearchWrapR2{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:14px;
+ box-shadow:0 2px 12px #22272B08;
+}
+body:not(.darkType) #page #r25AirportChooser{
+ background:var(--safir-polish-ivory);border-color:var(--safir-polish-line);border-radius:12px
+}
+body:not(.darkType) #page #r25AirportChooser .loc52Spot{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line)
+}
+body:not(.darkType) #page .quickR4>button{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:12px;
+ color:var(--safir-polish-ink);box-shadow:0 2px 6px #22272B08;
+}
+body:not(.darkType) #page .quickR4>button:last-child{border-color:var(--safir-polish-gold)}
+body:not(.darkType) #page .statsR4{background:var(--safir-polish-ink);border-radius:12px}
+body:not(.darkType) #page .statsR4 b{color:#F0D7A5}
+body:not(.darkType) #page .statsR4 span{color:#FFF}
+body:not(.darkType) #page #heroR4{border-color:var(--safir-polish-line)}
+body:not(.darkType) #page .shopCurated110{
+ background:#F1EBDD;border:1px solid var(--safir-polish-line);border-radius:16px;
+ box-shadow:0 2px 10px #22272B0A
+}
+body:not(.darkType) #page .discoverCard101.shopMini110{
+ background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:12px;
+ color:var(--safir-polish-ink)
+}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredInfoR3 strong{color:var(--safir-polish-ink)}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredInfoR3>small{color:var(--safir-polish-muted)}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredBottomR3 b{color:#69491C}
+body:not(.darkType) #page .discoverCard101.shopMini110 .featuredDateR3{
+ background:#F1E8D5;color:#69491C
+}
+body:not(.darkType) #page .featuredNoticeRecovery99{color:var(--safir-polish-muted)}
+body:not(.darkType) #page .featuredCautionRecovery99{color:#69491C}
+body:not(.darkType) #page #results .status60Switch{background:var(--safir-polish-white);border-color:var(--safir-polish-line);border-radius:14px}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month):not([aria-pressed=true]){
+ background:var(--safir-polish-white);color:var(--safir-polish-ink);border-color:var(--safir-polish-line)
+}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month)[aria-pressed=true]{
+ background:var(--safir-polish-deep);color:#FFF;border-color:var(--safir-polish-deep);
+}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month)[aria-pressed=true] small{
+ color:#FFF!important;opacity:1
+}
+body:not(.darkType) #page #results :is(.status60Tab,.status60Month):not([aria-pressed=true]) small{
+ color:var(--safir-polish-muted);opacity:1
+}
+body:not(.darkType) #page #results .status60Note{color:var(--safir-polish-muted)}
+body:not(.darkType) #page .shopGrid110>.shopTrip110{
+ border-radius:16px;border-color:var(--safir-polish-line);box-shadow:0 3px 12px #22272B0B
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{
+ background:hsl(var(--tone29),24%,96%);color:#69491C;border-radius:10px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .programCard106{
+ background:var(--safir-polish-ivory);border-color:var(--safir-polish-line);
+ color:var(--safir-polish-ink);border-radius:12px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106title{color:var(--safir-polish-ink)}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106meta span{
+ color:var(--safir-polish-muted);border-color:var(--safir-polish-line);background:var(--safir-polish-white)
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106lodging small{color:#69491C}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106lodging b{color:var(--safir-polish-ink)}
+#page .shopGrid110>.shopTrip110 .program106price{
+ background:var(--safir-polish-deep);border-radius:10px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .shopBook112{
+ background:var(--safir-polish-red);border-color:var(--safir-polish-red);box-shadow:0 2px 6px #AB243021;
+ color:#FFF;border-radius:10px
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .cardActions73 button{border-radius:10px}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .shopMeta110{color:var(--safir-polish-muted)}
+/* Explicit selected-state contrast and neutral card interiors in dark mode; keep
+   supplier's subtle side accent and original logo image plate. */
+body.darkType #page #results :is(.status60Tab,.status60Month)[aria-pressed=true]{
+ background:var(--safir-polish-gold)!important;color:var(--safir-polish-ink)!important;border-color:var(--safir-polish-gold)!important
+}
+body.darkType #page #results :is(.status60Tab,.status60Month)[aria-pressed=true] :is(b,small){
+ color:var(--safir-polish-ink)!important;opacity:1
+}
+body.darkType #page .shopCurated110{background:#242B33!important;border-color:#4F5863}
+body.darkType #page .discoverCard101.shopMini110{background:#2C3540!important;border-color:#59636F}
+body.darkType #page .discoverCard101.shopMini110 .featuredDateR3{
+ background:#EBD5A9!important;color:#3A2D19!important
+}
+body.darkType #page .discoverCard101.shopMini110 .featuredInfoR3 strong{color:#F8F2E9}
+body.darkType #page .featuredNoticeRecovery99,body.darkType #page .featuredCautionRecovery99{color:#E7C98E}
+body.darkType #page .shopGrid110>.shopTrip110 .programCard106{
+ background:#2A333D!important;border-color:#56616D!important;color:#FAF8F3!important;border-radius:12px
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106title{color:#FAF8F3!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106meta span{
+ color:#F1E6D1!important;background:#35414C!important;border-color:#66717C!important
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106lodging{
+ background:#303B46!important;border-color:#56616D!important
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106lodging small{color:#E7C98E!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106lodging b{color:#FAF8F3!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106price{
+ background:#896326!important;color:#FFF!important
+}
+body.darkType #page .shopGrid110>.shopTrip110 .program106logo{background:#FAF8F3}
+body.darkType #page .shopGrid110>.shopTrip110 .program106flight{color:#FFF!important}
+body.darkType .r24-nav>button.on{color:#22272B!important}
+@media(min-width:1050px){
+ body:not(.largeType) #page #results :is(.status60Tab,.status60Month) b{font-size:15px}
+ body:not(.largeType) #page #results :is(.status60Tab,.status60Month) small{font-size:13px}
+ body:not(.largeType) #page .featuredNoticeRecovery99{font-size:14px}
+}
+/* Preserve the animated bottom marker and selected button hitbox; only repair
+   low-contrast selected text against the existing pale dark-mode marker. */
+html body.darkType #nav.r24-nav button.sel{color:#22272B!important}
+html body.darkType #nav.r24-nav .r24-nav-marker{
+ background:#C6A15B!important;border-color:#D7BC84!important
+}
+
+/* Safir visual pass, scoped to web, no changes to the native overlay. */
+html:not(.safirNative43) body{
+ --sf-ink:#202d32;--sf-gold:#ecc980;--sf-edge:#e5ded1;--sf-surface:white;
+ --sf-note:#705122;--sf-paper:#faf8f3;--sf-shadow:0 5px 18px #4430190b;
+}
+html:not(.safirNative43) body.darkType{
+ --sf-ink:#f5efdf;--sf-gold:#efcd89;--sf-edge:#495357;--sf-surface:#232c30;
+ --sf-note:#efd292;--sf-paper:#182125;--sf-shadow:none;
+}
+html:not(.safirNative43) body[data-view=home]{background:var(--sf-paper)!important}
+html:not(.safirNative43) body:not(.largeType) .personal63{
+ margin:0 auto!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ max-width:1390px;background:transparent!important;padding:6px 16px!important
+}
+html:not(.safirNative43) body:not(.largeType) .personal63-words{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+html:not(.safirNative43) body:not(.largeType) .personal63-context{color:var(--sf-note)!important}
+@media(min-width:980px){
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-status:not(:empty),.account65-options:not([hidden]))){
+  grid-template-columns:minmax(0,1fr) auto auto;gap:0 14px
+ }
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-row{display:contents}
+ html:not(.safirNative43) body:not(.largeType) .personal63 .personal63-top-actions{grid-column:2;grid-row:1/3}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-status:not(:empty),.account65-options:not([hidden]))) .account65-box{grid-column:3;grid-row:1/3}
+}
+html:not(.safirNative43) body #viewport #location52Consent:not([hidden]){
+ background:var(--sf-surface)!important;border:1px solid var(--sf-edge)!important;
+ border-inline-start:4px solid #c59e59!important;border-radius:14px!important;box-shadow:none!important;margin-block:6px!important
+}
+html:not(.safirNative43) body #location52Consent .loc53Foot{justify-content:flex-start}
+html:not(.safirNative43) body #page .webSearchWrapR2{
+ background:var(--sf-surface)!important;border:1px solid var(--sf-edge)!important;
+ border-radius:18px!important;box-shadow:var(--sf-shadow)!important;
+}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSearchWrapR2{padding:clamp(10px,1.2vw,18px)!important}
+html:not(.safirNative43) body #page .shopSearch110 input{border-radius:11px!important;border:1px solid #bca77c!important;min-width:0}
+html:not(.safirNative43) body #page .shopSearch110 input:focus{outline:3px solid #c4954090;outline-offset:1px}
+html:not(.safirNative43) body #page #r25AirportChooser{background:transparent!important;border:none!important}
+html:not(.safirNative43) body #page .r25-airport-choices button{border-radius:11px!important}
+html:not(.safirNative43) body #page .r66Needs{border-top:1px solid var(--sf-edge);padding-top:6px}
+html:not(.safirNative43) body #page #heroR4.hero132{border-radius:18px!important;box-shadow:var(--sf-shadow)!important}
+html:not(.safirNative43) body #page #heroR4.hero132 .hero132-owner{padding:8px 16px!important;min-height:0!important}
+html:not(.safirNative43) body #page .quickR4>button{border:1px solid var(--sf-edge)!important;border-radius:12px!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110{
+ border:1px solid var(--sf-edge)!important;border-inline-start:4px solid hsl(var(--tone29,38) 42% 59%)!important;
+ background:var(--sf-surface)!important;border-radius:18px!important;box-shadow:var(--sf-shadow)!important;
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopCardHead110{
+ background:hsl(var(--tone29,38) 50% 60% / .12)!important;border:0!important;border-radius:10px!important
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 :is(.shopArtwork110,.programCard106,.program106lodging){
+ background:transparent!important;border:0!important;box-shadow:none!important
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .program106price{
+ background:#213237!important;color:white!important;border:none!important;border-radius:11px!important;padding:8px 12px!important
+}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .program106price small{color:#f5dca8!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopMeta110{flex-wrap:wrap;gap:5px;align-content:flex-start}
+html:not(.safirNative43) body:not(.largeType) #page .shopGrid110>.shopTrip110 .shopWarn110{font-size:13px!important;line-height:1.55!important;white-space:normal!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .cardActions73 button{border-radius:10px!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .cardActions73 .primary{background:var(--sf-surface)!important;color:var(--sf-ink)!important;border:1px solid var(--sf-ink)!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{
+ background:linear-gradient(105deg,#dfb465,#f3d79d)!important;color:#272116!important;border:1px solid #d4a957!important;border-radius:10px!important;box-shadow:none!important;min-height:46px!important
+}
+html:not(.safirNative43) body #page .shopSearch110{margin-bottom:14px!important}
+html:not(.safirNative43) body:not(.largeType) #page .shopGrid110>.shopTrip110>.shopMeta110{min-height:52px;align-items:flex-start}
+html:not(.safirNative43) body:not(.largeType) #page #heroR4 .hero132-owner-name{display:flex!important;align-items:center;flex-wrap:wrap;gap:2px 12px}
+html:not(.safirNative43) body:not(.largeType) #page #heroR4 .hero132-owner-name b{font-size:18px!important}
+html:not(.safirNative43) body:not(.largeType) #page #heroR4 .hero132-owner-name small{font-size:14px!important}
+@media(min-width:1050px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page:not(.r25SearchActive):has(>#heroR4):has(>.webSearchWrapR2)>.webSearchWrapR2{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:7px}
+ html:not(.safirNative43) body:not(.largeType) #viewport #location52Consent:not([hidden]){max-width:calc(100% - 4px)!important;column-gap:12px}
+ html:not(.safirNative43) body:not(.largeType) #page #heroR4.hero132{grid-template-rows:auto minmax(300px,auto)}
+}
+@media(max-width:650px){
+ html:not(.safirNative43) body:not(.largeType) .personal63-words{gap:2px 6px}
+ html:not(.safirNative43) body:not(.largeType) .personal63-row{gap:3px}
+ html:not(.safirNative43) body:not(.largeType) #location52Consent .loc53Foot{gap:0 5px;justify-content:center}
+ html:not(.safirNative43) body:not(.largeType) #page .shopSearch110{gap:6px}
+}
+/* Share the five existing card rows when there are adjacent offers. */
+@supports(grid-template-rows:subgrid){
+ @media(min-width:651px){
+ html:not(.safirNative43) body #page .shopGrid110>.shopTrip110:has(>.shopBook112:nth-child(5):last-child){
+ display:grid!important;grid-row:span 5;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);row-gap:6px;align-items:stretch
+ }
+ html:not(.safirNative43) body #page .shopGrid110>.shopTrip110>.shopMeta110{min-height:0}
+ }
+}
+
+/* Keep existing touch target heights and motion policy. Improve separation in dark mode. */
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .shopCardHead110{background:#2a353a!important}
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price{background:#121d22!important;border:1px solid #62727a!important}
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price small{color:#efcd89!important}
+/* Keep the owner's approved red booking action; reserve quieter gold for detail. */
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{background:#a72d37!important;color:#fff!important;border:1px solid #a72d37!important}
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .cardActions73 .primary{background:#e4c78d!important;color:#22272b!important;border:1px solid #cfab63!important}
+
+/* Safir card palette: a quiet white canvas with restrained 5% program accents. No layout, functionality or motion rules. */
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29{
+ background:#ffffff!important;border-color:#e5e0d6!important;
+ border-inline-start-color:hsl(var(--tone29,38) 20% 65%)!important
+}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{
+ background:#faf8f3!important;
+ background:color-mix(in srgb,hsl(var(--tone29,38) 24% 56%) 5%,#fff)!important;
+ color:#594c39!important
+}
+body.darkType #page .shopGrid110>.shopTrip110.tint29,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110.tint29{
+ background:#232c30!important;border-color:#485358!important;
+ border-inline-start-color:hsl(var(--tone29,38) 19% 57%)!important
+}
+body.darkType #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110{
+ background:#293438!important;
+ background:color-mix(in srgb,hsl(var(--tone29,38) 22% 55%) 5%,#293438)!important;
+ color:#e9dfcb!important
+}
+/* Neutral price panels, single consistent treatment in every program, including native web catalogue. */
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price{background:#22272b!important;color:#fff!important}
+body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price small,
+html:not(.safirNative43) body:not(.darkType) #page .shopGrid110>.shopTrip110 .program106price small{color:#f1dcae!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106price,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price{background:#151f24!important;color:#fff!important}
+body.darkType #page .shopGrid110>.shopTrip110 .program106price small,
+html:not(.safirNative43) body.darkType #page .shopGrid110>.shopTrip110 .program106price small{color:#f1dcae!important}
+/* Keep the owner's booking action red, but avoid the original bright scarlet. */
+body #page .shopGrid110>.shopTrip110 .shopBook112:enabled,
+html:not(.safirNative43) body #page .shopGrid110>.shopTrip110 .shopBook112:enabled{background:#963640!important;color:#fff!important;border-color:#963640!important}
+
+/* Desktop adopts the established ONLINE Android hero fade; no geometry/layout changes.
+ * Offline app finite effects remain authentic on desktop; reduced/simple motion is never overridden. */
+@media(min-width:1050px) and (prefers-reduced-motion:no-preference){
+ html:not(.safirNative43):not(.simple79) #heroR4.hero132:not([data-paused=true]) .hero134-cinema{animation:safirFade43 650ms ease-out both!important;transform:none!important;will-change:auto!important}
+ html:not(.safirNative43):not(.simple79) #heroR4.hero132:not([data-paused=true]) :is(.heroTextR4>*,.hero132-feature,.hero131-figure,.hero133-founder){animation:safirFade43 550ms ease-out both!important;transform:none!important;transition:none!important}
+}
+
+/* R114: centered program card labels/prices and hotel names; no palette change. */
+.programCard106 .program106price{flex-direction:column;align-items:stretch;justify-content:center;text-align:center}
+.programCard106 .program106price>div{width:100%;display:grid;justify-items:center;text-align:center}
+.programCard106 .program106price small,.programCard106 .program106amount{text-align:center;overflow-wrap:anywhere}
+.programCard106 .program106price>.program106flight{text-align:center;align-self:center;max-width:100%;white-space:normal}
+.programCard106 .program106lodging>div{text-align:center;min-width:0}
+.programCard106 .program106lodging b{font-weight:700;text-align:center;overflow-wrap:anywhere}
+
+/* R117 owner-requested compact web top. No native, large-font, palette or data changes. */
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>b{display:none}
+html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>small{white-space:nowrap}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4.hero132 .hero132-owner{padding:3px 16px!important;min-height:30px!important}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4 .hero132-owner-name{display:flex!important;justify-content:center;align-items:center;padding:1px 0!important;min-height:24px;gap:0!important}
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4 .hero132-owner-name>b,
+html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4 .hero132-owner-name>.r27Greeting{display:none!important}
+html:not(.safirNative43) body:not(.largeType) .personal63 .account65-box:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]),.personal63-link:not([hidden]))){display:none}
+.account65-loginPane117{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+.account65-loginPane117[hidden]{display:none!important}
+html:not(.safirNative43) body:not(.largeType) .personal63 .account65-loginPane117>button{min-height:38px;padding:6px 10px}
+#earlyPrice112 .earlyPriceMeta117{font-size:12px;line-height:1.35;color:inherit;overflow-wrap:anywhere}
+@media(min-width:1100px){
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .ayah49{height:42px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2{top:-42px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webHeaderInnerR2{padding-block:2px!important;row-gap:1px!important}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37{padding:1px 0 0;gap:4px}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webPrimary37>*{min-height:42px;padding-block:3px}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto!important;gap:2px 14px!important;padding:2px 16px!important;align-items:center}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-row{display:contents!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-words{grid-column:1;grid-row:1;gap:4px 8px}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-top-actions{grid-column:3!important;grid-row:1!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63:not(:has(.account65-loginPane117:not([hidden]),.account65-status:not(:empty),.account65-options:not([hidden]))) .personal63-trust{grid-column:2;grid-row:1;font-size:12px!important;padding:0;margin:0!important;line-height:1.45!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63-top-actions :is(button,a){min-height:38px!important;padding-block:3px!important}
+ html:not(.safirNative43) body:not(.largeType) .personal63:has(.account65-loginPane117:not([hidden])) .account65-box{grid-column:1/-1!important;grid-row:auto!important;justify-content:flex-end}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143{margin-top:2px;gap:6px}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;padding:3px 9px;line-height:1.35}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 strong{font-size:15px;line-height:1.4}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 small{font-size:12px;line-height:1.35}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 strong:first-child{grid-column:1;grid-row:1}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 small:nth-child(2){grid-column:1;grid-row:2}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 strong:nth-child(3){grid-column:2;grid-row:1}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDate143 small:nth-child(4){grid-column:2;grid-row:2}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDownloadNudge143{padding:2px 7px;gap:6px}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDownloadNudge143 :is(a,button){min-height:38px!important}
+ html:not(.safirNative43) body:not(.largeType) #safirUtility143 .safirDownloadNudge143 button{min-width:38px}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #viewport{padding-top:0!important}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page #heroR4.hero132{grid-template-rows:36px minmax(0,1fr)!important}
+ html:not(.safirNative43) body:not(.largeType) #page .shopSearch110 input::placeholder{font-size:15px}
+}
+@media(max-width:650px){
+ html:not(.safirNative43) body:not(.largeType) .personal63-top-actions{justify-content:flex-end;gap:3px}
+ html:not(.safirNative43) body:not(.largeType) #page .shopSearch110 input::placeholder{font-size:11.5px}
+ html:not(.safirNative43) body:not(.largeType) .personal63:has(.account65-loginPane117:not([hidden])) .account65-box{grid-column:1/-1}
+ html:not(.safirNative43) body:not(.largeType) header.webHeaderR2 .webBrandR2>span:last-child>small{font-size:10px}
+}
+
+/* Compact program actions: keep labels accessible while making details and booking full-width. */
+#page .shopTrip110 .shopCardHead110,
+#page .r25HotelTrip .cardHotelHead180{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#page .shopTrip110 .shopCardHead110>:first-child,
+#page .r25HotelTrip .cardHotelHead180>h4{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal;margin:0}
+#page .cardTools180{display:flex;align-items:center;gap:4px;flex:0 0 auto;min-width:0}
+#page :is(.shopTrip110,.r25HotelTrip) .cardTools180 .cardIcon180{
+ display:inline-grid!important;place-items:center;flex:0 0 44px;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;margin:0!important;
+ border:1px solid #b89b6755;border-radius:11px!important;font:700 23px/1 system-ui,sans-serif!important;white-space:nowrap!important;
+ color:inherit;background:transparent;box-sizing:border-box;overflow:hidden;
+}
+#page :is(.shopTrip110,.r25HotelTrip) .cardIcon180[aria-pressed=true]{color:#7b4d13;background:#f4e3b9!important;border-color:#b08a45}
+#page :is(.shopTrip110,.r25HotelTrip) .cardIcon180:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+body.darkType #page :is(.shopTrip110,.r25HotelTrip) .cardIcon180[aria-pressed=true]{color:#f7e5b8;background:#664d23!important;border-color:#d1b171}
+#page .shopTrip110>.cardActions73,#page .r25HotelTrip>.r25HotelActions{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;margin:0!important}
+#page .shopTrip110>.cardActions73>button,#page .r25HotelTrip>.r25HotelActions>button{width:100%!important;grid-column:1/-1!important;min-height:44px;line-height:1.25;padding:6px 8px!important;white-space:normal!important}
+#page .shopTrip110>.shopBook112,#page .r25HotelTrip>.r25HotelBook{width:100%;margin:0!important;min-height:46px;line-height:1.25;padding:6px 8px!important;white-space:normal!important}
+#page .r25HotelTripGrid{align-items:stretch}
+#page .r25HotelTripGrid>.r25HotelTrip{display:flex;flex-direction:column;align-items:stretch;gap:5px}
+#page .r25HotelTrip>.r25HotelActions{margin-block-start:auto!important}
+#page .shopGrid110>:is(.wrap138,.group66wrap),#page .shopGrid110>.group66wrap>.group66card{display:flex;flex-direction:column;min-width:0}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110{display:flex;flex:1;flex-direction:column;gap:5px}
+#page .shopGrid110>.group66wrap>.group66card{flex:1}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110>.shopArtwork110{display:flex;flex:1;min-width:0}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110>.shopArtwork110>.programCard106{display:flex;flex-direction:column;flex:1;min-width:0;width:100%}
+#page .shopGrid110 :is(.wrap138,.group66card)>.shopTrip110 .program106price{margin-top:auto}
+@media(max-width:340px){#page .shopTrip110 .shopCardHead110,#page .r25HotelTrip .cardHotelHead180{flex-wrap:wrap}#page .shopTrip110 .shopCardHead110>:first-child,#page .r25HotelTrip .cardHotelHead180>h4{flex-basis:100%}}
+
+/* R202: verified logo and company name share the same header; no duplicate thumbnail logo. */
+#page .cardCompanyIdentity202{display:flex!important;align-items:center;justify-content:flex-start!important;gap:7px;min-width:0;max-width:100%;text-align:start;white-space:normal!important;overflow-wrap:normal!important;font-weight:700;line-height:1.3;box-sizing:border-box}
+#page .cardCompanyLogo202{display:grid;place-items:center;flex:0 0 52px;width:52px;height:40px;padding:3px;border:1px solid #ddcda9;border-radius:8px;background:#fff;overflow:hidden}
+#page .cardCompanyLogo202 img{width:100%;height:100%;object-fit:contain;display:block;max-width:100%;max-height:100%;margin:0!important}
+#page .cardCompanyName202{min-width:0;overflow-wrap:anywhere;display:block}#page .cardCompanyName202 small{display:block;font-weight:400;font-size:.75em}
+#page .program106topNoLogo202{display:block!important;grid-template-columns:minmax(0,1fr)!important}#page .program106topNoLogo202 .program106head{width:100%;min-width:0}
+#page .cardHotelCompany202{flex:1 1 auto;min-width:0}#page .r25HotelTrip>h4{margin:0;font-size:1em}
+@media(max-width:400px){#page .shopCardHead110,#page .cardHotelHead180{flex-wrap:wrap}#page .shopCardHead110>.cardCompanyIdentity202,#page .cardHotelHead180>.cardHotelCompany202{flex-basis:100%}#page .shopCardHead110>.cardTools180,#page .cardHotelHead180>.cardTools180{margin-inline-start:auto}}
+
+
+/* home-utility205.css */
+/* Compact display only; existing account, travel preferences and navigation stay intact. */
+#safirUtility143 .safirDateReplaced205[hidden],.safirReview205[hidden],.safirCal205 [hidden]{display:none!important}
+#safirUtility143{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+#safirUtility143>.safirHomeCal205{flex:1 1 340px;min-width:0}
+.safirCal205{box-sizing:border-box;display:block!important;color:var(--ink,#20372e);background:#fff;border:1px solid #e5ded1;border-radius:12px;padding:6px 10px;min-width:0;line-height:1.35;text-align:start}
+.safirCal205 .safirCalTop205{display:grid;grid-template-columns:minmax(73px,.75fr) minmax(0,1.7fr);align-items:center;gap:9px}
+.safirCal205 .safirClockBox205{display:grid;gap:2px;border-inline-end:1px solid #e8dfca;padding-inline-end:8px;min-width:0}
+.safirCal205 .safirClockBox205 time{display:block;font:700 clamp(19px,2vw,25px)/1.15 Shamel,Arial,sans-serif;white-space:nowrap;color:#806022}
+.safirCal205 .safirClockBox205 small,.safirCal205 .safirDateWords205 small{display:block;color:#62563e;font-size:12px;line-height:1.35}
+.safirCal205 .safirDateWords205 strong{display:block;margin:0;color:#20372e;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.safirCal205 .safirCalBottom205{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;margin-top:2px;min-width:0}
+.safirCal205 .safirCountdown205{display:flex;flex-wrap:wrap;gap:3px 10px;min-width:0;flex:1}
+.safirCal205 .safirCountdown205 span{font-size:12px;color:#806022;font-weight:700;line-height:1.35}
+.safirCal205 .safirCalendarAbout205{margin:0;padding:0;border:0;background:transparent;min-width:0}
+.safirCal205 .safirCalendarAbout205[open]{flex:1 1 100%}
+.safirCal205 .safirCalendarAbout205 summary{cursor:pointer;display:list-item;font-size:12px;min-height:38px;padding:9px 5px;color:#6a5127;line-height:1.4;text-decoration:underline;text-underline-offset:2px}
+.safirCal205 .safirCalendarAbout205 p{margin:0 0 6px;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.safirCal205 .safirCalendarAbout205 a{color:#6a5127;display:inline!important;min-height:0!important;padding:0!important;border:0!important;background:none!important;font-size:inherit!important;text-decoration:underline}
+.safirReview205{display:flex;flex:0 1 auto;align-items:center;justify-content:center;gap:6px;flex-direction:column;min-width:0;padding:6px 12px;border:1px solid #e5ded1;background:#fff;border-radius:12px;color:#20372e;text-align:center;line-height:1.35}
+.safirReview205 small{font-size:12px;color:#62563e}.safirReview205 strong{font-size:14px;color:#806022;overflow-wrap:anywhere}
+.safirCal205.p47DateCard{width:auto;max-width:100%;margin-block:6px;padding:8px 12px}
+body.darkType .safirCal205,body.darkType .safirReview205{background:#232c30!important;border-color:#4d5b62!important;color:#f7f1e6!important}
+body.darkType .safirCal205 :is(small,strong,time,.safirCountdown205 span,summary,a),body.darkType .safirReview205 :is(small,strong){color:#f0e0bf!important}
+body.darkType .safirCal205 .safirClockBox205{border-color:#4d5b62}
+@media(max-width:650px){#safirUtility143>.safirHomeCal205{flex-basis:100%;padding:5px 8px}#safirUtility143>.safirReview205{flex:1 1 100px;padding:5px 8px;gap:3px}#safirUtility143>.safirDownloadNudge143{flex:1 1 145px}#safirUtility143>.safirDownloadNudge143 a{font-size:12px!important}.safirCal205 .safirCalTop205{gap:7px}.safirCal205 .safirCalendarAbout205 summary{min-height:44px;padding:13px 3px}.safirCal205 .safirCountdown205 span{font-size:11px}.safirCal205 .safirDateWords205 strong{font-size:13px}.safirCal205 .safirDateWords205 small,.safirCal205 .safirClockBox205 small{font-size:11px}}
+body.largeType .safirCal205 .safirDateWords205 strong,body.largeType .safirReview205 strong{font-size:1rem}body.largeType .safirCal205 :is(small,summary,.safirCountdown205 span),body.largeType .safirReview205 small{font-size:.85rem}
+
+/* Narrow visual QA refinements: clock glyphs fit, review remains one compact line, desktop date strip uses its width instead of tall empty columns. */
+.safirCal205 .safirClockBox205 time{font-size:clamp(19px,1.8vw,23px);line-height:1.45;padding-top:1px}
+.safirReview205 small,.safirReview205 strong{white-space:nowrap}
+@media(min-width:1050px){#safirUtility143>.safirHomeCal205{display:grid!important;grid-template-columns:minmax(260px,1fr) auto;align-items:center;gap:8px 20px;padding:5px 10px}#safirUtility143>.safirHomeCal205 .safirCalTop205{grid-template-columns:minmax(95px,auto) minmax(0,1fr)}#safirUtility143>.safirHomeCal205 .safirCalBottom205{margin:0;justify-content:flex-end;gap:10px}#safirUtility143>.safirHomeCal205:has(.safirCalendarAbout205[open]){display:block!important}}
+@media(max-width:650px){#safirUtility143>.safirReview205{flex:0 1 102px;gap:1px;padding:4px 7px}#safirUtility143>.safirDownloadNudge143{flex:1 1 120px;gap:4px;padding:2px 5px}#safirUtility143>.safirDownloadNudge143 a{font-size:11px!important;line-height:1.3}#safirUtility143>.safirDownloadNudge143 button{min-width:38px;min-height:38px}.safirCal205 .safirClockBox205{padding-inline-end:6px}.safirCal205 .safirClockBox205 time{font-size:20px;line-height:1.45}}
+
+
+/* catalog-ui205.css */
+
+/* UI-scoped catalogue presentation. */
+.discoverMore205{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;padding:4px 0}
+.discoverMore205 small{font-size:12px;color:inherit}
+.discoverMore205 button,.companyLogin205{font-size:13px;color:inherit;min-height:44px;border-radius:9px;border:1px solid currentColor;padding:5px 11px;background:transparent;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.catalogHeading205{display:inline-flex;align-items:center;text-align:start;min-height:44px;color:inherit;font:inherit;background:transparent;padding:0;border:0;white-space:normal;line-height:1.3}
+.catalogHeading205:hover{text-decoration:underline}
+.catalogHeading205:focus-visible,.companyLogin205:focus-visible,.discoverMore205 button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.home134-note[hidden],.account60Banner[hidden]{display:none!important}
+#home134Newest img,.catalogRecentVisual205 img{width:100%;height:82px;object-fit:cover;border-radius:8px}
+.catalogRecentVisual205{display:block;width:100%;min-width:0}
+.catalogRecentVisual205>span{display:grid;gap:2px;max-width:100%;min-width:0}
+.catalogRecentVisual205 small{font-size:10px!important;line-height:1.4;white-space:normal}
+.group66toggle{gap:5px;flex-wrap:wrap}
+.group66toggle small{font-size:11px;color:inherit;line-height:1.4}
+
+
+/* section-nav206.css */
+/* Submenu caret is separate from existing destination. Mobile retains the original links. */
+.webHeaderR2 .webPrimary37>.nav205Parent{display:flex!important;align-items:center;justify-content:center;gap:1px;padding:0!important;min-width:0;min-height:44px;white-space:normal!important}
+.webHeaderR2 .webPrimary37>.nav205Parent>:first-child{min-width:0;max-width:100%;min-height:44px;white-space:normal;overflow-wrap:normal;word-break:normal;font:inherit;line-height:1.3;display:flex;gap:2px;align-items:center;justify-content:center;padding:4px 2px;background:transparent;border:0;color:inherit;text-decoration:none;text-align:center}
+.webHeaderR2 .webPrimary37>.nav205Parent>:first-child[aria-current=page]{color:#8c6223;text-decoration:underline}
+.webHeaderR2 .webPrimary37 .nav205Caret{display:none;background:transparent;color:inherit;border:0;padding:4px;min-height:44px;min-width:26px;font-size:16px;font-weight:800}
+.webHeaderR2 .webPrimary37>.nav205Mobile{display:flex;min-height:44px;grid-column:1/-1;font-size:13px;border:1px solid #c7a56f;margin-block:2px;justify-content:center}
+.nav205Panel{position:fixed;z-index:70;box-sizing:border-box;background:#fffdf8;color:#41321f;border:1px solid #c7a56f;border-radius:12px;padding:8px;display:grid;gap:4px;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 7px 26px #3d2e2355;direction:rtl}
+.nav205Panel .nav205Item,.nav205Panel summary{display:flex;width:100%;min-height:44px;box-sizing:border-box;align-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;text-decoration:none;white-space:normal;overflow-wrap:normal;word-break:normal;font-size:15px;line-height:1.45;text-align:start;padding:8px;cursor:pointer}
+.nav205Panel .nav205Item:hover,.nav205Panel .nav205Item:focus-visible,.nav205Panel summary:focus-visible{border-color:#9c783d;background:#f4e7cb;outline:2px solid #926b33;outline-offset:-2px}
+.nav205Panel summary{font-weight:700;justify-content:space-between}
+.nav205Panel summary:after{content:'▾'}
+.nav205Panel details[open] summary:after{content:'▴'}
+body.darkType .nav205Panel{background:#302a22;color:#f8ead4;border-color:#927d58}
+body.darkType .nav205Panel .nav205Item:hover,body.darkType .nav205Panel .nav205Item:focus-visible,body.darkType .nav205Panel summary:focus-visible{background:#514536;color:#fff6e2}
+@media(min-width:1100px){
+ .webHeaderR2 .webPrimary37>.nav205Mobile{display:none!important}
+ .webHeaderR2 .webPrimary37 .nav205Caret{display:inline-flex;justify-content:center;align-items:center}
+ .webHeaderR2 .webPrimary37>.nav205Parent>:first-child{font-size:clamp(13px,1.3vw,18px)}
+}
+@media(min-width:801px) and (max-width:1099px){.webHeaderR2 .webPrimary37{flex-wrap:wrap}.webHeaderR2 .webPrimary37>.nav205Mobile{flex:0 0 100%}}
+@media(max-width:767px){.webHeaderR2 .webPrimary37>.nav205Store{display:none!important}}
+@media(prefers-reduced-motion:reduce){.nav205Panel *{scroll-behavior:auto!important}}
+
+
+/* talbiyah111.css */
+/* Optional small speaker control, no change to page palette or layout rules. */
+.talbiyahControl111{flex:0 0 40px;min-width:40px;width:40px;height:40px;min-height:40px;padding:8px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8c7a4;border-radius:50%;background:transparent;color:inherit;cursor:pointer;line-height:1;box-sizing:border-box}
+.talbiyahControl111[hidden],.talbiyahCredit111[hidden]{display:none!important}.talbiyahControl111 svg{width:20px;height:20px;display:block;pointer-events:none}.talbiyahControl111:focus-visible{outline:2px solid #b89248;outline-offset:2px}.talbiyahCredit111{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:390px){.talbiyahControl111{flex-basis:36px;width:36px;min-width:36px;height:36px;min-height:36px;padding:6px}.talbiyahControl111 svg{width:18px;height:18px}}
+
+/* Only an active playback gets a temporary stop icon; preferences live in the existing menu. */
+.talbiyahControl111[hidden],.talbiyahSetting234[hidden]{display:none!important}
+html.safirHomeV1 body .webHeaderInnerR2 .appearanceHead122>#talbiyahControl111{width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important}
+.talbiyahSetting234{min-height:44px;padding:6px 10px;border-radius:9px;background:transparent;border:1px solid #b48c4a55;color:inherit;cursor:pointer}
+
+
+/* layout109.css */
+/* Scoped catalogue layout repair: no palette, typography, hero or motion redesign. */
+#page section[aria-label="حالة الأسعار"]{min-width:0;max-width:100%;padding-block:7px!important;overflow:visible!important}
+#page section[aria-label="حالة الأسعار"]>.actions{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;
+ width:100%!important;max-width:100%;min-width:0;overflow:visible!important;margin:0!important;align-items:stretch
+}
+#page section[aria-label="حالة الأسعار"]>.actions>button{
+ width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;
+ flex:initial!important;white-space:normal!important;overflow-wrap:anywhere;text-align:center;line-height:1.45;padding:7px 9px!important
+}
+#page section[aria-label="حالة الأسعار"]>.actions>button:focus-visible{outline:2px solid currentColor;outline-offset:2px;position:relative;z-index:1}
+#page section[aria-label="حالة الأسعار"]>small{display:block;margin-top:4px;line-height:1.5}
+@media(max-width:767px){
+ #page section[aria-label="حالة الأسعار"]>.actions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #page section[aria-label="حالة الأسعار"]>.actions>button:first-child{grid-column:1/-1}
+}
+@media(min-width:768px) and (max-width:1049px){
+ #page section[aria-label="حالة الأسعار"]>.actions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* Center small result sets without stretching their cards or affecting normal three-column rows. */
+@media(min-width:900px){
+ #page #results .shopGrid110:has(>.shopTrip110:only-child),#page[data-view="liveResults82"] .shopGrid110:has(>.shopTrip110:only-child),body[data-view="liveResults82"] #page .shopGrid110:has(>.shopTrip110:only-child){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center}
+ #page #results .shopGrid110:has(>.shopTrip110:nth-child(2):last-child),body[data-view="liveResults82"] #page .shopGrid110:has(>.shopTrip110:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto;justify-content:center}
+}
+#results .layout109Shown{display:block;line-height:1.45;font-size:.65em;font-weight:normal;white-space:normal}
+#results .shopResultsHead110{margin-block:6px}
+/* Desktop-only modest whitespace; preserve existing full hero height, large actions and shortcuts. */
+@media(min-width:1050px){
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSidebarR2{padding-block:10px!important;margin-bottom:6px!important}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .shopSearch110{margin-bottom:9px!important}
+ html:not(.safirNative43) body[data-view=home]:not(.largeType) #page .webSearchWrapR2{padding-block:12px!important}
+}
+/* Dock the web return-to-top outside the fixed navigation and header.
+   The native app retains its original motion controls. */
+html:not(.safirNative43) body:has(.webHeaderR2) :is(#r24BackTop,#appearanceTop121):not([hidden]){
+ inset:auto auto calc(24px + env(safe-area-inset-bottom,0px)) 16px!important;
+ z-index:48;width:46px;height:46px;
+}
+@media(max-width:767px){
+ html:not(.safirNative43) body:has(.webHeaderR2) :is(#r24BackTop,#appearanceTop121):not([hidden]){
+  bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+ }
+}
+@media(max-width:1049px){
+ /* The inquiry panel is independently anchored to the navigation and has a variable height.
+    Don't put a floating shortcut on top of the price, warnings or inquiry CTA. */
+ html:not(.safirNative43) body:has(#safirStickyInquiry174:not([hidden])) :is(#r24BackTop,#appearanceTop121){visibility:hidden!important;pointer-events:none!important}
+}
+/* Preserve the existing native mobile shortcut geometry. */
+@media(max-width:767px){
+ html.safirNative43 body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) .webHeaderR2 #nav.r24-nav{padding-inline-end:54px!important}
+ html.safirNative43 body:has(.webHeaderR2):has(#r24BackTop:not([hidden])) #r24BackTop{inset:auto auto calc(max(6px,env(safe-area-inset-bottom)) + 7px) 15px!important;z-index:56;width:44px;height:44px}
+}
+/* Specific existing mobile rule previously forced the filter strip to a clipped flex row. */
+body:not(.largeType) #page #results section[aria-label="حالة الأسعار"]>.actions{display:grid!important}
+#page section[aria-label="حالة الأسعار"]>.actions>button[aria-pressed="true"]{font-weight:bold;box-shadow:inset 0 0 0 1px currentColor}
+@media(min-width:900px){#results .layout109Shown{display:inline-block;margin-inline-start:9px}}
+@media(min-width:900px){
+ #page .shopGrid110:has(>.liveResultCard82:only-child){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center}
+ #page .shopGrid110:has(>.liveResultCard82:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto;justify-content:center}
+}
+
+/* The public footer has two explicit columns; long links may wrap within the second. */
+html:not(.safirNative43) .webFooterR2{grid-template-columns:minmax(0,1fr);align-items:start}
+html:not(.safirNative43) .webFooterR2>div:first-child{min-width:0;align-content:start}
+html:not(.safirNative43) .webFooterR2>div:first-child small{flex:0 0 100%;overflow-wrap:break-word}
+html:not(.safirNative43) .webFooterR2>.footerLinksR4{min-width:0;justify-content:flex-start}
+html:not(.safirNative43) .webFooterR2>.footerLinksR4>:is(a,button){max-width:100%;white-space:normal;overflow-wrap:break-word}
+html:not(.safirNative43) .webFooterR2>:is(#status,.loc52Footer){grid-column:1/-1;min-width:0}
+html:not(.safirNative43) .webFooterR2>.loc52Footer{margin:0;justify-self:stretch;text-align:start}
+@media(min-width:900px){
+ html:not(.safirNative43) .webFooterR2{grid-template-columns:minmax(230px,1fr) minmax(0,3fr)}
+}
+@media(max-width:767px){
+ html:not(.safirNative43) .webFooterR2>.footerLinksR4>:is(a,button){width:auto}
+}
+/* Explicit foreground/background pair: inherited dark-mode link styling was gold on white. */
+#serviceStrip139 .serviceHead139>a{background:#fffaf1;color:#76501e;border:1px solid #d6bd91;border-radius:8px;padding-inline:9px}
+#serviceStrip139 .serviceHead139>a:hover,#serviceStrip139 .serviceHead139>a:focus-visible{background:#f3e7d2;color:#68451b;outline:2px solid currentColor;outline-offset:2px}
+.darkType #serviceStrip139 .serviceHead139>a{background:#342d23;color:#f1d39b;border-color:#866a43}
+.darkType #serviceStrip139 .serviceHead139>a:hover,.darkType #serviceStrip139 .serviceHead139>a:focus-visible{background:#45392b;color:#ffe4ac;outline-color:currentColor}
+
+/* Restore restrained live hero movement without overriding the user's accessibility
+   settings, boot skeleton, native signed layout or hidden/offscreen states.
+   Individual transform properties avoid legacy important transform:none rules. */
+@keyframes safirCinema187{from{scale:1}to{scale:1.055}}
+@keyframes safirHeroText187{from{translate:0 4px}to{translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.safirNative43):not(.simple79) body #page:not(:has(>#portalBootR27)) #heroR4.hero132[data-paused=false] .hero134-cinema{
+  animation:safirCinema187 12s ease-out both!important
+ }
+ html:not(.safirNative43):not(.simple79) body #page:not(:has(>#portalBootR27)) #heroR4.hero132[data-paused=false] .heroTextR4>:is(h1,h2,p,small){
+  animation:safirHeroText187 550ms ease-out both!important
+ }
+}
+body.motionHidden119 .ayahGroup51>span{animation-play-state:paused!important}
+html:not(.safirNative43) body.motionHidden119 #page #heroR4 .hero134-cinema,
+html:not(.safirNative43) body.motionHidden119 #page #heroR4 .heroTextR4>*,
+html:not(.safirNative43) #heroR4.motionTouch119 .hero134-cinema{
+ animation-play-state:paused!important
+}
+
+
+
+/* home-quick192.css */
+/* Equal, centered quick-need tiles. Keep existing click handlers and search state. */
+#page .webSearchWrapR2 .r66NeedsGrid {
+ display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:1fr;
+ gap:7px;align-items:stretch;margin:9px 0 0;
+}
+#page .webSearchWrapR2 .r66NeedsGrid>button {
+ grid-column:span 2;box-sizing:border-box;width:100%!important;min-width:0;max-width:100%;
+ min-height:48px;height:auto;display:flex;align-items:center;justify-content:center;
+ white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:balance;text-align:center;
+ padding:8px 6px!important;font-size:14px!important;line-height:1.5!important;font-weight:700;
+ background:#fffaf0!important;color:#533b1d!important;border:1px solid #c4a471!important;
+ border-radius:11px;box-shadow:none;
+}
+#page .webSearchWrapR2 .r66NeedsGrid>button:nth-child(3n+1):last-child {grid-column:3/span 2}
+#page .webSearchWrapR2 .r66NeedsGrid>button:nth-child(3n+1):nth-last-child(2) {grid-column:2/span 2}
+#page .webSearchWrapR2 .r66NeedsGrid>button:hover {background:#eddbb7!important}
+#page .webSearchWrapR2 .r66NeedsGrid>button:focus-visible {outline:3px solid #8f6225;outline-offset:2px}
+.darkType #page .webSearchWrapR2 .r66NeedsGrid>button {
+ background:#3b342a!important;color:#fae8c7!important;border-color:#95794d!important;
+}
+.darkType #page .webSearchWrapR2 .r66NeedsGrid>button:hover {background:#514333!important}
+.darkType #page .webSearchWrapR2 .r66NeedsGrid>button:focus-visible {outline-color:#f2d095}
+body.largeType #page .webSearchWrapR2 .r66NeedsGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
+body.largeType #page .webSearchWrapR2 .r66NeedsGrid>button {font-size:1em!important;min-height:54px}
+body.largeType #page .webSearchWrapR2 .r66NeedsGrid>button:nth-child(n) {grid-column:span 2}
+body.largeType #page .webSearchWrapR2 .r66NeedsGrid>button:nth-child(2n+1):last-child {grid-column:2/span 2}
+@media(max-width:355px){
+ #page .webSearchWrapR2 .r66NeedsGrid {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #page .webSearchWrapR2 .r66NeedsGrid>button:nth-child(n) {grid-column:span 2}
+ #page .webSearchWrapR2 .r66NeedsGrid>button:nth-child(2n+1):last-child {grid-column:2/span 2}
+}
+/* Additional airport options use the same aligned full-width row and safe text wrapping. */
+#page .webSearchWrapR2 #r25AirportChooser .r25-airport-choices,
+#page .webSearchWrapR2 #r25AirportChooser .r25-other-airports {width:100%;max-width:none;min-width:0}
+#page .webSearchWrapR2 #r25AirportChooser .r25-other-airports {
+ display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:4px;
+}
+#page .webSearchWrapR2 #r25AirportChooser .r25-other-airports span {white-space:normal;line-height:1.5}
+#page .webSearchWrapR2 #r25AirportChooser .r25-other-airports select {
+ width:100%;min-width:0;max-width:100%;min-height:44px;height:auto;
+}
+#page .webSearchWrapR2 .shopSearch110 {width:100%;min-width:0}
+/* Same copy and size, with stronger emphasis; no changes to registration. */
+body:not(.darkType) .personal63 .personal63-trust {font-weight:700;color:#654623!important}
+body.darkType .personal63 .personal63-trust {font-weight:700;color:#f2dfb9!important}
+/* Subtle existing per-company hue, not an alternative company palette. */
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 {background-color:hsl(var(--tone29),28%,98%)!important}
+body:not(.darkType) #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110 {background:hsl(var(--tone29),26%,97%)!important}
+body.darkType #page .shopGrid110>.shopTrip110.tint29 {background-color:#292d30!important}
+body.darkType #page .shopGrid110>.shopTrip110.tint29 .shopCardHead110 {background:color-mix(in srgb,#292d30 94%,hsl(var(--tone29),28%,60%) 6%)!important}
+
+
+/* hotel-photo115.css */
+/* No visual change when the verified media registry is empty. */
+.hotelPhoto115[hidden],.hotelMedia115[hidden],.hotelGalleryGroup115[hidden],.hotelAlternativePane115[hidden]{display:none!important}
+.hotelPhoto115{margin:0;min-width:0;overflow:hidden;border:1px solid #d8cfbf;border-radius:10px;background:transparent;color:inherit}
+.hotelPhoto115 img{display:block;width:100%;height:auto;object-fit:contain;background:#f7f3eb}
+.hotelPhoto115 figcaption{display:flex;flex-direction:column;gap:2px;padding:5px 7px;font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+.hotelPhoto115 figcaption b{font-size:13px}
+.hotelPhoto115 figcaption small,.hotelPhotoCredit115{font-size:11px;line-height:1.35}
+.hotelPhotoCredit115 a{color:inherit;text-decoration:underline}
+.hotelPhotoCover115 img{height:clamp(105px,13vw,150px);object-fit:contain}
+.hotelPhotoCover115{margin-block:5px}
+.hotelPhoto-featured img,.hotelPhoto-compare img{height:86px}
+.hotelPhoto-featured figcaption,.hotelPhoto-compare figcaption{font-size:11px}
+.hotelPhoto-featured figcaption b,.hotelPhoto-compare figcaption b{font-size:12px}
+.hotelPhoto-featured,.hotelPhoto-compare{max-width:100%}
+.hotelMedia115{margin:12px 0;padding:12px;border:1px solid #d8cfbf;border-radius:12px;color:inherit}
+.hotelMedia115 h2,.hotelGalleryGroup115 h3{margin:0 0 6px;line-height:1.5}
+.hotelGalleryGroup115+.hotelGalleryGroup115{margin-top:14px}
+.hotelPhotoCaution115{font-size:13px;line-height:1.5;margin:4px 0 8px}
+.hotelPhotoRail115{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;padding-block:3px}
+.hotelPhotoGallery115{flex:0 0 min(250px,78vw);scroll-snap-align:start}
+.hotelPhotoGallery115 img{height:160px}
+.hotelPhotoGallery115 a{display:block}
+.hotelPhotoGallery115 a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.hotelAlternative115{margin-top:10px}
+.hotelAlternative115 label{display:flex;flex-direction:column;gap:4px}
+.hotelAlternative115 select{max-width:100%;font:inherit}
+.hotelPhotoViewer115{max-width:min(94vw,1100px);max-height:90vh;padding:12px;border:1px solid #d8cfbf;border-radius:12px;background:#fff;color:#22272b;overflow:auto;text-align:center}
+.hotelPhotoViewer115::backdrop{background:#0009}
+.hotelPhotoViewer115>img{display:block;max-width:100%;max-height:66vh;object-fit:contain;margin:auto}
+.hotelPhotoViewer115 [data-hotel-close115]{display:block;margin-inline-start:auto;min-width:44px;min-height:44px;font-size:22px}
+.hotelPhotoViewerNav115{display:flex;justify-content:center;gap:8px}
+.hotelPhotoViewerNav115 button{min-height:44px}
+.hotelPhotoViewerCaption115{font-size:13px;line-height:1.45}
+body.darkType .hotelPhoto115,body.darkType .hotelMedia115{border-color:#62686c}
+
+/* Existing global card-link styles must not turn simple credit links into giant CTA buttons. */
+.hotelGalleryGroup115 h3 small{white-space:nowrap;font-size:12px;font-weight:400}
+#page .hotelPhotoCredit115 a,.hotelMedia115 .hotelPhotoCredit115 a{display:inline!important;width:auto!important;min-width:0!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;font-size:inherit!important;line-height:inherit!important;color:inherit!important;text-decoration:underline!important}
+#page .hotelPhotoGallery115>a,.hotelMedia115 .hotelPhotoGallery115>a{display:block!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;width:100%!important}
+/* Hotel click-through and internal location: new content only. */
+.hotelPhotoCover115{display:grid;grid-template-columns:minmax(74px,30%) minmax(0,1fr);align-items:center;cursor:pointer}
+.hotelPhotoCover115 img{height:clamp(100px,10vw,132px)}
+.hotelPhoto-featured{grid-template-columns:64px minmax(0,1fr)}
+.hotelPhoto-featured img{height:78px}
+.hotelPhoto-compare{display:block}
+.hotelPhoto-compare img{height:86px}
+.hotelPhotoCredit115 small[dir=ltr]{display:block;overflow-wrap:anywhere;font-size:10px;text-align:start}
+.hotelNameLink116{color:inherit!important;text-decoration:underline!important;text-underline-offset:2px;display:inline!important;padding:0!important;border:0!important;min-height:0!important;background:transparent!important;box-shadow:none!important}
+.hotelInternalLinks116{margin:10px 0;font-size:14px}
+.hotelInternalLinks116>div{display:flex;flex-wrap:wrap;gap:8px}
+.hotelInternalLinks116 a{display:inline-flex!important;min-height:44px!important;align-items:center;padding:5px 8px!important}
+.hotelLocation116{margin:8px 0;padding:8px;border:1px solid #d8cfbf;border-radius:10px}
+.hotelLocation116 h3{margin:0 0 5px}
+.hotelLocation116 small{display:block;margin-bottom:8px;overflow-wrap:anywhere}
+.hotelMapFrame116 iframe{width:100%;height:260px;border:0;border-radius:8px}
+.hotelSource116{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
+
+/* R120: a compact two-city lodging strip, not an oversized duplicate photo.
+   Use identical media viewports for portrait/landscape/square; photo aspect ratio stays intact. */
+.programCard106 .hotelLodgingTiles120{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-inline:2px;align-items:start}
+.programCard106 .hotelLodgingTiles120 .hotelTile120{min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:4px;text-align:center}
+.programCard106 .hotelLodgingTiles120 .hotelTileCity120{font-weight:700;line-height:1.3}
+#page .programCard106 .hotelTileMedia120,.programCard106 .hotelTileMedia120{position:relative!important;display:flex!important;align-items:center;justify-content:center;width:100%!important;height:clamp(60px,15vw,79px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden;border:1px solid #dfd4c2!important;border-radius:8px!important;background:#f4efe5!important;box-shadow:none!important;text-decoration:none!important}
+.programCard106 .hotelTileMedia120 .hotelTileImage120{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:transparent}
+.programCard106 .hotelTileMedia120 .hotelTileImage120[hidden],.hotelTileAttribution120[hidden],.hotelTileMissing120[hidden]{display:none!important}
+.programCard106 .hotelTileMissing120{display:block;max-width:100%;padding:4px;font-size:11px;line-height:1.4;color:#665c49;text-align:center}
+.programCard106 .hotelLodgingTiles120 .hotelTileName120{display:block;margin:0;line-height:1.35;overflow-wrap:anywhere}
+.programCard106 .hotelLodgingTiles120 .hotelTileAttribution120{display:grid;gap:2px;text-align:center}
+#page .programCard106 .hotelLodgingTiles120 .hotelTileRole120,#page .programCard106 .hotelLodgingTiles120 .hotelPhotoCredit115,#page .programCard106 .hotelLodgingTiles120 .hotelTileConditional120{font-size:10px;line-height:1.45;overflow-wrap:anywhere;white-space:normal}
+.programCard106 .hotelTileConditional120{font-weight:700;color:#896326}
+body.darkType .programCard106 .hotelTileMedia120{background:#303b46!important;border-color:#62686c!important}
+body.darkType .programCard106 .hotelTileMissing120{color:#f7e3b6}
+body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelTileRole120,body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelPhotoCredit115,body.largeType #page .programCard106 .hotelLodgingTiles120 .hotelTileConditional120{font-size:13px}
+
+/* Same compact hotel strip everywhere (home, details, grouped hotel search). */
+.hotelLodging157{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;align-items:stretch!important}
+.hotelLodging157 .hotelTile120{display:flex!important;flex-direction:column;align-items:stretch;min-width:0;gap:4px!important;padding:8px 6px;border:1px solid #e2d6c1;border-radius:10px;background:#fffaf1b5;text-align:center}
+.hotelLodging157 .hotelTile120>.hotelTileCity120{font-weight:700!important;margin:0!important;color:#80612c!important;font-size:12px!important;line-height:1.25!important}
+.hotelLodging157 .hotelTile120>.hotelTileName120{font-weight:700!important;margin:1px 0!important;font-size:14px!important;line-height:1.45!important;overflow-wrap:anywhere}
+.offerVisual.programCard106 .hotelLodging157 .hotelTileName120{font-size:15px!important}
+.hotelLodging157 .hotelTileName120 a{font-weight:700!important;font-size:inherit!important;line-height:inherit!important;white-space:normal!important;text-decoration:underline!important;text-underline-offset:3px}
+.hotelLodging157 .hotelTileMedia120{display:grid!important;place-items:center;width:100%!important;height:clamp(64px,9vw,90px)!important;min-height:0!important;margin:0!important;padding:0!important;border:1px solid #dfd4c2!important;border-radius:7px!important;background:#f4efe5!important;box-shadow:none!important;overflow:hidden}
+.hotelLodging157 .hotelTileMedia120 .hotelTileImage120{display:block;width:100%;height:100%;max-height:100%!important;object-fit:contain;object-position:center;margin:0!important;border-radius:0!important}
+.hotelLodging157 .hotelTileMissing120,.hotelLodging157 .hotelTileNoPhoto157{font-size:10px!important;line-height:1.35!important;font-weight:400!important;text-align:center;color:#756850!important;margin:0!important}
+.hotelLodging157 .hotelTileNoPhoto157{grid-column:1/-1}
+.hotelLodging157 [hidden]{display:none!important}
+.hotelLodging157 .hotelTileAttribution120{display:grid;gap:2px;text-align:center;margin:0!important}
+.hotelLodging157 .hotelTileRole120,.hotelLodging157 .hotelPhotoCredit115{font-size:10px!important;line-height:1.3!important;overflow-wrap:anywhere;white-space:normal!important;margin:0!important}
+.hotelLodging157 .hotelTileConditional120,.hotelLodging157 .hotelTileDistance157{font-size:11px!important;line-height:1.4!important;color:#79511b!important;font-weight:700!important;margin:0!important}
+.hotelLodging157 .hotelTileMedia120:focus-visible,.hotelLodging157 .hotelTileName120 a:focus-visible{outline:2px solid #8e632e;outline-offset:2px}
+.hotelNameSeparator157{display:inline;font-weight:400;white-space:normal}
+.hotelTripGallery157{margin:7px 0 9px;border:1px solid #e2d6c1;border-radius:9px;padding:6px 9px}
+.hotelTripGallery157>summary{font-weight:700;cursor:pointer;min-height:32px;display:list-item}
+.hotelTripGallery157 .hotelMedia115{margin:7px 0 0;padding:8px}
+body.darkType .hotelLodging157 .hotelTile120,body.darkType .hotelTripGallery157{background:#303b46!important;border-color:#62686c!important}
+body.darkType .hotelLodging157 .hotelTileCity120,body.darkType .hotelLodging157 .hotelTileConditional120,body.darkType .hotelLodging157 .hotelTileDistance157{color:#f2d695!important}
+body.darkType .hotelLodging157 .hotelTileMissing120,body.darkType .hotelLodging157 .hotelTileNoPhoto157{color:#f0e3c7!important}
+body.largeType .hotelLodging157 .hotelTileName120{font-size:17px!important}
+body.largeType .hotelLodging157 .hotelTileCity120,body.largeType .hotelLodging157 .hotelTileConditional120,body.largeType .hotelLodging157 .hotelTileDistance157,body.largeType .hotelLodging157 .hotelTileRole120,body.largeType .hotelLodging157 .hotelPhotoCredit115,body.largeType .hotelLodging157 .hotelTileNoPhoto157{font-size:13px!important}
+@media(max-width:360px){.hotelLodging157{gap:4px!important}.hotelLodging157 .hotelTile120{padding:5px 4px}.hotelLodging157 .hotelTileName120{font-size:12px!important}}
+
+/* R189 city illustrations are not property imagery. Keep the disclaimer visible. */
+.cityVisual189{object-fit:contain!important;object-position:center!important;max-width:100%;height:auto}
+.cityVisual189[hidden]{display:none!important}
+.cityCover189{cursor:default!important}
+.cityCover189 figcaption>small,.cityLabel189>small,.cityFeatured189>small{white-space:normal!important;overflow-wrap:break-word!important;line-height:1.35!important}
+.cityLabel189{display:block!important;max-width:100%;font-size:11px}
+.cityLabel189>small{display:block;color:inherit}
+.cityFeatured189 .cityVisual189{flex:0 0 auto;object-fit:contain!important}
+.hotelCitySection189{margin-block:16px}
+.hotelCitySection189 .cityCover189 img{width:100%;height:clamp(110px,28vw,220px);object-fit:contain}
+.home134-city:is(.home134-makkah,.home134-madina){background-size:contain!important;background-repeat:no-repeat!important}
+
+/* R209 preserve the author and licence visibly; labelled references inside disclosure. */
+.hotelPhotoRights209{display:block;min-width:0;max-width:100%;font-size:11px;line-height:1.4}
+.hotelPhotoRights209>summary{cursor:pointer;min-height:32px;display:list-item;padding:6px 1px;font-weight:700}
+.hotelPhotoRights209>summary:focus-visible,.hotelPhotoRights209 a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.hotelPhotoRights209>div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;overflow-wrap:anywhere}
+#page .hotelPhotoRights209 a,.hotelMedia115 .hotelPhotoRights209 a{display:inline-flex!important;align-items:center;width:auto!important;min-width:0!important;min-height:32px!important;padding:4px!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent!important;line-height:inherit!important;font-size:inherit!important;color:inherit!important;text-decoration:underline!important}
+
+/* Gallery-only controls. The hotel cards and all other layouts are unchanged. */
+.hotelPhotoViewer115{width:min(94vw,1050px);max-height:min(92dvh,960px);box-sizing:border-box;overflow:auto;overscroll-behavior:contain}
+.hotelPhotoViewerHead218{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.hotelPhotoViewerHead218 h2{font-size:clamp(16px,2.2vw,23px);line-height:1.4;margin:0;flex:1;min-width:140px;overflow-wrap:anywhere}
+.hotelPhotoViewer115 [data-hotel-close115]{margin:0;flex:none}
+.hotelPhotoViewerCount218{text-align:center;margin:6px 0;font-weight:700;font-size:14px}
+.hotelPhotoViewer115>.hotelPhotoViewerImage218{max-height:55dvh;height:auto;touch-action:pan-y;user-select:none}
+.hotelPhotoViewer115>.hotelPhotoViewerImage218[hidden]{display:none}
+.hotelPhotoViewerNav115{margin:8px auto}
+.hotelPhotoViewerNav115 button{padding:6px 16px}
+.hotelPhotoViewerThumbs218{display:flex;justify-content:flex-start;gap:8px;overflow-x:auto;max-width:100%;padding:4px 2px;scrollbar-width:thin}
+.hotelPhotoViewerThumbs218[hidden]{display:none}
+.hotelPhotoViewerThumbs218 button{flex:0 0 auto;width:80px;height:62px;border:2px solid transparent;border-radius:8px;padding:2px;cursor:pointer;overflow:hidden;background:transparent}
+.hotelPhotoViewerThumbs218 button[aria-current=true]{border-color:#a47c3b;outline:1px solid currentColor}
+.hotelPhotoViewerThumbs218 img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+.hotelPhotoViewerCaption115{overflow-wrap:anywhere;text-align:start;margin:8px 0 0}
+.hotelPhotoViewerCaption115>span{display:block;margin:3px 0;line-height:1.55}
+.hotelPhotoViewer115 button:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
+@media(max-width:700px){.hotelPhotoViewer115{padding:10px;max-height:92dvh}.hotelPhotoViewer115>.hotelPhotoViewerImage218{max-height:50dvh}.hotelPhotoViewerThumbs218{display:none}}
+
+body.darkType .hotelPhotoViewer115,html.darkType .hotelPhotoViewer115{background:#293235;color:#f6ead7;border-color:#675d4a}
+.hotelPhotoViewer115 button{color:inherit}
+
+/* Hotel photo categories based on verified manifest roles only. */
+.hotelGalleryGroup115 .hotelPhotoGallery115[hidden]{display:none!important}
+.hotelGalleryFilters17{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.hotelGalleryFilters17 button{min-height:44px;min-width:44px;max-width:100%;font:inherit;padding:7px 12px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;line-height:1.5;cursor:pointer}
+.hotelGalleryFilters17 button[aria-pressed=true]{background:#20372e;color:#fff;border-color:#20372e}
+html[data-safir-theme218=dark] .hotelGalleryFilters17 button[aria-pressed=true]{background:#e2c594;color:#202b2b;border-color:#e2c594}
+.hotelGalleryFilters17 button:focus-visible{outline:3px solid #b88a3a;outline-offset:2px}
+.hotelGalleryCategory17{font-size:14px;font-weight:700;margin:8px 0}
+.hotelPhotoChecked17{font-size:12px;line-height:1.5}
+
+/* No hotspot DOM is rendered unless an exact photo has approved reviewed points. */
+.hotelHotspotStage223{position:relative;display:table;max-width:calc(100% - 24px);margin:8px auto}
+.hotelHotspotStage223>.hotelPhotoViewerImage218{display:block;max-width:100%;max-height:55dvh;height:auto;object-fit:contain;touch-action:pan-y;user-select:none}
+.hotelHotspotStage223>.hotelPhotoViewerImage218[hidden],.hotelHotspotLayer223[hidden],.hotelHotspotInfo223[hidden]{display:none!important}
+.hotelHotspotLayer223{position:absolute;inset:0;pointer-events:none}
+.hotelHotspot223{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;background:transparent;color:#fff;pointer-events:auto;font-size:20px;font-weight:bold;cursor:pointer;text-shadow:0 1px 3px #000}
+.hotelHotspot223::before{content:'';position:absolute;z-index:-1;inset:10px;border-radius:50%;border:2px solid white;background:#20372e}
+.hotelHotspot223[aria-pressed=true]::before{background:#795b2c}
+.hotelHotspotInfo223{display:grid;gap:5px;text-align:start;padding:8px;border:1px solid currentColor;border-radius:8px;margin:8px 0}
+@media(max-width:700px){.hotelHotspotStage223>.hotelPhotoViewerImage218{max-height:50dvh}}
+

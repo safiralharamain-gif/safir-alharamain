@@ -1,0 +1,569 @@
+/* brand234.css */
+/* R234: Safir's existing lockup, no redrawing or replacement of the original logo bitmap. */
+.safirBrand234{display:inline-flex!important;position:relative;isolation:isolate;overflow:hidden;flex:0 0 auto;align-items:center;justify-content:center;direction:ltr;line-height:1;background:#fffdf8;border-radius:7px;vertical-align:middle;width:118px;height:54px;box-sizing:border-box;padding:2px;max-width:100%}
+.safirBrandOriginal234,.safirBrandPieces234{height:100%;width:100%;align-items:center;justify-content:center;transform-origin:center;animation:safirBrandBreathe234 4.6s ease-in-out infinite}
+.safirBrandOriginal234{display:none!important}
+.safirBrand234[data-brand234="haramain"] .safirBrandOriginal234{display:flex!important}
+.safirBrand234[data-brand234="haramain"] .safirBrandPieces234{display:none!important}
+.safirBrand234 .safirBrandOriginal234 img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;object-fit:contain!important;animation:none!important;background:transparent!important}
+.safirBrandPieces234{display:flex!important;gap:4px}
+.safirBrandIcon234{display:block;flex:0 0 auto;width:41%;aspect-ratio:460/458;background-image:url("logowide.png");background-repeat:no-repeat;background-position:left center;background-size:auto 100%}
+.safirBrandWords234{display:flex!important;align-items:flex-end;justify-content:center;flex-direction:column;min-width:0;flex:1;gap:0;direction:rtl}
+.safirBrandWord234{display:block;width:100%;aspect-ratio:570/245;background-image:url("logowide.png");background-size:193% auto;background-position:right top;background-repeat:no-repeat}
+.safirBrandSub234{display:block;font:700 14px/1.05 Shamel,Arial,sans-serif;color:#bd9447;white-space:nowrap;text-align:center;width:100%;transform:none}
+.safirBrand234[data-brand234="home"] .safirBrandSub234{display:none}
+.safirBrand234[data-brand234="custom"] .safirBrandSub234{font-size:10px}
+.safirBrand234[data-brand234="partners"] .safirBrandSub234,.safirBrand234[data-brand234="companies"] .safirBrandSub234,.safirBrand234[data-brand234="visa"] .safirBrandSub234{font-size:12px}
+.safirBrand234::after{content:"";position:absolute;inset:-50% auto -50% -48%;width:42%;background:linear-gradient(90deg,transparent,#fff2bba8,#fff8dfc9,transparent);transform:translate3d(-45%,0,0) rotate(16deg);animation:safirBrandShine234 5.7s ease-in-out infinite;pointer-events:none}
+@keyframes safirBrandBreathe234{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-1px,0) scale(1.045)}}
+@keyframes safirBrandShine234{0%,28%{transform:translate3d(-45%,0,0) rotate(16deg);opacity:0}35%{opacity:.75}73%{transform:translate3d(340%,0,0) rotate(16deg);opacity:.7}83%,100%{transform:translate3d(385%,0,0) rotate(16deg);opacity:0}}
+html.safirHomeV1 .webBrandR2 .safirBrand234{width:108px!important;height:58px!important;max-width:108px!important}
+.webBrandR2:has(.safirBrand234)>span:last-child:not(.safirBrand234)>b,.serviceHeader37 .brand:has(.safirBrand234)>span:last-child:not(.safirBrand234)>b{display:none!important}
+.webBrandR2:has(.safirBrand234)>span:last-child:not(.safirBrand234)>small,.serviceHeader37 .brand:has(.safirBrand234)>span:last-child:not(.safirBrand234)>small{white-space:normal}
+@media(min-width:1100px){.serviceHeader37 .safirBrand234,.site-head .safirBrand234,.guide-head .safirBrand234{width:138px;height:62px}.serviceHeader37 .safirBrandSub234,.site-head .safirBrandSub234{font-size:16px}}
+@media(max-width:1099px){html.safirHomeV1 .webBrandR2 .safirBrand234{width:92px!important;height:48px!important;max-width:92px!important}.webBrandR2 .safirBrandSub234{font-size:11px}.webBrandR2 .safirBrand234[data-brand234="custom"] .safirBrandSub234{font-size:8px}.webBrandR2 .safirBrand234:is([data-brand234="companies"],[data-brand234="partners"],[data-brand234="visa"]) .safirBrandSub234{font-size:10px}}
+@media(max-width:650px){.serviceHeader37 .safirBrand234,.site-head .safirBrand234,.guide-head .safirBrand234{width:110px;height:52px}.serviceHeader37 .safirBrandSub234{font-size:12px}.serviceHeader37 .brand:has(.safirBrand234)>span:last-child:not(.safirBrand234)>small{font-size:10px}}
+@media(max-width:350px){html.safirHomeV1 .webBrandR2 .safirBrand234{width:82px!important;max-width:82px!important}.webBrandR2 .safirBrandSub234{font-size:10px}}
+html.home134-paused .safirBrand234::after,html.home134-paused .safirBrandOriginal234,html.home134-paused .safirBrandPieces234,html.r24Quiet .safirBrand234::after,html.r24Quiet .safirBrandOriginal234,html.r24Quiet .safirBrandPieces234{animation:none!important}
+@media(prefers-reduced-motion:reduce){.safirBrand234::after,.safirBrandOriginal234,.safirBrandPieces234{animation:none!important;transform:none!important}.safirBrand234::after{display:none!important}}
+
+/* R235: same high-resolution 1100×458 artwork, held at a stable scale for sharper real pixels.
+   Keep the independent gold sweep; avoid resampling the glyphs during the shine. */
+.safirBrand234 :is(.safirBrandOriginal234,.safirBrandPieces234){animation:none!important;transform:none!important}
+.safirBrand234 :is(.safirBrandOriginal234 img,.safirBrandIcon234,.safirBrandWord234){image-rendering:auto}
+.safirBrand234 .safirBrandWord234{background-size:192.98245614% auto}
+
+
+/* search234.css */
+#page>.webSearchWrapR2.searchReady234{padding:14px!important;min-height:0!important;margin-block:10px!important}
+.searchReady234>.homeValue174,.searchReady234>.shopSearch110,.searchReady234>.r25-airport,.searchReady234>.r66Needs,.searchReady234>#homeCustom228{display:none!important}
+#search234{margin:0;padding:0;display:grid;gap:10px}
+#search234 h2{margin:0;font-size:18px}
+.searchFields234{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#search234 label{display:grid;gap:4px;font-size:12px!important;line-height:1.5;min-width:0}
+#search234 input,#search234 select{height:44px!important;min-height:44px!important;padding:5px 8px!important;font-size:13px!important;width:100%;margin:0!important}
+#search234 [hidden]{display:none!important}
+.searchButtons234,.searchHelp234{display:flex;gap:8px;flex-wrap:wrap}
+.searchButtons234 button,.searchHelp234 button{min-height:44px;flex:1;padding:6px;font-size:13px}
+.searchHelp234 button{background:var(--card,#fff);color:inherit;border:1px solid #cbb795}
+#search234 #error234:empty{display:none}#search234 #error234{color:#a32132;margin:0}
+@media(max-width:900px){.searchFields234{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.searchFields234{grid-template-columns:repeat(2,minmax(0,1fr))}.searchHelp234 button{font-size:12px}}
+
+/* Tight grid, maintain 44px target; legacy global form label spacing must not expand cards. */
+#search234 label{margin:0!important;padding:0!important;align-content:start;gap:3px!important;background:none!important;min-height:0!important}
+#search234 .searchFields234{row-gap:9px!important}
+#search234 .searchButtons234{margin:0!important}
+@media(max-width:550px){#search234>.searchFields234>label:has(#budget234),#search234>.searchFields234>#customLabel234{grid-column:1/-1}#page>.webSearchWrapR2.searchReady234{padding:10px!important}#search234{gap:8px}}
+/* Only one public search form; legacy controls stay in DOM for existing APIs. */
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .homeValue174,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .shopSearch110,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .r25-airport,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .r66Needs,
+html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 #homeCustom228{display:none!important}
+
+/* R235: Safir's soft champagne palette, comfortable touch targets and a single
+   accessible dropdown treatment; native selects remain hidden after enhancement. */
+html.safirHomeV1 body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{border-radius:22px!important;border:1px solid #e8ddcb!important;background:linear-gradient(145deg,#fffdf9,#f7f1e7)!important;box-shadow:0 8px 24px #73532610!important;padding:14px!important}
+#search234{gap:12px}
+#search234 h2{color:#4a3523;font-size:19px!important;line-height:1.5;font-weight:700;text-align:start}
+#search234 .searchFields234{gap:10px!important}
+#search234 .searchFields234 label{padding:8px!important;border:1px solid #e7dac7;border-radius:13px;background:#fffdf9!important;box-shadow:0 2px 6px #87694009}
+#search234 .searchLabel235{font-size:12px;font-weight:600;color:#79624b;line-height:1.45}
+#search234 .searchChoice235{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px!important;height:44px!important;width:100%!important;padding:4px 2px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:8px;color:#3c2d20!important;text-align:right;font:inherit;font-size:14px!important;font-weight:700}
+#search234 .searchChoice235 .searchValue235{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#search234 .searchChoice235 svg{flex:0 0 auto;color:#a98449;transition:transform 180ms ease}
+#search234 .searchChoice235[aria-expanded=true] svg{transform:rotate(180deg)}
+#search234 .searchChoice235.chosen235{color:#88611e!important}
+#search234 .searchChoice235:focus-visible{outline:2px solid #b48c50!important;outline-offset:2px}
+#search234 select[hidden]{display:none!important}
+#search234 input{border:1px solid #e3d6c0!important;border-radius:9px;background:#fffdfa!important;color:#3c2d20!important;font-weight:500}
+#search234 #advanced234{padding:12px 0 0;border-top:1px solid #e1d3bd;animation:searchEnter235 180ms ease-out}
+#search234 .searchButtons234 button{border-radius:13px!important;font-weight:700;min-height:46px!important}
+#search234 .searchButtons234 .primary,#search234 #advanced234 .primary{background:linear-gradient(135deg,#b48b49,#99743d)!important;color:white!important;border:1px solid #a17a39!important}
+#search234 #moreSearch234{background:#fffaf0!important;color:#88611e!important;border:1px solid #d9c39f!important}
+#search234 .searchHelp234 button{border-radius:12px!important;background:transparent!important;color:#6e563d!important;font-weight:500}
+.searchOptions235{z-index:2147483000;position:fixed!important;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px!important;box-sizing:border-box;background:#fffdf8!important;border:1px solid #d8c2a0!important;border-radius:15px;box-shadow:0 10px 28px #432d2540!important;color:#3f2d1d!important;animation:searchEnter235 150ms ease-out;touch-action:pan-y;font-family:inherit}
+.searchOption235{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.5;font-weight:600;cursor:pointer;user-select:none}
+.searchOption235[aria-selected=true]{background:#f2e3c8;color:#88611e}
+.searchOption235[aria-selected=true]::after{content:'✓';color:#99743d;font-weight:bold;flex:0 0 auto}
+.searchOption235.focus235{outline:2px solid #b99155;outline-offset:-2px;background:#f8eddc}
+.searchOption235[aria-disabled=true]{opacity:.45;cursor:default}
+@keyframes searchEnter235{from{opacity:.45;transform:translateY(-5px)}to{opacity:1;transform:none}}
+html.safirHomeV1 body.darkType #page:has(#v1Opening)>.webSearchWrapR2.searchReady234,html.safirHomeV1[data-safir-theme218=dark] body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{background:#28251e!important;border-color:#63543c!important}
+.darkType #search234 h2,.darkType #search234 .searchLabel235,html[data-safir-theme218=dark] #search234 h2,html[data-safir-theme218=dark] #search234 .searchLabel235{color:#e6d5b9}
+.darkType #search234 .searchFields234 label,html[data-safir-theme218=dark] #search234 .searchFields234 label{background:#353026!important;border-color:#67583e!important}
+.darkType #search234 .searchChoice235,html[data-safir-theme218=dark] #search234 .searchChoice235{color:#f7e7cc!important}
+.darkType #search234 input,html[data-safir-theme218=dark] #search234 input{background:#2a251d!important;color:#f7e7cc!important;border-color:#7d6b4d!important}
+.darkType #search234 .searchHelp234 button,html[data-safir-theme218=dark] #search234 .searchHelp234 button{color:#dfc8a5!important}
+.darkType .searchOptions235,html[data-safir-theme218=dark] .searchOptions235{background:#30291e!important;color:#f4e6cd!important;border-color:#8f7550!important}
+.darkType .searchOption235[aria-selected=true],.darkType .searchOption235.focus235,html[data-safir-theme218=dark] .searchOption235[aria-selected=true],html[data-safir-theme218=dark] .searchOption235.focus235{background:#5c482d;color:#fff1db}
+@media(max-width:550px){html.safirHomeV1 body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{padding:11px!important}#search234 .searchFields234 label{padding:6px!important;border-radius:12px}#search234 .searchFields234{gap:8px!important}#search234 .searchChoice235{font-size:13px!important}#search234 .searchHelp234 button{min-height:44px!important}}
+@media(prefers-reduced-motion:reduce){#search234 #advanced234,.searchOptions235{animation:none!important}#search234 .searchChoice235 svg{transition:none!important}}
+
+
+/* feature-hero234.css */
+/* R238: real approved destination photography, one clear benefit and a vector
+   action icon. No screenshots, no fake mouse pointer or new booking claims. */
+#v1Opening.sf234Host{display:block!important;padding:0!important;min-height:0!important;overflow:hidden!important}
+#v1Opening.sf234Host>:not(.sf234Frame){display:none!important}
+.sf234Frame{direction:rtl;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;align-items:center;overflow:hidden;background:linear-gradient(110deg,#f0e4cb,#fffaf0 65%);border:1px solid #dcc8a3;border-radius:16px;color:#202b2b;padding:10px;position:relative}
+.sf234Copy{min-width:0;display:grid;gap:6px;align-content:center}
+.sf234Brand{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;line-height:1.18;font-size:14px;color:#795b2c}
+.sf234Brand .sf234Name{font:inherit;font-size:24px;font-weight:800;margin:0;color:inherit;line-height:1.24}
+.sf234Phrase{font-weight:700;font-size:20px;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.sf234Actions{display:flex;align-items:center;gap:6px;min-width:0}
+.sf234Actions button{margin:0!important;min-height:44px!important;border:1px solid #c6ad7c!important;border-radius:9px!important;color:#795b2c!important;background:#fffdf8!important;font:inherit!important;font-size:13px!important;line-height:1.2!important;padding:6px 12px!important;min-width:44px;cursor:pointer}
+.sf234Actions button[hidden]{display:none!important}
+.sf234Actions .sf234Go{background:#94713a!important;color:#fff!important;border-color:#94713a!important;font-weight:800!important;min-width:0}
+.sf234Actions .sf234Go:focus-visible,.sf234Credit:focus-visible{outline:3px solid #795b2c;outline-offset:2px}
+.sf234Actions .sf234Next:not(:focus){position:absolute!important;width:1px!important;height:1px!important;min-width:0!important;min-height:0!important;padding:0!important;margin:-1px!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0!important}
+.sf234Actions .sf234Next:focus{position:absolute;inset:auto 9px 8px auto;z-index:2;box-shadow:0 0 0 3px #b48c4a}
+.sf234Art{margin:0;min-width:0;min-height:0;border-radius:12px;background:#f5eedf;overflow:hidden;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.sf238Media{height:clamp(140px,45vw,200px);overflow:hidden;position:relative;display:grid;place-items:center;background:#f4ead6;border-radius:12px 12px 0 0}
+.sf238Media .sf238Photo{display:block;width:100%;height:100%;object-fit:cover;max-height:none;max-width:none;position:absolute;inset:0;object-position:center}
+.sf238Media.sf238Contain .sf238Photo{object-fit:contain;padding:4px}
+.sf238Media .sf238Photo[hidden],.sf238Art [hidden]{display:none!important}
+.sf234Art figcaption{font-size:11px;line-height:1.3;color:#5f4b2d;text-align:center;padding:4px 6px;min-height:22px;overflow-wrap:anywhere}
+.sf234Art figcaption a{color:inherit;font:inherit;min-height:0;display:inline;padding:0;border:0;background:transparent;text-decoration:underline}
+.sf238Icon{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:64px;height:64px;background:#fffdf8;color:#795b2c;border:2px solid #cfb37d;border-radius:15px;box-shadow:0 3px 14px #30291d38;pointer-events:none}
+.sf238Icon svg{display:block;width:43px;height:43px}
+.sf238Media.sf238IconOnly .sf238Icon:not([hidden]){inset:auto;position:relative;width:100px;height:100px}.sf238Media.sf238IconOnly .sf238Icon svg{width:70px;height:70px}
+.sf238Enter .sf238Photo{animation:sf238Reveal .42s ease-out both}.sf238Enter .sf238Icon{animation:sf238Badge .48s cubic-bezier(.2,.75,.3,1) both}
+@keyframes sf238Reveal{from{opacity:.55}to{opacity:1}}@keyframes sf238Badge{from{opacity:.6;transform:translateY(7px)}to{opacity:1;transform:none}}
+.sf234Original{margin-block:3px 9px;color:#795b2c}
+.sf234Original>summary{cursor:pointer;font-size:12px;padding:4px 6px}
+.sf238OldTravel[hidden]{display:none!important}
+.darkType .sf234Frame,html[data-safir-theme218=dark] .sf234Frame{background:linear-gradient(110deg,#403629,#252c2b);color:#fff6e5;border-color:#64543d}
+.darkType .sf234Frame .sf234Brand,html[data-safir-theme218=dark] .sf234Brand,.darkType .sf234Original{color:#eed398}
+.sf235MotionControl{display:inline-flex!important;align-items:center;gap:7px;font-size:12px;padding:8px;color:inherit;cursor:pointer;width:auto;justify-content:flex-start}
+.sf235MotionControl input{width:18px!important;height:18px!important;min-width:18px!important;accent-color:#b48c4a}
+@media(min-width:768px){.sf234Frame{grid-template-columns:minmax(0,1fr) minmax(0,46%);gap:20px;padding:14px 21px;min-height:230px}.sf234Brand{gap:12px;font-size:17px}.sf234Brand .sf234Name{font-size:30px}.sf234Phrase{font-size:clamp(22px,2.25vw,33px)}.sf234Actions button{font-size:15px!important;padding:8px 14px!important}.sf238Media{height:clamp(190px,18vw,255px)}.sf238Icon{width:82px;height:82px;inset:auto 14px 14px auto}.sf238Icon svg{width:54px;height:54px}.sf234Art figcaption{font-size:12px}}
+@media(max-width:355px){.sf234Brand .sf234Name{font-size:20px}.sf234Phrase{font-size:18px}.sf238Media{min-height:138px}}
+@media(prefers-reduced-motion:reduce){.sf238Enter .sf238Photo,.sf238Enter .sf238Icon{animation:none!important}}
+.sf234Frame[data-paused="true"] .sf238Enter .sf238Photo,.sf234Frame[data-paused="true"] .sf238Enter .sf238Icon{animation:none!important}
+/* The old V1 hero had absolute/image-only figures. Override those inherited
+   dimensions only in the new component, so the grid always fills its column. */
+.sf234Frame > .sf234Art,#v1Opening.sf234Host .sf234Art{width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-width:none!important;aspect-ratio:auto!important;justify-self:stretch;grid-template-columns:minmax(0,1fr)}
+.sf234Frame .sf238Media{width:100%;min-width:0;justify-self:stretch}
+.sf234Frame .sf234Art .sf238Credit[hidden]{display:none!important}
+.sf234Frame .sf238Media .sf238Photo{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;inset:0!important;margin:0!important}
+.sf234Frame .sf238Media:not(.sf238Contain) > .sf238Photo{object-fit:cover!important;object-position:center 64%!important}
+.sf234Frame .sf238Media.sf238Contain > .sf238Photo{object-fit:contain!important;object-position:center!important}
+
+
+/* cards234.css */
+/* New card artwork: reusable original destination photo, fade into the fixed ivory text area. */
+html.safirHomeV1 #page .safirCard234{gap:9px!important}
+#page .safirCardArt234{position:relative;width:100%;overflow:hidden;background:#f7f3ea;color:#202b2b;min-height:180px;isolation:isolate}
+#page .safirCard234 .shopArtwork110{display:block!important;position:relative!important;height:180px!important;width:100%!important;padding:0!important;overflow:hidden!important;border:0!important;margin:0!important;min-height:180px!important;max-height:none!important;background:#f7f3ea!important}
+.safirCardPhoto234{position:absolute;left:0;top:0;bottom:0;width:65%;overflow:hidden;mask-image:linear-gradient(to right,#000 52%,#000c 70%,transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 52%,#000c 70%,transparent 100%)}
+#page .safirCardPhoto234 img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover!important;object-position:center 50%;border:0!important}
+.safirCardSummary234{position:absolute;inset:8px 10px 53px 48%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;text-align:right;line-height:1.4;color:#202b2b;direction:rtl}
+.safirCardSummary234 strong{font-weight:700;font-size:clamp(15px,2vw,21px);line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.safirCardSummary234 span{font-size:12px;line-height:1.3}
+.safirCardRibbon234{font-size:11px!important;border-radius:99px;background:#efd9ad;color:#614519;padding:3px 9px;line-height:1.3;max-width:100%}
+.safirCardRibbon234:is([data-program-ribbon195="past"],[data-program-ribbon195="closed"]){color:white;background:#8b3135}
+html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180{position:absolute!important;inset:auto 0 5px!important;z-index:2;margin:0 auto!important;width:max-content;max-width:100%;gap:5px!important;background:#f9f5ebeb;border:1px solid #b48c4a55;border-radius:15px;padding:2px}
+html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180 button{min-height:44px!important;min-width:44px!important;padding:4px 8px!important;color:#202b2b!important;background:#fff!important;border-radius:11px!important}
+html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180 button[aria-pressed=true]{background:#eed6ae!important;color:#795b2c!important}
+#page .safirCard234 .program106price{text-align:center!important}
+#page .safirCard234 .program106price>div{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important}
+#page .safirCard234 .program106amount{font-size:28px!important;line-height:1.25!important}
+#page .safirCard234 .program106price small{display:block!important;margin-top:4px}
+#page .safirLodgingThumb234{display:block;width:100%;height:52px;position:relative;overflow:hidden;border-radius:8px;margin-bottom:4px}
+#page .safirLodgingThumb234>*{height:100%!important;max-width:none!important;width:100%!important;overflow:hidden!important;display:block!important}
+#page .safirLodgingThumb234 img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+#page .safirLodgingThumb234 small{font-size:9px!important;position:absolute;bottom:0;right:0;background:#202b2bdf;color:white;padding:2px 4px}
+#page .safirInlineAssist234{grid-column:1/-1!important;padding:10px!important;margin:6px 0!important}
+#page .safirInlineAssist234 h2{font-size:18px}
+#page .safirInlineAssist234 .quickR4{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+#page .safirInlineAssist234 .quickR4 button{flex:1 1 120px!important;min-height:44px!important;padding:5px!important;font-size:13px!important}
+#page .safirInlineAssist234 .webToolPair34{gap:6px}
+#page .safirInlineAssist234 .webToolPair34>button{min-height:44px;padding:8px!important}
+#page .resultsDisplay223{display:none!important}
+#page .quickQuote238 p,#page .trip72Totals p,#page .trip72Occupancy{white-space:pre-line}
+#comfortResume79 .safirCard234{width:100%;max-width:420px}
+@media(max-width:360px){.safirCardSummary234 strong{font-size:15px}.safirCardSummary234 span{font-size:11px}.safirCardSummary234{inset-inline-start:7px}}
+@media(prefers-reduced-motion:reduce){#page .safirCard234 *{transition:none!important;animation:none!important}}
+
+#page #homeSecondary73 .v1Assist[hidden]{display:none!important}
+/* R235 compact cards: same artwork wherever an Umrah offer is shown. */
+#page .safirCard235{display:flex!important;flex-direction:column!important;min-width:0!important;gap:4px!important;padding:0 0 7px!important;overflow:hidden!important;max-width:none!important;background:var(--v1-surface,#fff)!important}
+#page .safirCard235 .safirCardArt234{min-height:0!important;position:relative!important;background:#f7f3ea!important}
+#page .safirCard235 .shopArtwork110{height:auto!important;min-height:150px!important;max-height:none!important;display:flex!important;position:relative!important;isolation:isolate;align-items:stretch!important;padding:0!important;overflow:hidden!important;background:#f7f3ea!important}
+#page .safirCard235 .safirCardPhoto234{width:63%;left:0;top:0;bottom:0;mask-image:linear-gradient(to right,#000 48%,#000b 70%,transparent 100%)}
+#page .safirCard235 .safirCardSummary234{position:relative!important;inset:auto!important;width:56%;margin-left:auto;min-height:150px;display:flex;justify-content:center;gap:2px;padding:6px 6px 6px 0;box-sizing:border-box}
+#page .safirCard235 .safirCardSummary234 strong{font-size:clamp(14px,2vw,18px)!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.3!important}
+#page .safirCard235 .safirDate235{font-weight:700;font-size:11px!important}
+#page .safirCard235 .safirPrice235{font-size:clamp(17px,2.2vw,22px);line-height:1.25;font-weight:900;color:#795b2c;white-space:normal}
+#page .safirCard235 .safirCardSummary234>small:not(.safirCardRibbon234){font-size:10px!important}
+#page .safirCard235 .safirCardRibbon234{font-size:10px!important;padding:2px 6px}
+#page .safirCard235 .safirTools235{position:static!important;display:flex!important;justify-content:center!important;gap:3px!important;padding:0!important;margin:0!important;width:100%!important;background:transparent!important;border:0!important}
+#page .safirCard235 .safirTools235 button{position:static!important;display:grid!important;place-items:center!important;min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--v1-ink,#202b2b)!important}
+#page .safirCard235 .safirTools235 svg{width:20px!important;height:20px!important}
+#page .safirCard235 .safirTools235 button[aria-pressed=true]{color:#a66d16!important;background:#f0dfb9!important;border-radius:50%!important}
+#page .safirCard235 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#page .safirCard235 .v1CardBody{display:flex!important;flex-direction:column!important;gap:3px!important;padding:0 7px!important}
+#page .safirCard235 [data-program-ref173]{display:block!important;text-align:center!important;margin:0!important;font-size:10px!important;line-height:1.2!important}
+#page .safirCard235 .shopCardHead110{margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+#page .safirCard235 .cardCompanyLogo202{width:28px!important;height:25px!important}
+#page .safirCard235 .v1CardLodging{gap:3px!important}
+#page .safirCard235 .v1CardLodging>div{padding:4px!important;min-width:0!important}
+#page .safirCard235 .v1CardLodging b{font-size:12px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#page .safirCard235 .v1CardLodging small{font-size:10px!important}
+#page .safirCard235 .safirLodgingThumb234{width:27px;height:26px;float:left;margin:1px 0 1px 3px;border-radius:4px}
+#page .safirCard235 .safirLodgingThumb234 small{display:none!important}
+#page .safirCard235 .shopMeta110{gap:4px!important;min-height:0!important;margin:0!important}
+#page .safirCard235 .shopMeta110 span{font-size:10px!important;line-height:1.35!important}
+#page .safirCardActions235{display:flex!important;gap:5px;align-items:stretch;margin:2px 7px 0!important}
+#page .safirCard235 .safirCardActions235 .cardActions73,#page .safirCard235 .safirCardActions235 .shopBook112{flex:1!important;width:auto!important;margin:0!important;min-width:0!important;min-height:44px!important;max-height:none!important}
+#page .safirCard235 .safirCardActions235 button{font-size:12px!important;min-height:44px!important;padding:4px!important}
+#page :is(.discoverRail101,.home134-rail,.r27rail) .safirCard235{flex:0 0 min(82vw,280px)!important;width:min(82vw,280px)!important;scroll-snap-align:start}
+#page .discoverCard101:has(.safirCard235){flex:0 0 min(82vw,280px)!important;width:min(82vw,280px)!important;max-width:none!important;min-height:0!important;padding:0!important;border:0!important;background:none!important}
+#page .discoverCard101 .safirCard235{width:100%!important}
+#page .r27grid .safirCard235{width:100%!important;min-width:0!important}
+#page .safirCard235 .safirLodgingThumb234:has(.safirCompactHotel200:not([data-exact-photo200])){display:none!important}
+#page .safirDetailPhoto235{position:relative;min-height:170px;max-height:230px;height:35vw;background:#f7f3ea;border-radius:14px;overflow:hidden}
+#page .safirDetailPhoto235 .safirCardPhoto234{width:100%;mask-image:none}
+#page .safirDetailPhoto235 .safirCardPhoto234 img{object-fit:cover}
+#page .safirDetailPhoto235>small{position:absolute;bottom:4px;right:5px;background:#fffdf0e0;padding:3px 5px;border-radius:6px;font-size:11px;color:#222}
+.safirDetailRef235{text-align:center;font-size:12px}
+#page .safirFold235{padding:7px!important;margin-block:5px!important}
+#page .safirFold235>summary{cursor:pointer;min-height:44px;padding:8px;display:list-item;font-weight:bold}
+#page .safirFold235>.card{border:0!important;box-shadow:none!important;margin:0!important;padding:6px!important}
+#comfortResume79{display:none!important}
+
+/* The rail itself, not the document, owns horizontal overflow in RTL. */
+#page :is(#home134Shelf,.home134-wrap,.home134-section,.discover101,.r27panel,.r27heading,.r27grid){min-width:0!important;max-width:100%!important}
+#page :is(.home134-rail,.discoverRail101,.r27rail){min-width:0!important;max-width:100%!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;box-sizing:border-box!important}
+#page #earlyPrice112{display:none!important}
+#page .discoverCard101.safirFeatured235{display:block!important;grid-template-columns:none!important;flex:0 0 min(82vw,280px)!important;width:min(82vw,280px)!important;padding:0!important;min-width:0!important}
+#page .discoverCard101.safirFeatured235>.safirCard235{width:100%!important}
+#page .discoverCard101 .safirCardPhoto234 img{width:100%!important;height:100%!important}
+html.safirHomeV1 #page .safirCard235 .safirTools235 button{min-width:44px!important;max-width:44px!important;width:44px!important;min-height:44px!important;max-height:44px!important}
+/* Contain positioned descendants of offscreen RTL carousels within their clipping scrollport. */
+#page :is(.home134-rail,.discoverRail101,.r27rail){position:relative!important}
+#page .safirCard235 .safirTools235 button{position:relative!important}
+#page .safirCard235 .safirCardActions235{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important}
+#page .safirCard235 .safirCardActions235 .cardActions73,#page .safirCard235 .safirCardActions235 .shopBook112{width:100%!important;max-width:none!important;min-width:0!important}
+#page .safirCard235 .safirCardActions235 .cardActions73 button{width:100%!important;max-width:none!important;min-width:0!important;white-space:normal!important}
+/* Legacy .cardActions73 was a three-column action grid; a single details control spans its cell. */
+#page .safirCard235 .safirCardActions235 .cardActions73{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#page .safirCard235 .safirCardActions235 .cardActions73>button{grid-column:1/-1!important}
+
+/* R237: all artwork information remains together; no separate toolbar row. */
+#page .safirCard235 .shopArtwork110{min-height:174px!important;align-items:stretch!important}
+#page .safirCard235 .safirCardPhoto234{width:46%!important;left:0;top:0;bottom:0;-webkit-mask-image:none!important;mask-image:none!important;background:#f7f3ea}
+#page .safirCard235 .safirCardPhoto234 img{object-fit:contain!important;object-position:center!important;max-height:none!important}
+#page .safirCard235 .safirCardSummary234{width:54%!important;min-height:174px!important;padding:8px 9px 51px 2px!important;box-sizing:border-box}
+#page .safirCard235 .safirCardArt234>.safirTools235{position:absolute!important;inset:auto 0 3px!important;width:max-content!important;max-width:100%!important;margin:auto!important;display:flex!important;flex-wrap:nowrap!important;gap:2px!important;z-index:3!important;border:0!important;border-radius:99px!important;background:#fffdf6ef!important;padding:0 3px!important;box-shadow:0 2px 9px #30271927}
+html.safirHomeV1 #page .safirCard235 .safirCardArt234>.safirTools235 button,#page .safirCard235 .safirCardArt234>.safirTools235 button{position:relative!important;display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;border:0!important;padding:0!important;border-radius:50%!important;background:transparent!important;color:#795b2c!important}
+#page .safirCard235 .safirCardArt234>.safirTools235 button:before{content:'';position:absolute;inset:7px;border:1px solid #b48c4a70;border-radius:50%;background:#fff;pointer-events:none}
+#page .safirCard235 .safirCardArt234>.safirTools235 button[aria-pressed=true]:before{background:#eed6ae;border-color:#a66d16}
+#page .safirCard235 .safirCardArt234>.safirTools235 svg{position:relative;z-index:1;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}
+#page .safirCard235 .safirCardArt234>.safirTools235 button:focus-visible{outline:2px solid #795b2c!important;outline-offset:-2px!important}
+#page .safirCard235 .safirLodgingThumb234{float:none!important;display:block;width:48px;height:auto!important;overflow:visible;margin:0 0 3px 0}
+#page .safirCard235 .safirLodgingThumb234 .safirCompactHotel200{display:block!important;height:auto!important;overflow:visible!important;max-width:none!important}
+#page .safirCard235 .safirLodgingThumb234 img{height:32px!important;width:48px!important;object-fit:contain!important;background:#f7f3ea;border-radius:5px!important}
+#page .safirCard235 .safirLodgingThumb234 .safirCompactHotelCaption200{display:block!important;position:static!important;font-size:9px!important;white-space:normal!important;background:transparent!important;color:inherit!important;padding:0!important}
+#page .safirCard235 .safirLodgingThumb234 .safirCompactHotelCredit200{display:block!important;position:static!important;font-size:8px!important;white-space:normal!important;background:transparent!important;color:inherit!important;padding:0!important}
+#page .safirCard235 .safirLodgingThumb234 .hotelPhotoCredit115{font-size:8px!important;line-height:1.25;overflow-wrap:anywhere}
+#page .safirDetailArt237{height:auto!important;max-height:none!important;min-height:0!important;margin:0 auto 6px!important;width:min(100%,800px)!important;display:block!important;padding:0!important}
+#page .safirDetailArt237 .shopArtwork110{min-height:clamp(205px,32vw,330px)!important}
+#page .safirDetailArt237 .safirCardSummary234{min-height:clamp(205px,32vw,330px)!important}
+#page .safirDetailArt237 .safirCardSummary234 strong{font-size:clamp(16px,2.3vw,28px)!important}
+#page .safirDetailArt237 .safirCardSummary234 .safirPrice235{font-size:clamp(19px,2.8vw,31px)!important}
+#page .safirDetailArt237 .safirDate235{font-size:clamp(12px,1.8vw,17px)!important}
+#page .safirDetailArt237>.safirDetailArtCaption237{position:static!important;display:block!important;text-align:center;font-size:10px;background:transparent;color:inherit;padding:3px}
+#page .safirCard235 .safirLodgingThumb234{width:100%!important;text-align:start!important} #page .safirCard235 .safirLodgingThumb234 .safirCompactHotel200{text-align:start!important}
+
+/* Only an independently approved, currently eligible offer may show this ribbon. */
+#page .safirCard235 .safirDiscountRibbon237{position:absolute!important;z-index:2;left:-29px;top:17px;transform:rotate(-42deg);width:123px;text-align:center;padding:4px 0;background:#795b2c;color:white;font-size:11px;font-weight:800;line-height:1.3;box-shadow:0 2px 5px #30271930;pointer-events:none}
+
+/* R238 fixed presentation: one media stage for portrait, landscape and square sources.
+   Current original pixels remain intact; the card crops only inside its own illustration area. */
+#page .safirCard235 .shopArtwork110{
+  --art-bg:#f7f3ea; --art-h:208px;
+  background:var(--art-bg)!important; min-height:var(--art-h)!important;
+  position:relative!important; isolation:isolate;
+}
+#page .safirCard235 .safirCardPhoto234{
+  position:absolute!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:59%!important;
+  background:var(--art-bg,#f7f3ea)!important;overflow:hidden!important;
+  -webkit-mask-image:none!important;mask-image:none!important;
+}
+#page .safirCard235 .safirCardPhoto234 img{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+  object-fit:cover!important;object-position:center center!important;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='f' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23f)' fill='white' d='M0 0H115C145 0 171 7 172 27C173 42 196 43 197 62C198 83 167 90 171 107C175 124 190 126 190 143C190 161 165 164 166 180C166 193 151 200 130 200H0Z'/%3E%3C/svg%3E")!important;
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='f' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23f)' fill='white' d='M0 0H115C145 0 171 7 172 27C173 42 196 43 197 62C198 83 167 90 171 107C175 124 190 126 190 143C190 161 165 164 166 180C166 193 151 200 130 200H0Z'/%3E%3C/svg%3E")!important;
+  -webkit-mask-size:100% 100%!important;mask-size:100% 100%!important;-webkit-mask-repeat:no-repeat!important;mask-repeat:no-repeat!important;
+}
+#page .safirCard235 .safirCardPhoto234:after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent 47%,#fffdf74a 68%,#f7f3ea 93%),linear-gradient(0deg,#f7f3ea 0%,transparent 9%,transparent 94%,#f7f3ea 100%);
+}
+#page .safirCard235 .safirCardSummary234{
+  z-index:1;width:55%!important;min-height:var(--art-h,208px)!important;gap:3px!important;
+  padding:9px 12px 51px 1px!important;align-self:stretch;justify-content:center!important;
+  color:#1f2b2b!important;
+}
+#page .safirCard235 .safirCardSummary234 strong{font-size:clamp(15px,2.2vw,18px)!important;line-height:1.3!important;}
+#page .safirCard235 .safirCardSummary234 .safirDate235,#page .safirCard235 .safirCardSummary234 span{font-size:12px!important;font-weight:700}
+#page .safirCard235 .safirCardSummary234 .safirPrice235{font-size:clamp(20px,3vw,26px)!important;color:#795b2c!important;font-weight:800!important}
+#page .safirCard235 .safirCardSummary234>small:not(.safirCardRibbon234){font-size:11px!important;color:#3f423b!important;font-weight:600}
+#page .safirCard235 .safirCardRibbon234{font-size:11px!important;background:#e6c991!important;color:#4a3414!important;font-weight:bold}
+#page .safirDetailArt237 .shopArtwork110{--art-h:clamp(208px,30vw,330px)}
+#page .safirDetailArt237 .safirCardSummary234{min-height:var(--art-h,208px)!important;}
+@media(max-width:380px){#page .safirCard235 .shopArtwork110{--art-h:212px}#page .safirCard235 .safirCardSummary234 strong{font-size:15px!important}}
+/* The media region is fixed; use space reserved on the picture, not extra text height. */
+#page .safirCard235 .shopArtwork110{height:var(--art-h,208px)!important;min-height:var(--art-h,208px)!important}
+#page .safirCard235 .safirCardSummary234{height:100%!important;min-height:0!important;padding:9px 10px 9px 2px!important;justify-content:center!important}
+#page .safirCard235 .safirCardArt234>.safirTools235{left:26%!important;right:auto!important;bottom:4px!important;transform:translateX(-50%)!important;margin:0!important}
+#page .safirDetailArt237 .shopArtwork110{height:var(--art-h,208px)!important;min-height:var(--art-h,208px)!important}
+#page .safirDetailArt237 .safirCardSummary234{min-height:0!important;height:100%!important}
+/* Small rails have only ~145px for the title; retain its complete wording when it fits. */
+#page :is(.discoverRail101,.home134-rail,.r27rail) .safirCard235 .safirCardSummary234 strong{font-size:15px!important}
+#page :is(.discoverRail101,.home134-rail,.r27rail) .safirCard235 .safirCardSummary234 .safirPrice235{font-size:21px!important}
+
+
+/* cards-detail238.css */
+/* Stable subtle offer colors for non-artwork card surfaces, independent of status. */
+#page [data-safir-tone238="0"]{--safir-tone238:#fcfaf5;--safir-tone-line238:#ded1b4}
+#page [data-safir-tone238="1"]{--safir-tone238:#f4f8f5;--safir-tone-line238:#d5e0d4}
+#page [data-safir-tone238="2"]{--safir-tone238:#f5f7fa;--safir-tone-line238:#d0dce8}
+#page [data-safir-tone238="3"]{--safir-tone238:#fbf6f6;--safir-tone-line238:#e7d3d7}
+#page [data-safir-tone238="4"]{--safir-tone238:#f8f5fb;--safir-tone-line238:#ddd4e6}
+.darkType #page [data-safir-tone238="0"],.darkType #page [data-safir-tone238="1"],.darkType #page [data-safir-tone238="2"],.darkType #page [data-safir-tone238="3"],.darkType #page [data-safir-tone238="4"]{--safir-tone238:var(--v1-surface,#232927);--safir-tone-line238:#6b6559}
+#page .shopTrip110.safirCard235[data-safir-tone238]{background:var(--safir-tone238)!important;border-color:var(--safir-tone-line238)!important}
+#page .safirCard235 .v1CardLodging>div,#page .safirDetailLodging238 .v1CardLodging>div{background:transparent!important;border:1px solid var(--safir-tone-line238,#ded1b4)!important}
+#page .safirCard235 .safirInstallment238,#page .safirCard235 .safirCardCaution238{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:inherit!important;padding:0!important;margin:0!important}
+#page .safirCard235 .safirInstallment238{font-weight:700}
+#page .safirCard235 .safirCardCaution238{flex:1 1 100%;white-space:normal!important;line-height:1.5!important}
+#page .safirCard235 .shopMeta110{font-size:11px!important;line-height:1.5}
+/* The existing exact-property thumbnail is visible and clearly captioned only if licensed. */
+#page :is(.safirCard235,.safirDetailLodging238) .v1CardLodging>.safirLodgingWithPhoto238{display:grid!important;grid-template-columns:minmax(0,1fr);gap:2px;align-content:start;min-width:0}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234{display:block!important;float:none!important;width:100%!important;height:auto!important;min-width:0!important;overflow:visible!important;margin:1px 0 0!important;position:relative!important}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234:has(.safirCompactHotel200:not([data-exact-photo200])){display:none!important}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 .safirCompactHotel200{display:grid!important;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;gap:2px 5px;text-align:start!important;overflow:visible!important;height:auto!important}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 img{grid-row:1/3;width:64px!important;height:48px!important;max-width:100%;object-fit:cover!important;object-position:center;border-radius:6px!important;display:block!important}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 .safirCompactHotelCaption200{grid-column:2;display:block!important;position:static!important;background:transparent!important;color:inherit!important;margin:0!important;padding:0!important;font-size:10px!important;line-height:1.35!important;overflow-wrap:anywhere}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 .safirCompactHotelCredit200{grid-column:2;display:block!important;position:static!important;background:transparent!important;color:inherit!important;margin:0!important;padding:0!important;font-size:9px!important;line-height:1.25!important;white-space:normal!important;overflow-wrap:anywhere}
+#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 .hotelPhotoCredit115{font-size:9px!important;line-height:1.25!important;overflow-wrap:anywhere}
+@media(max-width:380px){#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 .safirCompactHotel200{grid-template-columns:52px minmax(0,1fr)}#page :is(.safirCard235,.safirDetailLodging238) .safirLodgingThumb234 img{width:52px!important;height:44px!important}}
+/* One live hero title and price; the old state/validation hooks now target this same wrapper. */
+body[data-view="details"] #page .safirUnifiedDetail238{background:var(--safir-tone238)!important;border-color:var(--safir-tone-line238)!important;box-shadow:none!important;padding:6px!important;margin:0 0 7px!important}
+body[data-view="details"] #page .safirUnifiedDetail238 .tripDetailGrid219{display:block}
+body[data-view="details"] #page .safirUnifiedDetail238 .tripSummaryBook219{min-height:44px!important;margin-top:3px}
+body[data-view="details"] #page .safirUnifiedDetail238 .tripSummaryEdit219{min-height:44px!important}
+body[data-view="details"] #page .safirUnifiedDetail238 .tripDetailNotice219{margin:4px 2px!important}
+body[data-view="details"] #page .safirUnifiedMeta238{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin:4px 2px}
+body[data-view="details"] #page .safirUnifiedMeta238 .safirDetailRef235{font-size:11px!important}
+#page .safirDetailArtCaption237 a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:underline;color:inherit;font-size:11px}
+#page .safirDetailBody238{background:transparent!important;border:0!important;box-shadow:none!important;padding:2px!important;margin-block:4px!important}
+#page .safirDetailLodging238{margin:3px 0 5px}
+#page .safirFold235>.card,#page .safirFold235>.notice,#page .safirFold235>.sourceLine{background:transparent!important;border:0!important;box-shadow:none!important;margin:0!important;padding:3px 5px!important}
+#page .safirRates238{background:var(--v1-surface,#fff);border:1px solid var(--v1-line,#ded1b4);border-radius:10px;margin-block:5px}
+#page .safirFold235>summary{line-height:1.45}
+#page .safirCardSummary234 .safirHotelName238{display:block!important;font-weight:700!important;font-size:clamp(11px,1.15vw,15px)!important;line-height:1.3!important;overflow-wrap:anywhere!important;white-space:normal!important;color:inherit!important}
+#page .safirCardSummary234 :is(.safirDate235,.safirDuration238,.safirPrice235){display:block!important;white-space:normal!important}
+/* Dense text is only for unusually long, real programme data; no truncation. */
+#page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]){gap:2px!important;padding-block:5px!important}
+#page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]) strong{font-size:13.5px!important;line-height:1.25!important}
+#page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]) :is(.safirHotelName238,.safirDate235,.safirDuration238){font-size:11px!important;line-height:1.25!important}
+#page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]) .safirPrice235{font-size:18px!important;line-height:1.15!important}
+#page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"]) >small{font-size:10px!important;line-height:1.2!important}
+#page .safirCard235:not(.safirDetailArt237) .safirCardSummary234[data-dense238="2"] strong{font-size:12.5px!important;line-height:1.2!important}
+
+
+/* layout238.css */
+/* R238: compact discovery and preserve all existing access points. */
+html.safirHomeV1:not(.safirNative43) body[data-view=home] #page .featuredDisclosure238{border:1px solid var(--v1-line,#d8d1c3);background:var(--v1-surface,#fff);border-radius:12px;margin:0 0 8px;overflow:hidden}
+html.safirHomeV1 #page .featuredDisclosure238[hidden]{display:none!important}
+html.safirHomeV1 #page .featuredDisclosure238>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;cursor:pointer;list-style:none;color:var(--v1-ink,#211d17)}
+html.safirHomeV1 #page .featuredDisclosure238>summary::-webkit-details-marker{display:none}
+html.safirHomeV1 #page .featuredDisclosure238>summary::after{content:'⌄';margin-inline-start:auto;font-size:18px;line-height:1}
+html.safirHomeV1 #page .featuredDisclosure238[open]>summary::after{content:'⌃'}
+html.safirHomeV1 #page .featuredDisclosure238>summary small{font-size:12px;color:var(--v1-muted,#665442)}
+html.safirHomeV1 #page .featuredDisclosure238>summary:focus-visible{outline:2px solid var(--v1-gold,#b48c4a);outline-offset:-3px}
+html.safirHomeV1 #page .featuredDisclosure238:not([open])>#shopDiscovery110{display:none!important}
+html.safirHomeV1 #page .featuredDisclosure238[open]>#shopDiscovery110{margin:0!important;padding:0 8px 8px}
+html.safirHomeV1:not(.safirNative43) body[data-view=home] #page #homeSecondary73>.v1Assist[hidden]{display:none!important}
+html.safirHomeV1 #page #resultsOptions219{margin-block:4px 8px!important}
+html.safirHomeV1 #page #resultsOptions219>summary{min-height:44px!important;padding-block:6px!important}
+html.safirHomeV1 #page .webSidebarR2{margin-block:0 6px!important;padding-block:7px!important}
+html.safirHomeV1 #page .webSidebarR2 h2{font-size:15px!important;margin:0 0 4px!important}
+html.safirHomeV1 #page #search234{scroll-margin-top:86px}
+@media(max-width:1099px){
+ html.safirHomeV1:not(.safirNative43) .webHeaderInnerR2 #nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;box-sizing:border-box;padding:4px 6px!important}
+ html.safirHomeV1:not(.safirNative43) .webHeaderInnerR2 #nav button[hidden]{display:none!important}
+ html.safirHomeV1:not(.safirNative43) .webHeaderInnerR2 #nav button:not([hidden]){display:flex!important;min-height:48px!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;font-size:11px!important;gap:2px!important;padding:3px 1px!important}
+ html.safirHomeV1:not(.safirNative43) .webHeaderInnerR2 #nav button .symbol{display:grid;place-items:center;width:25px!important;height:25px!important;position:relative}
+ html.safirHomeV1:not(.safirNative43) .webHeaderInnerR2 #nav button .symbol svg{width:22px;height:22px;display:block}
+ html.safirHomeV1:not(.safirNative43) .webHeaderInnerR2 #nav button .counter{font-size:10px!important;min-width:17px;min-height:17px;line-height:17px;position:absolute;inset-block-start:-4px;inset-inline-end:-9px}
+}
+@media(min-width:900px){
+ html.safirHomeV1 #page #results .shopGrid110:has(>.shopTrip110):not(:has(>.shopTrip110~.shopTrip110)){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center!important}
+ html.safirHomeV1 #page #results .shopGrid110:has(>.shopTrip110~.shopTrip110):not(:has(>.shopTrip110~.shopTrip110~.shopTrip110)){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto;justify-content:center!important}
+ html.safirHomeV1 #page .webCompareGridR2:has(>.safirCard235):not(:has(>.safirCard235~.safirCard235)){grid-template-columns:minmax(0,min(100%,560px))!important;justify-content:center!important}
+ html.safirHomeV1 #page .webCompareGridR2:has(>.safirCard235~.safirCard235):not(:has(>.safirCard235~.safirCard235~.safirCard235)){grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:1120px;margin-inline:auto}
+ html.safirHomeV1 #page #results .shopGrid110>.shopTrip110:only-child{width:100%!important;max-width:560px!important}
+}
+/* Desktop keeps search directly below the hero while the existing service chooser shares the row. */
+@media(min-width:1100px){
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page:has(>#v1Opening):has(>.webSearchWrapR2):has(>#serviceStrip139){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)!important;align-items:start}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page:has(>#v1Opening):has(>.webSearchWrapR2):has(>#serviceStrip139)>*{grid-column:1/-1}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page:has(>#v1Opening)>.webSearchWrapR2{grid-column:1!important;margin-block:0!important;align-self:start}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page:has(>#v1Opening)>#serviceStrip139{grid-column:2!important;margin-block:0!important;align-self:start}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page #search234>.searchFields234{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page #serviceStrip139 .service139Rail{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(max-width:767px){
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page .shopChips110{flex-wrap:nowrap!important;overflow-x:auto!important;overscroll-behavior-inline:contain;scrollbar-width:thin;padding-block:2px;gap:5px!important}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page .shopChips110>button{flex:0 0 auto!important;min-height:44px!important;white-space:nowrap!important;padding:5px 10px!important}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page #search234>.searchFields234>label{padding:3px 6px!important}
+ html.safirHomeV1:not(.safirNative43) body[data-view=home]:not(.largeType) #page #search234{gap:8px!important}
+}
+
+
+/* theme-accessibility238.css */
+/* Safir R238: shared semantic palette and readable typography, no data or art layout changes.
+ * Dark theme affects the surrounding UI, not the deliberately light illustrated card artwork.
+ * Fixed light artwork tokens are separate from theme-dependent text tokens. */
+:root {
+ --sf238-charcoal:#202b2b;
+ --sf238-white:#ffffff;
+ --sf238-beige:#f3eadb;
+ --sf238-champagne:#e2c594;
+ --sf238-page:#f8f9f6;
+ --sf238-surface:#ffffff;
+ --sf238-ink:#202b2b;
+ --sf238-muted:#505d59;
+ --sf238-accent:#795b2c;
+ --sf238-line:#c0c8c1;
+ --sf238-primary-bg:#795b2c;
+ --sf238-primary-ink:#ffffff;
+ --sf238-success-bg:#e5f2e8;
+ --sf238-success-ink:#21563a;
+ --sf238-error-bg:#fae8e6;
+ --sf238-error-ink:#842e34;
+ --sf238-warning-bg:#fff0d4;
+ --sf238-warning-ink:#604319;
+ --sf238-art-ink:#202b2b;
+ --sf238-art-muted:#59482e;
+ --sf238-art-gold:#735328;
+ --sf238-art-pill:#efd9ad;
+ --sf238-art-pill-text:#553b18;
+ --sf238-font:Shamel,Arial,sans-serif;
+}
+html:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) {
+ --sf238-page:#171f1e;
+ --sf238-surface:#253030;
+ --sf238-ink:#f2f4f0;
+ --sf238-muted:#c5d0c8;
+ --sf238-accent:#e2c594;
+ --sf238-line:#65746e;
+ --sf238-primary-bg:#e2c594;
+ --sf238-primary-ink:#202b2b;
+ --sf238-success-bg:#234b36;
+ --sf238-success-ink:#e2f6e7;
+ --sf238-error-bg:#57272e;
+ --sf238-error-ink:#ffdee1;
+ --sf238-warning-bg:#493a24;
+ --sf238-warning-ink:#ffebc0;
+}
+/* Bridge the two existing surfaces without replacing their established component system. */
+html.safirHomeV1 {--v1-ink:var(--sf238-ink);--v1-muted:var(--sf238-muted);--v1-gold-dark:var(--sf238-accent)}
+html.safirServiceV1 {--sv1-ink:var(--sf238-ink);--sv1-muted:var(--sf238-muted);--sv1-gold-text:var(--sf238-accent)}
+html.safirHomeV1 body,html.safirServiceV1 body {font-family:var(--sf238-font);line-height:1.6}
+html body :is(button,input,select,textarea,summary){font-family:inherit}
+html body :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--sf238-accent)!important;outline-offset:3px!important}
+/* Header, footer, and the spiritual verse: keep verse animation intact. */
+html body .webFooterR2 #status{color:var(--sf238-muted)!important;font-size:13px;line-height:1.6}
+html body .loc52Footer a.loc52Link{color:#573d1a!important;background:#fffaf0!important;font-size:13px!important;text-decoration:underline}
+html body .webHeaderR2 .ayah49{font-size:clamp(14px,1.2vw,16px);line-height:1.5}
+html body .webHeaderR2 .ayah49 .ayahSource54{font-size:12px!important;line-height:1.45!important;color:#684c24!important;opacity:1!important}
+html body.darkType .webHeaderR2 .ayah49 .ayahSource54,html[data-safir-theme218=dark] body .webHeaderR2 .ayah49 .ayahSource54{color:#ffe4b2!important}
+html body .safirTrust235{font-size:13px!important;line-height:1.55!important}
+@media(max-width:767px){
+ html body .webHeaderR2 .ayah49{height:62px;min-height:62px}
+ html body .webHeaderR2 .ayahGroup51>span{padding-block:3px!important}
+}
+/* Headline and action hierarchy: primary button for the hero, quiet secondary controls. */
+html body .sf234Actions .sf234Go{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important;border-color:var(--sf238-primary-bg)!important;font-weight:700!important;font-size:14px!important;min-height:44px!important}
+html body .sf234Brand{line-height:1.35}
+html body .sf234Count{font-size:12px;line-height:1.35}
+html body :is(.sf234MotionControl,.sf234Original>summary){font-size:13px}
+html.safirHomeV1 body:not(.largeType) #page :is(.homeValue174 h2,.serviceHead139 h2,.safirInlineAssist234 h2){font-size:clamp(19px,2vw,23px)!important;line-height:1.45!important}
+html.safirHomeV1 body:not(.largeType) #search234 :is(.searchLabel235,label){font-size:13px!important;line-height:1.45!important}
+html.safirHomeV1 body:not(.largeType) #search234 :is(input,select,.searchChoice235,.searchButtons234 button,.searchHelp234 button){font-size:14px!important;line-height:1.45!important}
+html.safirHomeV1 body:not(.largeType) #search234 input{font-size:16px!important}
+html body:not(.largeType) :is(.searchOption235,.loc52Link,.serviceMenuToolsV1 a){font-size:14px;line-height:1.5}
+html.safirServiceV1 body:not(.largeType) main :is(.hero p,.storeHero p,.blogHero p,.intro,.card p){font-size:16px;line-height:1.65}
+html.safirServiceV1 body:not(.largeType) main :is(.form label,.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea){font-size:16px;line-height:1.5}
+html.safirServiceV1 body:not(.largeType) main :is(.dxExperienceTag225,.domPast37,.storePriceLabel205,.storePriceBlock205 small){font-size:12px;line-height:1.5}
+/* Fixed matte artwork is always on the light cream surface (even in dark mode).
+ * Use weight and contrast, not geometry; R238 card module owns all layout. */
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234,
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 :is(strong,span,small,b){color:var(--sf238-art-ink)!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 strong{font-weight:700!important;line-height:1.4!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirPrice235{color:var(--sf238-art-gold)!important;font-weight:800!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234>small:not(.safirCardRibbon234){color:var(--sf238-art-muted)!important;font-size:12px!important;line-height:1.4!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirCardRibbon234{background:var(--sf238-art-pill)!important;color:var(--sf238-art-pill-text)!important;font-size:12px!important;line-height:1.3!important}
+html.safirHomeV1 body #page .safirCard235 .safirDate235{font-size:12px!important;line-height:1.4!important}
+html.safirHomeV1 body #page .safirCard235 :is(.program106caption,[data-program-ref173],.v1CardLodging small,.shopMeta110 span){font-size:12px!important;line-height:1.45!important}
+html.safirHomeV1 body #page .safirCard235 .v1CardLodging b{font-size:13px!important;line-height:1.45!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardActions235 button{font-size:13px!important}
+html.safirHomeV1 body #page .safirCard235 .safirLodgingThumb234 :is(.safirCompactHotelCaption200,.safirCompactHotelCredit200,.hotelPhotoCredit115){font-size:11px!important;line-height:1.4!important}
+html.safirHomeV1 body #page .safirDetailArt237>.safirDetailArtCaption237{font-size:12px!important;line-height:1.45!important}
+html.safirHomeV1 body #page .shopMeta110 .shopWarn110{background:var(--sf238-warning-bg)!important;color:var(--sf238-warning-ink)!important;border-color:var(--sf238-line)!important;font-size:12px!important;line-height:1.45!important}
+html body.safirDomestic206 #dx-current :is(.dxArtSummary235,.dxArtSummary235 h3,.dxArtSummary235 span),
+html body.safirDomestic206 :is(.dxArchiveSummary235,.dxArchiveSummary235 .domDuration37){color:var(--sf238-art-ink)!important}
+html body.safirDomestic206 #dx-current .dxArtSummary235 h3{line-height:1.4!important;font-weight:700!important}
+html body.safirDomestic206 .dxSelectedRate235 small{color:var(--sf238-art-muted)!important;font-size:12px!important;line-height:1.4!important}
+html body.safirDomestic206 .dxSelectedRate235 strong{color:var(--sf238-art-gold)!important}
+html body.safirDomestic206 :is(.dxPhotoCredit235,.dxArchivePhoto206,.dxVisual190 figcaption,.dxSlides207 figcaption){font-size:12px!important;line-height:1.5!important}
+/* Actual text surfaces with formerly mismatched dark colours. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .hotelTile120 :is(.hotelTileName120,.hotelTileName120 a,.hotelTileCity120,.hotelTileAttribution120 small,.hotelTileAttribution120 a){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price{background:var(--sf238-surface)!important;color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price :is(strong,b){color:var(--sf238-accent)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price :is(span,small,p){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price a{color:#735328!important;text-decoration:underline}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price small:has(a){background:#fff!important;color:#202b2b!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .serviceMenuToolsV1 .personal63-link{color:#533a18!important;background:#f2e5ca!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .storePriceBlock205 :is(.storeQuote205,.storePriceLabel205,.storePrice){color:var(--sf238-accent)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .storeFloatCart57 small{color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #productCount{color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .dxArchiveDetails207>summary,
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .d66current>p,
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .destinationPane223 .destinationSummary223{color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .program-card a.trip-link{background:#842e34!important;color:white!important;border-color:#842e34!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .webHeaderR2 .ayah49{background:#332b20!important;color:#f7e8c5!important;border-color:#746245!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .webHeaderR2 .ayah49 :is(.ayahStatic51,.ayahGroup51>span){color:#f7e8c5!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .service139Rail>a{background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .service139Rail>a>b{color:var(--sf238-ink)!important}
+/* Screen-reader-only labels retain their semantics; the visible icon uses dark-on-light. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .safirCard235 .cardIcon180{color:var(--sf238-art-gold)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .safirCard235 .cardIcon180 .sr-only{color:var(--sf238-art-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price small:has(a){background:var(--sf238-surface)!important;color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price small:has(a) a{color:var(--sf238-accent)!important}
+/* Consent/booking links have their own known surface, so inherited colours cannot
+ * accidentally become white on gold, or gold on white at desktop widths. */
+html body :is(.loc52Consent,.loc201Prefs,.locCookieInfo220) .loc52Primary{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important;border-color:var(--sf238-primary-bg)!important}
+html.safirHomeV1 body #page .trip72Price a[data-cost-link171]{background:#fffaf0!important;color:#684c24!important;border-radius:3px;text-decoration:underline;font-size:13px!important;line-height:1.4!important}
+html body .hotelTripText235 :is(.hotelTripTitle235,.hotelTripDate235,.hotelTripDays235,.hotelTripBasis235){color:var(--sf238-art-ink)!important}
+html body .hotelTripText235 :is(.hotelTripDate235,.hotelTripDays235,.hotelTripBasis235){font-size:12px!important;line-height:1.4!important}
+html body .hotelTripText235 .hotelTripPrice235{color:var(--sf238-art-gold)!important;font-weight:800!important}
+html body :is(.hm236Source,.home134-source194,.storeProductCategory,.storeFloatCart57 small,.layout109Shown){font-size:12px!important;line-height:1.45!important}
+html body .dxArtSummary235 .dxSelectedRate235 small{font-size:12px!important;line-height:1.35!important}
+html body .webHeaderR2 .safirTrust235,html body #page .personal63>.safirTrust235{font-size:13px!important;line-height:1.55!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .v1ExtrasRail>a{background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .v1ExtrasRail>a>b{color:var(--sf238-ink)!important}
+html body .loc195Links>a{background:#fffaf0!important;color:#573d1a!important;font-size:13px!important}
+html body #location52Consent.loc195First .loc195Links>a,
+html body.darkType #location52Consent.loc195First .loc195Links>a{background:#fffaf0!important;color:#573d1a!important;font-size:13px!important}
+
+/* Owner contact comes first and is identifiable without hiding any other team member. */
+[data-contact-id="ahmed"]{border:2px solid #C2A46C!important;box-shadow:0 3px 12px #C2A46C38!important}[data-contact-id="ahmed"] h3{font-weight:800!important}[data-contact-id="ahmed"] p[dir="ltr"]{font-size:1.35rem!important;font-weight:800!important}.bookingNumber112:has(bdi[dir="ltr"]):first-child{border-color:#C2A46C!important}.bookingNumber112:first-child bdi{font-weight:800!important}
+
