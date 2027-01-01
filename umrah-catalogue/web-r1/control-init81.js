@@ -4,13 +4,21 @@ const ENABLED=true;
 if(!ENABLED||!g.SafirControlCore81)return;
 const D=document;let reader=null,bootDone=false,bootWaiters=[],renderPending=false,queued=false,lastState=null;
 const PERIOD=300000,MAX_WAIT=2400;
-let ready=false,timeout=setTimeout(release,MAX_WAIT);
+let ready=false,timeout=setTimeout(release,MAX_WAIT),lastRetry258=0;
 function release(){if(ready)return;ready=true;clearTimeout(timeout);const waiters=bootWaiters;bootWaiters=[];for(const fn of waiters)try{fn()}catch(_){}}
 function status(){
  const el=D.getElementById('control81-status');if(!el)return;
  const s=reader?.state(),fresh=!!s?.fresh&&!renderPending;
- const text=renderPending&&s?.fresh?'تم تحديث بيانات الرحلة. راجع السعر الحالي قبل المتابعة؛ هنستنى لما تخلص الكتابة أو تقفل النافذة.':reader?.staleNote()||'الأسعار من آخر بيانات محفوظة؛ راجع السعر والتوفر مع الشركة قبل الحجز.';
- el.hidden=!bootDone||fresh;if(el.textContent!==text)el.textContent=text;
+ const text=renderPending&&s?.fresh?'تم تحديث بيانات الرحلة. راجع السعر الحالي قبل المتابعة؛ هنستنى لما تخلص الكتابة أو تقفل النافذة.':'دي آخر أسعار محفوظة، لسه محتاجين نأكد السعر والتوافر مع الشركة قبل الحجز.';
+ el.hidden=!bootDone||fresh;
+ let line=el.querySelector('[data-control-text258]'),retry=el.querySelector('[data-control-retry258]');
+ if(!line){line=D.createElement('span');line.dataset.controlText258='1';el.replaceChildren(line)}
+ if(line.textContent!==text)line.textContent=text;
+ if(!retry){retry=D.createElement('button');retry.type='button';retry.dataset.controlRetry258='1';retry.className='minor';retry.textContent='حاول تاني';retry.addEventListener('click',()=>{if(!reader||reader.state().fresh||reader.state().busy||D.hidden||navigator.onLine===false||Date.now()-lastRetry258<5000)return;lastRetry258=Date.now();reader.disconnect();reader.connect();status()});el.append(retry)}
+ const canRetry=bootDone&&!!reader&&!s?.fresh;retry.hidden=!canRetry;
+ const disabled=!!s?.busy||navigator.onLine===false||Date.now()-lastRetry258<5000;
+ if(retry.disabled!==disabled)retry.disabled=disabled;
+ const label=s?.busy?'بنراجع السعر…':navigator.onLine===false?'النت فاصل حاليًا':'حاول تاني';if(retry.textContent!==label)retry.textContent=label;
 }
 function canRender(){return bootDone&&!D.hidden&&!g.safirEditBusy50?.()&&!(typeof booking112!=='undefined'&&booking112)}
 function observeFresh(){if(!reader?.state().fresh)return;try{if(typeof recordPriceSnapshots==='function')recordPriceSnapshots();if(typeof marketScanned117==='boolean'){marketScanned117=false;marketAlert117=0}}catch(_){}}
