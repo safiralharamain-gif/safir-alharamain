@@ -90,13 +90,13 @@ const slides=()=>svc[service]?.[1]||rootSlides;
 const name=()=>svc[service]?.[0]||(query('.safirBrand234')?.dataset.brand234==='haramain'?'سفير الحرمين':'سفير');
 function draw(){
  if(!frame)return;const s=slides()[index%slides().length];frame.querySelector('.sf234Name').textContent=name();frame.querySelector('.sf234Phrase').textContent=s.text;frame.querySelector('.sf234Go').textContent=s.label;
- const [visual,icon]=visuals[s.img]||['makkah','custom'],a=art[visual],pic=frame.querySelector('.sf238Photo'),media=frame.querySelector('.sf238Media'),cap=frame.querySelector('.sf238Caption'),credit=frame.querySelector('.sf238Credit'),badge=frame.querySelector('.sf238Icon');
+ const [visual,icon]=visuals[s.img]||['makkah','custom'],baseArt=art[visual],homeArt=!service&&['makkah','madina'].includes(visual),a=homeArt?{...baseArt,src:'hero31/'+visual+'-255-480.webp',wide:'hero31/'+visual+'-255-960.webp',contain:true,hd:visual==='makkah'?'hero31/makkah-255-1440.webp':''}:baseArt,pic=frame.querySelector('.sf238Photo'),media=frame.querySelector('.sf238Media'),cap=frame.querySelector('.sf238Caption'),credit=frame.querySelector('.sf238Credit'),badge=frame.querySelector('.sf238Icon');
  frame.dataset.visual238=visual;media.classList.toggle('sf238Contain',!!a.contain);media.classList.toggle('sf238IconOnly',!!a.iconOnly);badge.hidden=!!a.iconOnly;badge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+icons[icon]+'</svg>';
  cap.textContent=a.caption;credit.hidden=!a.credit;pic.hidden=false;pic.alt=a.alt;pic.removeAttribute('srcset');pic.removeAttribute('sizes');
- if(a.wide){pic.srcset=asset(a.src)+' '+(a.src.includes('-480')?'480':'384')+'w, '+asset(a.wide)+' '+(a.wide.includes('-960')?'960':'768')+'w';pic.sizes='(max-width:767px) 92vw, 46vw'}
+ if(a.wide){pic.srcset=asset(a.src)+' '+(a.src.includes('-480')?'480':'384')+'w, '+asset(a.wide)+' '+(a.wide.includes('-960')?'960':'768')+'w'+(a.hd?', '+asset(a.hd)+' 1440w':'');pic.sizes=homeArt?'(max-width:767px) 94vw, 52vw':'(max-width:767px) 92vw, 46vw'}media.classList.toggle('sf255HomePhoto',homeArt)
  pic.onerror=()=>{pic.hidden=true;badge.hidden=false;media.classList.add('sf238IconOnly')};pic.src=asset(a.src);
  media.classList.remove('sf238Enter');void media.offsetWidth;media.classList.add('sf238Enter');
- frame.dataset.paused=String(motion()||keyboardFocus());frame.querySelector('.sf234Next').hidden=slides().length<2;
+ frame.dataset.paused=String(motion()||keyboardFocus());const cue=frame.querySelector('.sf234Go');cue.classList.remove('sf255ActionCue');void cue.offsetWidth;cue.classList.add('sf255ActionCue');frame.querySelector('.sf234Next').hidden=slides().length<2;
 }
 function setup(){
  globalPause();

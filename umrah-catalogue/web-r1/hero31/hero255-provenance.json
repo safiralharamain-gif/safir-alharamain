@@ -1,0 +1,44 @@
+{
+  "makkah": {
+    "source": "card-photos253-hd/137.webp",
+    "sourceProvenance": "card-photos253-provenance.json",
+    "derivatives": [
+      {
+        "path": "hero31/makkah-255-480.webp",
+        "width": 480,
+        "height": 360,
+        "sha256": "ab894d245130b4c26d4f1cf62345f5152a228c2d3d032bef1319748e9e32d7ea"
+      },
+      {
+        "path": "hero31/makkah-255-960.webp",
+        "width": 960,
+        "height": 720,
+        "sha256": "edc625febca2b6e74247ac4be591186575275d24b433f46e5cce7e4d259ef16c"
+      },
+      {
+        "path": "hero31/makkah-255-1440.webp",
+        "width": 1440,
+        "height": 1080,
+        "sha256": "7fd4d232a1ebbebd2d32051e7e02b77404f3ece7181b66a5ded46abe3a0ee90b"
+      }
+    ]
+  },
+  "madina": {
+    "source": "card-photos253-hd/138.webp",
+    "sourceProvenance": "card-photos253-provenance.json",
+    "derivatives": [
+      {
+        "path": "hero31/madina-255-480.webp",
+        "width": 480,
+        "height": 360,
+        "sha256": "87e78a5d06e7693eb2258419d07d47410ea71152a1978ace15dbef5feb1b9399"
+      },
+      {
+        "path": "hero31/madina-255-960.webp",
+        "width": 960,
+        "height": 720,
+        "sha256": "c336e969e9a9c7294e778fbcb10053d52f28b9e2b934f4599e3de6a11d6b52e9"
+      }
+    ]
+  }
+}

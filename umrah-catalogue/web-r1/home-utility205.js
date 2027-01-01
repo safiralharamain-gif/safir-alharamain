@@ -22,6 +22,13 @@
  let reviewAt=0,reviewValue='';
  function latestReview(now){if(window.SafirControl81?.fresh()!==true)return '';try{const parts=dateKeyFmt.formatToParts(now),part=k=>parts.find(x=>x.type===k)?.value,today=[part('year'),part('month'),part('day')].join('-');return data().reduce((latest,o)=>{const v=o?.verified;return validDate(v)&&v<=today&&v>latest?v:latest},'')}catch(_){return ''}}
  function mount(){
+  const trust=d.querySelector('.safirTrust235');
+  if(trust&&!trust.querySelector('.safirTopDate255')){
+   const original=d.createElement('span');original.className='safirTrustText255';original.textContent=trust.textContent;
+   const top=d.createElement('span');top.className='safirTopDate255';top.setAttribute('aria-label','الساعة والتاريخ بتوقيت القاهرة');
+   top.innerHTML='<time data-safir-clock205></time><span aria-hidden="true"> · </span><span data-safir-greg205></span><small> القاهرة</small>';
+   trust.replaceChildren(original,top);trust.classList.add('safirTopDateHost255');
+  }
   const host=d.getElementById('safirUtility143');
   if(!host||host.querySelector('.safirCal205'))return;
   const old=host.querySelector('.safirDate143'),info=calendar(new Date());if(!info)return;

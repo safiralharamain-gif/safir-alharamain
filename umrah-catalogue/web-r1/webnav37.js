@@ -1,7 +1,7 @@
 'use strict';
 /* Resolve the initial URL before wrapping go(): direct links replace their first history record, never push a phantom home route. */
 let initialRoute37Ready=false;
-(()=>{const fixed={programs:()=>goProgramsWebR2(),companies:()=>{if(active!=='national46')go('national46')},compare:()=>{if(active!=='compare')go('compare')},favorites:()=>{if(active!=='fav')go('fav')},tools:()=>openPortal47()};
+(()=>{const fixed={programs:()=>{if(active!=='home')go('home');window.safirSectionMark218?.('programs');const n=performance.getEntriesByType('navigation')[0]?.type||'navigate';if(n==='navigate'){window.scrollTo(0,0);document.getElementById('viewport').scrollTop=0}},companies:()=>{if(active!=='national46')go('national46')},compare:()=>{if(active!=='compare')go('compare')},favorites:()=>{if(active!=='fav')go('fav')},tools:()=>openPortal47()};
  const firstSection173=Object.freeze({companies:'national46',compare:'compare',favorites:'fav'});
  // Resolve these direct section links before the first real render; the history IIFE is still untouched.
  window.safirPrepareDirectSection173=()=>{if(typeof active!=='string'||active!=='home'||!document.getElementById('portalBootR27'))return false;const q=new URLSearchParams(location.search),section=q.get('section');const firm=window.SafirCompanyPage200?.read(q);if(firm){chosenFirm=firm.g?.key||'';lastFirmTab='companies';room=firm.r;active='firm';return true}if(q.getAll('section').length!==1||['trip','catalog','results','compare'].some(k=>q.has(k))||!Object.prototype.hasOwnProperty.call(firstSection173,section))return false;const dest=firstSection173[section];if(!PUBLIC_ROUTES.has(dest))return false;active=dest;return true};

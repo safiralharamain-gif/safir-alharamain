@@ -7,7 +7,7 @@ const memory=new Map();let storageOK=true,muted=false;try{muted=localStorage.get
 const sessionKey=PREFIX+'first';function session(){try{return localStorage.getItem(FIRST)==='1'?'played':sessionStorage.getItem(sessionKey)||memory.get(sessionKey)||'new'}catch(_){storageOK=false;return memory.get(sessionKey)||'new'}}
 function remember(value){memory.set(sessionKey,value);try{if(value==='played')localStorage.setItem(FIRST,'1');sessionStorage.setItem(sessionKey,value);return sessionStorage.getItem(sessionKey)===value}catch(_){storageOK=false;return false}}
 function setMuted(value){muted=value;try{localStorage.setItem(MUTE,value?'1':'0')}catch(_){}}
-let audio=null,token=0,cap=0,status='idle',button=null,description=null,scheduled=false,attempted=false,setting=null;
+let audio=null,token=0,cap=0,status='idle',button=null,description=null,scheduled=false,attempted=false,gestureRetried=false,setting=null;
 const paths={speaker:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"/>',muted:'<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m16 9 5 6m0-6-5 6"/>'};
 function modal(){return [...D.querySelectorAll('[aria-modal="true"],dialog[open],#bookingOverlay112')].some(e=>!e.hidden&&e.getClientRects().length)}
 function eligible(){if(D.hidden||document.visibilityState==='hidden'||modal())return false;if(section==='hajj')return !location.hash&&!D.activeElement?.closest('form');const brand=D.querySelector('.safirBrand234');return brand?.dataset.brand234==='haramain'&&D.body?.dataset.view==='home'&&!D.getElementById('portalBootR27')}
@@ -20,6 +20,12 @@ function start(manual=false){if(!eligible()||muted||audio||session()==='played')
 function click(e){if(!e.isTrusted||!eligible())return;if(muted){setMuted(false);refresh();if(session()!=='played')start(true);return}if(audio||session()==='played'){setMuted(true);stop();return}start(true)}
 function sync(){scheduled=false;const ok=eligible();if(!ok){if(audio)stop();show(false);if(setting&&!setting.hidden)setting.hidden=true;return}if(!attach())return;if(setting&&setting.hidden)setting.hidden=false;show(false);refresh();if(!muted&&!audio&&!attempted&&session()==='new')start(false)}
 function queue(){if(scheduled)return;scheduled=true;queueMicrotask(sync)}
+// Chrome/Edge may block the first automatic attempt. Retry once during a genuine
+// same-page user activation, without interfering with links, forms, or explicit mute.
+D.addEventListener('click',e=>{if(!e.isTrusted||gestureRetried||!eligible()||muted||audio||session()==='played')return;
+ const target=e.target?.closest?.('a,form,.talbiyahSetting234,#talbiyahControl111,[role="dialog"],dialog,[data-section37],#nav,.webPrimary37,.entryMenu231');if(target)return;
+ if(!navigator.userActivation?.isActive)return;gestureRetried=true;start(true);
+},true);
 D.addEventListener('visibilitychange',()=>{if(D.hidden){if(audio)stop();show(false)}else queue()});window.addEventListener('pagehide',()=>{if(audio)stop()});window.addEventListener('pageshow',queue);window.addEventListener('popstate',queue);window.addEventListener('hashchange',queue);D.addEventListener('click',e=>{if(section==='umrah'&&e.target?.closest?.('[data-section37]:not([data-section37="programs"])')&&audio)stop()},true);window.addEventListener('storage',e=>{if(e.key===MUTE){muted=e.newValue==='1';if(muted&&audio)stop();queue()}});if(section==='hajj'){D.addEventListener('focusin',queue,true);D.addEventListener('focusout',queue,true)}
 function init(){new MutationObserver(queue).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-view','data-brand234','open','aria-modal','hidden']});queue()}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init();

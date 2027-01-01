@@ -7,7 +7,7 @@ const goTo=s=>()=>go(s),href=p=>({href:p}),act=(s)=>({action:goTo(s)}),section=(
 const CITY=city=>({action:()=>{window.safirExplorerCity205=city;window.safirExplorerTab66='';go('explorer118Page')}});
 const groups={
  'الرئيسية':[['كل الخدمات',act('more')],['مستشار العمرة',act('advisor117Page')],['حسابي',href('services/account.html')]],
- 'برامج العمرة':[['كل برامج العمرة',section('')],['أقرب سفر',section('date')],['عمرة بالتقسيط',section('installments')],['اختار بالميزانية',act('matcher')],['فنادق مكة',CITY('مكة المكرمة')],['فنادق المدينة',CITY('المدينة المنورة')]],
+ 'برامج العمرة':[['كل برامج العمرة',section('')],['عمرة بالتقسيط',section('installments')],['اختار بالميزانية',act('matcher')],['فنادق مكة',CITY('مكة المكرمة')],['فنادق المدينة',CITY('المدينة المنورة')]],
  'الشركات':[['دليل الشركات',act('national46')],['الشركات التي لها عروض',act('companies')],['تحقق من شركة',act('check47')],['دخول الشركات',href('services/company-login.html')],['سجل شركتك',{action:()=>p47Join()}]],
  'الرحلات الداخلية':[['برامج الرحلات الداخلية',href('services/travel.html')],['الفنادق والإقامة',href('services/hotels.html')],['المصيف والفلل',href('services/stay-preview.html')],['النقل',href('services/transport.html')]],
  'الحج':[['برامج واستفسارات الحج',href('services/hajj.html')],['دليل المناسك',href('services/guides.html')],['المصادر الرسمية',act('official47')]],

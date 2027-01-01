@@ -67,7 +67,7 @@
     },
     {
       "pack": "perf251-home.js",
-      "sha256": "db5a084fef74d0e7101c029b23dd926fa6fa04d17de37a3229ade44a81ef7d95",
+      "sha256": "24b424211523a880d541bf3b5326e0937be30f69361062e6b05786bd22224040",
       "defer": false,
       "sources": [
         {
@@ -76,11 +76,11 @@
         },
         {
           "path": "section-nav206.js",
-          "sha256": "3bef4976c929a60d99c361f8a518d4f1bd58ae64df4e0b9e667682114ccc85a3"
+          "sha256": "d3002c612284b6d5f15112e046f21ad363f8c5d99ee32835fa06cf27643c30ed"
         },
         {
           "path": "homepage-v1.js",
-          "sha256": "fc68e669fe79195b1afdefc2d202c566e930a169ec9799898bd149677d7762d9"
+          "sha256": "f2379e48c7e0b8aa9e3d9f774aa6d6b290986f98d0baab87a1cf034db85a4a8d"
         }
       ]
     },

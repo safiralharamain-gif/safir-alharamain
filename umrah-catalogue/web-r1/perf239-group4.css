@@ -385,6 +385,19 @@ html.safirHomeV1 #serviceStrip139 .serviceHead139,html.safirHomeV1 #bootServices
 html.safirHomeV1 #serviceStrip139 .v1OtherServices summary{min-height:44px!important;padding:7px 9px!important;font-size:13px!important}
 @media(min-width:768px){html.safirHomeV1 #v1Opening .v1OpeningCopy{display:grid;grid-template-columns:1fr auto;align-content:center;align-items:center;gap:3px 16px;padding-inline:20px!important}html.safirHomeV1 #v1Opening .v1OpeningCopy>span,html.safirHomeV1 #v1Opening .v1OpeningCopy>h1,html.safirHomeV1 #v1Opening .v1OpeningCopy>p{grid-column:1}html.safirHomeV1 #v1Opening .v1FeatureCycle219{grid-column:2;grid-row:1/4}}
 
+/* R255: existing extra service drawer alongside two small, useful shortcuts. */
+#serviceStrip139 .v1ServicesTail255{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:5px;margin-top:5px;align-items:stretch;min-width:0}
+#serviceStrip139 .v1ServicesTail255>.v1OtherServices{margin:0!important;width:100%;min-width:0}
+#serviceStrip139 .v1ServicesTail255>.v1OtherServices[open]{grid-column:1/-1;order:3}
+#serviceStrip139 .v1ServicesTail255>.v1OtherServices>summary{padding:7px 4px!important;font-size:12px!important;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.45}
+#serviceStrip139 .v1Ramadan255,#serviceStrip139 .v1HaramLive255{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0;min-height:52px;border:1px solid var(--v1-line,#decfb4);border-radius:10px;background:var(--v1-surface,#fffdf7);padding:4px;color:var(--v1-ink,#202b2b);font-size:11px;line-height:1.3;text-decoration:none;overflow-wrap:normal}
+#serviceStrip139 .v1Ramadan255>span,#serviceStrip139 .v1HaramLive255>span{font-size:17px;line-height:1.05;color:#98713c}
+#serviceStrip139 .v1HaramLive255 svg{width:18px;height:18px}
+#serviceStrip139 .v1Ramadan255 strong{font-size:11px;color:inherit}
+#serviceStrip139 .v1Ramadan255 small,#serviceStrip139 .v1HaramLive255 small{font-size:10px;color:inherit}
+#serviceStrip139 .v1Ramadan255:has(strong:not([hidden])) small{display:none}
+#serviceStrip139 .v1HaramLive255:focus-visible{outline:2px solid #b48c4a;outline-offset:2px}
+
 
 /* boot-v1-220.css */
 
