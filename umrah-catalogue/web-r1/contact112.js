@@ -62,6 +62,7 @@ function bookingMarkReviewed126(b,text){b.reviewed126=bookingPrefix69(text);b.re
 function bookingCanonicalWA126(b,text){
  if(!b||booking112!==b||b.channel!=='wa'||!businessContacts112.some(c=>c.international===b.number)||b.reviewNumber126!==b.number)return '';
  const msg=bookingPrefix69(text);if(!b.reviewed126||b.reviewed126!==msg||msg.length>3500)return '';
+ if(b.fast137)return fastBookingURL137(b,msg);
  if(b.id){const o=activeBooking112(b.id);if(window.safirRevisionPending50?.()||!o||b.snapshot!==snapshot115(o)||!b.selection||Object.keys(b.review66?.bad||{}).length)return '';if(bookingPrefix69(trip77InquiryText(o,b.selection,b.context126))!==msg)return ''}
  else if(bookingPrefix69(b.text)!==msg)return '';
  return bookingLink112(b.number,msg)
@@ -86,6 +87,8 @@ function openBooking112(id='',custom='',context126='',fast137=false){
  if(id&&(!o||!trip81CanAct(id))){if(!trip81FocusError126(document.querySelector('#page .trip72Panel')))notice('راجع بيانات المسافرين وتوفر العرض.');return}
  closeBooking112(false);bookingFocus112=document.activeElement;if(o)groupTripSelection185(id);
  const selection=o?{...trip72State(o)}:null;booking112={id,fast137:fast137===true&&!!o,channel:'wa',number:ownerBusiness238.international,text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
+ if(typeof bookingAssets274==='function')bookingAssets274().catch(()=>{});
+ if(typeof bookingWarmImage274==='function')bookingWarmImage274(booking112);
  drawBooking112();
 }
 /* One scrollable booking body, anchored footer, no background interaction. */

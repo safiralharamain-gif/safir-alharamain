@@ -209,13 +209,36 @@ function trip72Inquiry(id){if(window.safirRevisionPending50?.())return notice('�
  openBooking112(id,'','',true);
 }
 // Booking photo is prepared from the same reviewed public program selection. No private customer text in the JPEG.
+let bookingAssetsPromise274=null;
+function bookingAssets274(){
+ if(bookingAssetsPromise274)return bookingAssetsPromise274;
+ const logo=new Image;logo.src='/umrah-catalogue/web-r1/logowide.png';
+ const logoReady=Promise.race([logo.decode().then(()=>logo),new Promise(ok=>setTimeout(()=>ok(null),1500))]).catch(()=>null);
+ const fontsReady=Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(ok=>setTimeout(ok,1500))]).catch(()=>{});
+ bookingAssetsPromise274=Promise.all([safirOwnerPortrait220(),logoReady,fontsReady]).catch(e=>{bookingAssetsPromise274=null;throw e});
+ return bookingAssetsPromise274;
+}
+function bookingImageCache274(b){
+ const key=JSON.stringify([b.id,b.snapshot,b.selection]);
+ if(b.imageCache274?.key===key)return b.imageCache274.promise;
+ const draft={id:b.id,snapshot:b.snapshot,selection:b.selection?JSON.parse(JSON.stringify(b.selection)):null};
+ const entry={key,promise:null};entry.promise=bookingImages126(draft).catch(e=>{if(b.imageCache274===entry)b.imageCache274=null;throw e});b.imageCache274=entry;return entry.promise;
+}
+function bookingWarmImage274(b){
+ if(!b||!b.id||b.channel!=='wa')return;
+ clearTimeout(b.imageWarm274);
+ b.imageWarm274=setTimeout(()=>{
+   if(booking112!==b||!b.selection||window.safirRevisionPending50?.()||Object.keys(b.review66?.bad||{}).length)return;
+   const o=activeBooking112(b.id);if(!o||snapshot115(o)!==b.snapshot)return;
+   bookingImageCache274(b).catch(()=>{});
+ },180);
+}
 async function bookingImages126(b){
- const portrait=await safirOwnerPortrait220();
+ const [portrait,logo]=await bookingAssets274();
  const o=b.id?activeBooking112(b.id):null;
- if(b.id&&(!o||!b.selection))throw Error('selection');
+ if(b.id&&(!o||!b.selection||b.snapshot!==snapshot115(o)))throw Error('selection');
  let lines=o?trip77InquiryText(o,b.selection).split('\n').filter(t=>t.trim()&&!/^https?:\/\//i.test(t)&&!/^السلام عليكم|^ممكن تأكيد السعر/.test(t)):['بطاقة استفسار إلى فريق سفير الحرمين','راجع نص الرسالة المرفقة وتفاصيل الاستفسار قبل الإرسال.','هذه بطاقة معلومات، وليست تأكيد حجز أو صورة فندق.'];
  if(!lines.length)throw Error('image');
- try{await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(ok=>setTimeout(ok,1500))])}catch(_){}
  const probe=document.createElement('canvas'),g=probe.getContext('2d');if(!g)throw Error('canvas');
  const font=(n=29,bold=false)=>(bold?'bold ':'')+n+'px Shamel, Arial, sans-serif';
  g.font=font();const max=1040,rows=[];
@@ -226,7 +249,6 @@ async function bookingImages126(b){
  }
  for(const line of lines)for(const row of wrap(line))rows.push({text:row,caution:/غير محسوبة|غير محتسبة|لم يُعلن|لسه مش معلن|تحتاج تأكيد|يحتاج تأكيد|قابل للتغيير|غير مشمول|غير معلن|ليس حجز|لا يشمل|غير موثق/.test(line),price:/^(?:سعر الفرد|إجمالي |التكلفة |تكلفة )/.test(line)});
  const chunks=[];for(let i=0;i<rows.length;i+=30)chunks.push(rows.slice(i,i+30));if(!chunks.length||chunks.length>3)throw Error('image size');
- let logo=null;try{logo=new Image;logo.src='/umrah-catalogue/web-r1/logowide.png';await Promise.race([logo.decode(),new Promise((_,no)=>setTimeout(()=>no(Error('logo')),1500))])}catch(_){logo=null}
  const files=[];
  for(let i=0;i<chunks.length;i++){
   const c=document.createElement('canvas'),W=1200,H=250+chunks[i].length*42,scale=1.2;c.width=Math.round(W*scale);c.height=Math.round(H*scale);const x=c.getContext('2d');if(!x||typeof c.toBlob!=='function')throw Error('canvas');x.setTransform(scale,0,0,scale,0,0);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
@@ -245,7 +267,7 @@ async function bookingImages126(b){
 function bookingPhotoClear126(b){
  const p=b?.photo126;if(!p)return;
  b.photo126=null;for(const url of p.urls||[])URL.revokeObjectURL(url);p.widget?.remove();p.share?.remove();p.manual?.remove();
- if(p.review){p.review.disabled=false;p.review.textContent=p.review.dataset.optionalPhoto273?'جهّز صورة الاستفسار (اختياري)':'راجع الصورة والرسالة قبل واتساب'}
+ if(p.review){p.review.disabled=false;p.review.textContent=p.review.dataset.optionalPhoto273?'أعد تجهيز صورة الاستفسار':'راجع الصورة والرسالة قبل واتساب'}
 }
 function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  bookingPhotoClear126(b);
@@ -262,7 +284,7 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  manual.addEventListener('click',async()=>{
   if(!still()||!p.ready)return;
   let downloads=0;for(let i=0;i<p.files.length;i++){try{const a=document.createElement('a');a.href=p.urls[i];a.download=p.files[i].name;document.body.append(a);a.click();a.remove();downloads++}catch(_){}}
-  let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(_){if(still()){preview.focus();preview.select()}}
+  let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(_){if(still()){const details=preview.closest('details');if(details)details.open=true;preview.focus();preview.select()}}
   if(!still())return;
   if(!downloads){note.textContent='تعذر بدء حفظ الصورة. احفظها بالضغط المطوّل أو جرّب مرة تانية؛ اختار المسار النصي لو مش عايز ترفق الصورة.';return}p.manualAllowed=true;const href=bookingReadyWA112(b,text);if(!href)return;
   ready.href=href;ready.textContent='افتح واتساب مع '+contact.label+' وأرفق الصورة';share.hidden=true;share.style.display='none';widget.append(manual);manual.classList.remove('primary','bookingWa126');manual.classList.add('minor');show(ready);
@@ -277,14 +299,14 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
   }catch(e){if(!still())return;if(e?.name==='AbortError'){note.textContent='المشاركة اتلغت؛ لم تُرسل الرسالة.';return}}
   if(still())note.textContent='تعذرت المشاركة المباشرة. احفظ الصورة وانسخ الرسالة وأرفقها يدويًا لـ '+target+'.';
  });
- Promise.resolve().then(()=>bookingImages126(b)).then(async files=>{
+ Promise.resolve().then(()=>bookingImageCache274(b)).then(async files=>{
   if(!still()||!files?.length)return;p.files=files;
   for(const f of files){const u=URL.createObjectURL(f.blob);p.urls.push(u);const img=document.createElement('img');img.src=u;img.alt=b.id?'بطاقة الرحلة طبقًا للاختيار الحالي':'بطاقة معلومات للاستفسار';img.loading='eager';widget.insertBefore(img,manual)}
   try{p.web=!share69Native()&&!share69Desktop()&&files.every(f=>f.file)&&typeof navigator.share==='function'&&typeof navigator.canShare==='function'&&navigator.canShare({title:'سفير الحرمين',text,files:files.map(f=>f.file)})}catch(_){p.web=false}
   if(b.id&&share69PhotoNative44()&&files.length<=3){try{p.encoded=await Promise.all(files.map(f=>window.SafirNativePhoto44.encode(f.blob)));p.native=p.encoded.length===files.length}catch(_){p.native=false}}
   if(!still())return;p.ready=true;review.disabled=false;review.hidden=true;review.style.setProperty('display','none','important');show(manual);if(p.web||p.native){share.textContent='شارك الصورة والرسالة · اختار '+contact.label;show(share)}else{manual.classList.remove('minor');manual.classList.add('primary','bookingWa126');manual.textContent='احفظ الصورة وانسخ رسالة '+contact.label;footer.insertBefore(manual,ready)}
   note.textContent='الصورة والرسالة جاهزين. '+(p.web||p.native?'في المشاركة اختار بنفسك '+target+'. ':'')+'أو احفظ الصورة وانسخ النص ثم افتح المحادثة وأرفقها يدويًا. لم تُرسل أي رسالة.';
-  requestAnimationFrame(()=>{if(still())widget.scrollIntoView({block:'start',behavior:'auto'})});
+  requestAnimationFrame(()=>{if(still()&&!b.fast137)widget.scrollIntoView({block:'start',behavior:'auto'})});
  }).catch(()=>{if(still()){review.disabled=false;review.hidden=false;review.style.removeProperty('display');review.textContent='أعد تجهيز الصورة والرسالة';note.textContent='تعذر تجهيز صورة الاختيار الحالي. ممكن تفتح واتساب بالنص فقط أو تعيد تجهيز الصورة. لم تُرسل أي رسالة.'}})
 }
 
