@@ -176,3 +176,17 @@ html.safirHomeV1 #page .safirCard235 .safirCardArt234>.safirTools235 button,#pag
 #page .safirCard235 .safirCardArt234{background:var(--safir-tone238,#f7f3ea)!important}
 .darkType #page .safirCard235 .safirCardSummary234,.darkType #page .safirCard235 .safirCardSummary234 strong,.darkType #page .safirCard235 .safirCardSummary234>small:not(.safirCardRibbon234){color:#f7f2e9!important}
 .darkType #page .safirCard235 .safirCardSummary234 .safirPrice235{color:#e4cd9c!important}
+
+/* R261: mobile portrait photos were height-limited to ~117px wide.
+   Give the original image more vertical room, preserving the complete
+   aspect ratio, tint-matched cloud and the adjacent programme information. */
+@media(max-width:650px){
+ #page .safirCard235:not(.safirDetailArt237) .shopArtwork110{--art-h:clamp(248px,72vw,288px)}
+ #page .safirCard235:not(.safirDetailArt237) .safirCardPhoto234{width:62%!important;justify-content:center!important}
+ #page .safirCard235:not(.safirDetailArt237) .safirCardPhoto234:after{background:linear-gradient(90deg,transparent 80%,var(--art-bg) 100%)}
+ #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234{width:52%!important}
+ #page .safirCard235:not(.safirDetailArt237) .safirCardArt234>.safirTools235{left:29%!important}
+ #page .safirDetailArt237 .shopArtwork110{--art-h:clamp(270px,80vw,345px)}
+ #page .safirDetailArt237 .safirCardPhoto234{width:62%!important}
+ #page .safirDetailArt237 .safirCardSummary234{width:52%!important}
+}
