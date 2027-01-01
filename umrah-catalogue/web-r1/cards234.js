@@ -117,8 +117,8 @@ if(typeof oldDetails==='function')W.details=function(o){
   // A comparison action is already on the artwork; retain other bottom actions unchanged.
   const duplicate=[...p.querySelectorAll('button')].find(b=>b.getAttribute('onclick')==='toggle(detail)'&&!b.closest('.safirCardArt234'));if(duplicate){const parent=duplicate.parentElement;duplicate.remove();if(parent?.classList.contains('actions')&&!parent.children.length)parent.remove()}
  }
- const labels=[['[aria-label="ملخص الرحلة"]','رحلتك هتمشي إزاي؟'],['#detailCostReview171','السعر وإيه اللي شامل'],['.detailPractical224','هل الرحلة مناسبة لي؟'],['.trip72Panel','الغرف وعدد المسافرين'],['.companyTrip112','مين منزّل البرنامج؟']];
- labels.forEach(([sel,label])=>{const el=p.querySelector(sel);if(el){if(el.tagName==='DETAILS'){el.open=false}else{if(['[aria-label="ملخص الرحلة"]','#detailCostReview171','.companyTrip112'].includes(sel))el.querySelector(':scope>h3')?.remove();fold(el,label)}}});
+ const labels=[['[aria-label="ملخص الرحلة"]','ملخص الرحلة'],['#detailCostReview171','السعر وإيه اللي شامل'],['.detailPractical224','هل الرحلة مناسبة لي؟'],['.trip72Panel','الغرف وعدد المسافرين'],['.companyTrip112','مين منزّل البرنامج؟']];
+ labels.forEach(([sel,label])=>{const el=p.querySelector(sel);if(!el)return;const summary=sel==='[aria-label="ملخص الرحلة"]';if(el.tagName==='DETAILS'){el.open=summary}else{if([ '[aria-label="ملخص الرحلة"]','#detailCostReview171','.companyTrip112'].includes(sel))el.querySelector(':scope>h3')?.remove();fold(el,label);if(summary){const group=el.closest('details');if(group)group.open=true}}});
  return [...p.childNodes].map(x=>x.outerHTML??x.textContent).join('')
 };
 const oldJump=W.detailDecisionJump222;if(typeof oldJump==='function')W.detailDecisionJump222=function(sel){try{const el=D.querySelector('#page '+sel);const host=el?.closest('details');if(host)host.open=true}catch(_){}return oldJump.apply(this,arguments)};
