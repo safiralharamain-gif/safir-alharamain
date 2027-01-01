@@ -40,14 +40,21 @@ function validateBank(x){
  for(const t of x.topics){
   if(t?.status!=='approved'||!idOk(t.id)||topics.has(t.id)||!sections.has(t.scope)||t.action!=='answer'||!['details','heading'].includes(t.sourceType)||!safePath(t.source)||!Array.isArray(t.headings)||t.headings.length<1||t.headings.length>5||!t.headings.every(h=>textOk(h,180))||!Array.isArray(t.aliases)||t.aliases.length<1||t.aliases.length>25||!t.aliases.every(v=>textOk(v,180)))continue;
   const g=t.groups||[];if(!Array.isArray(g)||g.length>4||g.some(a=>!Array.isArray(a)||!a.length||a.length>8||!a.every(v=>textOk(v,60))))continue;
-  topics.set(t.id,Object.freeze({id:t.id,scope:t.scope,action:'answer',sourceType:t.sourceType,source:t.source,headings:[...t.headings],aliases:t.aliases.map(norm),groups:g.map(a=>a.map(norm))}))
+  topics.set(t.id,Object.freeze({id:t.id,scope:t.scope,action:'answer',sourceType:t.sourceType,source:t.source,headings:[...t.headings],aliases:t.aliases.map(tokenize300),groups:g.map(a=>a.map(norm))}))
  }return {sections,topics}
 }
 async function registry300(){if(registryRequest)return registryRequest;registryState=null;registryRequest=(async()=>{
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4500);
  try{const url=new URL(R+dynamicRegistryPath,location.origin),r=await fetch(url,{credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal});if(!r.ok||new URL(r.url||url.href).origin!==location.origin)throw Error('registry');const content=await r.text();if(content.length>300000)throw Error('size');const b=validateBank(JSON.parse(content));registryState=b;return b}catch(_){return null}finally{clearTimeout(timer)}
  })().finally(()=>registryRequest=null);return registryRequest}
-function tokenize300(raw){return norm(raw).replace(/^(?:لو سمحت|ممكن اعرف|عايز اعرف|عاوز اعرف|من فضلك) /,'').replace(/ (?:لو سمحت|من فضلك)$/,'')}
+// Strip only bounded polite wrappers; never discard travel constraints or negation.
+function tokenize300(raw){
+ let n=norm(raw);
+ for(let i=0;i<3;i++){
+  const next=n.replace(/^(?:لو سمحت|لو سمحتوا|ممكن اعرف|ممكن اسال|عايز اعرف|عاوز اعرف|حابب اعرف|حابه اعرف|من فضلك|معلش|بعد اذنك|لو تكرمت|لو تكرمتم) /,'').replace(/ (?:لو سمحت|لو سمحتوا|من فضلك|بعد اذنك|لو تكرمت|لو تكرمتم)$/,'');
+  if(next===n)break;n=next;
+ }return n;
+}
 async function localTopic300(raw,scope){
  const normalized=tokenize300(raw);
  // Obvious catalogue commands use the existing parser immediately; don't
