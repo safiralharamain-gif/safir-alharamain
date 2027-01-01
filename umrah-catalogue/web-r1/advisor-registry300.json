@@ -1,0 +1,1052 @@
+{
+  "schema": 1,
+  "reviewState": "approved",
+  "sections": [
+    {
+      "id": "home",
+      "name": "مستشار سفير الحرمين",
+      "source": "services/how-we-work.html",
+      "welcome": "نورت سفير، بتدور على رحلة معينة؟",
+      "paths": [
+        "index.html",
+        "services/index.html",
+        "services/contact.html",
+        "services/download.html"
+      ],
+      "status": "approved",
+      "base": "home"
+    },
+    {
+      "id": "umrah",
+      "name": "مستشار العمرة",
+      "source": "services/how-we-work.html",
+      "welcome": "تحب أساعدك تختار عمرة تناسبك؟",
+      "paths": [
+        "services/umrah-enquiry.html",
+        "services/gift.html"
+      ],
+      "status": "approved",
+      "base": "umrah"
+    },
+    {
+      "id": "hajj",
+      "name": "مستشار الحج",
+      "source": "services/hajj.html",
+      "welcome": "تحب تعرف الفرق بين مستويات الحج؟",
+      "paths": [
+        "services/hajj.html"
+      ],
+      "status": "approved",
+      "base": "hajj"
+    },
+    {
+      "id": "domestic",
+      "name": "مستشار سفير الرحلات",
+      "source": "services/travel.html",
+      "welcome": "تحب أرشحلك رحلة تناسب ميزانيتك وأسرتك؟",
+      "paths": [
+        "services/travel.html",
+        "services/archive.html"
+      ],
+      "status": "approved",
+      "base": "domestic"
+    },
+    {
+      "id": "hotel",
+      "name": "مستشار سفير الفنادق",
+      "source": "services/hotels.html",
+      "welcome": "تحب أساعدك تختار مكان الإقامة؟",
+      "paths": [
+        "services/hotels.html"
+      ],
+      "status": "approved",
+      "base": "hotel"
+    },
+    {
+      "id": "flight",
+      "name": "مستشار سفير الطيران",
+      "source": "services/flights.html",
+      "welcome": "تحب أساعدك في اختيار الطيران؟",
+      "paths": [
+        "services/flights.html"
+      ],
+      "status": "approved",
+      "base": "flight"
+    },
+    {
+      "id": "transport",
+      "name": "مستشار سفير النقل",
+      "source": "services/transport.html",
+      "welcome": "رايح فين وعاوز عربية ولا باص؟",
+      "paths": [
+        "services/transport.html"
+      ],
+      "status": "approved",
+      "base": "transport"
+    },
+    {
+      "id": "summer",
+      "name": "مستشار سفير المصيف",
+      "source": "services/stay-preview.html",
+      "welcome": "عاوز مصيف ولا فيلا للعيلة؟",
+      "paths": [
+        "services/stay-preview.html"
+      ],
+      "status": "approved",
+      "base": "summer"
+    },
+    {
+      "id": "visa",
+      "name": "مستشار التأشيرات",
+      "source": "services/visa.html",
+      "welcome": "تحب تسأل عن تأشيرة لدولة معينة؟",
+      "paths": [
+        "services/visa.html",
+        "services/barcode.html"
+      ],
+      "status": "approved",
+      "base": "visa"
+    },
+    {
+      "id": "store",
+      "name": "مستشار متجر سفير",
+      "source": "services/store.html",
+      "welcome": "تحب أساعدك تجهز مستلزمات السفر؟",
+      "paths": [
+        "services/store.html"
+      ],
+      "status": "approved",
+      "base": "store"
+    },
+    {
+      "id": "guide",
+      "name": "مستشار الحرمين",
+      "source": "services/haramain-guide.html",
+      "welcome": "تحب تعرف إيه عن رحلتك؟",
+      "paths": [
+        "services/haramain-guide.html",
+        "services/faq.html",
+        "services/guides.html",
+        "services/how-we-work.html",
+        "services/booking-conditions.html",
+        "services/about.html",
+        "services/blog.html"
+      ],
+      "status": "approved",
+      "base": "guide"
+    },
+    {
+      "id": "company",
+      "name": "مستشار شركات السياحة",
+      "source": "services/how-we-work.html",
+      "welcome": "تحب تعرف إزاي تختار الشركة والبرنامج؟",
+      "paths": [],
+      "status": "approved",
+      "base": "company"
+    },
+    {
+      "id": "contact",
+      "name": "مستشار سفير الحرمين",
+      "source": "services/contact.html",
+      "welcome": "تحب تتواصل مع فريق سفير؟",
+      "paths": [],
+      "status": "approved",
+      "base": "contact"
+    }
+  ],
+  "topics": [
+    {
+      "id": "how-safir",
+      "scope": "home",
+      "action": "answer",
+      "source": "services/how-we-work.html",
+      "headings": [
+        "١. دوّر وقارن براحتك",
+        "٢. اختار واحكيلنا محتاج إيه",
+        "٣. نراجع التفاصيل مع الشركة"
+      ],
+      "aliases": [
+        "سفير بيشتغل ازاي",
+        "انتو بتشتغلوا ازاي",
+        "ازاي سفير بيساعدني",
+        "ايه طريقه شغل سفير",
+        "كيف نعمل"
+      ],
+      "groups": [
+        [
+          "سفير",
+          "انتو"
+        ],
+        [
+          "بتشتغلوا",
+          "بيشتغل",
+          "شغلكم"
+        ],
+        [
+          "ازاي",
+          "ايه"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "booking-responsibility",
+      "scope": "home",
+      "action": "answer",
+      "source": "services/how-we-work.html",
+      "headings": [
+        "٤. اعرف هتحجز مع مين وهتدفع إيه"
+      ],
+      "aliases": [
+        "الحجز مع سفير ولا الشركه",
+        "مين اللي بيأكد الحجز",
+        "انا هحجز مع مين",
+        "مين المسؤول عن الرحله"
+      ],
+      "groups": [
+        [
+          "حجز",
+          "الحجز",
+          "هحجز"
+        ],
+        [
+          "مين",
+          "مع مين"
+        ],
+        [
+          "سفير",
+          "الشركه",
+          "مسؤول",
+          "المسؤول"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "custom-request",
+      "scope": "home",
+      "action": "answer",
+      "source": "services/how-we-work.html",
+      "headings": [
+        "٢. اختار واحكيلنا محتاج إيه"
+      ],
+      "aliases": [
+        "لو مش لاقي رحله مناسبه اعمل ايه",
+        "لو مش لاقي برنامج اعمل ايه",
+        "ممكن اطلب رحله خاصه",
+        "ازاي اطلب برنامج على مزاجي"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "complaint",
+      "scope": "home",
+      "action": "answer",
+      "source": "services/how-we-work.html",
+      "headings": [
+        "لو حصل تغيير أو عندك شكوى"
+      ],
+      "aliases": [
+        "عندي شكوى اعمل ايه",
+        "ازاي اقدم شكوى",
+        "لو حصلت مشكله في الرحله",
+        "اشتكي فين"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "hajj-levels",
+      "scope": "hajj",
+      "action": "answer",
+      "source": "services/hajj.html",
+      "headings": [
+        "الحج البري",
+        "الحج الاقتصادي",
+        "الحج خمس نجوم وVIP"
+      ],
+      "aliases": [
+        "ايه الفرق بين مستويات الحج",
+        "ايه انواع الحج عندكم",
+        "عندكم انواع حج ايه",
+        "الحج عندكم مستوياته ايه"
+      ],
+      "groups": [
+        [
+          "الحج",
+          "حج"
+        ],
+        [
+          "مستويات",
+          "مستوياته",
+          "انواع",
+          "فرق"
+        ],
+        [
+          "ايه",
+          "الفرق",
+          "عندكم"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "hajj-apply",
+      "scope": "hajj",
+      "action": "answer",
+      "source": "services/hajj.html",
+      "headings": [
+        "استفسار عن برنامج الحج"
+      ],
+      "aliases": [
+        "ازاي استفسر عن الحج",
+        "ازاي اقدم استفسار حج",
+        "عاوز اسال عن الحج",
+        "استفسار حج ازاي"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "flight-ticket",
+      "scope": "flight",
+      "action": "answer",
+      "source": "services/flights.html",
+      "headings": [
+        "ذهاب أو ذهاب وعودة",
+        "شروط التذكرة"
+      ],
+      "aliases": [
+        "في تذاكر ذهاب بس",
+        "عندكم طيران ذهاب وعوده",
+        "ينفع طيران ذهاب بس",
+        "ايه شروط التذكره",
+        "وزن الشنط بيتحدد ازاي",
+        "ازاي اعرف وزن الشنط"
+      ],
+      "groups": [
+        [
+          "تذكره",
+          "تذاكر",
+          "طيران",
+          "الشنط"
+        ],
+        [
+          "ذهاب",
+          "عوده",
+          "الشروط",
+          "شروط",
+          "وزن"
+        ],
+        [
+          "ازاي",
+          "هل",
+          "ينفع",
+          "ايه",
+          "عندكم"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "flight-group",
+      "scope": "flight",
+      "action": "answer",
+      "source": "services/flights.html",
+      "headings": [
+        "سفر المجموعات"
+      ],
+      "aliases": [
+        "بتحجزوا طيران للمجموعات",
+        "طيران للمجموعات ينفع",
+        "عندكم تذاكر للمجموعات"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "transport-car",
+      "scope": "transport",
+      "action": "answer",
+      "source": "services/transport.html",
+      "headings": [
+        "سيارة أو ليموزين",
+        "باص وحافلات",
+        "اختار وسيلة النقل المناسبة"
+      ],
+      "aliases": [
+        "عندكم عربيات بسواق",
+        "ايه وسائل النقل",
+        "عندكم ليموزين",
+        "عندكم باص للمجموعات",
+        "ايه انواع النقل"
+      ],
+      "groups": [
+        [
+          "نقل",
+          "النقل",
+          "ليموزين",
+          "باص",
+          "عربيات"
+        ],
+        [
+          "ايه",
+          "عندكم",
+          "انواع",
+          "ينفع"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "airport-transfer",
+      "scope": "transport",
+      "action": "answer",
+      "source": "services/transport.html",
+      "headings": [
+        "انتقالات المطار"
+      ],
+      "aliases": [
+        "ازاي احجز عربيه للمطار",
+        "عندكم توصيل للمطار",
+        "ينفع توصيل من المطار",
+        "عاوز اعرف انتقالات المطار"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "visa-countries",
+      "scope": "visa",
+      "action": "answer",
+      "source": "services/visa.html",
+      "headings": [
+        "السعودية",
+        "الإمارات والبحرين وعمان"
+      ],
+      "aliases": [
+        "بتعملوا تاشيرات لدول ايه",
+        "ايه الدول اللي عندكم تاشيراتها",
+        "عندكم تاشيره الامارات",
+        "عندكم تاشيرات السعوديه"
+      ],
+      "groups": [
+        [
+          "تاشيرات",
+          "تاشيره",
+          "التاشيرات"
+        ],
+        [
+          "دول",
+          "السعوديه",
+          "الامارات",
+          "البحرين",
+          "عمان"
+        ],
+        [
+          "ايه",
+          "عندكم",
+          "بتعملوا"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "barcode-steps",
+      "scope": "visa",
+      "action": "answer",
+      "source": "services/barcode.html",
+      "headings": [
+        "نوع الرحلة",
+        "مراجعة الورق المطلوب",
+        "متابعة الإجراء"
+      ],
+      "aliases": [
+        "الباركود بيتعمل ازاي",
+        "ازاي اطلع باركود",
+        "ايه الورق المطلوب للباركود",
+        "ايه خطوات الباركود"
+      ],
+      "groups": [
+        [
+          "باركود",
+          "الباركود"
+        ],
+        [
+          "ازاي",
+          "ايه",
+          "خطوات",
+          "ورق",
+          "الورق"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "stay-kinds",
+      "scope": "summer",
+      "action": "answer",
+      "source": "services/stay-preview.html",
+      "headings": [
+        "شاليهات وشقق مصيفية",
+        "فلل ومنازل عطلات",
+        "قرى سياحية ومنتجعات"
+      ],
+      "aliases": [
+        "ايه انواع المصيف",
+        "عندكم فلل وشاليهات",
+        "المصيف عندكم ايه",
+        "ايه انواع الاقامه في المصيف"
+      ],
+      "status": "pending",
+      "reason": "صفحة المصيف معاينة بلا canonical معتمد؛ لا تُسحب معرفة منها حاليًا.",
+      "sourceType": "heading"
+    },
+    {
+      "id": "hotel-kinds",
+      "scope": "hotel",
+      "action": "answer",
+      "source": "services/hotels.html",
+      "headings": [
+        "الفنادق",
+        "المنتجعات",
+        "الشقق الفندقية"
+      ],
+      "aliases": [
+        "عندكم حجوزات فنادق ولا شقق",
+        "ايه انواع الاقامه",
+        "عندكم شقق فندقيه",
+        "ايه اماكن الاقامه عندكم"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "store-other",
+      "scope": "store",
+      "action": "answer",
+      "source": "services/store.html",
+      "headings": [
+        "محتاج حاجة مش موجودة؟"
+      ],
+      "aliases": [
+        "لو حاجه مش موجوده في المتجر اعمل ايه",
+        "عندكم توصيل مستلزمات السفر",
+        "اسال عن مستلزم مش موجود",
+        "ازاي اسال عن التوصيل"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "gift-umrah",
+      "scope": "umrah",
+      "action": "answer",
+      "source": "services/gift.html",
+      "headings": [
+        "جهّز طلب هدية العمرة"
+      ],
+      "aliases": [
+        "ازاي اهدي عمره",
+        "ينفع اهدي عمره لحد",
+        "ممكن اعمل هديه عمره لحد",
+        "ايه خطوات اهداء العمره"
+      ],
+      "groups": [
+        [
+          "عمره",
+          "العمره"
+        ],
+        [
+          "اهدي",
+          "اهداء",
+          "هديه"
+        ],
+        [
+          "ازاي",
+          "ينفع",
+          "ممكن",
+          "ايه"
+        ]
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "makkah-hira",
+      "scope": "guide",
+      "action": "answer",
+      "source": "services/haramain-guide.html",
+      "headings": [
+        "حي حراء الثقافي",
+        "جبل النور"
+      ],
+      "aliases": [
+        "ايه حي حراء الثقافي",
+        "ايه جبل النور",
+        "اعرف ايه عن جبل النور",
+        "ايه مزارات حراء"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "madinah-quba",
+      "scope": "guide",
+      "action": "answer",
+      "source": "services/haramain-guide.html",
+      "headings": [
+        "مسجد قباء",
+        "مقصد قباء"
+      ],
+      "aliases": [
+        "ايه مسجد قباء",
+        "ايه مقصد قباء",
+        "اعرف ايه عن مسجد قباء",
+        "ايه مزارات قباء"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "domestic-compare",
+      "scope": "domestic",
+      "action": "answer",
+      "source": "services/travel.html",
+      "headings": [
+        "قارن الأسعار المعلنة واحسب البنود المعروفة"
+      ],
+      "aliases": [
+        "ازاي اقارن اسعار الرحلات الداخليه",
+        "المقارنه في الرحلات الداخليه بتتحسب ازاي",
+        "ايه اساس مقارنه الرحلات الداخليه"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "safir-help",
+      "scope": "home",
+      "action": "answer",
+      "source": "services/how-we-work.html",
+      "headings": [
+        "٥. إحنا معاك في الاستفسار والمتابعة"
+      ],
+      "aliases": [
+        "سفير بيساعدني بعد الاستفسار ازاي",
+        "ازاي اتابع مع سفير",
+        "ممكن سفير يساعدني في المتابعه"
+      ],
+      "status": "approved",
+      "sourceType": "heading"
+    },
+    {
+      "id": "about",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "من نحن؟"
+      ],
+      "aliases": [
+        "من نحن؟",
+        "مين انتو",
+        "مين انتم",
+        "مين سفير",
+        "من نحن",
+        "ايه سفير",
+        "سفير عباره عن ايه",
+        "ايه هو سفير",
+        "ايه شركه سفير"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "services",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "إيه الخدمات؟"
+      ],
+      "aliases": [
+        "إيه الخدمات؟",
+        "ايه هي الخدمات",
+        "ايه الخدمات اللي عندكم",
+        "عندكم خدمات ايه",
+        "بتقدموا ايه",
+        "انتو بتقدموا ايه",
+        "بتعملوا ايه",
+        "خدمات سفير ايه"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "extras",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "إيه الخدمات الإضافية؟"
+      ],
+      "aliases": [
+        "إيه الخدمات الإضافية؟",
+        "ايه الخدمات الاضافيه",
+        "فيه خدمات تانيه",
+        "الاضافات ايه"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "booking",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "إزاي أحجز؟"
+      ],
+      "aliases": [
+        "إزاي أحجز؟",
+        "ازاي احجز الرحله",
+        "ازاي احجز العمره",
+        "احجز ازاي",
+        "الحجز ازاي",
+        "ايه خطوات الحجز",
+        "طريقه الحجز",
+        "اعمل حجز ازاي"
+      ],
+      "status": "approved",
+      "groups": [
+        [
+          "احجز",
+          "الحجز",
+          "هحجز"
+        ],
+        [
+          "ازاي",
+          "طريقه",
+          "خطوات"
+        ]
+      ]
+    },
+    {
+      "id": "cancellation",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "هل ينفع تغيير أو إلغاء الحجز؟"
+      ],
+      "aliases": [
+        "هل ينفع تغيير أو إلغاء الحجز؟",
+        "هل ينفع الغي الحجز",
+        "ينفع الغي الحجز",
+        "اقدر الغي الحجز",
+        "ينفع اغير الحجز",
+        "ينفع الغي الرحله",
+        "ينفع الغي حجزي",
+        "ممكن الغي الحجز",
+        "الغاء الحجز ازاي",
+        "ازاي الغي الحجز"
+      ],
+      "status": "approved",
+      "groups": [
+        [
+          "الغي",
+          "الغاء",
+          "اغير",
+          "تغيير"
+        ],
+        [
+          "الحجز",
+          "الرحله",
+          "حجزي"
+        ],
+        [
+          "ينفع",
+          "ازاي",
+          "اقدر",
+          "ممكن"
+        ]
+      ]
+    },
+    {
+      "id": "installment",
+      "scope": "umrah",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "هل فيه تقسيط؟"
+      ],
+      "aliases": [
+        "هل فيه تقسيط؟",
+        "في تقسيط",
+        "فيه تقسيط",
+        "هل في تقسيط",
+        "بتقسطوا",
+        "عندكم تقسيط",
+        "ينفع التقسيط",
+        "ممكن اقسط"
+      ],
+      "status": "approved",
+      "groups": [
+        [
+          "تقسيط",
+          "اقسط",
+          "بتقسطوا"
+        ],
+        [
+          "في",
+          "فيه",
+          "هل",
+          "ممكن",
+          "عندكم",
+          "ينفع"
+        ]
+      ]
+    },
+    {
+      "id": "family",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "هل فيه برامج للعائلات؟"
+      ],
+      "aliases": [
+        "هل فيه برامج للعائلات؟",
+        "في برامج للعائلات",
+        "فيه برامج للعائلات",
+        "عندكم رحلات عائليه",
+        "في رحلات للاسر"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "group",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "هل فيه عروض للمجموعات؟"
+      ],
+      "aliases": [
+        "هل فيه عروض للمجموعات؟",
+        "في عروض للمجموعات",
+        "فيه عروض للمجموعات",
+        "عندكم عروض للمجموعات",
+        "في خصم للمجموعات"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "visa",
+      "scope": "visa",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "إيه خطوات التأشيرة؟"
+      ],
+      "aliases": [
+        "إيه خطوات التأشيرة؟",
+        "التاشيره بتتعمل ازاي",
+        "ازاي اقدم على التاشيره"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "passport",
+      "scope": "visa",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "إيه مستندات استخراج الجواز؟"
+      ],
+      "aliases": [
+        "إيه مستندات استخراج الجواز؟",
+        "ايه اوراق استخراج الجواز",
+        "ايه اوراق الباسبور",
+        "ايه مستندات جواز السفر",
+        "محتاج ايه عشان اعمل جواز سفر",
+        "اطلع باسبور ازاي"
+      ],
+      "status": "approved",
+      "groups": [
+        [
+          "الجواز",
+          "الباسبور",
+          "جواز السفر"
+        ],
+        [
+          "اوراق",
+          "مستندات",
+          "استخراج",
+          "اطلع"
+        ],
+        [
+          "ازاي",
+          "ايه",
+          "محتاج"
+        ]
+      ]
+    },
+    {
+      "id": "payment",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/faq.html",
+      "headings": [
+        "إيه وسائل الدفع؟"
+      ],
+      "aliases": [
+        "إيه وسائل الدفع؟",
+        "ايه طرق الدفع",
+        "هدفع ازاي",
+        "ادفع ازاي",
+        "ممكن ادفع بالفيزا",
+        "الدفع ازاي",
+        "طريقه الدفع"
+      ],
+      "status": "approved",
+      "groups": [
+        [
+          "الدفع",
+          "ادفع",
+          "هدفع"
+        ],
+        [
+          "ازاي",
+          "ايه",
+          "طريقه",
+          "طرق",
+          "وسائل"
+        ]
+      ]
+    },
+    {
+      "id": "refund",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/booking-conditions.html",
+      "headings": [
+        "هستردّ فلوسي إزاي؟"
+      ],
+      "aliases": [
+        "هستردّ فلوسي إزاي؟",
+        "استرد فلوسي ازاي",
+        "ازاي ارجع فلوسي",
+        "فلوسي هترجع ازاي",
+        "ارجع المبلغ ازاي",
+        "شروط الاسترداد"
+      ],
+      "status": "approved",
+      "groups": [
+        [
+          "فلوسي",
+          "المبلغ",
+          "الاسترداد"
+        ],
+        [
+          "ارجع",
+          "استرد",
+          "هسترد",
+          "هترجع",
+          "ازاي"
+        ]
+      ]
+    },
+    {
+      "id": "discount",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/booking-conditions.html",
+      "headings": [
+        "كارت خصم أو عرض خاص"
+      ],
+      "aliases": [
+        "كارت خصم أو عرض خاص",
+        "استخدم كارت الخصم ازاي",
+        "ازاي استخدم كارت الخصم",
+        "كارت الخصم بيشتغل ازاي",
+        "شروط كارت الخصم"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "receipt",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/booking-conditions.html",
+      "headings": [
+        "السداد والإيصال"
+      ],
+      "aliases": [
+        "السداد والإيصال",
+        "هل فتح الواتساب معناه الحجز اتاكد",
+        "الواتساب مش معناه حجز",
+        "استلم ايصال ازاي",
+        "ايه اثبات الدفع",
+        "اثبات الحجز ايه"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "change",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/booking-conditions.html",
+      "headings": [
+        "أغيّر الاسم أو الموعد؟"
+      ],
+      "aliases": [
+        "أغيّر الاسم أو الموعد؟",
+        "ازاي اغير الاسم",
+        "ممكن اغير الموعد",
+        "ينفع اغير المعاد",
+        "اغير موعد السفر ازاي"
+      ],
+      "status": "approved"
+    },
+    {
+      "id": "cancelled",
+      "scope": "home",
+      "action": "answer",
+      "sourceType": "details",
+      "source": "services/booking-conditions.html",
+      "headings": [
+        "الرحلة اتغيّرت أو اتلغت"
+      ],
+      "aliases": [
+        "الرحلة اتغيّرت أو اتلغت",
+        "الرحله اتلغت اعمل ايه",
+        "الرحله اتغيرت اعمل ايه",
+        "لو الرحله اتلغت",
+        "ماذا لو اتلغت الرحله"
+      ],
+      "status": "approved"
+    }
+  ]
+}
