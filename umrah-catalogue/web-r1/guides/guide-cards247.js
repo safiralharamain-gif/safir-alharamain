@@ -42,7 +42,7 @@ const idPattern=/^[A-Za-z0-9_-]{1,120}$/;
 const num=new Map((W.SafirNumberLedger206?.entries||[]).filter(x=>Array.isArray(x)&&idPattern.test(x[0])&&Number.isSafeInteger(x[1])));
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const price=n=>typeof n==='number'&&Number.isFinite(n)&&n>0&&n<=100000000;
-const photo=id=>{const p=W.SafirStableTripPhoto235?.(id);return typeof p==='string'&&/^card-photos234\/\d{3}\.webp$/.test(p)?p:'hero31/makkah-city-384.webp'};
+const photo=o=>{const p=W.SafirStableTripPhoto235?.(o);return typeof p==='string'&&/^card-photos234\/\d{3}\.webp$/.test(p)?p:'hero31/makkah-city-384.webp'};
 function icon(){const box=D.createElementNS('http://www.w3.org/2000/svg','svg');box.setAttribute('viewBox','0 0 24 24');box.setAttribute('width','19');box.setAttribute('height','19');box.setAttribute('fill','none');box.setAttribute('stroke','currentColor');box.setAttribute('stroke-width','1.8');box.setAttribute('aria-hidden','true');for(const [x,y] of [[6,12],[18,5],[18,19]]){const c=D.createElementNS(box.namespaceURI,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','2.5');box.append(c)}for(const [x1,y1,x2,y2] of [[8,10.6,15.5,6.5],[8,13.4,15.5,17.5]]){const l=D.createElementNS(box.namespaceURI,'line');for(const [k,v] of Object.entries({x1,y1,x2,y2}))l.setAttribute(k,v);box.append(l)}return box}
 function render({o,v,firm,root,date,fresh,valid,stale,changed}) {
  if(!idPattern.test(v.id))throw Error('invalid programme');
@@ -51,7 +51,7 @@ function render({o,v,firm,root,date,fresh,valid,stale,changed}) {
  const guard=e=>{if(!fresh()||!valid(o)){e.preventDefault();stale();return false}return true};
  const art=node('div',null,'guideTripArt247'),photoLink=node('a',null,'guideTripPhoto247'),im=node('img');
  photoLink.href=target.href;photoLink.setAttribute('aria-label','افتح تفاصيل '+(v.title||'برنامج عمرة'));photoLink.addEventListener('click',guard);
- im.src=new URL(photo(v.id),root).href;im.alt='صورة توضيحية للعمرة، مش صورة الفندق';im.loading='lazy';im.decoding='async';photoLink.append(im);art.append(photoLink);
+ im.src=new URL(photo(o),root).href;im.alt='صورة توضيحية للعمرة، مش صورة الفندق';im.loading='lazy';im.decoding='async';photoLink.append(im);art.append(photoLink);
  const copy=cleanTitle238(o,{title:v.title,makkah:v.hotel,date,period:v.period,days:v.days});
  const summary=node('div',null,'guideTripSummary247');
  summary.append(node('h3',copy.trip),...(copy.hotel?[node('span',copy.hotel,'guideTripHotel247')]:[]),node('span',date||v.period,'guideTripDate247'),node('span',v.days?v.days+' يومًا':'المدة عند الاستفسار','guideTripDuration247'));

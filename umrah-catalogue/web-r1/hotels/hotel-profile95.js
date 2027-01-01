@@ -209,7 +209,7 @@ function adviserAirport124(o,want){
 }
 function adviserSeason124(o,v){return v==='الكل'||normalize([o.title,o.period,o.season].join(' ')).includes(normalize(v))}
 function hotelTripArt235(o,r,price){
- const file=g.SafirStableTripPhoto235?.(o.id);if(!file||!/^card-photos234\/[\w.-]+\.webp$/.test(file))return null;
+ const file=g.SafirStableTripPhoto235?.(o);if(!file||!/^card-photos234\/[\w.-]+\.webp$/.test(file))return null;
  const art=el('div','hotelTripArt235'),im=el('img','hotelTripImage235');im.src=new URL(file,ROOT).href;im.alt='صورة توضيحية للعمرة، مش للفندق';im.loading='lazy';im.decoding='async';
  const content=el('div','hotelTripText235'),title=adviserTitle124(o.title)||'برنامج عمرة';
  content.append(el('strong','hotelTripTitle235',title),el('span','hotelTripDate235',iso(o.start)?dateLabel(o.start):adviserTitle124(o.period)||'الموعد عند الاستفسار'),el('span','hotelTripDays235',Number.isInteger(o.days)&&o.days>0?daysCount180(o.days):'المدة عند الاستفسار'),el('b','hotelTripPrice235',price));

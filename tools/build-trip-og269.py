@@ -121,11 +121,15 @@ def render(o):
  stream=io.BytesIO();im.save(stream,'JPEG',quality=92,subsampling=0,optimize=True);b=stream.getvalue();h=hashlib.sha256(b).hexdigest()
  dest=P/'trip'/o['id']/f'preview-{h[:16]}.jpg';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(b)
  return {'identityPin':o['identityPin'],'pricePin':o['pricePin'],'quad':o['quad'],'number':o['number'],'starting':o['starting'],'path':'/'+str(dest.relative_to(ROOT)),'sha256':h,'width':W,'height':H,'bytes':len(b),'source':o['file'],'ref':o['ref'],'companyLogo':logoPins[o['id']]['logo'] if stamp else ''}
-only='--logos-only' in sys.argv
-pins=json.loads((ROOT/'tools/trip-og-pins269.json').read_text())['pins'] if only else {}
+only='--logos-only' in sys.argv;changed='--changed-only' in sys.argv
+rebuild=set(models.get('rebuildIds',[])) if changed else set()
+pins=json.loads((ROOT/'tools/trip-og-pins269.json').read_text())['pins'] if only or changed else {}
 for o in models['programs']:
  assert isinstance(o['quad'],(int,float)) and o['quad']>0 and re.fullmatch(r'[a-f0-9]{16}',o['pricePin'])
  if only and o['id'] not in logoPins:continue
+ if changed and o['id'] not in rebuild:
+  prev=pins.get(o['id']);assert prev and all(prev[k]==o[k] for k in ('identityPin','pricePin','quad','number'))
+  continue
  pins[o['id']]=render(o)
 (ROOT/'tools/trip-og-pins269.json').write_text(json.dumps({'schema':1,'pins':pins},ensure_ascii=False,separators=(',',':'))+'\n')
 print(len(pins),sum(x['bytes'] for x in pins.values()))

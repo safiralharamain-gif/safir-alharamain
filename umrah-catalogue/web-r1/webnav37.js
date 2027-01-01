@@ -141,7 +141,7 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
   const clean=x=>String(typeof safePublicText100==='function'?safePublicText100(x):x??'').trim().slice(0,120);
   const url=ROOT+'?trip='+encodeURIComponent(o.id);if(canon&&canon.href!==url)canon.href=url;
   const desc=[window.SafirProgramReference173?.number?.(o)?'رقم البرنامج: '+window.SafirProgramReference173.number(o):'',clean(companyName(o)),clean(o.period||o.start),clean(o.hotel)?'مكة: '+clean(o.hotel):'',clean(o.madina)?'المدينة: '+clean(o.madina):'','شوف باقي التفاصيل على سفير.'].filter(Boolean).join(' | ').slice(0,280);
-  const pinned=window.SafirTripPreview204?.image?.(o),photo=window.SafirStableTripPhoto235?.(o.id),valid=typeof photo==='string'&&/^card-photos234\/\d{3}\.webp$/.test(photo);
+  const pinned=window.SafirTripPreview204?.image?.(o),photo=window.SafirStableTripPhoto235?.(o),valid=typeof photo==='string'&&/^card-photos234\/\d{3}\.webp$/.test(photo);
   const hd=valid&&window.SafirCardPhotoHD253?.[photo],candidate=typeof hd==='string'&&/^card-photos253-hd\/\d{3}\.webp$/.test(hd)?hd:photo;
   const image=pinned||(valid?ROOT+candidate:orig['og:image']),type=pinned||!valid?'image/jpeg':'image/webp';
   const values={'og:title':t,'og:description':desc,'og:url':window.SafirTripPreview204?.url?.(o)||url,'og:image':image,'og:image:type':type,'og:image:width':type==='image/jpeg'?'1200':null,'og:image:height':type==='image/jpeg'?'630':null,'og:image:alt':'عمرة مع سفير الحرمين','twitter:title':t,'twitter:description':desc,'twitter:image':image};

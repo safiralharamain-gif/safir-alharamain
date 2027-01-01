@@ -5,7 +5,7 @@ const DateFacts276=require('../umrah-catalogue/web-r1/duration119.js');
 const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 function hash64(value){let h=14695981039346656037n;for(let i=0;i<value.length;i++)h=BigInt.asUintN(64,(h^BigInt(value.charCodeAt(i)))*1099511628211n);return h}
 function shortRef(id){if(!ID.test(id))return '';let v=hash64(id)&((1n<<50n)-1n),out='';const abc='0123456789ABCDEFGHJKMNPQRSTVWXYZ';for(let i=0;i<10;i++){out=abc[Number(v&31n)]+out;v>>=5n}return 'SF-'+out}
-function identityPin(o){const fields=['id','title','company','start','returnDate','end','period','days','hotel','madina'];return hash64(JSON.stringify(fields.map(k=>o?.[k]??null))).toString(16).padStart(16,'0')}
+function identityPin(o){const fields=['id','title','company','start','returnDate','end','period','days','hotel','madina'];const values=fields.map(k=>o?.[k]??null);if(typeof o?.designPhoto==='string'&&o.designPhoto)values.push(o.designPhoto);return hash64(JSON.stringify(values)).toString(16).padStart(16,'0')}
 function pricePin(o){return hash64(JSON.stringify([o?.prices?.[0]??null,o?.estimateOnly106??null,o?.included??null,o?.excluded??null,o?.notes??null,o?.airfareBasisEGP??null,o?.priceState??null])).toString(16).padStart(16,'0')}
 function publicText(v){
  return String(v??'').replace(/[٠-٩۰-۹]/g,d=>String(d.charCodeAt(0)&15))
