@@ -1,0 +1,1874 @@
+{
+  "schema": 1,
+  "rule": "Public canonical pages, including non-indexed pages with the public advisor or explicitly reviewed source. No training from unreviewed pages; review additions. Reviewed means linked FAQ or policy topics, not all page content approved.",
+  "pages": [
+    {
+      "path": "guides/hamsa-half-year-qasr-alolayan/index.html",
+      "title": "عمرة نصف العام – قصر العليان | مراجعة البرنامج المعلن | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/index.html",
+      "title": "أدلة اختيار برامج العمرة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-bavly-qasr-alolayan-january-20-2027-12-days/index.html",
+      "title": "عمرة 20 يناير 2027 من برج العرب – قصر العليان 12 يومًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-first-mas-prestige-january-29-2027/index.html",
+      "title": "عمرة 29 يناير 2027 – برستيج المشاعر وجراند ميلينيوم | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-first-mas-shawwal-march-24-2027/index.html",
+      "title": "عمرة شوال 24 مارس 2027 – سويس أوتيل المقام | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-maalem-yaqootah-january-21-2027/index.html",
+      "title": "عمرة 21 يناير 2027 من القاهرة – ياقوتة الطلائع | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-mahmoud-lamar-february-13-2027/index.html",
+      "title": "عمرة رمضان 13 فبراير 2027 – لمار وختام مكة بدون قطار | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-mahmoud-shohada-february-23-2027/index.html",
+      "title": "عمرة رمضان 23 فبراير 2027 – الشهداء وختام مكة بالسحور | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-mahmoud-shohada-january-30-2027/index.html",
+      "title": "عمرة 30 يناير 2027 من القاهرة – الشهداء وإعمار رويال | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-manasek-anjum-february-4-2027/index.html",
+      "title": "عمرة شعبان ورمضان 4 فبراير 2027 – أنجم وديار عجوة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-manasek-last-10-february-28-2027/index.html",
+      "title": "عمرة العشر الأواخر 28 فبراير 2027 – أنجم وأنوار المدينة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-safa-fairmont-january-23-2027/index.html",
+      "title": "عمرة صفا تورز 23 يناير 2027 – فيرمونت برج الساعة وأنوار المدينة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-snood-rayyan-january-21-2027/index.html",
+      "title": "عمرة 21 يناير 2027 بالتقسيط – سنود الريان وجوهرة الرشيد | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-true-dream-full-ramadan-february-12-2027/index.html",
+      "title": "عمرة رمضان كامل من 12 فبراير إلى 17 مارس 2027 – سدرة العالمي | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-true-dream-rotana-january-28-2027/index.html",
+      "title": "عمرة نصف العام 28 يناير 2027 – روتانا جبل عمر والمنى كريم | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-true-dream-shaaban-ramadan-february-2-2027/index.html",
+      "title": "عمرة شعبان واستقبال رمضان 2 فبراير 2027 – النخبة وسما الذهبي | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/program-true-dream-short-january-22-2027/index.html",
+      "title": "عمرة نصف العام 22 يناير 2027 – 6 أيام وموفنبيك هاجر | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/umrah-15-days/index.html",
+      "title": "عمرة 15 يومًا: ازاي تقارن البرامج | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/umrah-from-alexandria/index.html",
+      "title": "عمرة من الإسكندرية وبرج العرب | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/umrah-from-cairo/index.html",
+      "title": "عمرة من القاهرة ومطار القاهرة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/umrah-installments/index.html",
+      "title": "عمرة بالتقسيط: احسب المقدم والقسط قبل الحجز | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/umrah-ramadan/index.html",
+      "title": "عمرة رمضان: استقبال الشهر أو رمضان كامل أو العشر الأواخر | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "guides/umrah-shaaban/index.html",
+      "title": "عمرة شعبان واستقبال رمضان | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/index.html",
+      "title": "استكشف فنادق الحرمين | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-andalus-advertised/index.html",
+      "title": "مجموعة الأندلس – خيار إقامة غير محدد | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-ansar-golden-tulip/index.html",
+      "title": "فندق الأنصار جولدن توليب | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-harithia-advertised/index.html",
+      "title": "فندق الحارثية | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-marsa-advertised/index.html",
+      "title": "فندق المرسى | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-mokhtara-golden/index.html",
+      "title": "فندق المختارة الذهبي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-mokhtara-international/index.html",
+      "title": "فندق المختارة العالمي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-mokhtara-western/index.html",
+      "title": "فندق المختارة الغربي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/al-muna-kareem/index.html",
+      "title": "فندق المنى كريم | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/anwar-al-madinah-movenpick/index.html",
+      "title": "فندق أنوار المدينة موفنبيك | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/arkan-al-manar/index.html",
+      "title": "فندق أركان المنار | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/burj-mawaddah/index.html",
+      "title": "فندق برج مودة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/diyar-ajwa-hilton/index.html",
+      "title": "فندق هيلتون ديار عجوة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/diyar-al-madina/index.html",
+      "title": "فندق ديار المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/durrat-al-madinah/index.html",
+      "title": "فندق درة المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/emaar-elite/index.html",
+      "title": "فندق إعمار إيليت | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/emaar-royal/index.html",
+      "title": "فندق إعمار رويال | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/emaar-taiba/index.html",
+      "title": "فندق إعمار طيبة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/gewar-al-andalus/index.html",
+      "title": "فندق جوار الأندلس | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/grand-millennium-al-haram/index.html",
+      "title": "فندق جراند ميلينيوم الحرم | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/grand-plaza-advertised/index.html",
+      "title": "فندق جراند بلازا | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/grand-plaza-al-madina/index.html",
+      "title": "فندق جراند بلازا المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/jawharat-al-rasheed/index.html",
+      "title": "فندق جوهرة الرشيد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/manazel-al-falah-golden/index.html",
+      "title": "فندق منازل الفلاح الذهبي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/manazel-al-taqwa/index.html",
+      "title": "فندق منازل التقوى | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/maysan-al-harithia/index.html",
+      "title": "فندق ميسان الحارثية | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/maysan-al-taqwa/index.html",
+      "title": "فندق ميسان التقوى | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/maysan-rehab-al-mysk/index.html",
+      "title": "فندق ميسان رحاب المسك | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/mokhtara-advertised/index.html",
+      "title": "مجموعة المختارة – خيار إقامة غير محدد | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/nada-al-salam/index.html",
+      "title": "فندق ندى السلام | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/nusk-al-madinah/index.html",
+      "title": "فندق نسك المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/peninsula-worth/index.html",
+      "title": "فندق ورث بنسولا | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/peninsula-worth-madinah-advertised/index.html",
+      "title": "فندق بيننسولا وورث المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/plaza-inn-ohud/index.html",
+      "title": "فندق بلازا إن أحد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/qasr-al-ansar-golden-tulip/index.html",
+      "title": "فندق قصر الأنصار جولدن توليب | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/rehab-al-misk-advertised/index.html",
+      "title": "فندق رحاب المسك | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/roaa-al-andalus/index.html",
+      "title": "فندق رؤى الأندلس | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/rotana-al-mysk/index.html",
+      "title": "فندق روتانا المسك | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/sama-al-dhahabi/index.html",
+      "title": "فندق سما الذهبي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/sedra-madinah/index.html",
+      "title": "فندق سدرة المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/shadha-regency-advertised/index.html",
+      "title": "فندق شذى ريجينسي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/shaza-regency-advertised/index.html",
+      "title": "فندق شذا ريجنسي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/shaza-regency-plaza/index.html",
+      "title": "فندق شذا ريجنسي بلازا المدينة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/the-venue-al-harithia/index.html",
+      "title": "فندق ذا فينيو الحارثية | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/madinah/wafadah-al-zahra/index.html",
+      "title": "فندق وفادة الزهراء | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/abraj-al-nawazi/index.html",
+      "title": "فندق أبراج النوازي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/abraj-al-qaswa/index.html",
+      "title": "فندق أبراج القصواء | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/address-ajyad/index.html",
+      "title": "فندق العنوان أجياد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/afaq-al-sud/index.html",
+      "title": "فندق آفاق السد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/afaq-al-sud-beer-ballilah-advertised/index.html",
+      "title": "فندق آفاق السد (بئر بليلة) | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/ajyad-makkah-advertised/index.html",
+      "title": "أجياد مكة – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-ardh-al-mutamyzah-advertised/index.html",
+      "title": "الأرض المتميزة – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-marwa-rayhaan/index.html",
+      "title": "فندق المروة ريحانة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-massa-alayam/index.html",
+      "title": "فندق الماسة الأيام | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-massa-bader/index.html",
+      "title": "فندق الماسة بدر | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-massa-dar-al-faizeen/index.html",
+      "title": "فندق الماسة دار الفائزين | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-massa-grand/index.html",
+      "title": "فندق الماسة جراند | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-nokhba-1-ajyad/index.html",
+      "title": "فندق النخبة 1 (أجياد) | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-nokhba-advertised/index.html",
+      "title": "النخبة – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-olayan-grand/index.html",
+      "title": "فندق العليان جراند | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-safwah-royale-orchid/index.html",
+      "title": "فندق الصفوة رويال أوركيد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-safwah-third-tower/index.html",
+      "title": "فندق الصفوة البرج الثالث | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-safwah-tower-3-advertised/index.html",
+      "title": "فندق الصفوة برج 3 | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-safwah-towers-advertised/index.html",
+      "title": "أبراج الصفوة – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/al-shohada/index.html",
+      "title": "فندق الشهداء | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/anjum-advertised/index.html",
+      "title": "فندق أنجم | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/anjum-makkah/index.html",
+      "title": "فندق أنجم مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/anwar-mahbas/index.html",
+      "title": "فندق أنوار المحبس | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/ard-al-juman-advertised/index.html",
+      "title": "فندق أرض الجمان | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/ard-al-juman-al-hadeeth-advertised/index.html",
+      "title": "فندق أرض الجمان الحديث | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/bab-al-multazam-concorde/index.html",
+      "title": "فندق باب الملتزم كونكورد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/badr-al-massa-advertised/index.html",
+      "title": "فندق بدر الماسة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/batoul-ajyad/index.html",
+      "title": "فندق بتول أجياد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/borj-al-deafah/index.html",
+      "title": "فندق برج الضيافة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/durrat-al-munawwarah/index.html",
+      "title": "فندق درة المنورة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/emaar-afaq-al-sud-advertised/index.html",
+      "title": "فندق إعمار آفاق السد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/emaar-grand/index.html",
+      "title": "فندق إعمار جراند | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/ewaa-al-manara/index.html",
+      "title": "فندق المنارة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/fairmont-clock-royal-tower/index.html",
+      "title": "فندق فيرمونت برج الساعة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/hilton-suites-jabal-omar/index.html",
+      "title": "فندق هيلتون سويتس مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/hilton-swiss-makkah-advertised/index.html",
+      "title": "هيلتون سويس مكة – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/jawharat-diyar-al-matar-advertised/index.html",
+      "title": "جوهرة ديار المطر – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/jumeirah-advertised/index.html",
+      "title": "فندق جميرا | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/kudi-advertised/index.html",
+      "title": "كدي – اسم إقامة يحتاج تأكيدًا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/kudi-tower/index.html",
+      "title": "فندق كدي تاور | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/lamar-advertised/index.html",
+      "title": "فندق لمار | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/luluat-al-tawheed-advertised/index.html",
+      "title": "فندق لؤلؤة التوحيد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/makkah-towers/index.html",
+      "title": "فندق أبراج مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/manazil-al-ain-advertised/index.html",
+      "title": "فندق منازل العين | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/maysan-al-maqam/index.html",
+      "title": "فندق ميسان المقام | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/maysan-al-moltazem/index.html",
+      "title": "فندق ميسان الملتزم | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/movenpick-hajar/index.html",
+      "title": "فندق موفنبيك هاجر مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/nawazi-towers/index.html",
+      "title": "فندق أبراج نوازي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/palestine-makkah/index.html",
+      "title": "فندق فلسطين | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/prestige-al-mashaer/index.html",
+      "title": "فندق برستيج المشاعر | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/qasr-al-olayan/index.html",
+      "title": "فندق قصر العليان | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/rayhan-al-mashaer/index.html",
+      "title": "فندق ريحان المشاعر | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/rihanat-al-mashaer-advertised/index.html",
+      "title": "فندق ريحانة المشاعر | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/rotana-jabal-omar/index.html",
+      "title": "فندق روتانا جبل عمر | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/safwat-al-bait-2/index.html",
+      "title": "فندق صفوة البيت 2 | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/saja-makkah/index.html",
+      "title": "فندق سجى مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/saraya-al-misk/index.html",
+      "title": "فندق سرايا المسك | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/sedra-alalami-advertised/index.html",
+      "title": "فندق سدرة العالمي | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/sedra-alalami-tara-advertised/index.html",
+      "title": "فندق سدرة العالمي (تارا) | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/sedra-alalami-tara-ajyad-advertised/index.html",
+      "title": "فندق سدرة العالمي (تارا أجياد) | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/shurakaa-al-khair-advertised/index.html",
+      "title": "فندق شركاء الخير | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/shurakaa-al-khair-ajyad/index.html",
+      "title": "فندق شركاء الخير أجياد | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/shurfat-al-talayie-ri-bakhsh/index.html",
+      "title": "فندق شرفة الطلائع – ريع بخش | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/sidrat-al-ehsan/index.html",
+      "title": "فندق سدرة الإحسان | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/snood-al-rayyan/index.html",
+      "title": "فندق سنود الريان | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/swissotel-al-maqam/index.html",
+      "title": "فندق سويس أوتيل المقام | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/swissotel-makkah/index.html",
+      "title": "فندق سويس أوتيل مكة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/voco-makkah/index.html",
+      "title": "فندق فوكو إنتركونتننتال | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/wahat-al-deafah/index.html",
+      "title": "فندق واحة الضيافة | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "hotels/makkah/yaqootat-altalayie/index.html",
+      "title": "فندق ياقوتة الطلائع | دليل فنادق الحرمين – سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "index.html",
+      "title": "سفير | برامج العمرة والخدمات السياحية",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/about.html",
+      "title": "من نحن؟ | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/advertise.html",
+      "title": "أعلن عن شركتك هنا | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/archive.html",
+      "title": "سفير الرحلات | رحلاتنا الداخلية السابقة",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/barcode.html",
+      "title": "سفير الباركود | خدمة الباركود",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-accessible-umrah.html",
+      "title": "عمرة أهدى لوالدينا وللي محتاج مساعدة حركة | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-avoid-fake-offers.html",
+      "title": "إزاي تكتشف إعلان عمرة مش مطمّن؟ | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-best-time.html",
+      "title": "أختار إمتى أطلع عمرة؟ | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-check-tour-operator.html",
+      "title": "راجع ترخيص شركة العمرة قبل التعاقد | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-find-your-gate.html",
+      "title": "اعرف طريقك في الحرم حتى لو دي أول عمرة ليك | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-from-egypt-visa.html",
+      "title": "ترتيب أوراق تأشيرة العمرة للمسافر من مصر | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-hajj-egypt-options.html",
+      "title": "من مصر للحج: اختار المسار اللي يناسبك | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-hajj-timeline.html",
+      "title": "جهّز للحج بدري: خطة على مراحل | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-haramain-transport.html",
+      "title": "هتتنقل بين جدة ومكة والمدينة بإيه؟ | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-madinah-hotel.html",
+      "title": "اختيار السكن في المدينة: خليه يساعدك على الزيارة | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-makkah-hotel.html",
+      "title": "فندق مكة: قربه للحرم مش مجرد رقم | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-makkah-visits.html",
+      "title": "جولة هادئة لمعالم مكة والمشاعر | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-packing-list.html",
+      "title": "شنطة المعتمر الذكية: اللي تحتاجه فعلًا | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-ramadan-booking.html",
+      "title": "قبل ما تحجز عمرة رمضان: ٧ أسئلة لازم تسألها | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-rawdah-visit.html",
+      "title": "زيارتك للروضة الشريفة من غير استعجال | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-tourist-visa.html",
+      "title": "تأشيرة السياحة والعمرة: الفرق اللي يهمك | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-umrah-budget.html",
+      "title": "ميزانية العمرة من أول البيت لحد الرجوع | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog-umrah-steps.html",
+      "title": "خطوات العمرة ببساطة: من الميقات للتحلل | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/blog.html",
+      "title": "مقالات ونصائح | مدونة سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/booking-conditions.html",
+      "title": "دليل الحجز والشروط | سفير الحرمين",
+      "coverage": "reviewed-live-faq",
+      "indexable": false,
+      "selfCanonical": true,
+      "questionHeadings": 12,
+      "sourceSha256": "b17431847890a6b736b1d101f09672dd2c704fbfc8435495bcc215d925510c1c"
+    },
+    {
+      "path": "services/contact.html",
+      "title": "تواصل مع سفير الحرمين | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/download.html",
+      "title": "تحميل تطبيق سفير | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/faq.html",
+      "title": "الأسئلة الشائعة | سفير الحرمين",
+      "coverage": "reviewed-live-faq",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 12,
+      "sourceSha256": "3706855aa23fe7e7d685756d07f4117eba50e6d8ad2eec3291334877564d6340"
+    },
+    {
+      "path": "services/flights.html",
+      "title": "سفير الطيران | حجز الطيران",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/gallery.html",
+      "title": "معرض رحلاتنا السابقة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/gift.html",
+      "title": "أهدي عمرة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/guides.html",
+      "title": "دليل المناسك | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/hajj.html",
+      "title": "سفير الحج | برامج الحج",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/haramain-guide.html",
+      "title": "دليل الوجهات | سفير",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/hotels.html",
+      "title": "سفير الفنادق | حجز الفنادق والإقامة",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/how-we-work.html",
+      "title": "إحنا بنشتغل إزاي؟ | سفير",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/index.html",
+      "title": "خدمات سفير الحرمين | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/privacy.html",
+      "title": "الخصوصية وشروط الاستفسار | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/stay-preview.html",
+      "title": "سفير المصيف — معاينة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": false,
+      "selfCanonical": false,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/store.html",
+      "title": "متجر سفير | مستلزمات الحج والعمرة",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/transport.html",
+      "title": "سفير النقل | النقل والليموزين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/travel.html",
+      "title": "سفير الرحلات | الرحلات السياحية الداخلية",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-7T95JxWMAzZOSHdAVycY.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 11/6 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-9vrHOgxtnndo4G2IPRxn.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 11/9 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-FAUnfkagePaZEK84gPyQ.html",
+      "title": "رحلة سابقة: رحلة خان خديجة · 12/7/2025 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-Irt3pUbiHqSWpQpeNwPh.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 3/9 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-OS3VtRED1BGHrj1DUQoa.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 1/7 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-Pa2P4hJ4ayO5CVClPgKp.html",
+      "title": "رحلة سابقة: موز بالاس (مطروح) · من مواعيد 12/6 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-RKOznlPTK2OAMZ5qkh9F.html",
+      "title": "رحلة سابقة: رحلة أفريكانو بارك · 9/6 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-SDCioIKeodJvyCsbbajf.html",
+      "title": "رحلة سابقة: موز بالاس (مطروح) · من مواعيد 22/6 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-UOQGCKKqMfkuJG2iyEi1.html",
+      "title": "رحلة سابقة: موز بالاس (مطروح) · من مواعيد 20/9 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-WeoJCTQueK8IpyzUeYHr.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 23/6 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-X6ukMnwcyZNfsK53z10W.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 19/9 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-YP4VgzapMi88i5k8XrD1.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · 3/6/2025 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-fmIlxXeqcxGKqQb7uzCR.html",
+      "title": "رحلة سابقة: رحلة اليخت · 11/7/2025 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-ihsodLsxRvsOz2nobxsz.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 2/8 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-nC56R65jbkoxVA8IDKNn.html",
+      "title": "رحلة سابقة: موز بالاس (مطروح) · أيام عيد الأضحى | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "title": "رحلة سابقة: موز بالاس (مطروح) · من مواعيد 31/8 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-trebbtcwQgd6mRb0jZii.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · 7/6/2025 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-wtTR0lgltuBwGkS9Yb6w.html",
+      "title": "رحلة سابقة: فلل للرحلات | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-xJNu45QjFemdv46Sh3U3.html",
+      "title": "رحلة سابقة: برج جوري (مطروح) · من مواعيد 9/7 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html",
+      "title": "رحلة سابقة: رحلة لاس فيجاس · 23/6/2025 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-legacy-51.html",
+      "title": "رحلة سابقة: رحلة اليخت · 6/9/2024 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-legacy-52.html",
+      "title": "رحلة سابقة: رحلة خان خديجة · 7/9/2024 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-legacy-53.html",
+      "title": "رحلة سابقة: رحلة بور سعيد · 13/9/2024 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/trip-legacy-54.html",
+      "title": "رحلة سابقة: رحلة مرسى مطروح · 13/9/2024 | سفير الرحلات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/umrah-enquiry.html",
+      "title": "استفسار حجز العمرة | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/video.html",
+      "title": "مكتبة الفيديو والبث | سفير الحرمين",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    },
+    {
+      "path": "services/visa.html",
+      "title": "سفير التأشيرات | خدمات التأشيرات",
+      "coverage": "needs-knowledge-review",
+      "indexable": true,
+      "selfCanonical": true,
+      "questionHeadings": 0,
+      "sourceSha256": null
+    }
+  ],
+  "counts": {
+    "total": 207,
+    "reviewedSources": 2,
+    "needsReview": 205
+  }
+}
