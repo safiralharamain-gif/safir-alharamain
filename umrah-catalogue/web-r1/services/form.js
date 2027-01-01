@@ -29,7 +29,7 @@ const serviceGuide222=(()=>{
   const label=D.createElement('label');label.className='wide';label.textContent='سؤال تحب نأكد لك إجابته؟ (اختياري)';
   const select=D.createElement('select');select.name='سؤال محتاج تأكيد';select.append(new Option('بدون سؤال إضافي',''));
   for(const q of list)select.append(new Option(q,q));label.append(select);
-  fields.append(label,heading('٢. بيانات التواصل معاك'),...contacts);
+  fields.append(label,heading('٢. نكلمك إزاي؟'),...contacts);
   function optionalChoice(name,caption,options){
    const l=D.createElement('label');l.textContent=caption;const s=D.createElement('select');s.name=name;s.append(new Option('بدون تفضيل',''));for(const value of options)s.append(new Option(value,value));l.append(s);return l;
   }
@@ -94,7 +94,7 @@ window.SafirServicePhoto127=(()=>{
   const manual=el('div');panel.append(textActions,manual);
   let localHistory230=null;const attachHistory230=()=>{if(current()&&!localHistory230)localHistory230=window.SafirTripFile230?.mountServiceReview(panel,host,current)};attachHistory230();if(!window.SafirTripFile230)document.addEventListener('safir-tripfile-ready230',attachHistory230,{once:true});
   function chat(asWeb,withImage=false){
-   if(!go())return;const number=String(chosenPhone());if(!/^20\d{10}$/.test(number)){status.textContent='تعذر تحميل رقم التواصل. حدّث الصفحة وحاول مرة أخرى.';return}
+   if(!go())return;const number=String(chosenPhone());if(!/^20\d{10}$/.test(number)){status.textContent='رقم التواصل محمّلش. حدّث الصفحة وجرّب تاني.';return}
    const url=(asWeb?'https://web.whatsapp.com/send?phone='+number+'&text=':'https://wa.me/'+number+'?text=')+encodeURIComponent(message);
    const link=el('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';document.body.append(link);link.click();link.remove();localHistory230?.opened();
    status.textContent=withImage?'راجع النص في المحادثة وأرفق الصورة اللي حفظتها قبل الإرسال.':'راجع النص في المحادثة واضغط إرسال بنفسك لو مناسب.';
@@ -110,7 +110,7 @@ window.SafirServicePhoto127=(()=>{
    const win=window.open('/umrah-catalogue/web-r1/print-summary224.html','_blank');if(!win){status.textContent='المتصفح منع نافذة المعاينة. اسمح بفتحها أو استخدم الصورة الاختيارية.';return}
    try{const mod=await import('/umrah-catalogue/web-r1/print-summary224.mjs?v=1');if(!current()){win.close();return}
     await mod.fillPrintWindow224(win,{title,lines:items.map(([key,value])=>key+': '+value),url:location.origin+location.pathname,valid:current});
-   }catch(_){try{win.close()}catch(_){}if(current())status.textContent='تعذر فتح ملخص الطباعة. تقدر تستخدم الصورة الاختيارية.'}
+   }catch(_){try{win.close()}catch(_){}if(current())status.textContent='ملخص الطباعة مافتحش. تقدر تستخدم الصورة لو حابب.'}
   });
   textActions.append(print);
   const imagePanel=el('div');panel.append(imagePanel);
@@ -126,11 +126,11 @@ window.SafirServicePhoto127=(()=>{
     open.disabled=openWeb.disabled=true;let saved=false;
     const payload={files:[a.file],text:message};let supported=false;try{supported=!!navigator.share&&!!navigator.canShare?.(payload)}catch{}
     share.hidden=!supported;share.addEventListener('click',async()=>{if(!go())return;try{await navigator.share(payload);if(current())imageStatus.textContent='تم فتح خيارات مشاركة الصورة والرسالة؛ لا نؤكد إرسالها.'}catch(e){if(current())imageStatus.textContent=e?.name==='AbortError'?'تم إلغاء المشاركة؛ لم نرسل شيئًا.':'المشاركة المباشرة لم تكتمل. احفظ الصورة وافتح المحادثة لإرفاقها بنفسك.'}});
-    save.addEventListener('click',()=>{if(!go())return;try{const ael=el('a');ael.href=a.data;ael.download=a.file.name;document.body.append(ael);ael.click();ael.remove();saved=true;open.disabled=openWeb.disabled=false;imageStatus.textContent='طلبنا تنزيل الصورة. افتح المحادثة بالنص الجاهز، وأرفق الصورة بعد التأكد من حفظها.'}catch{imageStatus.textContent='تعذر تنزيل الصورة؛ جرّب الحفظ مرة أخرى، أو استخدم الرسالة المراجعة بالأعلى.'}});
+    save.addEventListener('click',()=>{if(!go())return;try{const ael=el('a');ael.href=a.data;ael.download=a.file.name;document.body.append(ael);ael.click();ael.remove();saved=true;open.disabled=openWeb.disabled=false;imageStatus.textContent='طلبنا تنزيل الصورة. افتح المحادثة بالنص الجاهز، وأرفق الصورة بعد التأكد من حفظها.'}catch{imageStatus.textContent='الصورة منزلتش؛ جرّب تحفظها تاني، أو استخدم الرسالة اللي راجعتها فوق.'}});
     open.onclick=()=>{if(saved)chat(false,true)};openWeb.onclick=()=>{if(saved)chat(true,true)};openWeb.hidden=!web;
     actions.append(share,save,open,openWeb);output.append(img,actions);
     imageStatus.textContent=supported?'تقدر تشارك الصورة والرسالة معًا، أو تحفظ الصورة وتفتح المحادثة للرقم المحدد وترفقها يدويًا.':'احفظ الصورة ثم افتح المحادثة؛ النص جاهز فيها. أرفق الصورة بنفسك قبل الإرسال.';
-   }).catch(()=>{if(current()){imageStatus.textContent='تعذر تجهيز الصورة. تقدر تفتح واتساب بالرسالة اللي راجعتها بالأعلى، أو تحاول تجهيز الصورة مرة ثانية.';const retry=button('حاول تجهيز الصورة مرة ثانية');retry.onclick=loadImage;output.replaceChildren(retry)}}).finally(()=>{busy=false});
+   }).catch(()=>{if(current()){imageStatus.textContent='الصورة متجهزتش. تقدر تفتح واتساب بالرسالة اللي راجعتها بالأعلى، أو تحاول تجهيز الصورة مرة ثانية.';const retry=button('حاول تجهيز الصورة مرة ثانية');retry.onclick=loadImage;output.replaceChildren(retry)}}).finally(()=>{busy=false});
   }
   loadImage();
  }
@@ -164,5 +164,5 @@ document.body.append(n)
 
 
 /* Public sharing is optional and scoped by the module's exact route allowlist. */
-(()=>{const base='/umrah-catalogue/web-r1/services/';if(!location.pathname.startsWith(base)||document.getElementById('safirServiceShare218'))return;const script=document.createElement('script');script.id='safirServiceShare218';script.src=base+'service-share218.js?site=share218';document.head.append(script)})();
+(()=>{const base='/umrah-catalogue/web-r1/services/';if(!location.pathname.startsWith(base)||document.getElementById('safirServiceShare218'))return;const script=document.createElement('script');script.id='safirServiceShare218';script.src=base+'service-share218.js?site=language249';document.head.append(script)})();
 
