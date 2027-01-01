@@ -50,3 +50,12 @@ header.safirUnifiedHeader238 :is(summary,button,a):focus-visible{outline:2px sol
 }
 @media(max-width:350px){header.safirUnifiedHeader238 > :is(.brand,.guide-brand) .safirBrand234{width:73px!important;height:45px!important}header.safirUnifiedHeader238 > .entryBar231{gap:2px}header.safirUnifiedHeader238 .entryBar231 .entryMenuDetails231>summary{max-width:75px}}
 @media(prefers-reduced-motion:reduce){header.safirUnifiedHeader238 .entryMenuLinks231{animation:none!important;transition:none!important}}
+
+/* R266 transport: reserve the actual toolbar and stable brand/menu positions from the first paint. */
+html:not(.safirNative43):not(.safirNative235) header.safirStatic266 > .entryBar231{min-width:192px!important;min-height:46px!important}
+@media(max-width:1099px){
+ html:not(.safirNative43):not(.safirNative235) header.safirStatic266:not(.safirHydrated266) > .serviceUtility37{display:none!important}
+}
+@media(max-width:350px){html:not(.safirNative43):not(.safirNative235) header.safirStatic266 > .entryBar231{min-width:178px!important}}
+@media(min-width:1100px){html:not(.safirNative43):not(.safirNative235) body header.safirStatic266{min-height:84px}html:not(.safirNative43):not(.safirNative235) header.safirStatic266 > .entryBar231{min-width:220px!important}}
+html.safirNative43 header.safirStatic266 > :is(.serviceQuickV1,[data-service-boot266]){display:none!important}

@@ -5,7 +5,7 @@ const publicPages=new Set(['index.html','hajj.html','travel.html','hotels.html',
 const path=location.pathname;if(!path.startsWith(base))return;const slug=path.slice(base.length)||'index.html';if(!publicPages.has(slug))return;
 const h=D.querySelector('main h1');if(!h||D.querySelector('.safirPublicShare218'))return;const title=[...h.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join(' ').replace(/\s+/g,' '),url='https://safiralharamain.com'+base+slug;
 const imageURL='/umrah-catalogue/web-r1/media/og/service-'+slug.replace(/\.html$/,'')+'-254.jpg',caption=title+' | سفير — رحلة تليق بمقامك\n'+url;
-const style=D.createElement('link');style.rel='stylesheet';style.href=base+'service-share218.css?site=share254';D.head.append(style);
+if(!D.querySelector('link[href*="service-share218.css"]')){const style=D.createElement('link');style.rel='stylesheet';style.href=base+'service-share218.css?site=share254';D.head.append(style);}
 const el=(tag,text,cls)=>{const x=D.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x};
 const icon=(path)=>{const s=D.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('width','20');s.setAttribute('height','20');s.setAttribute('fill','none');s.setAttribute('stroke','currentColor');s.setAttribute('stroke-width','1.8');s.setAttribute('stroke-linecap','round');s.setAttribute('stroke-linejoin','round');s.setAttribute('aria-hidden','true');const p=D.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',path);s.append(p);return s};
 const button=(label,d)=>{const b=el('button','','safirPublicShareButton218');b.type='button';if(d)b.append(icon(d));b.append(el('span',label));return b};

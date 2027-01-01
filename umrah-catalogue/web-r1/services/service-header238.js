@@ -14,8 +14,8 @@
  const service=header.classList.contains('serviceHeader37');
  let utility=header.querySelector('.serviceUtility37');
  if(service&&!utility){utility=mk('div','serviceUtility37');header.append(utility)}
- if(!window.SafirEntryRail206&&!loaded('/entry-rail206.js'))script('entry-rail206.js?site=release238','safirEntry206');
- if(!window.SafirServiceComfort207&&!loaded('/services/service-comfort207.js'))script('services/service-comfort207.js?site=release238','safirComfort207');
+ if(!window.SafirEntryRail206&&!loaded('/entry-rail206.js'))script('entry-rail206.js?site=stable266','safirEntry206');
+ if(!window.SafirServiceComfort207&&!loaded('/services/service-comfort207.js'))script('services/service-comfort207.js?site=stable266','safirComfort207');
  const small=matchMedia('(max-width:1099px)');
  let contactOrigin=null,queued=false;
  const currentLabel=()=>header.querySelector('[data-brand234][aria-label]')?.getAttribute('aria-label')||header.querySelector('[aria-current="page"]')?.textContent.trim()||'سفير';
@@ -35,7 +35,7 @@
  function layout(){
   const bar=D.querySelector('.entryBar231'),theme=D.querySelector('.serviceTheme207');
   if(!bar)return;
-  header.classList.add('safirUnifiedHeader238');
+  header.classList.add('safirUnifiedHeader238');if(header.classList.contains('safirStatic266')&&header.querySelector('.serviceTheme207'))header.classList.add('safirHydrated266');
   if(bar.parentElement!==header)header.append(bar);
   if(theme&&theme.parentElement!==bar)bar.prepend(theme);
   compactLegacyNav();

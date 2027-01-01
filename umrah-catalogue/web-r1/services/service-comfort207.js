@@ -22,7 +22,7 @@ function wrapDetails(node,label,cls){if(!node)return null;const wrap=mk('details
 if(header.classList.contains('serviceHeader37')){
  const primary=header.querySelector('.primaryNav37');
  if(primary){const label=primary.querySelector('[aria-current="page"]')?.textContent.trim();
-  const wrap=wrapDetails(primary,'☰ القائمة','servicePrimaryWrap207');
+  const wrap=primary.closest('details.servicePrimaryWrap207')||wrapDetails(primary,'☰ القائمة','servicePrimaryWrap207');
   const summary=wrap.querySelector('summary');summary.setAttribute('aria-label','أقسام الموقع'+(label?' · '+label:''));
   D.documentElement.classList.add('safirServiceV1');
   // Keep optional account/app invitations in normal flow near the footer, not
@@ -31,14 +31,14 @@ if(header.classList.contains('serviceHeader37')){
   if(!moveRail()){const observer=new MutationObserver(()=>{if(moveRail())observer.disconnect()});observer.observe(D.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000)}
   // Preserve every original nav node and listener within the existing disclosure.
   // Desktop shortcuts are ordinary links to exact existing destinations only.
-  const quick=mk('nav','serviceQuickV1');quick.setAttribute('aria-label','روابط سريعة');
+  const quick=header.querySelector(':scope > .serviceQuickV1')||mk('nav','serviceQuickV1');quick.setAttribute('aria-label','روابط سريعة');
   const destinations=['','programs','companies'];
-  for(const section of destinations){
+  for(const section of quick.children.length?[]:destinations){
    const old=[...primary.querySelectorAll('a[href]')].find(a=>{const u=new URL(a.href,location.href);return u.origin===location.origin&&u.pathname===ROOT&&(u.searchParams.get('section')||'')===section});
    if(old){const a=mk('a','',old.textContent.trim());a.href=old.href;if(old.getAttribute('aria-current')==='page')a.setAttribute('aria-current','page');quick.append(a)}
   }
   utility.before(quick);
-  const menuTools=mk('div','serviceMenuToolsV1');wrap.append(menuTools);
+  const menuTools=wrap.querySelector(':scope > .serviceMenuToolsV1')||mk('div','serviceMenuToolsV1');if(!menuTools.parentElement)wrap.append(menuTools);
   // Keep legacy account route available without a second signup invitation
   // above the content. The actual account/download rail is the sole signup CTA.
   const movePersonalLink=()=>{const a=D.querySelector('.personal63-top-actions a.personal63-link');if(a){a.textContent='حسابي في سفير';menuTools.append(a);return true}return location.pathname.endsWith('/services/account.html')};
