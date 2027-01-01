@@ -13,7 +13,7 @@ with m.sync_playwright() as pw:
   return p.locator('.advisor296-assistant').last.inner_text()
  def state():return p.evaluate("JSON.parse(sessionStorage.getItem('safir-advisor296-guest-tab'))")
  ask('اسم غير مفهوم 01012345678');assert not state()['review'];assert not p.get_by_role('button',name='الرد مش مفيد',exact=True).count()
- p.locator('.advisor296-toolbox summary').click();p.get_by_role('button',name='اسمح بحفظ ملاحظات التحسين على جهازك').click();assert state()['reviewOpt']
+ p.locator('.advisor296-toolbox > summary').click();p.get_by_role('button',name='اسمح بحفظ ملاحظات التحسين على جهازك').click();assert state()['reviewOpt']
  ask('اسم غير مفهوم 01012345678');ask('اسم غير مفهوم 01012345678')
  s=state();assert len(s['review'])==1 and s['review'][0]['count']==2,s['review']
  assert '01012345678' not in json.dumps(s['review']) and 'اسم غير مفهوم' not in json.dumps(s['review'],ensure_ascii=False)
