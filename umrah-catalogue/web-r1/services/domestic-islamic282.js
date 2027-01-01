@@ -17,6 +17,6 @@ function badge(){const e=document.createElement('span');e.className='dxIslamicBa
 function details(r){const el=document.createElement('details');el.className='dxIslamicDetails282';const s=document.createElement('summary');s.textContent='طبيعة الرحلة والضوابط';el.append(s);const a=get(r);
  if(!a){const p=document.createElement('p');p.textContent='لسه مفيش تفاصيل معتمدة للضوابط دي. تقدر تسألنا قبل الحجز.';el.append(p);return el}
  el.append(badge());const ul=document.createElement('ul');for(const row of a.rows){const li=document.createElement('li'),b=document.createElement('b');b.textContent=row.title+': ';li.append(b,document.createTextNode(row.value));ul.append(li)}el.append(ul);const p=document.createElement('p');p.textContent='اتراجع مع إدارة سفير يوم '+a.verifiedOn;el.append(p);return el}
-function paint(ctx,x,y,w,h){ctx.save();ctx.fillStyle='#287A50';ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.min(31,Math.floor(h*.62))+'px Arial';ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+w/2,y+h/2,w-16);ctx.restore()}
+function paint(ctx,x,y,w,h){ctx.save();ctx.fillStyle='#287A50';ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff';ctx.font='bold '+Math.min(31,Math.floor(h*.62))+'px Shamel';ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,x+w/2,y+h/2,w-16);ctx.restore()}
 window.SafirDomesticIslamic282=Object.freeze({get,badge,details,paint,label});
 })();

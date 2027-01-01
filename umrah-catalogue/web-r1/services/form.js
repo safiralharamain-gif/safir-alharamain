@@ -67,12 +67,13 @@ window.SafirServicePhoto127=(()=>{
  const button=(text)=>{const b=el('button',text,'btn light');b.type='button';return b};
  async function artwork(brand,title,items){
   const portrait=await ownerPortrait220();
+  const domesticFont=brand==='سفير الرحلات';if(domesticFont){await document.fonts.load('400 28px Shamel');await document.fonts.load('700 32px Shamel')}
   const c=document.createElement('canvas');c.width=1000;c.height=460+Math.max(1,items.length)*49;
   const x=c.getContext('2d');if(!x)throw Error('canvas');
   x.fillStyle='#faf8f3';x.fillRect(0,0,c.width,c.height);x.fillStyle='#22272b';x.fillRect(0,0,1000,145);x.fillStyle='#c6a15b';x.fillRect(0,145,1000,7);
   x.direction='rtl';x.textAlign='right';x.textBaseline='middle';
-  function line(t,y,color='#22272b',size=34,weight=600){x.fillStyle=color;x.font=weight+' '+size+'px Arial, sans-serif';x.fillText(t,930,y,860)}
-  paintPortrait220(x,portrait,43,12,118);x.fillStyle='#fff';x.font='700 48px Arial, sans-serif';x.fillText('أصل المقام · '+brand,930,66,730);x.fillStyle='#f0d39a';x.font='600 26px Arial, sans-serif';x.fillText('رحلة تليق بمقامك',930,115,730);
+  function line(t,y,color='#22272b',size=34,weight=600){x.fillStyle=color;x.font=weight+' '+size+'px '+(domesticFont&&/[\u0600-\u06ff]/.test(t)?'Shamel':'Arial, sans-serif');x.fillText(domesticFont?t.replace(/·/g,'-'):t,930,y,860)}
+  paintPortrait220(x,portrait,43,12,118);x.fillStyle='#fff';x.font='700 48px '+(domesticFont?'Shamel':'Arial, sans-serif');x.fillText((domesticFont?'أصل المقام - ':'أصل المقام · ')+brand,930,66,730);x.fillStyle='#f0d39a';x.font='600 26px '+(domesticFont?'Shamel':'Arial, sans-serif');x.fillText('رحلة تليق بمقامك',930,115,730);
   line(title,205,'#896326',42,700);line('بطاقة بيانات الاستفسار · ليست عرض سعر أو حجزًا مؤكدًا',265,'#22272b',28);
   items.forEach(([k,v],i)=>{const y=300+i*49;x.fillStyle=i%2?'#f6f0e5':'#fff';x.fillRect(65,y,870,47);line(k+' : '+v,y+24,'#22272b',31,600)});
   if(!items.length)line('تفاصيل الطلب موجودة في الرسالة المراجَعة',325);
