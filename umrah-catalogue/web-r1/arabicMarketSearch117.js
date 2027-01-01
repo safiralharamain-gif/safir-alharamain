@@ -134,10 +134,12 @@ function mount(){
   if(spec.from)set('dx-from',spec.from);if(spec.to)set('dx-to',spec.to);
   if(spec.duration&&!set('dx-days',spec.duration)){const x=$('dx-days');x.append(new Option(spec.duration+' أيام (الطلب فقط)',String(spec.duration)));set('dx-days',spec.duration)}
   if(tier.value)set('dx-budget-tier',tier.value);if(spec.budget)set('dx-budget',spec.budget);
-  if(spec.adults)set('dx-family-adults',spec.adults);
+  // Apply the complete reviewed request before refreshing the calculator.
+  set('dx-family-adults',spec.adults??'');
   $('dx-search')?.dispatchEvent(new Event('input',{bubbles:true}));$('dx-budget-tier')?.dispatchEvent(new Event('input',{bubbles:true}));
-  const u=new URL(location.href);for(const k of keys){u.searchParams.delete('sentence_'+k);if(spec[k]!==undefined)u.searchParams.set('sentence_'+k,String(spec[k]))}u.searchParams.delete('offer');u.searchParams.set('sentence_apply','1');if(tier.value)u.searchParams.set('sentence_tier',tier.value);history.replaceState(history.state,'',u.href);
-  status.textContent='تم تطبيق المعايير؛ عدد الأشخاص انتقل إلى حاسبة الأسرة. المدة والسعر حسب المعلن.';
+  document.dispatchEvent(new Event('dx:sentence-applied265'));
+  const u=new URL(location.href);for(const k of keys){u.searchParams.delete('sentence_'+k);if(spec[k]!==undefined)u.searchParams.set('sentence_'+k,String(spec[k]))}u.searchParams.delete('offer');u.searchParams.set('sentence_apply','1');u.searchParams.delete('sentence_tier');if(tier.value)u.searchParams.set('sentence_tier',tier.value);history.replaceState(history.state,'',u.href);
+  status.textContent='تم تطبيق المعايير؛ الغرفة وعدد المسافرين اتنقلوا لحاسبة الأسرة.';
   if(typeof window.dxRenderFilters==='function')window.dxRenderFilters();
   review.querySelectorAll('[data-relax231]').forEach(x=>x.remove());const no=$('dx-region-result')?.textContent.includes('مفيش');if(no){for(const [label,ks] of [['وسّع الموعد فقط',['from','to']],['شيل حد الميزانية فقط',['budget','basis']],['غيّر المدة فقط',['duration']]])if(ks.some(k=>spec[k]!==undefined)){const relax=el('button',label);relax.type='button';relax.className='btn light';relax.dataset.relax231='1';relax.onclick=()=>{for(const k of ks)delete spec[k];present({criteria:spec,issues:[]});const s=review.querySelector('select');if(s)s.value=tier.value;review.querySelector('button.btn')?.click()};review.append(relax)}}
  };

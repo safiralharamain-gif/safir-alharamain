@@ -89,7 +89,7 @@ function paintPortrait220(ctx,img,x,y,size,frame='#c2a46c'){ctx.save();ctx.fillS
  const sel=$('dx-family-trip');for(const r of activeRecords){const o=document.createElement('option');o.value=r.id;o.textContent=r.title;sel.append(o)}
  let selectedFamily=null;
  function family(){selectedFamily=null;$('dx-family-request').disabled=true;
- const r=activeRecords.find(x=>x.id===sel.value);if(!r){$('dx-family-result').textContent='لا توجد رحلات حالية لحساب الأسعار.';return}
+ const r=activeRecords.find(x=>x.id===sel.value);if(!r){$('dx-family-result').textContent=activeRecords.length?'اختار رحلة عشان تحسب سعرها.':'لا توجد رحلات حالية لحساب الأسعار.';return}
  const t=$('dx-family-tier').value,[k,v]=rate(r,t),adultInput=$('dx-family-adults'),explicit=adultInput.value!==''&&adultInput.validity.valid&&Number.isInteger(Number(adultInput.value))&&Number(adultInput.value)>0, count=explicit?Number(adultInput.value):({single:1,double:2,triple:3}[t]),ages=[];let invalid=false;
  const a=[(explicit?'':'مثال فقط: ')+count+' '+(count===1?'بالغ':'بالغين')+' × '+money(v)+' = '+money(count*v)+' للبالغين فقط، '+tiers[k]];
  if(adultInput.value!==''&&!explicit){a.push('عدد البالغين الفعلي غير صالح.');invalid=true}
@@ -236,9 +236,26 @@ const matches=(r)=>{const q=normalize(search.value),b=budget.value===''?null:Num
  for(const c of cards){const r=byId.get(c.dataset.id);const meta=document.createElement('p');meta.className='dx-region-meta';meta.textContent='الانطلاق من '+govs[r.originGovernorateId]+' · '+r.originLocationPublished+' | الوجهة: '+r.destinationGovernorateIds.map(k=>govs[k]).join(' و')+(r.id==='dom-kadmar1247-kandaka-20270124'?' | مكتب الإسكندرية معلن؛ المقر الرئيسي يحتاج مراجعة السجل (ليس نقطة الانطلاق)':' | مقر الشركة: القاهرة (ليس نقطة الانطلاق)');c.querySelector('dl').before(meta);
  const bar=document.createElement('div');bar.className='dx-actions';const f=document.createElement('button');f.className='btn light';f.type='button';f.dataset.fav='';markAction220(f,'favorite','المفضلة');f.addEventListener('click',()=>{saved=saved.includes(r.id)?saved.filter(id=>id!==r.id):[...saved,r.id];updateSelection()});
  const cmp=document.createElement('button');cmp.className='btn light';cmp.type='button';cmp.dataset.cmp='';markAction220(cmp,'compare','قارن');cmp.addEventListener('click',()=>{if(!compared.includes(r.id)&&compared.length>=4){$('dx-share-status').textContent='اختار 4 برامج بحد أقصى';return}compared=compared.includes(r.id)?compared.filter(id=>id!==r.id):[...compared,r.id];updateSelection()});const imgButton=document.createElement('button');imgButton.type='button';imgButton.className='btn light';imgButton.dataset.dxImage='';markAction220(imgButton,'share','معاينة المشاركة');imgButton.setAttribute('aria-label','معاينة بطاقة المشاركة');imgButton.title='معاينة بطاقة المشاركة';imgButton.addEventListener('click',()=>imagePreview(r));const link=document.createElement('a');link.className='btn light';link.dataset.dxLink='';link.textContent='تفاصيل الرحلة';link.href=offerLink(r,tier.value);link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;e.preventDefault();if(!current(r))return;saveCurrent(r.id);history.pushState({dxDetailInPage:true,dxNavSnapshot:navSnapshot()},'',offerLink(r,tier.value));applyLink(true)});bar.append(link,f,cmp,imgButton);c.querySelector('[data-dx-request]').before(bar)}
- for(const el of [region,destgov,search,budget,show,...advanced])el.addEventListener('input',refresh);tier.addEventListener('input',updateSelection);
+ // The filter's explicit room choice is the initial calculator room; manual
+// calculator changes remain possible without silently changing search criteria.
+function syncFamilyRoom265(){
+ const room=$('dx-family-tier'), comparison=$('dx-tier'), v=tier.value;
+ if(!['single','double','triple'].includes(v))return;
+ if(room.value!==v){room.value=v;room.dispatchEvent(new Event('input',{bubbles:true}))}
+ if(comparison.value!==v){comparison.value=v;comparison.dispatchEvent(new Event('change',{bubbles:true}))}
+}
+function syncReviewedFamily265(){
+ syncFamilyRoom265();const trip=$('dx-family-trip'),visible=cards.filter(c=>!c.hidden&&current(byId.get(c.dataset.id))).map(c=>c.dataset.id);
+ if(!visible.includes(trip.value))trip.value=visible[0]||'';
+ // Programmatically setting a value doesn't fire input; recompute once after
+ // the trip, room and explicitly entered adult count are all final.
+ $('dx-family-adults').dispatchEvent(new Event('input',{bubbles:true}));
+}
+for(const el of [region,destgov,search,budget,show,...advanced])el.addEventListener('input',refresh);
+tier.addEventListener('input',()=>{updateSelection();syncFamilyRoom265()});
+document.addEventListener('dx:sentence-applied265',syncReviewedFamily265);
  for(const id of ['dx-dest','dx-origin','dx-month','dx-basis','dx-reset'])$(id).addEventListener(id==='dx-reset'?'click':'change',()=>{if(id==='dx-reset')experience.value=preferredDate.value=dateFlex.value=from.value=to.value='';refresh()});
- $('dx-region-reset').addEventListener('click',()=>{region.value=destgov.value=search.value=budget.value=show.value='';for(const el of advanced)el.value='';tier.value='double';updateSelection()});
+ $('dx-region-reset').addEventListener('click',()=>{region.value=destgov.value=search.value=budget.value=show.value='';for(const el of advanced)el.value='';tier.value='double';updateSelection();syncFamilyRoom265()});
  $('dx-region-request').addEventListener('click',()=>{const f=document.querySelector('#request form'),el=f.elements.namedItem('المحافظة / المدينة (اختياري)');if(el&&region.value){el.value=govs[region.value];el.dispatchEvent(new Event('input',{bubbles:true}))}document.querySelector('#request').scrollIntoView({block:'start'})});
  $('dx-share').addEventListener('click',async()=>{if(!compared.length){$('dx-share-status').textContent='اختار رحلات للمقارنة أولًا';return}const text=$('dx-share-text');text.value='سفير الرحلات — مقارنة الأسعار المعلنة\nالصور توضيحية للوجهات وليست صور أماكن الإقامة.\n'+compared.map(id=>{const r=byId.get(id);const credit=window.SafirDomesticVisual190?.spec(r.destination,r.property)?.credit;return r.title+' | '+r.property+' | '+(r.priceBasisConflict?'قطار القاهرة 24 يناير 2027، الإقامة 25–28 يناير':r.departureDate+' → '+r.end)+' | '+r.originLocationPublished+' | '+fmt(price(r,tier.value))+' للفرد للرحلة، التسكين '+tier.selectedOptions[0].textContent+(r.priceBasisConflict?' | القطار: أساسان معلنان 2,900 / 4,200؛ سنجل +2,000':r.priceBasis?' | النقل متغير':'')+(credit?'\nالصورة: '+credit+' · تم تصغيرها وقصها؛ المصدر: '+location.origin+location.pathname+'#dx-photo-credits':'')+'\nتفاصيل الرحلة: '+offerLink(r,tier.value)}).join('\n\n')+'\n\n'+publicNumbers().join('\n');text.hidden=false;$('dx-share-status').textContent='النص جاهز للنسخ، ولن تُرسل رسالة تلقائيًا.';
  const old=$('dx-compare-image');if(old)old.remove();const box=document.createElement('div');box.id='dx-compare-image';text.after(box);
