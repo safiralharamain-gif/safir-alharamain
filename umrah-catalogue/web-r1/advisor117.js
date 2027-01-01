@@ -7,7 +7,7 @@ const date=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(
 const pos=n=>Number.isFinite(n)&&n>0;
 const airportOf=o=>{let s=clean(o.airport);return ['برج العرب','مطار برج العرب'].includes(s)?'borg':['القاهره','مطار القاهره'].includes(s)?'cairo':''};
 const costReview=(o,partial)=>partial(o)||(/الشركة والمطار غير مذكورين/.test(String(o.flight||''))&&!/تذكرة الطيران|يشمل الطيران|شامل الطيران/.test(String(o.included||'')));
-const seasons=['رجب','شعبان','رمضان','العشر الأواخر','شوال'];
+const seasons=['رجب','شعبان','رمضان','رمضان كامل','العشر الأواخر','شوال'];
 const priorities180=Object.freeze({price:'الأوفر لنفس المدة',short:'مدة أقصر',early:'أقرب ميعاد سفر',near:'أقرب مسافة معروفة',hotel:'أعلى نجوم رسميًا للفندقين',senior:'فنادق فيها تجهيزات لسهولة الحركة حسب الإعلان',direct:'طيران مباشر حسب الإعلان',family:'فنادق فيها غرف عائلية حسب الإعلان'});
 function hotelEvidence180(o){
  const records=window.HotelSearch135?.records?.(o)||[],facts=window.SafirHotelMedia115?.officialFacts143||{};
@@ -53,7 +53,9 @@ function match(rows,x,opts={}){
   const cost=household236(o,x),{per,total,known,pending}=cost,d=near(o);if(!pos(per)||!pos(known))continue;
   if(pending||total===null){why.push('تكلفة '+(pending||x.kids+x.babies)+' من الأطفال أو الرضّع تحتاج تأكيد العمر أو السرير أو السعر؛ المبلغ المعروض للبنود المحتسبة فقط.')}
   if(x.budget!==''&&(x.basis==='total'?known:per)>+x.budget)continue;
-  if(x.season&&!clean([o.title,o.period,o.season].join(' ')).includes(clean(x.season)))continue;
+  const seasonText=clean([o.title,o.period,o.season].join(' '));
+  if(x.season==='رمضان كامل'&&!/(?:رمضان\s+(?:بالكامل|كامل|كله)|كامل\s+رمضان|طوال\s+رمضان|طول\s+رمضان)/.test(seasonText))continue;
+  if(x.season&&x.season!=='رمضان كامل'&&!seasonText.includes(clean(x.season)))continue;
   if(x.hotel&&![o.hotel,o.madina].some(v=>clean(v)===clean(x.hotel)))continue;
   if(x.company&&clean(companyName(o))!==clean(x.company))continue;
   const knownHotel=v=>typeof v==='string'&&v.trim()&&!/غير (?:معلن|محدد|معروف|مذكور|مؤكد)|يحتاج تأكيد/.test(v);if(x.destination==='مكة'&&!knownHotel(o.hotel)||x.destination==='المدينة'&&!knownHotel(o.madina))continue;
@@ -72,6 +74,7 @@ function match(rows,x,opts={}){
  const alt=alternatives.slice(0,3),altCount=new Set(alternatives.map(r=>r.o.id)).size;let by=(u,v)=>['hotel','senior','direct','family'].includes(x.priority)?v.evidence.score-u.evidence.score||u.o.days-v.o.days||u.known-v.known:x.priority==='short'?u.o.days-v.o.days||u.known-v.known:x.priority==='early'?u.o.start.localeCompare(v.o.start)||u.known-v.known:x.priority==='near'?u.d-v.d||u.known-v.known:(u.o.days-v.o.days||u.known-v.known);
  a.sort((u,v)=>by(u,v)||String(u.o.id).localeCompare(String(v.o.id)));
  const seen=new Set, chosen=[];for(let row of a){let key=[clean(row.o.hotel),clean(row.o.madina),row.o.start||clean(row.o.period),row.o.days,airportOf(row.o)].join('|');if(seen.has(key))continue;seen.add(key);chosen.push(row)}
+ if(x.priority==='price'&&x.season==='رمضان كامل'){const price=r=>x.basis==='total'?r.known:r.per;chosen.sort((a,b)=>price(a)-price(b));alternatives.sort((a,b)=>price(a)-price(b));return resultShape180(chosen,alternatives.slice(0,3),alternatives,altCount,x)}
  if(x.priority==='price'){let ds=[...new Set(chosen.map(r=>r.o.days))];let target=ds.includes(15)?15:ds[0];let same=chosen.filter(r=>r.o.days===target);return resultShape180(same,alt,alternatives,altCount,x,chosen,target)}return resultShape180(chosen,alt,alternatives,altCount,x);
 }
 function resultShape180(rows,topAlt,allAlt,altCount,x,allRows=rows,target=null){
@@ -189,7 +192,7 @@ function chatSearch296(raw){
  if(!validRoom139(r,n))return {error:trip72Occupancy114({r,a:n})};
  const x={...blank(),party:n===1?'فرد':'أسرة',adults:n,room:r,budget:c.budget!==undefined?String(c.budget):'',basis:c.basis||'person',season:c.season||'',from:c.from||'',to:c.to||'',airport:c.origin==='القاهرة'?'cairo':c.origin?'borg':'',priority:c.priority||'price',duration:c.duration||0,airportMode:c.airportMode||'required',dateMode:c.dateMode||'required',kids:c.kids||0,babies:c.babies||0,install:c.install===true,hotel:c.hotel||'',company:c.company||'',destination:c.destination||'',all:true};
  const m=match(data(),x,rules());if(m.error)return {error:m.error};
- return {matches:m.matches.map(v=>v.o.id),alternatives:m.alternatives.map(v=>v.o.id),room:r,n, note:'الأسعار للفرد في '+roomPriceLabel114(r).replace('سعر الفرد في ','')+'؛ '+(c.basis==='total'?'الترشيح على إجمالي البالغين اللي اخترته. ':'')+'التوافر والتكلفة النهائية عند الاستفسار.'};
+ return {matches:m.matches.map(v=>v.o.id),alternatives:m.alternatives.map(v=>v.o.id),room:r,n, note:(c.season==='رمضان كامل'?'البرامج المعلنة باسم رمضان كامل؛ راجع تاريخ السفر والعودة الفعلي لأن الاسم مش ضمان إن الرحلة تشمل كل يوم من الشهر. ':'')+'الأسعار للفرد في '+roomPriceLabel114(r).replace('سعر الفرد في ','')+'؛ '+(c.basis==='total'?'الترشيح على إجمالي البالغين اللي اخترته. ':'')+'التوافر والتكلفة النهائية عند الاستفسار.'};
 }
 function chatCard296(id,r=0){
  if(!/^[A-Za-z0-9_-]{1,120}$/.test(id)||![0,1,2].includes(r)||window.SafirControl81&&!window.SafirControl81.fresh())return null;
