@@ -8,7 +8,7 @@ const num=new Map((W.SafirNumberLedger206?.entries||[]).filter(x=>Array.isArray(
 const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 const price=n=>typeof n==='number'&&Number.isFinite(n)&&n>0&&n<=100000000;
 const photo=o=>{const p=W.SafirStableTripPhoto235?.(o);return typeof p==='string'&&/^card-photos234\/\d{3}\.webp$/.test(p)?p:'hero31/makkah-city-384.webp'};
-function icon(){const box=D.createElementNS('http://www.w3.org/2000/svg','svg');box.setAttribute('viewBox','0 0 24 24');box.setAttribute('width','19');box.setAttribute('height','19');box.setAttribute('fill','none');box.setAttribute('stroke','currentColor');box.setAttribute('stroke-width','1.8');box.setAttribute('aria-hidden','true');for(const [x,y] of [[6,12],[18,5],[18,19]]){const c=D.createElementNS(box.namespaceURI,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','2.5');box.append(c)}for(const [x1,y1,x2,y2] of [[8,10.6,15.5,6.5],[8,13.4,15.5,17.5]]){const l=D.createElementNS(box.namespaceURI,'line');for(const [k,v] of Object.entries({x1,y1,x2,y2}))l.setAttribute(k,v);box.append(l)}return box}
+function icon(){const box=D.createElement('template');box.innerHTML=W.SafirActionIcon315?.('share')||'';return box.content.firstElementChild||D.createTextNode('')}
 let previewJob311=null,previewRevision311='',dialog311=null,dialogURL311='',shareSerial311=0;
 function guidePreview311(root,revision){
  if(!/^[a-f0-9]{64}$/.test(revision||''))return Promise.reject(Error('release'));

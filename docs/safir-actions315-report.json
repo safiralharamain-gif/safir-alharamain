@@ -1,0 +1,101 @@
+{
+  "build": 315,
+  "baseline": 314,
+  "before": {
+    "favorite": {
+      "count": 24,
+      "distinctShapes": 1,
+      "mirroredFists": 0,
+      "minHitBox": [
+        46,
+        46
+      ]
+    },
+    "compare": {
+      "count": 24,
+      "distinctShapes": 1,
+      "mirroredFists": 0,
+      "minHitBox": [
+        46,
+        46
+      ]
+    },
+    "comment": {
+      "count": 24,
+      "distinctShapes": 1,
+      "mirroredFists": 0,
+      "minHitBox": [
+        46,
+        46
+      ]
+    },
+    "share": {
+      "count": 30,
+      "distinctShapes": 2,
+      "mirroredFists": 0,
+      "minHitBox": [
+        44,
+        44
+      ]
+    }
+  },
+  "after": {
+    "favorite": {
+      "count": 24,
+      "distinctShapes": 1,
+      "mirroredFists": 0,
+      "minHitBox": [
+        46,
+        46
+      ]
+    },
+    "compare": {
+      "count": 24,
+      "distinctShapes": 1,
+      "mirroredFists": 24,
+      "minHitBox": [
+        46,
+        46
+      ]
+    },
+    "comment": {
+      "count": 24,
+      "distinctShapes": 1,
+      "mirroredFists": 0,
+      "minHitBox": [
+        46,
+        46
+      ]
+    },
+    "share": {
+      "count": 30,
+      "distinctShapes": 1,
+      "mirroredFists": 0,
+      "minHitBox": [
+        44,
+        44
+      ]
+    }
+  },
+  "combinations": 30,
+  "widths": [
+    320,
+    390,
+    1440
+  ],
+  "themes": [
+    "day",
+    "night"
+  ],
+  "routes": [
+    "catalogue",
+    "favorites",
+    "detail",
+    "domestic",
+    "guide"
+  ],
+  "allCatalogueProgramsPerWidth": 369,
+  "verifiedHotelSearchOffers": 8,
+  "guides": 7,
+  "scope": "Local browser using exact checkout/fixture data, no real messages or account writes. Actual Android still unverified."
+}
