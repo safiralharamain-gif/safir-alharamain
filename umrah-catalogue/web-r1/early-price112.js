@@ -33,7 +33,7 @@ function sync(){
  const amount=mk('span','earlyPriceAmount112');amount.append(mk('b','earlyPriceValue112',price),mk('small','earlyPriceUnit112',roomPriceLabel114(r)));
  const note=mk('small','earlyPriceNote112',warning||'راجع السعر والتوفر مع الشركة.');
  const visual=mk('span','earlyPriceVisual205');
- visual.innerHTML=window.SafirHotelPhoto115?.compactVisual200(o,'hotel',r)||window.SafirHotelPhoto115?.compactVisual200(o,'madina',r)||'<span><img src="hero31/makkah-city-384.webp" alt="صورة توضيحية لمكة وليست للفندق" loading="lazy" decoding="async"><small>مكة · صورة عامة</small></span>';
+ visual.innerHTML=window.SafirHotelPhoto115?.compactVisual200(o,'hotel',r)||window.SafirHotelPhoto115?.compactVisual200(o,'madina',r)||'<span><img src="hero31/makkah-city-384.webp" alt="مكة المكرمة" loading="lazy" decoding="async"><small>مكة · صورة عامة</small></span>';
  a.append(visual,copy,amount,note);
  a.addEventListener('click',e=>{if(!freshCurrent()||!defaultContext()){e.preventDefault();clear();return}const now=offers(r).find(x=>x.id===o.id);if(!now||snapshot115(now)!==leadSnapshot||priceDisplay106(now,r)!==price||priceCaution95(now)!==warning||room!==r){e.preventDefault();lastReady=false;sync();if(typeof notice==='function')notice('تم تحديث العرض، راجع السعر الحالي قبل المتابعة.');return}if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||typeof go!=='function'||!activeBooking112(o.id))return;e.preventDefault();const old=trip72States.get(o.id);trip72States.set(o.id,trip81Norm(old?{...old,r,quote:null,fromLink:false}:{r,a:1,pay:'ask',quote:null,fromLink:false}));go('details',o.id)});
  a.addEventListener('pointerdown',()=>{holdUntil187=Date.now()+15000});a.addEventListener('focusin',()=>{holdUntil187=Date.now()+15000});

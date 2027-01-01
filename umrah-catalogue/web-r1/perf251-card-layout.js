@@ -13,7 +13,7 @@ function asset(o){const stable=W.SafirStableTripPhoto235?.(o.id);if(typeof stabl
 W.SafirTripPhoto235=asset;
 function ribbon(o){const r=W.programThumb106?.ribbonStatus195(o);if(!r)return '';let l=r.text;if(['near','travel'].includes(r.kind))l=l.replace(/ على السفر$/,'');return '<small class="safirCardRibbon234" data-program-ribbon195="'+E(r.kind)+'" title="'+E(r.title)+'">'+E(l)+'</small>'}
 function discountRibbon237(o){try{const api=W.SafirDiscount237;if(!api||typeof api.ownerOffer!=='function'||api.ownerOffer(o))return '';const status=api.publicStatus(o);return status?.eligible===true&&status.ribbon==='يوجد خصم'?'<span class="safirDiscountRibbon237" aria-label="يوجد خصم">يوجد خصم</span>':''}catch(_){return ''}}
-function photo(o){return '<div class="safirCardPhoto234"><img src="'+E(asset(o))+'" alt="صورة توضيحية للعمرة، مش للفندق" loading="lazy" decoding="async"></div>'}
+function photo(o){return '<div class="safirCardPhoto234"><img src="'+E(asset(o))+'" alt="صورة العمرة" loading="lazy" decoding="async"></div>'}
 const asciiDigits238=x=>String(x).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
 const normTitle238=x=>asciiDigits238(x).normalize('NFKC').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/\s+/g,' ').trim();
 const escRE238=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -86,7 +86,7 @@ if(typeof oldDetails==='function')W.details=function(o){
  const p=t.content,head=p.querySelector('.detailHead219'),summary=p.querySelector('.tripDetailSummary219');
  if(head&&summary){
   const n=trip72State(o).r,box=D.createElement('div');box.className='safirDetailPhoto235 safirCard235 safirDetailArt237';box.dataset.safirTone238=String(tone238(o));box.dataset.offer234=o.id;
-  box.innerHTML='<div class="safirCardArt234"><div class="shopArtwork110">'+photo(o)+discountRibbon237(o)+summaryArt(o,n)+'</div>'+actions(o)+'</div><small class="safirDetailArtCaption237">صورة توضيحية <a href="'+E(asset(o))+'" target="_blank" rel="noopener">شوف الصورة كاملة</a></small>';
+  box.innerHTML='<div class="safirCardArt234"><div class="shopArtwork110">'+photo(o)+discountRibbon237(o)+summaryArt(o,n)+'</div>'+actions(o)+'</div><small class="safirDetailArtCaption237"><a href="'+E(asset(o))+'" target="_blank" rel="noopener">شوف الصورة كاملة</a></small>';
   const heroTitle=box.querySelector('.safirCardSummary234 strong');heroTitle?.setAttribute('role','heading');heroTitle?.setAttribute('aria-level','1');
   const heroPrice=box.querySelector('.safirPrice235'),heroRoom=box.querySelector('.safirCardSummary234>small:not(.safirCardRibbon234)');
   const oldPrice=summary.querySelector('[data-detail-price219]'),oldRoom=summary.querySelector('[data-detail-room219]');

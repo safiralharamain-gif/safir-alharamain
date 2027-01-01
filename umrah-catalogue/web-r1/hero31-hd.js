@@ -27,19 +27,19 @@
  document.head.append(rules);
  const orig=hero132Pictures;
  const art={
-  makkah:{file:'hero31/makkah-city-384.webp',wide:'hero31/makkah-city-768.webp',alt:'مكة المكرمة – صورة للحرم وليست فندقًا'},
-  madina:{file:'hero31/madina-city-384.webp',wide:'hero31/madina-city-768.webp',alt:'المدينة المنورة – صورة للمسجد النبوي وليست فندقًا'},
-  bus:{file:'hero31/road-205-384.webp',wide:'hero31/road-205-768.webp',alt:'صورة توضيحية للسفر البري؛ ليست وسيلة نقل رحلة بعينها'},
-  coast:{file:'hero31/coast-205-384.webp',wide:'hero31/coast-205-768.webp',alt:'صورة عامة لوجهة ساحلية؛ ليست إعلان رحلة'},
+  makkah:{file:'hero31/makkah-city-384.webp',wide:'hero31/makkah-city-768.webp',alt:'الحرم المكي'},
+  madina:{file:'hero31/madina-city-384.webp',wide:'hero31/madina-city-768.webp',alt:'المسجد النبوي'},
+  bus:{file:'hero31/road-205-384.webp',wide:'hero31/road-205-768.webp',alt:'السفر البري'},
+  coast:{file:'hero31/coast-205-384.webp',wide:'hero31/coast-205-768.webp',alt:'الرحلات الساحلية'},
   brand:{file:'media/og/safir.jpg',alt:'صورة تعريفية لهوية سفير الحرمين'}
  };
  const slideArt=[
   ['makkah','madina'],['brand'],['makkah','madina'],['makkah'],['bus'],['brand'],['madina','makkah'],['madina'],['bus','makkah'],['brand'],['makkah'],['madina'],['makkah','madina'],['bus'],['coast'],['bus'],['makkah'],['madina'],['bus'],['brand']
  ];
- function caption(keys){if(keys.length===2&&keys.every(k=>k==='makkah'||k==='madina'))return 'صور عامة للحرمين، وليست صور الفنادق';if(keys.length===2)return 'صور توضيحية للسفر ومكة، وليست تفاصيل رحلة بعينها';return({makkah:'صورة عامة لمكة المكرمة',madina:'صورة عامة للمدينة المنورة',bus:'صورة توضيحية للسفر البري',coast:'صورة عامة لوجهة ساحلية',brand:'هوية سفير الحرمين'})[keys[0]]}
+ function caption(keys){if(keys.length===2&&keys.every(k=>k==='makkah'||k==='madina'))return 'مكة والمدينة';if(keys.length===2)return 'رحلتك لمكة';return({makkah:'مكة المكرمة',madina:'المدينة المنورة',bus:'السفر البري',coast:'الرحلات الساحلية',brand:'هوية سفير الحرمين'})[keys[0]]}
  function pict(key){const a=art[key]||art.brand;const responsive=a.wide?' srcset="'+a.file+' 384w, '+a.wide+' 768w" sizes="(max-width: 649px) 45vw, (max-width: 1049px) 52vw, 640px"':'';return '<picture data-art="'+key+'"><img data-safir-hero205 src="'+a.file+'"'+responsive+' alt="'+a.alt+'" width="768" height="480" loading="eager" decoding="async"></picture>'}
  function improve(i){if(i<3)return orig(i);const keys=slideArt[i-3]||['brand'];return '<figure class="hero132-feature hero205-feature"><div class="hero205-frame'+(keys.length>1?' hero205-double':'')+'">'+keys.map(pict).join('')+'</div><figcaption>'+caption(keys)+'</figcaption></figure>'}
  hero132Pictures=improve;
- document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.hasAttribute('data-safir-hero205'))return;const f=img.closest('.hero205-feature');if(img.dataset.hero205Fallback==='1'){img.hidden=true;return}img.dataset.hero205Fallback='1';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=art.brand.file;img.alt=art.brand.alt;img.parentElement.dataset.art='brand';if(f){const cap=f.querySelector('figcaption');if(cap)cap.textContent='صور عامة توضيحية لهوية سفير'}},true);
+ document.addEventListener('error',e=>{const img=e.target;if(!(img instanceof HTMLImageElement)||!img.hasAttribute('data-safir-hero205'))return;const f=img.closest('.hero205-feature');if(img.dataset.hero205Fallback==='1'){img.hidden=true;return}img.dataset.hero205Fallback='1';img.removeAttribute('srcset');img.removeAttribute('sizes');img.src=art.brand.file;img.alt=art.brand.alt;img.parentElement.dataset.art='brand';if(f){const cap=f.querySelector('figcaption');if(cap)cap.textContent='سفير الحرمين'}},true);
  const holder=document.querySelector('#heroR4 .hero131-pictures');if(holder&&heroIndexR4>=3)holder.innerHTML=improve(heroIndexR4);
 })();

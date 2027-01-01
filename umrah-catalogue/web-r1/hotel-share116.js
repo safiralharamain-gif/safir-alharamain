@@ -44,7 +44,7 @@ async function build(s){await contactsForHotelShare();const registry=window.Safi
  if(photo)try{picture=await image(BASE+photo.thumb)}catch(_){}
  const hasPhoto=!!picture;
  if(!picture){const file=id.startsWith('madina:')?'madina-city-768.webp':'makkah-city-768.webp';try{picture=await image(BASE+'hero31/'+file);cityPicture=true}catch(_){}}
- const disclosure=hasPhoto?(photo.coverCaption||photo.caption):'صورة '+(id.startsWith('madina:')?'المدينة':'مكة')+' التوضيحية، ليست الفندق';
+ const disclosure=hasPhoto?(photo.coverCaption||photo.caption):(id.startsWith('madina:')?'المدينة المنورة · منظر عام':'مكة المكرمة · منظر عام');
  const portrait=await ownerPortrait220();const c=D.createElement('canvas');c.width=1200;const x=c.getContext('2d');
  // Keep the exact available address on the card; split wrapping lines without an ellipsis.
  const confirmedAddress=rows.filter(v=>v.label==='عنوان الفندق').map(v=>v.value);const knownAddress=uniq(confirmedAddress.length?confirmedAddress:address).filter(v=>!/(?:يحتاج|غير متاح|غير مذكور|لم يتوفر)/.test(v));const addressLines=knownAddress.flatMap(v=>wrap(x,v,32));
@@ -71,7 +71,7 @@ function closePreview(){if(previewURL){URL.revokeObjectURL(previewURL);previewUR
 function save(v){if(v.key!==currentKey())return false;const url=URL.createObjectURL(v.blob),a=D.createElement('a');a.href=url;a.download=v.file.name;D.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);return true}
 function openPreview(v){
  closePreview();previewValue=v;const d=el('dialog','hotelSharePreview122');preview=d;d.setAttribute('aria-label',v.title);
- const head=el('h2','',v.title),note=el('p','',v.hasPhoto?'صورة واجهة تاريخية وليست صورة الغرفة. راجعها قبل المشاركة.':v.displayOnlyPhoto?'صور الواجهة متاحة للعرض مع المصدر والترخيص، لكن لم نعتمد صورة لإعادة المشاركة ضمن البطاقة. دي بطاقة معلومات، وليست صورة الفندق.':v.cityPicture?'صورة توضيحية للمدينة المقدسة، وليست صورة الفندق. راجع العنوان والتفاصيل والمصادر المرفقة.':'لم تتوفر صورة حقيقية مسموح باستخدامها. هذه بطاقة معلومات، وليست صورة للفندق.');
+ const head=el('h2','',v.title),note=el('p','',v.hasPhoto?'واجهة الفندق وقت التصوير.':v.displayOnlyPhoto?'صور الفندق متاحة في صفحته.':v.cityPicture?'منظر عام للمدينة مع بيانات الفندق.':'بيانات الفندق.');
  const figure=el('figure'),img=el('img'),cap=el('figcaption','',v.hasPhoto?'معاينة الصورة والتفاصيل':'معاينة البطاقة المعلوماتية');previewURL=URL.createObjectURL(v.blob);img.src=previewURL;img.alt=cap.textContent;figure.append(img,cap);
  const t=el('textarea');t.value=v.caption;t.readOnly=true;t.setAttribute('aria-label','تفاصيل الفندق والرابط');const actions=el('div','shareActions122'),a=el('button','outline',v.hasPhoto?'حفظ الصورة':'حفظ البطاقة'),copy=el('button','outline','نسخ التفاصيل والرابط'),send=el('button','gold',v.hasPhoto?'مشاركة الصورة والتفاصيل':'مشاركة البطاقة والتفاصيل'),close=el('button','outline','إغلاق'),link=el('button','outline','نسخ الرابط فقط (بدون صورة)'),out=el('p','status','راجع المعاينة أولاً؛ لم يتم حفظ أو إرسال أي شيء.');out.setAttribute('role','status');
  for(const btn of [a,copy,send,close,link])btn.type='button';

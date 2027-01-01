@@ -61,12 +61,12 @@ if(src?.schema===1&&Array.isArray(src.entries)&&src.entries.length<=500){
 const city=id=>id.startsWith('hotel:')?'مكة المكرمة':'المدينة المنورة';
 // Existing Safir hero city originals, reused in the public UI only at the owner's request.
 // Never registered as hotel photos or eligible for derivative/export sharing.
-const cityVisual189=Object.freeze({hotel:Object.freeze({file:'hero31/makkah-city-384.webp',large:'hero31/makkah-city-768.webp',width:384,height:240,label:'صورة توضيحية لمكة، وليست صورة الفندق'}),madina:Object.freeze({file:'hero31/madina-city-384.webp',large:'hero31/madina-city-768.webp',width:384,height:229,label:'صورة توضيحية للمدينة، وليست صورة الفندق'})});
+const cityVisual189=Object.freeze({hotel:Object.freeze({file:'hero31/makkah-city-384.webp',large:'hero31/makkah-city-768.webp',width:384,height:240,label:'مكة المكرمة · منظر عام'}),madina:Object.freeze({file:'hero31/madina-city-384.webp',large:'hero31/madina-city-768.webp',width:384,height:229,label:'المدينة المنورة · منظر عام'})});
 function cityForIdentity189(id){return ID.test(String(id||''))?(String(id).startsWith('hotel:')?'hotel':'madina'):null}
 function cityFields189(o,provided=null){const a=Array.isArray(provided)?provided:allRecords(o);return ['hotel','madina'].filter(field=>a.some(h=>h?.city===field&&cityForIdentity189(h.identity)===field))}
 function cityImage189(field,cls='',kind='card'){const v=cityVisual189[field],sizes=kind==='featured'?'76px':cls==='hotelTileImage120'?'(max-width: 560px) 180px, (max-width: 1000px) 220px, 250px':'(max-width: 560px) 140px, (max-width: 1000px) 220px, 300px';return v?'<img class="'+esc(cls)+' cityVisual189" data-city-illustration189="'+field+'" src="'+BASE+v.file+'" srcset="'+BASE+v.file+' 384w, '+BASE+v.large+' 768w" sizes="'+sizes+'" width="'+v.width+'" height="'+v.height+'" loading="lazy" decoding="async" alt="'+esc(v.label)+'">':''}
 function cityLabel189(field){return cityVisual189[field]?.label||''}
-function cityCover189(field,kind='card'){const label=cityLabel189(field);return label?'<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+' cityCover189" data-city-card189="'+field+'">'+cityImage189(field,'',kind)+'<figcaption><small>'+esc(label)+'</small><small>صورة من واجهة سفير الحالية</small></figcaption></figure>':''}
+function cityCover189(field,kind='card'){const label=cityLabel189(field);return label?'<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+' cityCover189" data-city-card189="'+field+'">'+cityImage189(field,'',kind)+'<figcaption><small>'+esc(label)+'</small></figcaption></figure>':''}
 function cityFeatured189(o){const field=cityFields189(o)[0];return field?'<span class="featuredImage162 featuredNoHotel162 cityFeatured189">'+cityImage189(field,'','featured')+'<small>'+esc(cityLabel189(field))+'</small></span>':''}
 
 const role=p=>Number.isInteger(p.historicYear)&&p.historicYear>=1900&&p.historicYear<=2100?'واجهة تاريخية · '+p.historicYear:ROLE[p.role]||'صورة الفندق';
@@ -100,7 +100,7 @@ function image(p,cls=''){
 }
 function coverMarkup(ref,kind='card'){
  if(!ref)return '';const {entry:e,p,conditional}=ref;
- return '<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+'" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'" data-hotel-cover-open116="'+esc(e.identity)+'">'+image(p)+'<figcaption><b>'+esc(e.name)+' · '+esc(city(e.identity))+'</b><small>'+esc(txt(p.coverCaption,180)||role(p))+(conditional?' · بديل معلن، الفندق النهائي يحتاج تأكيدًا':p.role==='context'||p.rights?.exactProperty!==true?' · صورة مرتبطة بالموقع، ليست واجهة الفندق أو غرفه':p.coverCaption?'':' · صورة استرشادية وليست تأكيدًا للغرفة المتعاقد عليها')+'</small>'+credit(p)+'</figcaption></figure>'
+ return '<figure class="hotelPhoto115 hotelPhotoCover115 hotelPhoto-'+esc(kind)+'" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'" data-hotel-cover-open116="'+esc(e.identity)+'">'+image(p)+'<figcaption><b>'+esc(e.name)+' · '+esc(city(e.identity))+'</b><small>'+esc(txt(p.coverCaption,180)||role(p))+(conditional?' · بديل معلن':p.role==='context'||p.rights?.exactProperty!==true?' · محيط الفندق':p.coverCaption?'':'')+'</small>'+credit(p)+'</figcaption></figure>'
 }
 /* Featured rail: the real exact-property image is intentionally compact.
  The adjacent accessible credit link opens the in-Safir full photo/source gallery. */
@@ -108,7 +108,7 @@ function featuredCard162(o,r){
  const ref=selectCover(o,r);if(!ref||ref.conditional||ref.p.rights?.exactProperty!==true)return null;
  const {entry:e,p}=ref,url=hotelUrl(e.identity,r);if(!url)return null;
  const historical=String(p.coverCaption||'').includes('تاريخية'),year=String(p.coverCaption||p.caption||'').match(/20\d{2}/)?.[0];
- const label=historical?'واجهة تاريخية'+(year?' · '+year:'')+' · ليست الغرفة':role(p);
+ const label=historical?'واجهة تاريخية'+(year?' · '+year:'')+'':role(p);
  return {url,credit:[p.author,p.license,p.modifications].filter(Boolean).join(' · '),
  html:'<span class="featuredImage162" data-hotel-id="'+esc(e.identity)+'" data-hotel-photo-role="'+esc(p.role)+'">'+image(p,'featuredHotelImg162')+'<small>'+esc(label)+'</small><span class="featuredPhotoMissing162" hidden>الصورة غير متاحة</span></span>'};
 }
@@ -143,7 +143,7 @@ function offerLodgingTiles120(o,r,makkah,madina){
   const year=p&&String(p.coverCaption||p.caption).match(/20\d{2}/)?.[0];
   const compactAuthor=p?String(p.author).split(/(?:[،·]\s*Wikimedia Commons)/i)[0].trim():'';
   const tileCredit=p?'<span class="hotelPhotoCredit115" title="'+esc(p.author)+'">'+esc(compactAuthor||p.author)+' · '+esc(p.license)+'</span>':'';
-  const photoLabel=p?((entry.identity==='madina:منازل التقوي'||entry.identity==='hotel:انجم مكه')&&year?'واجهة تاريخية · '+year:role(p))+' · ليست الغرفة':'';
+  const photoLabel=p?((entry.identity==='madina:منازل التقوي'||entry.identity==='hotel:انجم مكه')&&year?'واجهة تاريخية · '+year:role(p))+'':'';
   const illustration=!p&&cityFields.includes(field),empty='<span class="hotelTileMissing120"'+(p||illustration?' hidden':'')+'>الصورة غير متاحة</span>';
   const media=hasVisual?(p?'<a class="hotelTileMedia120" data-hotel-internal116 href="'+esc(url)+'" aria-label="صور '+esc(entry.name)+' داخل سفير" title="'+esc(p.caption)+'">'+image(p,'hotelTileImage120')+empty+'</a>':'<div class="hotelTileMedia120">'+(illustration?cityImage189(field,'hotelTileImage120'):'')+empty+'</div>'):'';
   const distance=compactDistance157(o,field,h);
@@ -179,7 +179,7 @@ function galleryFilter17(group,id){
  for(const item of items)item.hidden=item.dataset.hotelFailed17==='1'||(id!=='all'&&item.dataset.hotelGalleryCategory17!==id);
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.hotelFilter17===id));
 }
-function profileGallery(id){const e=get(id),fallback=cityCover189(cityForIdentity189(id),'profile');return e?'<section class="hotelMedia115" aria-label="صور الفندق الموثقة"><h2>الصور المتاحة للفندق وموقعه</h2>'+galleryGroup(e)+'</section>':fallback?'<section class="hotelCitySection189" aria-label="صورة توضيحية للمدينة وليست الفندق"><h2>صورة توضيحية للمكان</h2>'+fallback+'</section>':''}
+function profileGallery(id){const e=get(id),fallback=cityCover189(cityForIdentity189(id),'profile');return e?'<section class="hotelMedia115" aria-label="صور الفندق الموثقة"><h2>الصور المتاحة للفندق وموقعه</h2>'+galleryGroup(e)+'</section>':fallback?'<section class="hotelCitySection189" aria-label="منظر عام للمدينة"><h2>منظر عام للمدينة</h2>'+fallback+'</section>':''}
 function offerGallery(o,r,provided=null){
  const exact=resolved(o,null,provided),alternatives=records(o,provided).filter(h=>h.conditional&&get(h.identity)&&!get(h.identity).photos.every(p=>p.exactOnly===true));if(!exact.length&&!alternatives.length)return '';
  return '<section class="hotelMedia115" aria-label="صور فنادق البرنامج"><h2>صور الفنادق المتاحة</h2>'+exact.map(x=>galleryGroup(x.entry,false,r)).join('')+(alternatives.length?'<div class="hotelAlternative115"><label>اختار فندقًا من البدائل لمعاينة صوره فقط<select data-hotel-choice115><option value="">اختار الفندق للمعاينة (ليس تأكيدًا للحجز)</option>'+alternatives.map(h=>'<option value="'+esc(h.identity)+'">'+esc(get(h.identity).name)+' · '+esc(city(h.identity))+'</option>').join('')+'</select></label>'+alternatives.map(h=>'<div class="hotelAlternativePane115" data-hotel-alternative115="'+esc(h.identity)+'" hidden>'+galleryGroup(get(h.identity),true,r)+'</div>').join('')+'</div>':'')+'</section>'
@@ -265,10 +265,10 @@ function compactVisual200(o,field,r=0){
  if(!['hotel','madina'].includes(field)||!o||!String(o[field]||'').trim()||/بدون مبيت|غير معلن|غير محدد|لم يعلن|لم يُعلن/.test(String(o[field])))return '';
  const cityName=field==='hotel'?'مكة':'المدينة',records=allRecords(o).filter(h=>h.city===field),h=records.length===1&&!records[0].group&&!records[0].conditional?records[0]:null,e=h&&get(h.identity),photo=e&&coverFor(e,r),p=photo?.rights?.exactProperty===true&&photo?.rights?.display===true&&['exterior','lobby','restaurant'].includes(photo.role)?photo:null;
  const fallback=()=>cityImage189(field,'safirCompactHotelImg200','card')+'<small class="safirCompactHotelCaption200">'+esc(cityName)+' · صورة عامة</small>';
- if(!p)return '<span class="safirCompactHotel200" data-compact-city200="'+field+'">'+fallback()+'</span>';
+ if(!p)return '';
  const label=String(p.coverCaption||p.caption||'').includes('تاريخية')?'واجهة تاريخية':'صورة الفندق';
  return '<span class="safirCompactHotel200" data-compact-city200="'+field+'" data-exact-photo200="1">'+image(p,'safirCompactHotelImg200')+'<small class="safirCompactHotelCaption200">'+esc(cityName)+' · '+esc(label)+'</small><small class="safirCompactHotelCredit200">'+credit(p)+'</small></span>';
 }
-D.addEventListener('error',event=>{const img=event.target,host=img?.closest?.('.safirCompactHotel200[data-compact-city200]');if(!host)return;const field=host.dataset.compactCity200;if(!['hotel','madina'].includes(field))return;if(host.dataset.exactPhoto200==='1'){delete host.dataset.exactPhoto200;host.innerHTML=cityImage189(field,'safirCompactHotelImg200','card')+'<small class="safirCompactHotelCaption200">'+(field==='hotel'?'مكة':'المدينة')+' · صورة عامة</small>'}else{img.hidden=true;const note=host.querySelector('.safirCompactHotelCaption200');if(note)note.textContent='الصورة غير متاحة'}},true);
+D.addEventListener('error',event=>{const img=event.target,host=img?.closest?.('.safirCompactHotel200[data-compact-city200]');if(!host)return;const field=host.dataset.compactCity200;if(!['hotel','madina'].includes(field))return;if(host.dataset.exactPhoto200==='1'){delete host.dataset.exactPhoto200;host.hidden=true;host.replaceChildren()}else{img.hidden=true;const note=host.querySelector('.safirCompactHotelCaption200');if(note)note.textContent='الصورة غير متاحة'}},true);
 W.SafirHotelPhoto115=Object.freeze({compactVisual200,hasMedia,get,selectCover,profileCoverMarkup,offerCover,featuredCard162,cityFeatured189,cityImage189,cityLabel189,offerLodgingTiles120,offerGallery,offerGalleryDetails157,profileGallery,shareCover,appendMarkup,role,hotelUrl,allRecords,hotelLabelMarkup,hotelLinksMarkup,locationMarkup,locationFor:id=>{const q=locations.get(id);return q&&!q.needsReview?q:null}});
 })();

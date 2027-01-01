@@ -53,7 +53,7 @@ function share69LoadModule251(){
   const script=document.createElement('script');let done=false;
   const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);script.onload=script.onerror=null;if(ok&&ready())resolve(window.SafirProgramShare129);else{script.remove();reject(Error('share module unavailable'))}};
   const timer=setTimeout(()=>finish(false),8000);
-  script.src='/umrah-catalogue/web-r1/program-share129.js?site=share254';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
+  script.src='/umrah-catalogue/web-r1/program-share129.js?site=copy264';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
  }).finally(()=>{share69LoadJob251=null});
  return share69LoadJob251
 }
