@@ -105,17 +105,34 @@ function webCompareTableR2(rows){
 function comparisonDecision240(rows,r=room,adults=compareCount,personal=true){
  const api=window.UmrahComparison103,groups=api?.groups79(rows,r)||[],lines=[];
  const names=rs=>rs.map(o=>esc((window.SafirProgramReference173?.display?.(o)||o.id)+' · '+durationCopy122(o.title))).join(' / ');
+ // The lowest advertised amount is a useful fact distinct from a fair
+ // same-duration/same-basis package ranking. Exclude variable, starting,
+ // incomplete-flight and changed prices; never call the amount a total.
+ const control=window.SafirControl81;
+ const candidates=(!control||control.fresh())&&validRoom139(r,Number(adults))?rows.filter(o=>{
+  const n=o?.prices?.[r],risk=fareRisk95(o);
+  return Number.isFinite(n)&&n>0&&DurationPrice119.currency(o)==='EGP'&&!o.paused&&!o.demo&&!partialCost106(o)&&!risk.air&&!risk.fx&&!risk.fees&&!risk.starting&&(!control||!control.hasChanged(o));
+ }):[];
+ if(candidates.length){
+  const min=Math.min(...candidates.map(o=>o.prices[r])),hits=candidates.filter(o=>o.prices[r]===min);
+  lines.push(['أقل سعر معلن للفرد (بدون الأسعار المتغيرة)',names(hits)+' · '+esc(fmt(min))+' · '+esc(rooms[r])+'<small>للخدمات المعلنة؛ المدة والفنادق والشامل ممكن يختلفوا. ده مش ترتيب للتكلفة الإجمالية.'+(rows.length>candidates.length?' استبعدنا الأسعار غير القابلة للاعتماد من الملخص.':'')+'</small>']);
+ }else if(validRoom139(r,Number(adults)))lines.push(['السعر المعلن','مفيش سعر معلن ثابت يمكن عرضه كأقل سعر بالمعايير دي. راجع جدول الأسعار والتنبيهات.']);
+
  for(const g of groups.filter(g=>g.rows.length>=2)){
    const first=g.rows[0],lowest=g.rows.filter(o=>o.prices[r]===first.prices[r]);
    lines.push(['الأوفر لنفس المدة والشروط ('+daysLabel122(DurationPrice119.duration(first))+')',names(lowest)+' · '+esc(fmt(first.prices[r]))+' للفرد']);
  }
- if(!lines.length)lines.push(['السعر','الأسعار مش على نفس المدة والشروط، أو فيه تفاصيل ناقصة؛ مفيش ترتيب سعر عادل.']);
+ if(!groups.some(g=>g.rows.length>=2))lines.push(['مقارنة تكلفة عادلة','الأسعار مش على نفس المدة والشروط، أو فيه تفاصيل ناقصة؛ مفيش ترتيب سعر عادل.']);
  // Only compare direct, source-backed distances of the same kind for exact, non-alternative Makkah properties.
  const verifiedDistance=o=>{const matches=window.HotelSearch135?.records?.(o)?.filter(h=>h.city==='hotel')||[];if(matches.length!==1||matches[0].conditional||matches[0].group)return null;const facts=window.SafirHotelMedia115?.officialFacts143?.[matches[0].identity];if(!facts?.source||!Array.isArray(facts.rows))return null;for(const row of facts.rows){const m=row.match(/المشغّل يذكر (\d+(?:\.\d+)?) (كم|متر(?:ًا)?) خطًا مستقيمًا/);if(m)return Number(m[1])*(m[2]==='كم'?1000:1)}return null};
  const distances=rows.map(o=>({o,d:verifiedDistance(o)}));
  if(distances.every(x=>Number.isFinite(x.d)&&x.d>0)){
   const min=Math.min(...distances.map(x=>x.d));lines.push(['أقرب مسافة للحرم حسب المصدر',names(distances.filter(x=>x.d===min).map(x=>x.o))+' · '+min+' متر خط مستقيم (مش مسافة مشي)']);
- }else lines.push(['القرب من الحرم','المسافات المتوثقة بنفس طريقة القياس مش متاحة لكل البرامج؛ هنساعدك تتأكد منها.']);
+ }else{
+  const known=distances.filter(x=>Number.isFinite(x.d)&&x.d>0);
+  const detail=known.map(x=>names([x.o])+' · '+x.d+' متر خط مستقيم (مش مسافة مشي)').join('<br>');
+  lines.push(['القرب من الحرم',detail+(detail?'<small>':'')+'المسافات المتوثقة بنفس طريقة القياس مش متاحة لكل البرامج؛ مش هنختار الأقرب من غير بيانات كاملة.'+(detail?'</small>':'')]);
+ }
  if(personal){
   const lo=Number(durationMin)||0,hi=Number(durationMax)||0;
   if(lo||hi){const match=rows.filter(o=>{const d=DurationPrice119.duration(o);return Number.isInteger(d)&&d>0&&(!lo||d>=lo)&&(!hi||d<=hi)});lines.push(['المدة اللي طلبتها',match.length?names(match):'مفيش مدة موثقة مطابقة للاختيار.'])}

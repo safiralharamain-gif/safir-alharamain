@@ -50,3 +50,6 @@ body[data-view="details"] #page .safirUnifiedMeta238 .safirDetailRef235{font-siz
 #page .compareDecision240{display:grid;gap:8px}#page .compareDecision240 h2{margin:0;font-size:18px}#page .compareDecision240>div{display:grid;gap:3px;padding:6px 0;border-bottom:1px solid var(--safir-tone-line238,#ded1b4);font-size:14px;overflow-wrap:anywhere}#page .compareDecision240>div strong{font-size:15px}
 
 #page .safirHelp240{display:grid;gap:5px;margin:10px 0;padding:10px;border:1px solid var(--safir-tone-line238,#ded1b4);border-radius:12px}#page .safirHelp240 span{font-size:13px}
+
+/* Comparison brief: distinguish the amount from the evidence note. */
+#page .compareDecision240>div span>small{display:block;margin-top:3px;font-size:13px!important;line-height:1.5;color:inherit;opacity:.86}
