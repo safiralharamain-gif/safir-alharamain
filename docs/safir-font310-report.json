@@ -1,0 +1,1872 @@
+[
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "bold"
+      ]
+    ],
+    "exceptions": [
+      {
+        "tag": "BUTTON",
+        "cls": "cardIcon180 safirCardAction220 heart",
+        "font": "system-ui, sans-serif"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "cardIcon180 safirCardAction220 cardCompare180",
+        "font": "system-ui, sans-serif"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "cardIcon180 safirCardAction220 commentCard292",
+        "font": "system-ui, sans-serif"
+      },
+      {
+        "tag": "BUTTON",
+        "cls": "cardIcon180 safirCardAction220 shareCard73",
+        "font": "system-ui, sans-serif"
+      }
+    ],
+    "route": "?section=programs"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "bold"
+      ]
+    ],
+    "exceptions": [
+      {
+        "tag": "BUTTON",
+        "cls": "cardIcon180 safirCardAction220 heart",
+        "font": "sans-serif"
+      }
+    ],
+    "route": "?trip=asl1448_13_jan21"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "bold"
+      ]
+    ],
+    "exceptions": [],
+    "route": "?section=companies"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "bold"
+      ]
+    ],
+    "exceptions": [],
+    "route": "?section=favorites"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "bold"
+      ]
+    ],
+    "exceptions": [],
+    "route": "?section=compare"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "hotels/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "hotels/makkah/snood-al-rawda/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "hotels/madinah/zowar-al-alami/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/about.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/account.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/advertise.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/affiliate.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/archive.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/barcode.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-accessible-umrah.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-avoid-fake-offers.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-best-time.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-check-tour-operator.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-find-your-gate.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-from-egypt-visa.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-hajj-egypt-options.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-hajj-timeline.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-haramain-transport.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-madinah-hotel.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-makkah-hotel.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-makkah-visits.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-packing-list.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-ramadan-booking.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-rawdah-visit.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-tourist-visa.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-umrah-budget.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog-umrah-steps.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/blog.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/booking-conditions.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/company-login.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/contact.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/download.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/faq.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/flights.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/gallery.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/gift.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/guides.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/hajj.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/haramain-guide.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/hotels.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/how-we-work.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/index.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/privacy.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/stay-preview.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/store.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/transport.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/travel.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-7T95JxWMAzZOSHdAVycY.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-9vrHOgxtnndo4G2IPRxn.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-FAUnfkagePaZEK84gPyQ.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-Irt3pUbiHqSWpQpeNwPh.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-OS3VtRED1BGHrj1DUQoa.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-Pa2P4hJ4ayO5CVClPgKp.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-RKOznlPTK2OAMZ5qkh9F.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-SDCioIKeodJvyCsbbajf.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-UOQGCKKqMfkuJG2iyEi1.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-WeoJCTQueK8IpyzUeYHr.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-X6ukMnwcyZNfsK53z10W.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-YP4VgzapMi88i5k8XrD1.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-fmIlxXeqcxGKqQb7uzCR.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-ihsodLsxRvsOz2nobxsz.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-nC56R65jbkoxVA8IDKNn.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-qzeqaA5qbFuH0ocFhyzS.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-trebbtcwQgd6mRb0jZii.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-wtTR0lgltuBwGkS9Yb6w.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-xJNu45QjFemdv46Sh3U3.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/umrah-enquiry.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/video.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "services/visa.html"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/hamsa-half-year-qasr-alolayan/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-bavly-qasr-alolayan-january-20-2027-12-days/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-first-mas-prestige-january-29-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-first-mas-shawwal-march-24-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-maalem-yaqootah-january-21-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-mahmoud-lamar-february-13-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-mahmoud-shohada-february-23-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-mahmoud-shohada-january-30-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-manasek-anjum-february-4-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-manasek-last-10-february-28-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-safa-fairmont-january-23-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-snood-rayyan-january-21-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-true-dream-full-ramadan-february-12-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-true-dream-rotana-january-28-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-true-dream-shaaban-ramadan-february-2-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/program-true-dream-short-january-22-2027/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/umrah-15-days/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/umrah-from-alexandria/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/umrah-from-cairo/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/umrah-installments/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/umrah-ramadan/"
+  },
+  {
+    "font": "Shamel, Arial, sans-serif",
+    "regular": [
+      [
+        "Shamel",
+        "loaded",
+        "normal"
+      ]
+    ],
+    "bold": [
+      [
+        "Shamel",
+        "loaded",
+        "700"
+      ]
+    ],
+    "exceptions": [],
+    "route": "guides/umrah-shaaban/"
+  }
+]

@@ -7,6 +7,7 @@ const D=document,W=window, old=W.card;
 const E=s=>String(s??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
 const tone238=o=>hash(String(o?.id||''))%5;
+W.SafirProgramTone238=tone238;
 let cachedFeed=null,cachedOrder=null;
 function indexOf(o){try{const feed=effectiveFeed();if(cachedFeed!==feed||!cachedOrder){cachedFeed=feed;cachedOrder=new Map(visibleOffers102().filter(publicEligibleOffer105).map((x,i)=>[x.id,i]))}return cachedOrder.get(o.id)??hash(String(o.id))}catch(_){return hash(String(o.id))}}
 function asset(o){const approved=o?.designPhoto;if(typeof approved==='string'&&/^card-photos234\/[0-9]{3}\.webp$/.test(approved)&&Array.isArray(W.SafirCardPhotos234)&&W.SafirCardPhotos234.includes(approved))return approved;const stable=W.SafirStableTripPhoto235?.(o);if(typeof stable==='string'&&/^card-photos234\/[\w.-]+\.webp$/.test(stable))return stable;const list=(Array.isArray(W.SafirCardPhotos234)?W.SafirCardPhotos234:[]).filter(x=>typeof x==='string'&&/^card-photos234\/[\w.-]+\.webp$/.test(x));return list.length?list[indexOf(o)%list.length]:'hero31/makkah-city-384.webp'}

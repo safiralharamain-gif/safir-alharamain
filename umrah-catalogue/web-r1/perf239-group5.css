@@ -435,7 +435,11 @@ html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:
 #page [data-safir-tone238="2"]{--safir-tone238:#f5f7fa;--safir-tone-line238:#d0dce8}
 #page [data-safir-tone238="3"]{--safir-tone238:#fbf6f6;--safir-tone-line238:#e7d3d7}
 #page [data-safir-tone238="4"]{--safir-tone238:#f8f5fb;--safir-tone-line238:#ddd4e6}
-.darkType #page [data-safir-tone238="0"],.darkType #page [data-safir-tone238="1"],.darkType #page [data-safir-tone238="2"],.darkType #page [data-safir-tone238="3"],.darkType #page [data-safir-tone238="4"]{--safir-tone238:var(--v1-surface,#232927);--safir-tone-line238:#6b6559}
+.darkType #page [data-safir-tone238="0"]{--safir-tone238:#2d2b25;--safir-tone-line238:#827259}
+.darkType #page [data-safir-tone238="1"]{--safir-tone238:#26312b;--safir-tone-line238:#607862}
+.darkType #page [data-safir-tone238="2"]{--safir-tone238:#26303a;--safir-tone-line238:#60778d}
+.darkType #page [data-safir-tone238="3"]{--safir-tone238:#32282d;--safir-tone-line238:#8a6875}
+.darkType #page [data-safir-tone238="4"]{--safir-tone238:#2d2935;--safir-tone-line238:#82708f}
 #page .shopTrip110.safirCard235[data-safir-tone238]{background:var(--safir-tone238)!important;border-color:var(--safir-tone-line238)!important}
 #page .safirCard235 .v1CardLodging>div,#page .safirDetailLodging238 .v1CardLodging>div{background:transparent!important;border:1px solid var(--safir-tone-line238,#ded1b4)!important}
 #page .safirCard235 .safirInstallment238,#page .safirCard235 .safirCardCaution238{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:inherit!important;padding:0!important;margin:0!important}
@@ -484,6 +488,12 @@ body[data-view="details"] #page .safirUnifiedMeta238 .safirDetailRef235{font-siz
 
 /* Comparison brief: distinguish the amount from the evidence note. */
 #page .compareDecision240>div span>small{display:block;margin-top:3px;font-size:13px!important;line-height:1.5;color:inherit;opacity:.86}
+
+/* R310: comparison keeps the same tone as the program card and guide. */
+#page .webCompareGridR2>.card[data-safir-tone238],#page .webCompareTableR2 thead th[data-safir-tone238]{background:var(--safir-tone238)!important;border-color:var(--safir-tone-line238)!important}
+
+html.safirHomeV1 body #page :is(.shopGrid110,.v1Grid,.webCompareGridR2)>.shopTrip110.safirCard235[data-safir-tone238],html.safirHomeV1 body #page .shopTrip110.safirCard235[data-safir-tone238]{background:var(--safir-tone238)!important;border-color:var(--safir-tone-line238)!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardLabel292{font-family:Shamel,Arial,sans-serif!important}
 
 
 /* layout238.css */

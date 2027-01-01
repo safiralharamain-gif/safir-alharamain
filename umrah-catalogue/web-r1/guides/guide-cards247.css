@@ -30,10 +30,18 @@
 #current-list .guideTripSource247 p{font-size:11px;line-height:1.6}
 #current-list .guideTripOpen247{display:block;border:0;border-radius:9px;background:#d8bf8a;color:#1f2b2b;text-align:center;font-weight:700;font-size:13px;min-height:44px;padding:10px 6px;text-decoration:none;line-height:1.65;margin:0}
 #current-list .guideTripFeedback247:empty{display:none}
-.darkType #current-list .safirGuideTrip247,[data-theme="dark"] #current-list .safirGuideTrip247{--tone:#252e2d;--tone-line:#656358;color:#f7f2e9;background:var(--tone)}
+:is(.darkType,[data-theme="dark"]) #current-list .safirGuideTrip247{color:#f7f2e9;background:var(--tone)}
+:is(.darkType,[data-theme="dark"]) #current-list .safirGuideTrip247[data-tone247="0"]{--tone:#2d2b25;--tone-line:#827259}
+:is(.darkType,[data-theme="dark"]) #current-list .safirGuideTrip247[data-tone247="1"]{--tone:#26312b;--tone-line:#607862}
+:is(.darkType,[data-theme="dark"]) #current-list .safirGuideTrip247[data-tone247="2"]{--tone:#26303a;--tone-line:#60778d}
+:is(.darkType,[data-theme="dark"]) #current-list .safirGuideTrip247[data-tone247="3"]{--tone:#32282d;--tone-line:#8a6875}
+:is(.darkType,[data-theme="dark"]) #current-list .safirGuideTrip247[data-tone247="4"]{--tone:#2d2935;--tone-line:#82708f}
 .darkType #current-list :is(.guideTripRef247,.guideTripCaution247,.guideTripLodging247 small),[data-theme="dark"] #current-list :is(.guideTripRef247,.guideTripCaution247,.guideTripLodging247 small){color:#e4cd9c}
 @media (max-width:430px){#current-list.guide-grid{grid-template-columns:minmax(0,1fr);gap:11px}.guideTripArt247{min-height:190px}.guideTripSummary247{padding-right:9px}.guideTripSummary247 h3{font-size:16px}.guideTripPrice247{font-size:23px}.guideTripBody247{padding:9px 9px 0}}
 @media (prefers-reduced-motion:reduce){#current-list *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 :is(.darkType,[data-theme="dark"]) #current-list :is(.guideTripArt247,.guideTripSummary247 h3,.guideTripSummary247 span,.guideTripBasis247){color:#f7f2e9}
 :is(.darkType,[data-theme="dark"]) #current-list .guideTripPrice247{color:#e4cd9c}
+
+/* The service theme must not flatten program identities to one surface. */
+html.safirServiceTheme207 body #current-list .safirGuideTrip247[data-tone247],html.safirServiceTheme207 body #current-list .safirGuideTrip247[data-tone247] .guideTripArt247{background-color:var(--tone)!important;border-color:var(--tone-line)!important}
