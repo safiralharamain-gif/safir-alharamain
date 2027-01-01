@@ -91,3 +91,7 @@ html.safirHomeV1:not(.safirNative235) body #nav button[onclick="go('fav')"],
 html.safirHomeV1:not(.safirNative235) body #nav button[data-boot-compare220],
 html.safirHomeV1:not(.safirNative235) body #nav button[data-boot-fav220]{display:none!important}
 }
+
+/* R312: keep the existing guest/account controls, but remove their empty outer frame
+   when the public service has only the already-hidden personal row and optional form. */
+html:not(.safirAccountSigned233) body:not(:has(.personal63-namePref:not([hidden]))) > .personal63:not(:has(> :not(.personal63-row,.personal63-edit,.personal63-trust), > .personal63-edit:not([hidden]))){display:none!important}

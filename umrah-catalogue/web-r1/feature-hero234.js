@@ -11,11 +11,9 @@ const motionKey='safir-umrah-web-r1:motionPreference108',mq=matchMedia('(prefers
 function storedOff(){try{return localStorage.getItem(motionKey)==='off'}catch(_){return false}}
 const motion=()=>mq.matches||root.classList.contains('simple79')||storedOff()||(typeof webMotionReduced32==='function'&&webMotionReduced32());
 function globalPause(){
- const footer=d.querySelector('footer.webFooterR2,body > footer,footer');if(!footer)return;
- let control=footer.querySelector('.sf235MotionControl');
- if(!control){control=d.createElement('label');control.className='sf235MotionControl';control.innerHTML='<input type="checkbox"> <span>قلّل حركة المميزات</span>';footer.append(control);
- control.querySelector('input').addEventListener('change',e=>{const v=e.target.checked?'off':'auto';if(typeof webMotionSet108==='function'&&!(typeof webMotionNative108==='function'&&webMotionNative108()))webMotionSet108(v);else try{localStorage.setItem(motionKey,v)}catch(_){};refreshMotion()})}
- const input=control.querySelector('input');input.checked=motion();input.disabled=mq.matches||root.classList.contains('simple79');control.title=input.disabled?'إعداد تقليل الحركة مفعّل على جهازك':'إعداد محفوظ لكل أقسام سفير';
+ // Owner requests automatic feature motion without a separate pause toggle.
+ // Do not reset the established site or OS reduced-motion preference.
+ d.querySelectorAll('.sf235MotionControl').forEach(control=>control.remove());
 }
 const sf=(text,label,img,action)=>({text,label,img,action});
 const art={
@@ -27,9 +25,9 @@ const art={
  aswan:{src:'services/assets/img/dest207/aswan-384.webp',wide:'services/assets/img/dest207/aswan-768.webp',caption:'أسوان · صورة الوجهة',alt:'نهر النيل في أسوان',credit:true},
  hajj:{src:'services/assets/img/perf207/hajj-trips-480.webp',wide:'services/assets/img/perf207/hajj-trips-960.webp',caption:'صورة عامة لمناسك الحج',alt:'الحجاج في المشاعر المقدسة'},
  hotel:{src:'services/assets/img/perf207/hotel-480.webp',wide:'services/assets/img/perf207/hotel-960.webp',caption:'صورة توضيحية للإقامة',alt:'صورة توضيحية لفندق'},
- flights:{src:'services/assets/img/perf207/flight-booking-3-480.webp',wide:'services/assets/img/perf207/flight-booking-3-960.webp',caption:'صورة توضيحية للطيران',alt:'الطيران والسفر',contain:true},
- transport:{src:'services/assets/img/perf207/transport-480.webp',wide:'services/assets/img/perf207/transport-960.webp',caption:'صورة توضيحية لوسائل النقل',alt:'سيارات وأتوبيس للسفر',contain:true},
- visa:{src:'services/assets/img/perf207/visa-booking-480.webp',wide:'services/assets/img/perf207/visa-booking-960.webp',caption:'صورة توضيحية للتأشيرات',alt:'وثائق سفر وتأشيرات',contain:true},
+ flights:{src:'services/assets/img/perf207/flight-booking-480.webp',wide:'services/assets/img/perf207/flight-booking-960.webp',caption:'صورة توضيحية للطيران',alt:'الطيران والسفر',contain:true},
+ transport:{src:'services/assets/img/perf207/bus-480.webp',wide:'services/assets/img/perf207/bus-960.webp',caption:'صورة توضيحية لوسائل النقل',alt:'أتوبيس للسفر',contain:true},
+ visa:{src:'services/assets/img/perf207/visa-480.webp',wide:'services/assets/img/perf207/visa-960.webp',caption:'صورة توضيحية للتأشيرات',alt:'وثائق سفر وتأشيرات',contain:true},
  barcode:{src:'services/assets/img/perf207/barcode-airport-480.webp',wide:'services/assets/img/perf207/barcode-airport-960.webp',caption:'صورة توضيحية لخدمة السفر',alt:'توضيح لخدمة الباركود',contain:true},
  store:{src:'services/assets/img/icons/store55.svg',caption:'مستلزمات السفر',alt:'رسم لحقيبة المستلزمات',contain:true,iconOnly:true},
  stay:{src:'hero31/coast-205-384.webp',wide:'hero31/coast-205-768.webp',caption:'صورة عامة لوجهة ساحلية',alt:'صورة عامة للساحل'}
