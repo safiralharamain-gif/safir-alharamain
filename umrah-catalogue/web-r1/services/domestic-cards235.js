@@ -59,3 +59,6 @@ grouped(live,'live235');grouped(past,'past235');syncGroups();
 const visibility=new MutationObserver(syncGroups);for(const c of [...live,...past])visibility.observe(c,{attributes:true,attributeFilter:['hidden']});
 const density=doc.querySelector('.dxResultDensity227');if(density)density.hidden=true;const grid=doc.querySelector('.dx-grid');if(grid)grid.dataset.resultDensity227='detail';
 })();
+
+/* R277: the policy is a customer preference request, not a verified trip badge. */
+(()=>{const link=document.getElementById('dx-policy-link277'),pane=document.getElementById('dx-family-policy277');if(link&&pane)link.addEventListener('click',()=>{pane.open=true})})();
