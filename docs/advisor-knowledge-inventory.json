@@ -1430,7 +1430,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 3,
-      "sourceSha256": "1b2cfc4b76ad4a4708c7956ea4b19da88c2289697eabeb769a91a31d8f448ebb"
+      "sourceSha256": "2d792388ed508291a4609b7bcfa700f2d888318de2ffdcbd2dc628cd4ac1b82f"
     },
     {
       "path": "services/blog-accessible-umrah.html",
@@ -1630,7 +1630,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 5,
-      "sourceSha256": "bb5926a1f8bf158b9141ad9689fa7c6ee35c61775ebb2d12c6c2650cd46e3d4b"
+      "sourceSha256": "786318a0222ed6fbb60347491984d08e45a9b5cb4fc05503e35130ee42aabfc8"
     },
     {
       "path": "services/contact.html",
@@ -1660,7 +1660,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 11,
-      "sourceSha256": "adeb5710ccaf452bb2d28129ec881027cd02d9234fa073c45dcc1e216f8c7336"
+      "sourceSha256": "0d2100107895b5c697df753e4742daf39dec99a4117b95567ffb5bcbde2f876d"
     },
     {
       "path": "services/flights.html",
@@ -1670,7 +1670,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 3,
-      "sourceSha256": "8924d7a0bad964c37f86ae73ff15ba78558ffaca88105a5aefd43b3d555fac7e"
+      "sourceSha256": "1d2716cb368f6d6fc17d4016ecaeabcaca61367b05647f6f33c88f8fda7f8ae9"
     },
     {
       "path": "services/gallery.html",
@@ -1690,7 +1690,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 1,
-      "sourceSha256": "75ada37bdfc98e6552ac13dd47202294b07acd98104e3b6da4be7f1a5ecf314c"
+      "sourceSha256": "3d672f7562078e3743e48cf034e0ba7f36b38034674c3661eacc8c5ed26a44b0"
     },
     {
       "path": "services/guides.html",
@@ -1710,7 +1710,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 4,
-      "sourceSha256": "d78bef5f694fa190c7db6ff240206afcfdb74deb2bbfe38309ab13483e790f8f"
+      "sourceSha256": "10debda1478dd44d43b4bb378c936d527a0464aaae50954274b9493b1ec2eb2a"
     },
     {
       "path": "services/haramain-guide.html",
@@ -1720,7 +1720,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 4,
-      "sourceSha256": "87d99c266e3ebfaa99d30f27e14a758b4e305a9236562eaf03b492b9a4d0de6b"
+      "sourceSha256": "7e9c768c83a0a7c81c55247109aff616c14fb245e7a27b9aae3a6cfa671500fc"
     },
     {
       "path": "services/hotels.html",
@@ -1730,7 +1730,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 3,
-      "sourceSha256": "b3034d6c2e67fb78326be51be8e7b246a900476c871aecc2ecaeff1692d68e02"
+      "sourceSha256": "8eb392cd250981975512cef6bb1f5ef2381bc67759c34600fa6161f7a4734af1"
     },
     {
       "path": "services/how-we-work.html",
@@ -1740,7 +1740,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 6,
-      "sourceSha256": "a64f267624dcd432b6d61f9dba11e0311ec3575cf41239b457b14436e001f5a0"
+      "sourceSha256": "81d187c9baee4701a32c284bda6e6438760bf40d206de9e76c0e27ceb4caf162"
     },
     {
       "path": "services/index.html",
@@ -1780,7 +1780,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 1,
-      "sourceSha256": "e50298a616d057d81572d7095098e4bc2527d6ee3c7bda188a03edab875dbede"
+      "sourceSha256": "b22c5d3de7178e3f610185dda39cd89e2c17f19c1b318a082314c283e6a45dc6"
     },
     {
       "path": "services/transport.html",
@@ -1790,7 +1790,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 4,
-      "sourceSha256": "5dde73bbdb993c33d547652fc4de974dbb5c613ef78f44d4f60fbe981dc951eb"
+      "sourceSha256": "1dcb64154efb09b5269a3e6807f3178234cc588d27e3866cae09c91618650e85"
     },
     {
       "path": "services/travel.html",
@@ -1800,7 +1800,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 1,
-      "sourceSha256": "31ab1c5f098ea1c2f157f54c24aecf4f05a84db1143f2fd2793252c884ebdef8"
+      "sourceSha256": "725d659aacaa899e8acef3efbcfff2ff75f6ca046dede7632a6e8fa9d5aa8cf6"
     },
     {
       "path": "services/trip-fb-7T95JxWMAzZOSHdAVycY.html",
@@ -2070,7 +2070,7 @@
       "selfCanonical": true,
       "pendingRegistryReview": false,
       "questionHeadings": 2,
-      "sourceSha256": "79f6fd8e6884ed6c397060080e926bb5d9db9c112244c4738fa17ad1184785c5"
+      "sourceSha256": "2838837a35789d49e0c47e00bee8251e6a03bef8415473f118b16814a85022b8"
     }
   ],
   "counts": {

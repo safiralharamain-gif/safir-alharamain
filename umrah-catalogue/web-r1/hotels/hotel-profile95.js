@@ -207,7 +207,7 @@ function adviserAirport124(o,want){
  const uncertain=text==='مطار يحتاج تأكيد'||text==='القاهرة أو برج العرب'&&['borg','cairo'].includes(want);
  return {exact:false,other:!uncertain,text}
 }
-function adviserSeason124(o,v){return v==='الكل'||normalize([o.title,o.period,o.season].join(' ')).includes(normalize(v))}
+function adviserSeason124(o,v){const t=normalize([o.title,o.period,o.season].join(' '));if(v==='رمضان كامل')return /(?:رمضان\s+(?:بالكامل|كامل|كله)|كامل\s+رمضان|طوال\s+رمضان|طول\s+رمضان)/.test(t);return v==='الكل'||t.includes(normalize(v))}
 function hotelTripArt235(o,r,price){
  const file=g.SafirStableTripPhoto235?.(o);if(!file||!/^card-photos234\/[\w.-]+\.webp$/.test(file))return null;
  const art=el('div','hotelTripArt235'),im=el('img','hotelTripImage235');im.src=new URL(file,ROOT).href;im.alt='صورة توضيحية للعمرة، مش للفندق';im.loading='lazy';im.decoding='async';
@@ -220,7 +220,7 @@ function adviserCard124(x,s,kind){
  const c=el('article','program-card ha-card124');c.dataset.hotelId=h.identity;c.dataset.tripId=o.id;c.dataset.kind=kind;
  c.append(el('span','company-name',firm.label),el('h3','',safe(h.label)),el('p','',adviserTitle124(o.title)||'برنامج عمرة'));
  const priceText=price===null?'السعر عند الطلب':(risk(o).starting?'يبدأ من ':'')+money(price);
- const art235=hotelTripArt235(o,s.room,priceText);if(art235)c.prepend(art235);else c.append(el('p','ha-price-label124',adviserRoomLabel124(s.room)),el('p','price',priceText));c.append(el('p','',ROOMS[s.room]+' · '+adviserDays124(s.days)+' · '+port.text+(iso(o.start)?' · '+dateLabel(o.start):safe(o.period)?' · '+adviserTitle124(o.period):'')));
+ const art235=hotelTripArt235(o,s.room,priceText);if(art235)c.prepend(art235);else c.append(el('p','ha-price-label124',adviserRoomLabel124(s.room)),el('p','price',priceText));c.append(el('p','',ROOMS[s.room]+' · '+(s.days?adviserDays124(s.days):g.DurationPrice119.duration(o)?adviserDays124(g.DurationPrice119.duration(o)):'المدة عند الاستفسار')+' · '+port.text+(iso(o.start)?' · '+dateLabel(o.start):safe(o.period)?' · '+adviserTitle124(o.period):'')));
  const why=el('ul','ha-reasons124');
  why.append(el('li','',s.city?'الفندق في '+s.city:'المدينة: '+(h.city==='hotel'?'مكة المكرمة':'المدينة المنورة')));
  if(s.season!=='الكل')why.append(el('li','','الموسم المطلوب وارد في الإعلان: '+s.season));
@@ -237,23 +237,19 @@ function adviserCard124(x,s,kind){
  for(const link of [a,profile])link.addEventListener('click',e=>{if(!live()){e.preventDefault();adviserRender124()}});
  c.append(a,profile);return c
 }
-function adviserRender124(){
- if(!isDirectory||!$('ha-results'))return;
- adviserSync124();if(!adviserSubmitted124)return;
- const out=$('ha-results');out.replaceChildren();
- if(!live()){out.append(el('p','notice','بيانات البرامج الحالية غير متاحة؛ مش هنعرض ترشيحات أو أسعار قديمة.'));return}
- const s=adviserState124();if(Number.isNaN(s.budget)){out.append(el('p','notice','اكتب ميزانية صحيحة للفرد بالجنيه أو سيبها فاضية.'));return}
+function adviserRanked301(s){
  const cards=new Map([...D.querySelectorAll('.hotel-directory-item')].map(c=>[c.dataset.id,c]));
  const exact=[],near=[],other=[];
  for(const row of rows){
   const {o,firm,matches}=row;
-  if(g.DurationPrice119.duration(o)!==s.days||!adviserSeason124(o,s.season))continue;
+  if((!s.anyDuration||s.days)&&g.DurationPrice119.duration(o)!==s.days||!adviserSeason124(o,s.season))continue;
+  if(s.from&&(!iso(o.start)||o.start<s.from)||s.to&&(!iso(o.start)||o.start>s.to)||s.install&&o.installments!==true||s.company&&key(firm.label)!==key(s.company))continue;
   const price=positive(o.prices?.[s.room])&&String(o.currency||'EGP').toUpperCase()==='EGP'?o.prices[s.room]:null;
   if(s.budget!==null&&price!==null&&price>s.budget)continue;
   const full=price!==null&&g.eligiblePrice95(o,s.room);
   const port=adviserAirport124(o,s.airport);
   for(const h of matches){
-   if(h.group||s.city&&s.city!==(h.city==='hotel'?'مكة المكرمة':'المدينة المنورة')||s.q&&!key(h.label).includes(s.q))continue;
+   if(h.group||s.city&&s.city!==(h.city==='hotel'?'مكة المكرمة':'المدينة المنورة')||s.q&&(s.exactHotel?key(h.label)!==s.q:!key(h.label).includes(s.q)))continue;
    const facts=adviserFacts124(h.identity,cards.get(h.identity)),evidence=adviserEvidence124(facts,s.priority),conditional=ambiguousHotel(h);
    const x={o,firm,h,price,evidence,port,full,conditional,facts};
    if(port.other)other.push(x);else if(full&&port.exact&&!conditional&&evidence.exact)exact.push(x);else near.push(x)
@@ -267,6 +263,15 @@ function adviserRender124(){
  function choose(items,sort,skip=new Set()){
   const selected=[];for(const x of items.slice().sort(sort)){if(skip.has(x.h.identity))continue;skip.add(x.h.identity);selected.push(x);if(selected.length===3)break}return selected
  }
+ return {exact,near,other,exactSort,alternativeSort,choose};
+}
+function adviserRender124(){
+ if(!isDirectory||!$('ha-results'))return;
+ adviserSync124();if(!adviserSubmitted124)return;
+ const out=$('ha-results');out.replaceChildren();
+ if(!live()){out.append(el('p','notice','بيانات البرامج الحالية غير متاحة؛ مش هنعرض ترشيحات أو أسعار قديمة.'));return}
+ const s=adviserState124();if(Number.isNaN(s.budget)){out.append(el('p','notice','اكتب ميزانية صحيحة للفرد بالجنيه أو سيبها فاضية.'));return}
+ const {exact,near,other,exactSort,alternativeSort,choose}=adviserRanked301(s);
  const used=new Set(),a=choose(exact,exactSort,used),b=choose(near,alternativeSort,used),c=choose(other,alternativeSort,new Set(used));
  const criteria=[s.city||'مكة والمدينة',ROOMS[s.room],adviserDays124(s.days),s.season,s.budget===null?'أي ميزانية':money(s.budget)+' للفرد',({borg:'برج العرب',cairo:'القاهرة',other:'مطارات أخرى'})[s.airport]||'كل المطارات',({budget:'ميزانية وسعر معلن',bus:'انتقالات معلنة من الفندق',walk:'أفضلية المشي',senior:'كبار السن'})[s.priority]];
  if(s.q)criteria.push('فلتر اسم الفندق الحالي');
@@ -278,6 +283,32 @@ function adviserRender124(){
  if(c.length){const det=el('details','facts');det.append(el('summary','','بدائل اختيارية من مطارات أخرى'));det.append(el('p','','تظهر فقط لو حابب تغيّر مطار السفر. ليست مطابقة للمطار المطلوب.'));const grid=el('div','program-grid');c.forEach(x=>grid.append(adviserCard124(x,s,'other')));det.append(grid);out.append(det)}
  if(!a.length&&!b.length&&!c.length)out.append(el('p','','مفيش بديل حاليًا بنفس المدينة والمدة والموسم وحد الميزانية المعلنة. جرّب تغيير شرط واحد أو راجع كل البرامج.'));
 }
+/* Read-only adapter into the same verified hotel adviser. Never produce a
+   hotel recommendation from unverified/stale data or infer walking distance. */
+function hotelAdvisorResults301(c={}){
+ if(!live())return {error:'بيانات الفنادق والبرامج الحالية لسه مش متاحة. جرب بعد التحميل أو افتح الكتالوج.'};
+ const r=Number.isInteger(c.room)?c.room:0,a=Number.isInteger(c.adults)?c.adults:1;
+ if(![0,1,2].includes(r)||a<1||a>50||r===1&&a%3!==0||r===2&&a%2!==0)return {error:'اختار عدد المسافرين والتسكين المناسب عشان نعرض سعر صحيح.'};
+ if(c.kids||c.babies)return {error:'حساب الأطفال والرضّع محتاج شروط كل برنامج؛ افتح مستشار العمرة للحساب المعتمد.'};
+ let budget=null;if(c.budget!==undefined){if(!Number.isInteger(c.budget)||c.budget<=0||!['person','total'].includes(c.basis))return {error:'حدد الميزانية للفرد ولا إجمالي الأسرة.'};if(c.basis==='total'&&!c.adults)return {error:'كام بالغ مسافر عشان نراجع إجمالي الميزانية؟'};budget=c.basis==='total'?Math.floor(c.budget/a):c.budget}
+ const season=c.season||'الكل';if(![...adviserChoices124.season,'رمضان كامل'].includes(season))return {error:'حدد موسم معتمد من بحث العمرة.'};
+ const airport=c.origin==='القاهرة'?'cairo':['برج العرب','الإسكندرية'].includes(c.origin)?'borg':'';if(c.origin&&!airport)return {error:'اختار مطار السفر من الكتالوج عشان ما نبدلش المطار.'};
+ const city=c.destination==='مكة'?'مكة المكرمة':c.destination==='المدينة'?'المدينة المنورة':'';if(c.destination&&!city)return {error:'اختار مكة أو المدينة لو بتبحث عن فنادق العمرة.'};
+ const s={city,room:r,days:c.duration||0,anyDuration:true,q:c.hotel?key(c.hotel):'',exactHotel:!!c.hotel,budget,season,airport,priority:c.priority==='near'?'walk':c.priority==='senior'?'senior':'budget',from:c.from||'',to:c.to||'',install:c.install===true,company:c.company||''};
+ if(s.from&&!iso(s.from)||s.to&&!iso(s.to)||s.from&&s.to&&s.from>s.to)return {error:'راجع تاريخ السفر.'};
+ const ranked=adviserRanked301(s),used=new Set(),selected=[];
+ for(const [kind,list,sort] of [['exact',ranked.exact,ranked.exactSort],['near',ranked.near,ranked.alternativeSort],['other',ranked.other,ranked.alternativeSort]]){
+  if(kind==='other'&&c.airportMode!=='preferred')continue;
+  for(const x of list.slice().sort(sort)){if(x.price===null||used.has(x.o.id)||!isDirectory&&x.h.identity!==TARGET)continue;used.add(x.o.id);selected.push({x,kind});if(selected.length>=24)break}if(selected.length>=24)break
+ }
+ return {s,selected,ids:selected.map(z=>z.x.o.id),room:r,near:s.priority==='walk',total:c.basis==='total'&&c.adults?a:null,exact:selected.filter(z=>z.kind==='exact').length}
+}
+g.SafirHotelAdvisor301=Object.freeze({
+ status:()=>!!live(),
+ search(c){const y=hotelAdvisorResults301(c);return y.error?y:{ids:y.ids,room:y.room,near:y.near,total:y.total,exact:y.exact}},
+ render(ids,c){if(!Array.isArray(ids))return [];const y=hotelAdvisorResults301(c);if(y.error)return [];return ids.slice(0,12).flatMap(id=>{const z=y.selected.find(v=>v.x.o.id===id);if(!z)return [];const n=adviserCard124(z.x,y.s,z.kind);n.dataset.advisorHotelProgram=id;n.classList.add('advisor301-hotel-result');if(y.total)n.append(el('p','price','إجمالي البالغين المعلن: '+money(z.x.price*y.total)));return [n]})},
+ stamp(ids,c){if(!live())return 'stale';const r=Number.isInteger(c?.room)?c.room:0,chosen=new Set(ids);return JSON.stringify(rows.filter(z=>chosen.has(z.o.id)).map(z=>[z.o.id,z.o.prices?.[r],z.o.title,z.o.start,z.o.until,z.o.hotel,z.o.madina,z.matches.map(h=>h.identity)]))}
+});
 function adviserInit124(){
  if(!isDirectory||!$('hotel-adviser124'))return;
  adviserSync124();
