@@ -22,10 +22,10 @@ def inventory():
   u=urlparse(canon[0]) if len(canon)==1 else urlparse('')
   canonical=u.path
   self_canonical=u.scheme=='https' and u.netloc=='safiralharamain.com' and canonical in (BASE+name,BASE+name.removesuffix('index.html'))
-  if not self_canonical and b'advisor298' not in raw:continue
+  if not self_canonical and not re.search(rb'(?:advisor-launch296|service-header238)\.js\?site=advisor\d+',raw):continue
   robots=' '.join(d.xpath('//meta[translate(@name,"ROBOTS","robots")="robots"]/@content')).lower()
   # No index is not always private, but it is not independently reviewed for the bank.
-  if 'noindex' in robots and name not in REVIEWED and b'advisor298' not in raw:continue
+  if 'noindex' in robots and name not in REVIEWED and not re.search(rb'(?:advisor-launch296|service-header238)\.js\?site=advisor\d+',raw):continue
   title=' '.join((d.xpath('//title/text()') or [''])[0].split())[:160]
   linked=name in REVIEWED and self_canonical
   question_count=len(d.xpath('//main//details[summary and not(@hidden)]')) if linked else 0

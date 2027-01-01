@@ -348,6 +348,39 @@ document.addEventListener('dx:sentence-applied265',syncReviewedFamily265);
      saveCurrent();history.pushState({dxDetailInPage:true,dxStoryExpose:true,dxNavSnapshot:navSnapshot()},'',offerLink(r,tier.value));applyLink(false);return true;
    }
  });
+ // Advisor reads the same live public records and invokes the existing card handlers.
+ const advisorRooms299={single:'فردي',double:'ثنائي',triple:'ثلاثي'};
+ function advisorCard299(id,room='double'){
+   const r=byId.get(id),card=cards.find(c=>c.dataset.id===id);
+   if(!r||!card||!current(r)||!/^\d{4}-\d{2}-\d{2}$/.test(r.departureDate)||!Number.isFinite(Date.parse(r.departureDate+'T00:00:00Z'))||r.hidden===true||r.published===false||['draft','hidden','archived','expired','rejected'].includes(r.status)||!Object.hasOwn(advisorRooms299,room))return null;
+   const v=price(r,room);if(!Number.isFinite(v)||v<=0)return null;
+   const visual=window.SafirDomesticVisual190?.spec(r.destination,r.property)||{};
+   let image='';try{const u=new URL(visual.wide||visual.src||'',location.href);if(u.origin===location.origin&&u.pathname.startsWith('/umrah-catalogue/web-r1/services/assets/img/')&&/\.(?:jpe?g|webp|png)$/i.test(u.pathname))image=u.href}catch(_){}
+   return {id:r.id,title:r.title,company:r.companyName,license:r.registeredLicense,property:r.property,origin:govs[r.originGovernorateId]||r.origin,departure:r.departureDate,days:r.days,room,per:v,price:fmt(v),basis:'سعر الفرد في غرفة '+({single:'فردية',double:'ثنائية',triple:'ثلاثية'}[room]),image,imageLabel:visual.label||'صورة توضيحية للوجهة',islamic:approved282(r),variable:!!r.priceBasis,url:offerLink(r,room),saved:saved.includes(id),compared:compared.includes(id)}
+ }
+ function advisorSearch299(c={}){
+   if(c.budget!==undefined&&c.basis!=='person')return {error:c.basis==='total'?'ميزانية الأسرة محتاجة حاسبة الرحلة. اختار السعر للفرد أو افتح الحاسبة قبل ما نحدد إجمالي الأسرة.':'ميزانيتك دي للفرد ولا إجمالي الأسرة؟'};
+   if(c.room===0)return {error:'الرحلات الداخلية هنا فيها فردي وثنائي وثلاثي، مش رباعي. تحب أنهي تسكين؟'};
+   let room=c.room===1?'triple':c.room===2?'double':c.kind==='فردي'?'single':'double';
+   if(c.budget!==undefined&&c.room===undefined&&c.kind!=='فردي')return {error:'اختار التسكين اللي يناسبك: فردي، ثنائي، ولا ثلاثي؟ عشان نقارن السعر على نفس الأساس.'};
+   const validDate=s=>!s||(/^\d{4}-\d{2}-\d{2}$/.test(s)&&!Number.isNaN(Date.parse(s+'T00:00:00Z')));
+   if(!validDate(c.from)||!validDate(c.to)||c.from&&c.to&&c.from>c.to)return {error:'راجع تاريخ السفر اللي يناسبك.'};
+   const destination=normalize(c.destination||''),origin=normalize(c.origin||'');
+   const rows=records.filter(r=>current(r)&&(!c.islamic||approved282(r))&&(!destination||normalize(r.destination).includes(destination)||r.destinationGovernorateIds.some(k=>normalize(govs[k])===destination))&&(!origin||normalize(govs[r.originGovernorateId]||'')===origin||normalize(r.originLocationPublished||'').includes(origin))&&(!c.from||r.departureDate>=c.from)&&(!c.to||r.departureDate<=c.to)&&(!c.duration||r.days===c.duration)&&(!c.company||normalize(r.companyName)===normalize(c.company)))
+    .map(r=>advisorCard299(r.id,room)).filter(r=>r&&(!c.budget||r.per<=c.budget));
+   rows.sort((a,b)=>a.per-b.per||a.departure.localeCompare(b.departure)||a.id.localeCompare(b.id));return {ids:rows.map(x=>x.id),room}
+ }
+ function advisorAction299(action,id,room='double',adults){
+   const r=byId.get(id),card=cards.find(c=>c.dataset.id===id);if(!advisorCard299(id,room)||!card)return null;
+   if(action==='favorite'){card.querySelector('[data-fav]')?.click();return saved.includes(id)}
+   if(action==='compare'){if(!compared.includes(id))card.querySelector('[data-cmp]')?.click();return compared.includes(id)}
+   if(['details','inquiry','image'].includes(action)){tier.value=room;tier.dispatchEvent(new Event('input',{bubbles:true}));if(Number.isInteger(adults)&&adults>=1&&adults<=50){const input=$('dx-family-adults');input.value=String(adults);input.dispatchEvent(new Event('input',{bubbles:true}))}
+    if(action==='details')return window.SafirDomesticStory222.openOffer(id);
+    if(action==='inquiry'){card.querySelector('[data-dx-request]')?.click();return true}
+    card.querySelector('[data-dx-image]')?.click();return true}
+   return null
+ }
+ window.SafirDomesticAdvisor299=Object.freeze({search:advisorSearch299,card:advisorCard299,action:advisorAction299});
  addEventListener('popstate',()=>{const st=history.state;if(st?.dxNavSnapshot)restoreNav(st.dxNavSnapshot);applyLink(!!st?.dxDetailInPage&&!st?.dxStoryExpose);if(!st?.dxNavSnapshot)localHash();restoreScroll(st)});
  updateSelection();if(history.state?.dxDetailInPage&&history.state?.dxNavSnapshot)restoreNav(history.state.dxNavSnapshot);applyLink(!!history.state?.dxDetailInPage&&!history.state?.dxStoryExpose);localHash();
 })();

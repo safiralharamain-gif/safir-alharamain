@@ -22,3 +22,6 @@
 .advisor296-launch.advisor296-mini .advisor296-launch-copy strong{display:none}.advisor296-launch.advisor296-mini .advisor296-launch-copy small{font-size:10px;line-height:1.15;white-space:normal}
 
 .advisor296-toolbox{border-bottom:1px solid #e6d5b5;background:transparent}.advisor296-toolbox>summary{display:list-item;padding:7px 12px;font-size:14px;font-weight:700;cursor:pointer;min-height:24px;line-height:1.4}.advisor296-toolbox .advisor296-tools{border-bottom:0}
+
+/* Hidden privacy controls must stay hidden even when the site styles buttons as flex. */
+.advisor296-chat [hidden]{display:none!important}
