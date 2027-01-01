@@ -111,7 +111,7 @@ function tradeoffs(rows,r,adults=count66(compareCount)){
  }
  const nights=rows.map(o=>{const m=o.makkahNights,d=o.medinaNights;return Number.isInteger(m)&&Number.isInteger(d)&&m>0&&d>0&&m+d+1===DurationPrice119.duration(o)?{m,d}:null});
  if(nights.every(Boolean)&&new Set(nights.map(x=>x.m+'|'+x.d)).size>1)lines.push('توزيع الليالي المعلن مختلف: '+nights.slice(0,3).map((x,i)=>'البرنامج '+(i+1)+': '+nightsLabel175(x.m)+' في مكة و'+nightsLabel175(x.d)+' في المدينة').join('؛ ')+'.');
- return '<section class="card compareTrade66"><h3>الفرق يستاهل؟</h3>'+lines.map(x=>'<p>'+esc(x)+'</p>').join('')+'<small>الفرق في السعر وحده مش معناه إن خدمة معينة هي سبب الزيادة. الأسعار المعلنة والتوفر حسب وقت الحجز.</small></section>';
+ return '<details class="card compareTrade66"><summary>الفرق بين البرامج بالتفصيل</summary>'+lines.map(x=>'<p>'+esc(x)+'</p>').join('')+'<small>الفرق في السعر وحده مش معناه إن خدمة معينة هي سبب الزيادة. الأسعار المعلنة والتوفر حسب وقت الحجز.</small></details>';
 }
 window.webCompareTableR2=rows=>table(rows,room,onlyDifferences102);
 function link(rows,r,diffs=false,adults=count66(compareCount)){
@@ -123,10 +123,18 @@ function sharePanel(rows,r,missing=0,diffs=false,adults=count66(compareCount)){
  const url=link(rows,r,diffs,adults);if(!url)return rows.length>50?'<p class="sub">اختار 50 برنامجًا أو أقل لمشاركة المقارنة.</p>':'';
  return '<section class="card compareShare66"><h3>شارك المقارنة بالصورة والرابط</h3><p class="sub">نفس البرامج ونفس نوع التسكين وعدد البالغين. الأسعار حسب البيانات الحالية وقت فتح الرابط.'+(missing?' عدد البرامج المستبعدة لعدم التوفر: '+missing+'.':'')+'</p><input readonly dir="ltr" aria-label="رابط المقارنة" value="'+esc(url)+'"><div class="actions"><button class="primary" data-compare-share66 data-compare-image71>شارك المقارنة بالصورة</button></div></section>'
 }
-let shared=null;
+let shared=null,resumeLocal295=false;
 const initial=new URL(location.href),p=initial.searchParams;
 if(p.has('compare')&&p.getAll('compare').length===1&&p.getAll('room').length===1&&/^[012]$/.test(p.get('room'))&&!p.has('trip')&&p.get('compare').length<=6050&&(!p.has('diff')||p.getAll('diff').length===1&&/^[01]$/.test(p.get('diff')))&&(!p.has('adults')||p.getAll('adults').length===1&&/^(?:[1-9]|[1-4][0-9]|50)$/.test(p.get('adults')))){
- const ids=p.get('compare').split(',');if(ids.length>=1&&ids.length<=50)shared={ids,r:Number(p.get('room')),diff:p.get('diff')==='1',adults:p.has('adults')?Number(p.get('adults')):[4,3,2][Number(p.get('room'))]};
+ const ids=p.get('compare').split(',');
+ if(ids.length>=1&&ids.length<=50){
+  // An ordinary shared link is always separate from the recipient's saved cart.
+  // Only an exact local cart plus a valid history / own release checkpoint can resume locally.
+  const nav=performance.getEntriesByType('navigation')[0]?.type||'',same=Array.isArray(pair)&&pair.length===ids.length&&new Set(ids).size===ids.length&&ids.every(id=>pair.includes(id));
+  let checkpoint=false;try{const c=JSON.parse(sessionStorage.getItem('safir-public-reload-r41')||'null');checkpoint=!!c&&c.route==='summary'&&c.nav121?.r==='summary'&&c.path===location.pathname&&typeof c.v==='string'&&c.v===p.get('live')&&Number.isFinite(c.at)&&Date.now()-c.at>=0&&Date.now()-c.at<=120000}catch(_){}
+  resumeLocal295=p.getAll('localcompare').length===1&&p.get('localcompare')==='1'&&same&&ids.length>=2&&((['reload','back_forward'].includes(nav)&&history.state?.safirBack65?.r==='summary')||checkpoint);
+  if(!resumeLocal295)shared={ids,r:Number(p.get('room')),diff:p.get('diff')==='1',adults:p.has('adults')?Number(p.get('adults')):[4,3,2][Number(p.get('room'))]};
+ }
 }
 function leaveShared(){shared=null;const u=new URL(location.href);u.searchParams.delete('compare');u.searchParams.delete('room');u.searchParams.delete('diff');u.searchParams.delete('adults');history.replaceState(history.state,'',u.href);}
 const originalSummary=window.summary;
@@ -134,14 +142,14 @@ window.summary=function(a){
  if(!shared)return originalSummary(a);
  const {rows,unavailable}=resolve(shared.ids);
  return head('مقارنة مشتركة')+'<section class="card compareShared66"><p>المقارنة دي جت لك من رابط مشاركة. سلة المقارنة بتاعتك لسه محفوظة زي ما هي.</p>'+(shared.ids.length>4?'<p class="notice">ده رابط مقارنة قديم فيه أكتر من 4 برامج. احتفظنا بكل البرامج المتاحة زي ما وصلت لك؛ الاختيارات الجديدة بحد أقصى 4 برامج.</p>':'')+(unavailable?'<p class="sub">عدد البرامج المستبعدة لعدم التوفر أو الصلاحية: '+unavailable+'.</p>':'')+'<button data-compare-return66>ارجع لسلتي</button></section>'+
- (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+ '<label>عدد البالغين <input data-compare-adults66 aria-label="عدد البالغين في المقارنة المشتركة" type="number" min="1" max="50" value="'+shared.adults+'"></label><p class="sub">'+esc(occupancy66(shared.r,shared.adults)||'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.')+'</p>'+tradeoffs(rows,shared.r,shared.adults)+table(rows,shared.r,shared.diff,shared.adults)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+tripBadge115(o)+'</b><h3>'+esc(durationCopy122(o.title))+'</h3><a href="'+esc(sharedTripLink66(o,shared.r,shared.adults))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff,shared.adults):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
+ (rows.length?'<label>التسكين: <select data-compare-room66>'+rooms.map((v,i)=>'<option value="'+i+'" '+(i===shared.r?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label><label><input type="checkbox" data-compare-diff66 '+(shared.diff?'checked':'')+'> اعرض اختلافات التفاصيل فقط</label>'+ '<label>عدد البالغين <input data-compare-adults66 aria-label="عدد البالغين في المقارنة المشتركة" type="number" min="1" max="50" value="'+shared.adults+'"></label><p class="sub">'+esc(occupancy66(shared.r,shared.adults)||'إجمالي البالغين فقط؛ الأطفال والتكاليف غير المعلنة ليست ضمن الإجمالي.')+'</p>'+(rows.length>=2?comparisonDecision240(rows,shared.r,shared.adults,false):'')+tradeoffs(rows,shared.r,shared.adults)+table(rows,shared.r,shared.diff,shared.adults)+'<div class="webCompareGridR2">'+rows.map(o=>'<section class="card"><b>'+esc(companyName(o))+tripBadge115(o)+'</b><h3>'+esc(durationCopy122(o.title))+'</h3><a href="'+esc(sharedTripLink66(o,shared.r,shared.adults))+'">تفاصيل الرحلة</a></section>').join('')+'</div>'+sharePanel(rows,shared.r,unavailable,shared.diff,shared.adults):'<section class="card">البرامج المشاركة غير متاحة حاليًا. تقدر تختار برامج جديدة من سلتك.</section>')
 };
 let starting=!!shared;
 const oldRender=window.render;
 window.render=function(...args){
  const v=oldRender.apply(this,args);
  if(active!=='compare'||pair.length)window.invalidateCompareClear234?.();
- if(!starting&&shared&&active!=='summary')leaveShared();if(active!=='summary'){const u=new URL(location.href);if(u.searchParams.has('localcompare')){for(const k of ['localcompare','compare','diff','adults'])u.searchParams.delete(k);if(active!=='details')u.searchParams.delete('room');history.replaceState(history.state,'',u.href)}}
+ if(!starting&&shared&&active!=='summary')leaveShared();if(active==='summary')resumeLocal295=false;if(active!=='summary'&&!resumeLocal295){const u=new URL(location.href);if(u.searchParams.has('localcompare')){for(const k of ['localcompare','compare','diff','adults'])u.searchParams.delete(k);if(active!=='details')u.searchParams.delete('room');history.replaceState(history.state,'',u.href)}}
  const page=document.getElementById('page');if(!page)return v;
  if(active==='summary'){const control=page.querySelector('[data-compare-diff66],input[onchange="toggleDiff102(this.checked)"]');if(control&&page.querySelector('#compareDifferenceNote218')){control.setAttribute('aria-describedby','compareDifferenceNote218');control.setAttribute('aria-label','إظهار الاختلافات فقط');control.style.cssText+=';width:20px;min-height:20px;flex:0 0 auto;margin:0;accent-color:#B48C4A';const l=control.closest('label');if(l){l.classList.add('compareDiffToggle218');l.style.cssText+=';display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer';const tn=[...l.childNodes].find(n=>n.nodeType===3&&n.textContent.includes('اعرض اختلافات'));if(tn)tn.textContent=' إظهار الاختلافات فقط'}}}
  if(active==='summary'&&shared){page.querySelector('.cp103')?.remove();}
@@ -151,7 +159,7 @@ window.render=function(...args){
  if(pair.length>4&&!page.querySelector('.compareLegacy156')){const note=document.createElement('p');note.className='notice compareLegacy156';note.textContent='سلتك فيها '+pair.length+' برامج محفوظة سابقًا. احتفظنا بيهم؛ للإضافة الجديدة قلّل العدد أو اختار الاستبدال حتى 4 برامج.';page.insertBefore(note,page.children[1]||null)}
  if(rows.length>=2&&active==='summary')page.querySelector('.webCompareScrollR2')?.insertAdjacentHTML('beforebegin',tradeoffs(rows,room,count66(compareCount)));
  if(rows.length>=2)page.insertAdjacentHTML('beforeend',sharePanel(rows,room,unavailable,active==='summary'&&onlyDifferences102));
- if(active==='summary'&&rows.length>=2){const u=new URL(location.href),href=link(rows,room,onlyDifferences102);const params=new URL(href).searchParams;for(const k of ['compare','room','diff','adults']){if(params.has(k))u.searchParams.set(k,params.get(k));else u.searchParams.delete(k)}for(const k of ['trip','catalog','section','results'])u.searchParams.delete(k);u.searchParams.set('localcompare','1');if(u.href!==location.href)history.replaceState(history.state,'',u.href)}
+ if(active==='summary'&&rows.length>=2){const u=new URL(location.href),href=link(rows,room,onlyDifferences102);const params=new URL(href).searchParams;for(const k of ['compare','room','diff','adults']){if(params.has(k))u.searchParams.set(k,params.get(k));else u.searchParams.delete(k)}for(const k of ['trip','catalog','section','results'])u.searchParams.delete(k);u.searchParams.set('localcompare','1');if(u.href!==location.href)history.replaceState(history.state,'',u.href);window.safirCommitHistory122?.()}
  }
  return v;
 };

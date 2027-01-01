@@ -108,3 +108,10 @@ html body.safirDomestic206 .dxArtSummary235{justify-content:space-between!import
 html body.safirDomestic206 .dxArtSummary235>.dxSelectedRate235{align-self:stretch!important;box-sizing:border-box!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;gap:3px!important;padding:9px 5px!important;border:1px solid #a98647!important;border-radius:12px!important;background:#202c2c!important;text-align:center!important;box-shadow:0 3px 8px #202c2c20!important}
 html body.safirDomestic206 .dxArtSummary235>.dxSelectedRate235 strong{color:#f4dba7!important;margin:0!important;padding:0!important;font-weight:900!important;line-height:1.2!important;text-align:center!important;white-space:normal!important}
 html body.safirDomestic206 .dxArtSummary235>.dxSelectedRate235 small{color:#fff!important;margin:0!important;padding:0!important;font-size:11px!important;font-weight:700!important;line-height:1.35!important;text-align:center!important;white-space:normal!important}
+
+/* R295: keep the same larger, readable hierarchy in domestic cards. */
+html body.safirDomestic206 .dxArtSummary235 h3{font-size:clamp(17px,2.25vw,20px)!important;line-height:1.32!important}
+html body.safirDomestic206 .dxArtSummary235 span{font-size:13px!important;line-height:1.35!important}
+html body.safirDomestic206 .dxArtSummary235>.dxSelectedRate235 strong{font-size:clamp(23px,3vw,27px)!important}
+html body.safirDomestic206 .dxArtSummary235>.dxSelectedRate235 small{font-size:12px!important}
+html body.safirDomestic206 .dxArtActions235 .safirActionLabel220{font-size:12px!important}

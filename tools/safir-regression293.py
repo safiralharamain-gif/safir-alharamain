@@ -7,7 +7,7 @@ import mimetypes,json,argparse,os,hashlib,re,subprocess
 # No real accounts, comments, WhatsApp sends, bookings, or remote data writes.
 parser=argparse.ArgumentParser(description='Safir January 2027 regression fixture: run before publishing code changes')
 parser.add_argument('--chrome',default=os.environ.get('SAFIR_CHROME',''),help='Path to installed Chromium or Chrome for Testing headless shell')
-parser.add_argument('--scenario',choices=['all','cards','rooms','search','domestic','share','reload'],default='all')
+parser.add_argument('--scenario',choices=['all','cards','rooms','search','domestic','share','reload','compare'],default='all')
 parser.add_argument('--old-ref',default='HEAD',help='Git baseline for the release-refresh regression')
 args=parser.parse_args()
 if not args.chrome:parser.error('Supply --chrome or SAFIR_CHROME')
@@ -245,8 +245,56 @@ def reload():
   assert all(x[k]==before[k] for k in ('month','hotel','madina'))
   c.close();b.close()
 
+def compare():
+ with sync_playwright() as p:
+  b=p.chromium.launch(executable_path=str(CHROME),args=['--no-sandbox','--disable-dev-shm-usage'])
+  for width in (390,1440):
+   c=b.new_context(viewport={'width':width,'height':900},service_workers='block',reduced_motion='reduce');c.route('**/*',route);pg=c.new_page();errors=[];pg.on('pageerror',lambda e:errors.append(str(e)))
+   pg.goto(U+'?section=programs',wait_until='domcontentloaded',timeout=60000);pg.wait_for_function('()=>window.safirReady83===true',timeout=60000);pg.wait_for_selector('#search234')
+   if not pg.locator('#advanced234').is_visible():pg.locator('#moreSearch234').click()
+   for k,v in [('room234','0'),('basis234','total'),('budget234','custom'),('customBudget234','120000'),('count234','2')]:pg.locator('#'+k).evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("change",{bubbles:true}))}',v)
+   pg.locator('#search234 > .searchButtons234 button[type=submit]').click();pg.wait_for_function('currentGroup180()?.count===2')
+   ids=['hamsa2244_116_0','asl1448_01','asl1448_02','asl1448_03','asl1448_04']
+   assert pg.evaluate("id=>activeBooking112(id).prices[0]",ids[0])==45900
+   for id in ids[:4]:pg.evaluate('id=>toggleState121(id,false)',id)
+   assert pg.evaluate('pair.slice()')==ids[:4]
+   # Fifth offer: cancellation preserves all four; explicit replacement commits once.
+   pg.evaluate('id=>toggleState121(id,false)',ids[4]);d=pg.locator('dialog.compareLimit156');d.wait_for(state='visible');d.get_by_role('button',name='إلغاء').click();assert pg.evaluate('pair.slice()')==ids[:4]
+   pg.evaluate('id=>toggleState121(id,false)',ids[4]);d.wait_for(state='visible');d.locator('input').last.check();d.get_by_role('button',name='استبدل وأضف البرنامج').click();assert pg.evaluate('pair.slice()')==ids[:3]+[ids[4]]
+   pg.evaluate("go('compare')");pg.wait_for_selector('.webCompareGridR2');pg.get_by_text('قارن الآن (4)',exact=True).click();pg.wait_for_selector('.compareDecision240')
+   budget=pg.locator('.compareDecision240 > div').filter(has_text='ميزانية المجموعة')
+   assert '120,000' in budget.inner_text() and '553' in budget.inner_text() and '91,800' in budget.inner_text()
+   assert pg.locator('.webCompareTableR2 thead th').count()==5
+   assert not pg.locator('details.compareTrade66').evaluate('(e)=>e.open')
+   field=pg.locator('#page input[onchange="setCompareCount(this.value)"]').first
+   field.fill('5');field.press('Tab')
+   assert 'مفيش سعر مكتمل' in budget.inner_text() and '553' not in budget.inner_text()
+   assert '229,500' in pg.locator('.webCompareTableR2').inner_text()
+   assert pg.evaluate('compareCount')==5
+   assert 'localcompare=1' in pg.url
+   pg.reload(wait_until='domcontentloaded');pg.wait_for_function('()=>window.safirReady83===true',timeout=60000);pg.wait_for_selector('.compareDecision240')
+   print('after immediate reload',width,pg.url,pg.evaluate('({active,pair,group180,room,limit,compareCount,shared:!!document.querySelector(".compareShared66"),history:history.state})'),flush=True)
+   assert pg.evaluate("active==='summary'&&compareCount===5&&group180?.total==='120000'&&!document.querySelector('.compareShared66')")
+   assert 'مفيش سعر مكتمل' in budget.inner_text()
+   field=pg.locator('#page input[onchange="setCompareCount(this.value)"]').first;field.fill('1');field.press('Tab')
+   pg.locator('select[aria-label="تسكين"]').first.select_option('2')
+   assert 'عدّل عدد البالغين' in budget.inner_text()
+   assert not pg.locator('.webCompareTableR2').get_by_text('إجمالي أسعار البالغين المعلنة',exact=False).count()
+   # An explicit shared link is not a local-cart resume, even when the IDs match.
+   shareurl=pg.locator('input[aria-label="رابط المقارنة"]').input_value();assert 'localcompare' not in shareurl
+   pg.goto(shareurl,wait_until='domcontentloaded');pg.wait_for_function('()=>window.safirReady83===true',timeout=60000);pg.wait_for_selector('.compareShared66')
+   assert pg.locator('.compareDecision240').count()==1
+   assert 'ميزانية المجموعة' not in pg.locator('.compareDecision240').inner_text()
+   assert pg.evaluate('pair.slice()')==ids[:3]+[ids[4]]
+   pg.locator('[data-compare-adults66]').fill('2');pg.locator('[data-compare-adults66]').press('Tab')
+   assert 'adults=2' in pg.url and pg.evaluate('pair.slice()')==ids[:3]+[ids[4]]
+   pg.locator('[data-compare-return66]').click();pg.wait_for_selector('.webCompareGridR2')
+   assert pg.evaluate("active==='compare'&&pair.length===4")
+   assert not errors,errors;print(width,'PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation',flush=True);c.close()
+  b.close()
+
 if __name__=='__main__':
- for name,fn in [('cards',cards),('rooms',rooms),('search',search),('domestic',domestic),('share',share),('reload',reload)]:
+ for name,fn in [('cards',cards),('rooms',rooms),('search',search),('domestic',domestic),('share',share),('reload',reload),('compare',compare)]:
   if args.scenario in ('all',name):
    print('Running',name,flush=True)
    fn()

@@ -102,12 +102,12 @@ function webCompareTableR2(rows){
  const cols=[[roomPriceLabel114(room),o=>priceDisplay106(o,room)],['موعد السفر',o=>o.period],['مدة الرحلة',o=>o.days?daysLabel122(o.days):'غير معلن'],['مطار السفر',o=>o.airport],['شركة الطيران',o=>o.flight],['فندق مكة',o=>o.hotel],['فندق المدينة',o=>o.madina],['طريقة السداد',o=>o.installments?'تقسيط معلن':'لم يُعلن تقسيط']];
  return '<div class="webCompareScrollR2" role="region" aria-label="جدول مقارنة البرامج" tabindex="0"><table class="webCompareTableR2"><thead><tr><th>التفاصيل</th>'+rows.map(o=>'<th>'+esc(companyName(o))+tripBadge115(o)+'<br><small>'+esc(o.title)+'</small></th>').join('')+'</tr></thead><tbody>'+cols.map(([name,get])=>'<tr><th scope="row">'+name+'</th>'+rows.map(o=>'<td>'+esc(get(o)||'غير معلن')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
-function comparisonDecision240(rows){
- const api=window.UmrahComparison103,groups=api?.groups79(rows,room)||[],lines=[];
+function comparisonDecision240(rows,r=room,adults=compareCount,personal=true){
+ const api=window.UmrahComparison103,groups=api?.groups79(rows,r)||[],lines=[];
  const names=rs=>rs.map(o=>esc((window.SafirProgramReference173?.display?.(o)||o.id)+' · '+durationCopy122(o.title))).join(' / ');
  for(const g of groups.filter(g=>g.rows.length>=2)){
-   const first=g.rows[0],lowest=g.rows.filter(o=>o.prices[room]===first.prices[room]);
-   lines.push(['الأوفر لنفس المدة والشروط ('+daysLabel122(DurationPrice119.duration(first))+')',names(lowest)+' · '+esc(fmt(first.prices[room]))+' للفرد']);
+   const first=g.rows[0],lowest=g.rows.filter(o=>o.prices[r]===first.prices[r]);
+   lines.push(['الأوفر لنفس المدة والشروط ('+daysLabel122(DurationPrice119.duration(first))+')',names(lowest)+' · '+esc(fmt(first.prices[r]))+' للفرد']);
  }
  if(!lines.length)lines.push(['السعر','الأسعار مش على نفس المدة والشروط، أو فيه تفاصيل ناقصة؛ مفيش ترتيب سعر عادل.']);
  // Only compare direct, source-backed distances of the same kind for exact, non-alternative Makkah properties.
@@ -116,11 +116,24 @@ function comparisonDecision240(rows){
  if(distances.every(x=>Number.isFinite(x.d)&&x.d>0)){
   const min=Math.min(...distances.map(x=>x.d));lines.push(['أقرب مسافة للحرم حسب المصدر',names(distances.filter(x=>x.d===min).map(x=>x.o))+' · '+min+' متر خط مستقيم (مش مسافة مشي)']);
  }else lines.push(['القرب من الحرم','المسافات المتوثقة بنفس طريقة القياس مش متاحة لكل البرامج؛ هنساعدك تتأكد منها.']);
- const lo=Number(durationMin)||0,hi=Number(durationMax)||0;
- if(lo||hi){const match=rows.filter(o=>{const d=DurationPrice119.duration(o);return Number.isInteger(d)&&d>0&&(!lo||d>=lo)&&(!hi||d<=hi)});lines.push(['المدة اللي طلبتها',match.length?names(match):'مفيش مدة موثقة مطابقة للاختيار.'])}
- const ceiling=Number(limit)||0;
- if(ceiling>0){const match=rows.filter(o=>eligiblePrice95(o,room)&&DurationPrice119.currency(o)==='EGP'&&o.prices[room]<=ceiling);lines.push(['في حدود ميزانيتك للفرد',match.length?names(match):'مفيش سعر مكتمل داخل الحد؛ راجع البدائل المعلنة.'])}
- return '<section class="card compareDecision240" aria-label="ملخص يساعدك تختار"><h2>خلّينا نسهّل عليك الاختيار</h2>'+lines.map(([k,v])=>'<div><strong>'+esc(k)+'</strong><span>'+v+'</span></div>').join('')+'<button type="button" class="minor full" onclick="comparisonHelp240()">أحمد شريف وفريق سفير يساعدوك تختار</button></section>';
+ if(personal){
+  const lo=Number(durationMin)||0,hi=Number(durationMax)||0;
+  if(lo||hi){const match=rows.filter(o=>{const d=DurationPrice119.duration(o);return Number.isInteger(d)&&d>0&&(!lo||d>=lo)&&(!hi||d<=hi)});lines.push(['المدة اللي طلبتها',match.length?names(match):'مفيش مدة موثقة مطابقة للاختيار.'])}
+  // A total budget belongs to the party, not to the old per-person search limit.
+  // The room in comparison may differ from the original search; keep the actual total.
+  const ceiling=Number(limit)||0,g=typeof group180!=='undefined'?group180:null;
+  const group=!!g&&Number.isInteger(g.count)&&g.count>=1&&g.count<=100&&validRoom139(g.room,g.count)&&Number.isSafeInteger(+g.total)&&+g.total>0&&+g.total<=50000000&&g.limit===String(Math.floor(+g.total*100/g.count)/100)&&g.limit===String(limit);
+  if(ceiling>0){
+   const n=Number(adults),valid=Number.isInteger(n)&&n>=1&&n<=50&&validRoom139(r,n);
+   const label=group?'في حدود ميزانية المجموعة ('+fmt(+g.total)+')':'في حدود ميزانيتك للفرد ('+fmt(ceiling)+')';
+   if(!valid)lines.push([label,'عدّل عدد البالغين أو نوع الغرفة الأول، عشان نحسب التكلفة بشكل صحيح.']);
+   else{
+    const match=rows.filter(o=>eligiblePrice95(o,r)&&DurationPrice119.currency(o)==='EGP'&&(group?o.prices[r]*n<=+g.total:o.prices[r]<=ceiling));
+    lines.push([label,(group?esc(adultsLabel122(n))+': ':'')+(match.length?match.map(o=>names([o])+(group?' · '+esc(fmt(o.prices[r]*n)):'')).join(' / '):'مفيش سعر مكتمل داخل الحد؛ راجع البدائل المعلنة.')]);
+   }
+  }
+ }
+ return '<section class="card compareDecision240" aria-label="ملخص يساعدك تختار"><h2>خلّينا نسهّل عليك الاختيار</h2>'+lines.map(([k,v])=>'<div><strong>'+esc(k)+'</strong><span>'+v+'</span></div>').join('')+(personal?'<button type="button" class="minor full" onclick="comparisonHelp240()">أحمد شريف وفريق سفير يساعدوك تختار</button>':'')+'</section>';
 }
 function comparisonHelp240(){const rows=compareOrder102(pair.map(id=>activeBooking112(id)).filter(Boolean));if(rows.length<2)return notice('اختار برنامجين الأول');const text='السلام عليكم، محتاج مساعدتكم أختار من البرامج دي:\n'+rows.map(o=>durationCopy122(o.title)+' · '+publicTripURL49(o)).join('\n');openBooking112('',text)}
 function summary(a){

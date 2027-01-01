@@ -705,3 +705,25 @@ html.safirHomeV1 body #page .safirCard235 .safirCardArt234>.safirTools235 .safir
  #page .safirCard235:not(.safirDetailArt237) .shopArtwork110{--art-h:clamp(278px,76vw,308px)}
  #page .safirDetailArt237 .shopArtwork110{--art-h:clamp(300px,82vw,360px)}
 }
+/* R295: readable artwork and comparison typography, with denser long titles only. */
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>:is(strong,h1){font-size:clamp(17px,2.25vw,20px)!important;line-height:1.32!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>:is(.safirHotelName238,.safirDate235,.safirDuration238,.safirAirport272){font-size:clamp(13px,1.3vw,15px)!important;line-height:1.32!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>.safirPricePanel294>.safirPrice235{font-size:clamp(23px,3vw,27px)!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardSummary234>.safirPricePanel294>small{font-size:12px!important}
+html.safirHomeV1 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"])>strong{font-size:15px!important;line-height:1.28!important}
+html.safirHomeV1 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234[data-dense238="2"]>strong{font-size:14px!important}
+html.safirHomeV1 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"])>:is(.safirHotelName238,.safirDate235,.safirDuration238,.safirAirport272){font-size:12px!important;line-height:1.28!important}
+html.safirHomeV1 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234:is([data-dense238="1"],[data-dense238="2"])>.safirPricePanel294>.safirPrice235{font-size:21px!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirCardSummary234>:is(strong,h1){font-size:clamp(19px,2.5vw,28px)!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirCardSummary234>:is(.safirHotelName238,.safirDate235,.safirDuration238,.safirAirport272){font-size:clamp(14px,1.6vw,17px)!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirCardSummary234>.safirPricePanel294>.safirPrice235{font-size:clamp(25px,3vw,32px)!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirCardSummary234>.safirPricePanel294>small{font-size:13px!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardArt234>.safirTools235 .safirCardLabel292{font-size:12px!important}
+#page .safirCard235 .v1CardLodging b{font-size:14px!important}
+#page .safirCard235 .v1CardLodging small{font-size:12px!important}
+#page .compareDecision240 h2{font-size:20px!important}
+#page .compareDecision240>div{font-size:16px!important;line-height:1.55!important}
+#page .compareDecision240>div strong{font-size:17px!important}
+#page .webCompareTableR2 :is(th,td){font-size:14px!important;line-height:1.45}
+#page .compareTrade66 summary{font-size:16px;font-weight:700;cursor:pointer}
+#page .compareTrade66 p{font-size:15px}
