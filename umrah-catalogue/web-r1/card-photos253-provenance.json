@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "purpose": "Verified CC0 general Umrah imagery; not hotel/property or customer images.",
+  "images": [
+    {
+      "thumbnail": "card-photos234/137.webp",
+      "share": "card-photos253-hd/137.webp",
+      "title": "مكة المكرمة · الكعبة والمعتمرين",
+      "originalFile": "Find-the-qibla.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Find-the-qibla.jpg",
+      "author": "Qiblah-finder",
+      "captured": "2024-01-24",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSize": [
+        4032,
+        3024
+      ],
+      "originalSHA256": "a01174ded66805a4e25f7626f8ab28315ba5aabcb83889db3e2e5062c153159f",
+      "thumbnailSize": [
+        1100,
+        825
+      ],
+      "thumbnailSHA256": "9a1868f121dfe98f2a3c58cd227a7a3af59b66df2753cfe6c8ce188fc08d4f0a",
+      "shareSize": [
+        2400,
+        1800
+      ],
+      "shareSHA256": "88297dae173cdaf15cf2e2f8d6c04cb2c7538547e468904c837a38da23018912",
+      "transform": "EXIF orientation applied; proportional resize, WebP encoding, metadata stripped; no crop or upscaling.",
+      "legacyAliasRepaired": "card-photos234/133.webp"
+    },
+    {
+      "thumbnail": "card-photos234/138.webp",
+      "share": "card-photos253-hd/138.webp",
+      "title": "المدينة المنورة · ساحات المسجد النبوي وقت الغروب",
+      "originalFile": "Al-Madinah al-Munawwarah 2024.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Al-Madinah_al-Munawwarah_2024.jpg",
+      "author": "Rodina alwardat",
+      "captured": "2025-01-09",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSize": [
+        1280,
+        960
+      ],
+      "originalSHA256": "3d4f2f25647dd36764c8b106f4f74611d8efef26677f8fe88a939dc031ad8e6e",
+      "thumbnailSize": [
+        1100,
+        825
+      ],
+      "thumbnailSHA256": "196e7b7b029713465b212d9e7d14f5d2b535b3aa637e73be7e23f4b77c43d50f",
+      "shareSize": [
+        1280,
+        960
+      ],
+      "shareSHA256": "1381d81d7fb80f39f79599ce6968fedcae8031d368ad7e255271a6a2159bfcf8",
+      "transform": "EXIF orientation applied; proportional resize, WebP encoding, metadata stripped; no crop or upscaling.",
+      "legacyAliasRepaired": "card-photos234/134.webp"
+    },
+    {
+      "thumbnail": "card-photos234/135.webp",
+      "share": "card-photos253-hd/135.webp",
+      "title": "مكة المكرمة · باب الكعبة",
+      "originalFile": "Gate of Kaaba.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Gate_of_Kaaba.jpg",
+      "author": "Bjelica",
+      "captured": "2024-02-22",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSize": [
+        3024,
+        4032
+      ],
+      "originalSHA256": "64ff566957a5d2299b5bd9f3ce1f1a14d9960c1ae65de8e357a37633e0175df1",
+      "thumbnailSize": [
+        825,
+        1100
+      ],
+      "thumbnailSHA256": "88289f83271047262c43226320ef9adbd8eb7af93edd6fd70ef10469111f83cb",
+      "shareSize": [
+        1800,
+        2400
+      ],
+      "shareSHA256": "bb24bf7f186b2353ec8d66da4826d6c24e5044d70df837f8597fba855a0cec62",
+      "transform": "EXIF orientation applied; proportional resize, WebP encoding, metadata stripped; no crop or upscaling."
+    },
+    {
+      "thumbnail": "card-photos234/136.webp",
+      "share": "card-photos253-hd/136.webp",
+      "title": "مكة المكرمة · الكعبة والمعتمرين بالليل",
+      "originalFile": "Kaaba at night in 2024.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kaaba_at_night_in_2024.jpg",
+      "author": "Bjelica",
+      "captured": "2024-02-29",
+      "license": "CC0-1.0",
+      "licenseURL": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalSize": [
+        3024,
+        4032
+      ],
+      "originalSHA256": "244f43e96582df06de4cadc6771c715def332bc39d2369db96dbe4d792db9215",
+      "thumbnailSize": [
+        825,
+        1100
+      ],
+      "thumbnailSHA256": "d9b395a4b3da3c3912266d32a346d668bdb9d82c5f1c38be3e99c461ca6bf852",
+      "shareSize": [
+        1800,
+        2400
+      ],
+      "shareSHA256": "f15c4ab4d397e8cbc115469330afffa9dc2ef472d33f020d510e71556f98b905",
+      "transform": "EXIF orientation applied; proportional resize, WebP encoding, metadata stripped; no crop or upscaling."
+    }
+  ]
+}
