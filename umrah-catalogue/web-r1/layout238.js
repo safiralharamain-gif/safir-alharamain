@@ -22,12 +22,12 @@ function updateNav(){
 const oldNav=W.navAccessibility220;if(typeof oldNav==='function')W.navAccessibility220=function(){const result=oldNav.apply(this,arguments);updateNav();return result};
 // Use the existing results disclosure even for the no-filter first visit, to put cards above repetitive controls.
 const oldResultOptions=W.resultOptionsEligible219;if(typeof oldResultOptions==='function')W.resultOptionsEligible219=function(filtered,count){const open=resultOptionsOpen219,old=oldResultOptions.apply(this,arguments);if(!filtered&&count>0){resultOptionsOpen219=open;return true}return old};
-let disclosureOpen=false;
+let disclosureOpen=history.state?.safirBack65?.anchor172?.scope==="section:discoverRail101";
 function compactHome(){
  if(native()||typeof active!=='string'||active!=='home')return;
  const page=D.getElementById('page'),rail=D.getElementById('shopDiscovery110'),results=D.getElementById('results');if(!page||!rail||!results)return;
- if(!rail.parentElement.matches('.featuredDisclosure238')){const det=D.createElement('details');det.className='featuredDisclosure238';det.open=disclosureOpen;const sm=D.createElement('summary');sm.innerHTML='<b>عمرات مميزة</b><small>مختارات من شركات مختلفة</small>';rail.before(det);det.append(sm,rail);det.addEventListener('toggle',()=>{if(det.isConnected)disclosureOpen=det.open})}
- const det=rail.parentElement;if(det.hidden!==rail.hidden)det.hidden=rail.hidden;
+ if(!rail.parentElement.matches('.featuredDisclosure238')){const det=D.createElement('details');det.className='featuredDisclosure238';det.open=disclosureOpen;const sm=D.createElement('summary');sm.innerHTML='<b>عمرات مميزة</b><small>مختارات من شركات مختلفة</small>';rail.before(det);det.append(sm,rail);det.addEventListener('toggle',()=>{if(det.isConnected){disclosureOpen=det.open;if(det.open&&rail.hasAttribute('data-lazy-featured256')&&!rail.firstElementChild)rail.innerHTML=discovery101()}})}
+ const det=rail.parentElement;if(det.hidden!==rail.hidden)det.hidden=rail.hidden;if(det.open&&rail.hasAttribute('data-lazy-featured256')&&!rail.firstElementChild)rail.innerHTML=discovery101();
  // The previous trust section remains after the catalogue, but expanded duplicates don't claim space.
  // No controls are cloned and all existing links, IDs and click handlers are retained.
  const assist=page.querySelector('#homeSecondary73 .v1Assist');const inline=results.querySelector('.safirInlineAssist234');if(assist&&inline&&!assist.hidden)assist.hidden=true;
