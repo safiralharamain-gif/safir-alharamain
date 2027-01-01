@@ -18,7 +18,7 @@
     for(const b of densityButtons)b.addEventListener('click',()=>setDensity(b.dataset.dxDensity227));
     setDensity(resultGrid.dataset.resultDensity227||'detail');
   }
-  const filterIds = ['dx-budget','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-experience','dx-date-preferred','dx-date-flex'];
+  const filterIds = ['dx-islamic282','dx-budget','dx-dest','dx-origin','dx-month','dx-basis','dx-company','dx-from','dx-to','dx-days','dx-board','dx-transport','dx-experience','dx-date-preferred','dx-date-flex'];
   function filterStatus() {
     const n = filterIds.filter(id => $(id)?.value).length;
     $('dx-extra-count-152').textContent = n ? ' (' + n + ' مفعّلة)' : '';
@@ -82,7 +82,7 @@
     table.append(caption);
     const thead=node('thead'), header=node('tr');
     const first=node('th','وجه المقارنة');first.scope='col';header.append(first);
-    for(const c of selected){const th=node('th',clean(c.querySelector('h3')));th.scope='col';header.append(th)}
+    for(const c of selected){const th=node('th',clean(c.querySelector('h3')));th.scope='col';if(c.dataset.islamic282==='approved')th.append(window.SafirDomesticIslamic282.badge());header.append(th)}
     thead.append(header);table.append(thead);
     const tbody=node('tbody');
     function row(title, value) {
@@ -90,7 +90,7 @@
       for(const c of selected){const td=node('td');const v=value(c);if(typeof v==='string')td.textContent=v;else td.append(v);tr.append(td)}
       tbody.append(tr);
     }
-    row('صورة توضيحية',c=>window.SafirDomesticVisual190.figure(c.dataset.destination,clean(c.querySelector('.dx-property'))));
+    row('صورة توضيحية',c=>{const f=window.SafirDomesticVisual190.figure(c.dataset.destination,clean(c.querySelector('.dx-property')));if(c.dataset.islamic282==='approved'){f.classList.add('dxCompareIslamic282');f.prepend(window.SafirDomesticIslamic282.badge())}return f});
     row('الإقامة',c=>clean(c.querySelector('.dx-property')));
     row('الشركة',c=>clean(c.querySelector('.dx-property')?.nextElementSibling));
     row('الانطلاق',c=>field(c,'الانطلاق'));
@@ -113,7 +113,7 @@
   new MutationObserver(compare).observe($('dx-selection-count'),{childList:true,subtree:true});
   // Presentation of the original filter fields, not a second filtering engine.
   const chipHost=$('dx-active-filters219');
-  const chipLabels={'dx-search':'بحث','dx-gov':'انطلاق','dx-destgov':'وجهة','dx-show':'محفوظاتي','dx-budget':'ميزانية الفرد','dx-dest':'وجهة','dx-origin':'نقطة الانطلاق','dx-month':'شهر السفر','dx-basis':'أساس السعر','dx-company':'الشركة','dx-from':'من تاريخ','dx-to':'إلى تاريخ','dx-days':'المدة','dx-board':'الوجبات','dx-transport':'النقل','dx-experience':'نوع التجربة','dx-date-preferred':'تاريخ الانطلاق','dx-date-flex':'مرونة التاريخ','dx-budget-tier':'التسكين'};
+  const chipLabels={'dx-search':'بحث','dx-gov':'انطلاق','dx-destgov':'وجهة','dx-show':'محفوظاتي','dx-islamic282':'طبيعة الرحلة','dx-budget':'ميزانية الفرد','dx-dest':'وجهة','dx-origin':'نقطة الانطلاق','dx-month':'شهر السفر','dx-basis':'أساس السعر','dx-company':'الشركة','dx-from':'من تاريخ','dx-to':'إلى تاريخ','dx-days':'المدة','dx-board':'الوجبات','dx-transport':'النقل','dx-experience':'نوع التجربة','dx-date-preferred':'تاريخ الانطلاق','dx-date-flex':'مرونة التاريخ','dx-budget-tier':'التسكين'};
   let chipSignature='';
   function syncChips() {
     if(!chipHost)return;

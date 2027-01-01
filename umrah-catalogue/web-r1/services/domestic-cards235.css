@@ -83,3 +83,11 @@ html body.safirDomestic206 .dxFullPhoto235 .dxVisual190 img{width:auto!important
 html body.safirDomestic206 .dxFullPhoto235 .dxVisual190{display:grid;justify-items:center}
 html body.safirDomestic206 .dxArtSummary235 h3,html body.safirDomestic206 .dxArchiveSummary235 h3{color:#1f2b2b!important}
 @media(max-width:380px){html body.safirDomestic206 .dxArtSummary235{padding-right:7px!important}html body.safirDomestic206 .dxArtSummary235 span{font-size:12px!important}}
+
+.dxIslamicBadge282{display:inline-block;background:#287a50;color:#fff!important;border-radius:7px;padding:5px 10px;font-size:13px;font-weight:700;line-height:1.35;white-space:normal;max-width:100%;box-sizing:border-box;text-align:center}
+.dxArt235>.dxIslamicBadge282{position:absolute;z-index:5;left:0;top:9px;width:42%;font-size:12px;border-radius:0 8px 8px 0;box-shadow:0 2px 6px #0002}
+.dxCompareIslamic282{position:relative}.dxCompareIslamic282>.dxIslamicBadge282{position:absolute;z-index:2;top:5px;left:0;right:0;border-radius:0}
+.dx-compare-row>.dxIslamicBadge282{display:inline-block;margin-inline-end:8px}
+.dxIslamicDetails282{margin:8px 0;padding:0 10px;border:1px solid var(--dx-line,#e0e5e0);border-radius:12px;color:var(--dx-ink,#202b2b)}
+.dxIslamicDetails282>summary{cursor:pointer;min-height:44px;display:list-item;padding:10px 0;font-weight:700}
+.dxIslamicDetails282[open]{padding-bottom:10px}.dxIslamicDetails282 ul{padding-inline-start:20px}.dxIslamicDetails282 li{margin:8px 0;overflow-wrap:anywhere}

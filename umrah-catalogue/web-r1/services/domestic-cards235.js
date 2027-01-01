@@ -26,7 +26,7 @@ for(const c of live){
  if(!title||!photo||!bar||!link||!request)continue;
  const banner=mk('div','dxArt235'),summary=mk('div','dxArtSummary235');
  const origin=field(c,'الانطلاق'),duration=field(c,'المدة المعلنة');
- c.prepend(banner);banner.append(photo,summary);summary.append(title);const caption=photo.querySelector('figcaption');if(caption){const credit=mk('p','dxPhotoCredit235');const syncCredit=()=>credit.replaceChildren(...[...caption.childNodes].map(n=>n.cloneNode(true)));syncCredit();caption.hidden=true;banner.after(credit);new MutationObserver(syncCredit).observe(caption,{childList:true,characterData:true,subtree:true})}
+ c.prepend(banner);banner.append(photo,summary);summary.append(title);if(c.dataset.islamic282==='approved'){banner.classList.add('dxApprovedIslamic282');banner.append(window.SafirDomesticIslamic282.badge())}const caption=photo.querySelector('figcaption');if(caption){const credit=mk('p','dxPhotoCredit235');const syncCredit=()=>credit.replaceChildren(...[...caption.childNodes].map(n=>n.cloneNode(true)));syncCredit();caption.hidden=true;banner.after(credit);new MutationObserver(syncCredit).observe(caption,{childList:true,characterData:true,subtree:true})}
  if(origin){const bits=shortenText(origin).split(/\s*·\s*/).filter(Boolean);for(const [i,part] of bits.entries())summary.append(mk('span',i===0?'dxArtDate235':'dxArtOrigin248',part));}
  if(duration)summary.append(mk('span','dxArtDuration235',duration));
  const buttons=mk('div','dxArtActions235');
@@ -39,7 +39,7 @@ for(const c of live){
  link.textContent='باقي تفاصيل الرحلة';request.textContent='استفسر عن الرحلة';bar.append(request);
  request.setAttribute('aria-label','استفسر عن الرحلة — مش حجز مؤكد');
  const chip=c.querySelector('.dx-chip');if(chip){chip.textContent='السعر والتوافر عند الاستفسار';chip.hidden=true}
- const more=c.querySelector('.dxMore221');if(more){more.querySelector(':scope > summary').textContent='معلومات أكتر';const essentials=c.querySelector(':scope > dl');if(essentials)more.querySelector(':scope > summary').after(essentials)}
+ const more=c.querySelector('.dxMore221');if(more){more.querySelector(':scope > summary').textContent='معلومات أكتر';const essentials=c.querySelector(':scope > dl');if(essentials)more.querySelector(':scope > summary').after(essentials);const policy=c.querySelector('.dxIslamicDetails282');if(policy)more.append(policy)}
  const priceHeading=c.querySelector(':scope > h4');if(priceHeading)priceHeading.textContent='أسعار الفرد حسب نوع الغرفة';const warning=c.querySelector('.dx-warning');if(warning&&warning.textContent.trim()==='سعر منشور من الشركة؛ لا يوجد تأكيد حديث للتوافر أو مدة صلاحية السعر أو إجمالي الأسرة.')warning.textContent='السعر والتوافر وإجمالي الأسرة يتأكدوا عند الاستفسار.';const price=mk('div','dxSelectedRate235');price.append(mk('strong'),mk('small'));summary.append(price);updatePrice(c);
  c.classList.add('dxCard235');
 }
