@@ -1,4 +1,26 @@
 'use strict';
+/* Public inquiry phone syntax only: not a number ownership, carrier or reachability check. */
+window.SafirPhone237=Object.freeze({
+ normalize(value){
+  const raw=String(value??'').normalize('NFKC').trim().replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
+  if(!raw||!/^\+?[0-9\s().-]+$/.test(raw))return '';
+  let digits=raw.replace(/[\s().-]/g,'');
+  if(/^01[0125]\d{8}$/.test(digits))return '+20'+digits.slice(1);
+  if(/^201[0125]\d{8}$/.test(digits))return '+'+digits;
+  if(digits.startsWith('00'))digits='+'+digits.slice(2);
+  if(digits.startsWith('+20'))return /^\+201[0125]\d{8}$/.test(digits)?digits:'';
+  // Explicit international prefix required. Check E.164 length/first digit only;
+  // no claims that an overseas numbering plan, subscriber or SIM was verified.
+  return /^\+[1-9]\d{6,14}$/.test(digits)?digits:'';
+ },
+ message:'اكتب رقم موبايل مصري زي 01xxxxxxxxx، أو رقم دولي يبدأ بكود البلد (+ أو 00).',
+ validate(input){
+  if(input.disabled){input.setCustomValidity('');return true;}
+  const raw=input.value.trim(),number=this.normalize(raw);
+  input.setCustomValidity(((input.required||raw)&&!number)?this.message:'');
+  return !(input.required||raw)||!!number;
+ }
+});
 (()=>{
  const page=location.pathname.split('/').pop();
  const form=document.querySelector('#hotel-request72,form[data-service]');if(!form)return;
@@ -16,7 +38,7 @@
   if(kind&&returnDate){const show=flight?kind.value==='ذهاب وعودة':kind.value!=='ذهاب فقط';toggle(returnDate,show);toggle(returnTime,show)}
   for(const el of dates){if(el.disabled)continue;el.min=today;el.setCustomValidity(el.value&&el.value<today?'اختار تاريخ النهارده أو بعده.':'')}
   if(nights)nights.setCustomValidity('');if(to)to.setCustomValidity('');if(returnTime)returnTime.setCustomValidity('');
-  for(const phone of phones){if(phone.disabled)continue;const raw=phone.value.normalize('NFKC').trim().replace(/[٠-٩۰-۹]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.includes(c)?'٠١٢٣٤٥٦٧٨٩'.indexOf(c):'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)));let digits=raw.replace(/[\s().-]/g,'');if(digits.startsWith('00'))digits='+'+digits.slice(2);phone.setCustomValidity((phone.required&&!raw||raw&&!/^\+?\d{7,15}$/.test(digits))?'اكتب رقم موبايل صحيح بالأرقام من 7 إلى 15 رقمًا.':'')}
+  for(const phone of phones)window.SafirPhone237.validate(phone);
   if(room&&adults){const n=Number(adults.value),ok=Number.isInteger(n)&&n>=1&&n<=100;const invalid=ok&&((room.value==='ثنائي'&&n%2!==0)||(room.value==='ثلاثي'&&n%3!==0));room.setCustomValidity(invalid?'الثنائي يحتاج بالغين لكل غرفة والثلاثي ثلاثة بالغين لكل غرفة. عدّل العدد أو اطلب الرباعي بالمشاركة.':'');for(const option of room.options){option.disabled=ok&&((option.value==='ثنائي'&&n%2!==0)||(option.value==='ثلاثي'&&n%3!==0))}toggle(fifth,ok&&n===5&&room.value==='رباعي');if(!fifth.disabled){fifth.setCustomValidity('')}}
 
   if(returnDate&&!returnDate.disabled&&departure){
@@ -35,7 +57,12 @@
  form.addEventListener('input',onChange,true);form.addEventListener('change',onChange,true);
  form.addEventListener('reset',()=>{invalidate();queueMicrotask(sync);setTimeout(sync,0)});
  form.addEventListener('invalid',()=>{invalidate()},true);
- form.addEventListener('submit',e=>{sync();const quick=page==='umrah-enquiry.html'&&form.hasAttribute('data-umrah-quick183')&&(!e.submitter||e.submitter.id==='quick-prepare183');if(quick)return;if(!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();invalidate();form.reportValidity()}},true);
+ form.addEventListener('submit',e=>{sync();const quick=page==='umrah-enquiry.html'&&form.hasAttribute('data-umrah-quick183')&&(!e.submitter||e.submitter.id==='quick-prepare183');
+  const phoneValid=phones.every(phone=>window.SafirPhone237.validate(phone));
+  if(!phoneValid||(!quick&&!form.checkValidity())){e.preventDefault();e.stopImmediatePropagation();invalidate();form.reportValidity();return}
+  // Normalize before the existing review handlers build their FormData or snapshot.
+  for(const phone of phones){if(phone.disabled)continue;const value=window.SafirPhone237.normalize(phone.value);if(value)phone.value=value;}
+ },true);
  form.addEventListener('click',e=>{if(!e.target.closest('#send-wa,#hotel-wa-web72'))return;sync();if(!form.checkValidity()){e.preventDefault();e.stopImmediatePropagation();invalidate();form.reportValidity()}},true);
  function rollover(){const now=cairoToday();if(now!==day){sync();if(!form.checkValidity())invalidate()}}
  addEventListener('pageshow',rollover);addEventListener('focus',rollover);document.addEventListener('visibilitychange',rollover);if(dates.length)setInterval(rollover,60000);sync();

@@ -10,7 +10,7 @@
  const mark=(v)=>String(v??'').replace(/[٠-٩۰-۹]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.includes(c)?'٠١٢٣٤٥٦٧٨٩'.indexOf(c):'۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).trim();
  const safeText=v=>String(v??'').replace(/[\u0000-\u001f\u007f-\u009f]/g,' ').trim();
  const validCount=(v,min,max)=>/^\d{1,4}$/.test(v)&&Number(v)>=min&&Number(v)<=max;
- const safePhone=v=>{let val=mark(v).replace(/[\s().-]/g,'');if(val.startsWith('00'))val='+'+val.slice(2);return /^\+?\d{7,15}$/.test(val)?val:''};
+ const safePhone=v=>window.SafirPhone237?.normalize(v)||'';
  const q=new URLSearchParams(location.search.length<=4000?location.search:''),one=k=>q.getAll(k).length===1?q.get(k):'';
  const id=one('trip'),ref=/^[A-Za-z0-9_-]{1,120}$/.test(id)&&!/^\d{7,}$/.test(id)?id:'';
  const prefill=(key,field,min,max)=>{const val=one(key);const el=get(field);if(el&&validCount(val,min,max)&&!el.value)el.value=val};

@@ -30,13 +30,17 @@ for(const c of live){
  if(origin)summary.append(mk('span','dxArtDate235',shortenText(origin)));
  if(duration)summary.append(mk('span','dxArtDuration235',duration));
  const buttons=mk('div','dxArtActions235');
- for(const b of [...bar.querySelectorAll('[data-fav],[data-cmp],[data-dx-image]')])buttons.append(b);
+ buttons.setAttribute('role','group');buttons.setAttribute('aria-label','إجراءات الرحلة');
+ for(const b of [...bar.querySelectorAll('[data-fav],[data-cmp],[data-dx-image]')]){
+   if(b.hasAttribute('data-cmp')){const icon=b.querySelector('svg');if(icon)icon.outerHTML='<svg viewBox="0 0 24 24" class="safirActionIcon220" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/><path d="M5 9h4m-2-2 2 2-2 2m12 4h-4m2-2-2 2 2 2"/></svg>'}
+   buttons.append(b)
+ }
  banner.append(buttons);
  link.textContent='باقي تفاصيل الرحلة';request.textContent='خلّينا نحجز لك';
  request.setAttribute('aria-label','خلّينا نحجز لك — استفسار عن الرحلة، مش حجز مؤكد');
  const chip=c.querySelector('.dx-chip');if(chip){chip.textContent='السعر والتوافر عند الاستفسار';chip.hidden=true}
- const more=c.querySelector('.dxMore221');if(more){more.querySelector(':scope > summary').textContent='لمحة سريعة';const full=mk('div','dxFullPhoto235');full.append(window.SafirDomesticVisual190.figure(c.dataset.destination,c.querySelector('.dx-property')?.textContent||''));more.insertBefore(full,more.querySelector(':scope > summary').nextSibling);const essentials=c.querySelector(':scope > dl');if(essentials)full.after(essentials)}
- const priceHeading=c.querySelector(':scope > h4');if(priceHeading)priceHeading.textContent='أسعار الفرد حسب نوع الغرفة';const warning=c.querySelector('.dx-warning');if(warning&&warning.textContent.trim()==='سعر منشور من الشركة؛ لا يوجد تأكيد حديث للتوافر أو مدة صلاحية السعر أو إجمالي الأسرة.')warning.textContent='السعر والتوافر وإجمالي الأسرة يتأكدوا عند الاستفسار.';const price=mk('div','dxSelectedRate235');price.append(mk('strong'),mk('small'));c.querySelector('.dx-rates').before(price);updatePrice(c);
+ const more=c.querySelector('.dxMore221');if(more){more.querySelector(':scope > summary').textContent='لمحة سريعة';const essentials=c.querySelector(':scope > dl');if(essentials)more.querySelector(':scope > summary').after(essentials)}
+ const priceHeading=c.querySelector(':scope > h4');if(priceHeading)priceHeading.textContent='أسعار الفرد حسب نوع الغرفة';const warning=c.querySelector('.dx-warning');if(warning&&warning.textContent.trim()==='سعر منشور من الشركة؛ لا يوجد تأكيد حديث للتوافر أو مدة صلاحية السعر أو إجمالي الأسرة.')warning.textContent='السعر والتوافر وإجمالي الأسرة يتأكدوا عند الاستفسار.';const price=mk('div','dxSelectedRate235');price.append(mk('strong'),mk('small'));summary.append(price);updatePrice(c);
  c.classList.add('dxCard235');
 }
 function syncPrices(){live.forEach(updatePrice)}

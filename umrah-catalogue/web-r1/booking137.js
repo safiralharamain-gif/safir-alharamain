@@ -1,22 +1,25 @@
 /* Phase 7A: fast text enquiry is explicit and independent of detailed photo booking. */
 function installmentTerms137(o,s){
- s=trip81Norm(s);if(!quoteRoom139(s))return null;const strict=paymentTerms102(o,s.r,s.a);
+ s=trip81Norm(s,o);if(!quoteRoom139(s))return null;const strict=paymentTerms102(o,s.r,s.a);
  if(strict)return {...strict,advertised:false};
- if(!['asl1448_02','asl1448_07','asl1448_13_jan21'].includes(o.id)||!fullMatch115(o)||o.installments!==true||o.deposit!==60||o.months!==5||o.plan!=='60% قبل السفر + 40% بعد العودة على 5 أشهر'||fareRisk95(o).air||fareRisk95(o).fx||startPrice95(o))return null;
+ // An explicitly reviewed and unchanged advertised schedule can be calculated,
+ // even if it remains an estimate. Numeric inputs must match the advertised text.
+ const risk=fareRisk95(o);
+ if(!tripReviewedTerms237(o)||!fullMatch115(o)||o.installments!==true||typeof o.deposit!=='number'||!Number.isFinite(o.deposit)||o.deposit<=0||o.deposit>=100||!Number.isInteger(o.months)||o.months<1||o.months>240||o.plan!==o.deposit+'% قبل السفر + '+(100-o.deposit)+'% بعد العودة على '+o.months+' أشهر'||partialFlight105(o)||risk.air||risk.fx||risk.fees||risk.starting||startPrice95(o))return null;
  const f=trip81Family(o,s);if(f.adult===null||f.adult<=0)return null;
  const t=paymentSchedule127(f.adult,o.deposit,o.months);return t?{...t,advertised:true}:null
 }
 function installmentLines137(o,s){
  const t=installmentTerms137(o,s);
  if(!quoteRoom139(s))return ['تأكيد توزيع الغرف والسعر مطلوب قبل حساب الأقساط.'];if(!t)return [o.installments===true?'التقسيط معلن لكن المقدم أو القسط يحتاج تأكيدًا.':'التقسيط غير معلن لهذا البرنامج؛ استفسار فقط.'];
- return ['حساب التقسيط للبالغين فقط '+(t.advertised?'حسب الشرط المعلن للمراجعة':'حسب شروط السداد المراجعة')+': المقدم '+(t.advertised?'قبل السفر ':'')+fmt(t.down)+'، المتبقي '+(t.advertised?'بعد العودة ':'')+fmt(t.left)+'، '+t.months+' أقساط شهرية × '+fmt(t.regular)+(t.last!==t.regular?' (الأخير '+fmt(t.last)+')':'')+'.','الحساب لا يشمل أقساط الأطفال أو الرضّع أو أي رسوم غير معلنة، ولا يعني الموافقة على التقسيط.']
+ return ['حساب التقسيط للبالغين فقط '+(t.advertised?'حسب الشرط المعلن للمراجعة':'حسب شروط السداد المراجعة')+': المقدم '+(t.advertised?'قبل السفر ':'')+fmt(t.down)+'، المتبقي '+(t.advertised?'بعد العودة ':'')+fmt(t.left)+'، '+t.months+' أقساط شهرية × '+fmt(t.regular)+(t.last!==t.regular?' (الأخير '+fmt(t.last)+')':'')+'.','الحساب على أسعار البالغين المعلنة بس؛ لا يشمل أقساط الأطفال أو الرضّع أو أي تكلفة ناقصة، ولا يعني الموافقة على التقسيط.']
 }
 function installmentMarkup137(o,s){
  if(s.pay!=='installment'||!quoteRoom139(s))return '';
  const t=installmentTerms137(o,s);
  if(!t)return '<p class="notice">'+esc(installmentLines137(o,s)[0])+'</p>';
  const box=(label,n)=>'<div>'+label+'<b>'+esc(fmt(n))+'</b></div>';
- return '<section class="notice" aria-label="حساب التقسيط للبرنامج"><b>تقسيط البالغين فقط · '+t.months+' شهور</b><div class="pay138">'+box(t.advertised?'المقدم قبل السفر':'المقدم',t.down)+box(t.advertised?'المتبقي بعد العودة':'المتبقي',t.left)+box('القسط الشهري',t.regular)+'</div>'+(t.last!==t.regular?'آخر قسط '+esc(fmt(t.last))+'<br>':'')+'<small>تقدير حسب الشروط المعلنة، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي رسوم غير معلنة.</small></section>'
+ return '<section class="notice" aria-label="حساب التقسيط للبرنامج"><b>تقسيط البالغين فقط · '+t.months+' شهور</b><div class="pay138">'+box(t.advertised?'المقدم قبل السفر':'المقدم',t.down)+box(t.advertised?'المتبقي بعد العودة':'المتبقي',t.left)+box('القسط الشهري',t.regular)+'</div>'+(t.last!==t.regular?'آخر قسط '+esc(fmt(t.last))+'<br>':'')+'<small>تقدير على أسعار البالغين المعلنة بس، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي تكلفة ناقصة.</small></section>'
 }
 /* Fast inquiry: concise reviewed text, link for the programme only.
  The user can still explicitly share a link with travellers from the existing sharing dialog. */
@@ -32,7 +35,7 @@ const inquiryTopics180=Object.freeze({
 });
 function inquiryTopic180(key){return Object.prototype.hasOwnProperty.call(inquiryTopics180,key)?inquiryTopics180[key]:inquiryTopics180.general}
 function missingInquiry222(o,s){
- s=trip81Norm(s);const f=trip81Family(o,s),questions=[],risk=fareRisk95(o);
+ s=trip81Norm(s,o);const f=trip81Family(o,s),questions=[],risk=fareRisk95(o);
  const named=x=>hotelStatus95(x)==='named';
  const hasStay=x=>!/(?:بدون مبيت|لا يوجد مبيت)/.test(String(x||''));
  if((hasStay(o.hotel)&&!named(o.hotel))||(Number(o.medinaNights)>0&&hasStay(o.madina)&&!named(o.madina)))questions.push('أكد اسم الفندق النهائي وموقعه والتسكين حسب البرنامج.');
@@ -62,7 +65,7 @@ function callbackSelect223(key,title,value){
  return '<label>'+esc(title)+'<select name="callbackPref223'+key+'"><option value="">بدون تفضيل</option>'+callbackChoices223[key].map(x=>'<option '+(value===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>';
 }
 function fastInquiry137(o,s,topic180='general',callbackPref223=null){
- s=trip81Norm(s);
+ s=trip81Norm(s,o);
  const f=trip81Family(o,s),safe=x=>safePublicText100(String(x||'')),raw=publicTripURL49(o),at=window.SafirAttribution130?.inquiry(raw,o.id)||{url:raw},owner=isAslBrand105(o.company)&&!o.license;
  const title=durationCopy122(safe(o.title)),hotel=safe(o.hotel),madina=safe(o.madina),airport=safe(o.airport),flight=safe(o.flight),t=s.pay==='installment'&&installmentTerms137(o,s);
  const known=v=>v&&!/^(?:غير (?:معلن|محدد|مذكور|معروف)|لم يُ?علن)$/.test(v)&&!/الشركة والمطار غير مذكورين|الطيران غير معلن|شركة الطيران غير مذكورة/.test(v);
@@ -79,7 +82,7 @@ function fastInquiry137(o,s,topic180='general',callbackPref223=null){
   if(f.adult!==null)lines.push('إجمالي البالغين المعلن: '+starts+fmt(f.adult));
   else lines.push(f.n!==null?'سعر الفرد المعلن: '+priceDisplay106(o,s.r)+'؛ الإجمالي يحتاج تأكيدًا.':'سعر التسكين يحتاج تأكيدًا.');
   if(minor)lines.push('تكاليف معلنة: '+minor);
-  if(s.c>f.ck||s.i>f.ik)lines.push('تكلفة '+[s.c>f.ck?'الأطفال':'',s.i>f.ik?'الرضّع':''].filter(Boolean).join(' و')+' تحتاج تأكيدًا؛ الإجمالي غير مكتمل.');
+  if(s.c>f.ck||s.i>f.ik)lines.push('تكلفة '+[s.c>f.ck?'الأطفال':'',s.i>f.ik?'الرضّع':''].filter(Boolean).join(' و')+' تحتاج تأكيد العمر وشروط السعر؛ الإجمالي غير مكتمل.');
  }
  if(t)lines.push('السداد: تقسيط (للبالغين فقط).');
  else if(s.pay==='installment')lines.push(o.installments===true?'السداد: تقسيط؛ الشروط تحتاج تأكيدًا.':'السداد: طلب تقسيط؛ غير معلن.');
@@ -98,7 +101,7 @@ function fastInquiry137(o,s,topic180='general',callbackPref223=null){
 }
 
 function publicPrintLines224(o,s){
- s=trip81Norm(s);const ages=trip81AgeText(s),lines=fastInquiry137(o,s,'general',null).split('\n').map(x=>x.trim()).filter(x=>x&&x!==ages&&!/^السلام عليكم|^https?:\/\//i.test(x));
+ s=trip81Norm(s,o);const ages=trip81AgeText(s),lines=fastInquiry137(o,s,'general',null).split('\n').map(x=>x.trim()).filter(x=>x&&x!==ages&&!/^السلام عليكم|^https?:\/\//i.test(x));
  const nights=[['ليالي مكة',o.makkahNights],['ليالي المدينة',o.medinaNights]].filter(([,n])=>Number.isInteger(Number(n))&&Number(n)>0).map(([key,n])=>key+': '+Number(n));
  const warning=priceCaution95(o);if(warning)lines.push(warning);return [...lines,...nights];
 }

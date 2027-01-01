@@ -18,6 +18,8 @@ function fallback(){return new Response(HTML,{status:503,statusText:'Service Una
 }})}
 // Once active, control the initial public visit before a subsequent offline reload.
 // Browser scope matching still protects any more-specific registration; fetch checks below ignore all other routes.
+// The owned, network-only recovery worker has no cached document state to migrate.
+self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',event=>event.waitUntil(self.clients.claim().catch(()=>{})));
 self.addEventListener('fetch',event=>{
  if(!eligible(event.request))return;

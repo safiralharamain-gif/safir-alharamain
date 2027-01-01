@@ -96,3 +96,32 @@ html.safirHomeV1 #page .safirCard235 .safirTools235 button{min-width:44px!import
 /* Legacy .cardActions73 was a three-column action grid; a single details control spans its cell. */
 #page .safirCard235 .safirCardActions235 .cardActions73{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 #page .safirCard235 .safirCardActions235 .cardActions73>button{grid-column:1/-1!important}
+
+/* R237: all artwork information remains together; no separate toolbar row. */
+#page .safirCard235 .shopArtwork110{min-height:174px!important;align-items:stretch!important}
+#page .safirCard235 .safirCardPhoto234{width:46%!important;left:0;top:0;bottom:0;-webkit-mask-image:none!important;mask-image:none!important;background:#f7f3ea}
+#page .safirCard235 .safirCardPhoto234 img{object-fit:contain!important;object-position:center!important;max-height:none!important}
+#page .safirCard235 .safirCardSummary234{width:54%!important;min-height:174px!important;padding:8px 9px 51px 2px!important;box-sizing:border-box}
+#page .safirCard235 .safirCardArt234>.safirTools235{position:absolute!important;inset:auto 0 3px!important;width:max-content!important;max-width:100%!important;margin:auto!important;display:flex!important;flex-wrap:nowrap!important;gap:2px!important;z-index:3!important;border:0!important;border-radius:99px!important;background:#fffdf6ef!important;padding:0 3px!important;box-shadow:0 2px 9px #30271927}
+html.safirHomeV1 #page .safirCard235 .safirCardArt234>.safirTools235 button,#page .safirCard235 .safirCardArt234>.safirTools235 button{position:relative!important;display:grid!important;place-items:center!important;flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;max-width:44px!important;max-height:44px!important;border:0!important;padding:0!important;border-radius:50%!important;background:transparent!important;color:#795b2c!important}
+#page .safirCard235 .safirCardArt234>.safirTools235 button:before{content:'';position:absolute;inset:7px;border:1px solid #b48c4a70;border-radius:50%;background:#fff;pointer-events:none}
+#page .safirCard235 .safirCardArt234>.safirTools235 button[aria-pressed=true]:before{background:#eed6ae;border-color:#a66d16}
+#page .safirCard235 .safirCardArt234>.safirTools235 svg{position:relative;z-index:1;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}
+#page .safirCard235 .safirCardArt234>.safirTools235 button:focus-visible{outline:2px solid #795b2c!important;outline-offset:-2px!important}
+#page .safirCard235 .safirLodgingThumb234{float:none!important;display:block;width:48px;height:auto!important;overflow:visible;margin:0 0 3px 0}
+#page .safirCard235 .safirLodgingThumb234 .safirCompactHotel200{display:block!important;height:auto!important;overflow:visible!important;max-width:none!important}
+#page .safirCard235 .safirLodgingThumb234 img{height:32px!important;width:48px!important;object-fit:contain!important;background:#f7f3ea;border-radius:5px!important}
+#page .safirCard235 .safirLodgingThumb234 .safirCompactHotelCaption200{display:block!important;position:static!important;font-size:9px!important;white-space:normal!important;background:transparent!important;color:inherit!important;padding:0!important}
+#page .safirCard235 .safirLodgingThumb234 .safirCompactHotelCredit200{display:block!important;position:static!important;font-size:8px!important;white-space:normal!important;background:transparent!important;color:inherit!important;padding:0!important}
+#page .safirCard235 .safirLodgingThumb234 .hotelPhotoCredit115{font-size:8px!important;line-height:1.25;overflow-wrap:anywhere}
+#page .safirDetailArt237{height:auto!important;max-height:none!important;min-height:0!important;margin:0 auto 6px!important;width:min(100%,800px)!important;display:block!important;padding:0!important}
+#page .safirDetailArt237 .shopArtwork110{min-height:clamp(205px,32vw,330px)!important}
+#page .safirDetailArt237 .safirCardSummary234{min-height:clamp(205px,32vw,330px)!important}
+#page .safirDetailArt237 .safirCardSummary234 strong{font-size:clamp(16px,2.3vw,28px)!important}
+#page .safirDetailArt237 .safirCardSummary234 .safirPrice235{font-size:clamp(19px,2.8vw,31px)!important}
+#page .safirDetailArt237 .safirDate235{font-size:clamp(12px,1.8vw,17px)!important}
+#page .safirDetailArt237>.safirDetailArtCaption237{position:static!important;display:block!important;text-align:center;font-size:10px;background:transparent;color:inherit;padding:3px}
+#page .safirCard235 .safirLodgingThumb234{width:100%!important;text-align:start!important} #page .safirCard235 .safirLodgingThumb234 .safirCompactHotel200{text-align:start!important}
+
+/* Only an independently approved, currently eligible offer may show this ribbon. */
+#page .safirCard235 .safirDiscountRibbon237{position:absolute!important;z-index:2;left:-29px;top:17px;transform:rotate(-42deg);width:123px;text-align:center;padding:4px 0;background:#795b2c;color:white;font-size:11px;font-weight:800;line-height:1.3;box-shadow:0 2px 5px #30271930;pointer-events:none}

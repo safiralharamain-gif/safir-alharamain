@@ -41,3 +41,22 @@ html body.safirDomestic206 .dxArchiveSummary235 .domPast37{position:static;trans
 html body.safirDomestic206 .dxPhotoCredit235{font-size:10px;line-height:1.4;color:var(--dx-muted,#65716f);margin:0;padding:1px 4px;text-align:center}
 html body.safirDomestic206 .dxCard235>.dx-chip[hidden]{display:none!important}
 html body.safirDomestic206 .dxArt235>.dxVisual190 figcaption[hidden]{display:none!important}
+
+/* R237 parity: full picture and readable overlay in both cards and linked details. */
+html body.safirDomestic206 .dxArt235{height:auto!important;min-height:174px;display:flex;align-items:stretch}
+html body.safirDomestic206 .dxArt235>.dxVisual190{width:46%!important;-webkit-mask-image:none!important;mask-image:none!important;background:#f7f3ea}
+html body.safirDomestic206 .dxArt235>.dxVisual190>img{object-fit:contain!important;object-position:center!important}
+html body.safirDomestic206 .dxArtSummary235{position:relative!important;inset:auto!important;width:54%;min-height:174px;margin-left:auto;box-sizing:border-box;padding:8px 9px 51px 2px;gap:3px;overflow:visible}
+html body.safirDomestic206 .dxArtSummary235 h3{overflow-wrap:anywhere}
+html body.safirDomestic206 .dxArtSummary235 .dxSelectedRate235{padding:0!important;text-align:right!important;gap:2px}
+html body.safirDomestic206 .dxArtSummary235 .dxSelectedRate235 strong{font-size:20px!important;line-height:1.15;color:#795b2c}
+html body.safirDomestic206 .dxArtSummary235 .dxSelectedRate235 small{font-size:10px!important;line-height:1.25;color:#202b2b}
+html body.safirDomestic206 .dxArtActions235{inset:auto 0 3px!important;background:#fffdf6ef!important;padding:0 3px!important;gap:2px!important;border:0!important;border-radius:99px!important;box-shadow:0 2px 9px #30271927}
+html body.safirDomestic206 .dxArtActions235 .safirCardAction220{position:relative!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;flex:0 0 44px!important;min-width:44px!important;width:44px!important;max-width:44px!important;min-height:44px!important;height:44px!important;max-height:44px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#795b2c!important}
+html body.safirDomestic206 .dxArtActions235 .safirCardAction220:before{content:'';position:absolute;inset:7px;background:white;border:1px solid #b48c4a70;border-radius:50%;pointer-events:none}
+html body.safirDomestic206 .dxArtActions235 .safirCardAction220[aria-pressed=true]:before{background:#eed6ae;border-color:#a66d16}
+html body.safirDomestic206 .dxArtActions235 .safirActionIcon220{position:relative;z-index:1;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}
+html body.safirDomestic206 .dxArtActions235 .safirActionLabel220{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important}
+html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{height:auto!important;min-height:clamp(205px,32vw,330px)!important;width:min(100%,800px);margin-inline:auto}
+html body.safirDomestic206 .dxCard235.dx-linked .dxArtSummary235{min-height:clamp(205px,32vw,330px)!important}
+html body.safirDomestic206 .dxArchiveArt235>.domPicture37 img{object-fit:contain!important}

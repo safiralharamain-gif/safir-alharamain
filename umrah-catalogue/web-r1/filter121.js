@@ -123,5 +123,14 @@ function toggleState121(id,heart){
  if(!heart&&!had&&a.length>=MAX_COMPARE156)return openCompareLimit156(id);
  const next=had?a.filter(x=>x!==id):a.concat(id);return commitToggle156(a,next,id,heart,had)
 }
-function roomTransition121(n){let changed=room!==n;room=n;return changed}
+function roomTransition121(n){
+ if(!Number.isInteger(n)||n<0||n>=rooms.length||room===n)return false;
+ const g=active==='home'?currentGroup180():null;
+ // A room choice changes only the price basis, never the applied adult count or total budget.
+ // Invalid private-room occupancy must be corrected deliberately, not by losing the party.
+ if(g&&!validRoom139(n,g.count)){notice(trip72Occupancy114({r:n,a:g.count}));return false}
+ room=n;
+ if(g)group180={...g,room:n};
+ return true;
+}
 function priceMotion121(changed){if(!changed||!motionAllowed121())return;document.querySelectorAll('.program106amount').forEach(n=>{if(/\d|[٠-٩]/.test(n.textContent))n.animate?.([{opacity:.65,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:180})})}
