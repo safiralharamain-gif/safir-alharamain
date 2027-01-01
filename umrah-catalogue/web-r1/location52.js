@@ -248,7 +248,15 @@
    if(!D.getElementById('loc52Style')){const link=E('link');link.id='loc52Style';link.rel='stylesheet';link.href=ROOT+'location52.css?site=account231';D.head.append(link)}
    refresh();firstPrompt195(); // Existing preferences restore; show only for first-home undecided visitors.
    const root=D.getElementById('page')||D.body;const o=new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh();if(panel?.classList.contains('loc195First')&&typeof active==='string'&&active!=='home')close();else firstPrompt195()})});o.observe(root,{childList:true,subtree:true});
-   if(main&&typeof active==='string'&&active==='home'){pendingSort=true;rerankHome(false)}
+   if(main&&typeof active==='string'&&active==='home'){
+     // The sort wrapper is installed before boot. Do not repaint an already correct result.
+     const result=D.getElementById('results'),cached=result?.renderRows127,select=result?.querySelector('select[aria-label="ترتيب البرامج"]');
+     let same=false;if(cached&&typeof filteredOffers100==='function'&&typeof effectiveFeed==='function'&&cached.feed===effectiveFeed()&&cached.room===room&&shopPage110===1){
+       const ids=filteredOffers100().map(o=>o.id),label=select?.querySelector('option[value="default"]')?.textContent;
+       same=ids.length===cached.ids.length&&ids.every((id,i)=>id===cached.ids[i])&&label===window.safirLocationSortLabel52();
+     }
+     if(!same){pendingSort=true;rerankHome(false)}
+   }
  }
  if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',init,{once:true});else init()
 })();

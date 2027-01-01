@@ -7,7 +7,8 @@ function archives(){return bundledFeed.offers.filter(o=>!o.paused&&currentState(
 const e=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const val=(s,n=240)=>String(s??'').trim().slice(0,n);
 const cairoDayFormat=new Intl.DateTimeFormat('en-US',{year:'numeric',month:'2-digit',day:'2-digit',timeZone:'Africa/Cairo'});
-function day(t=Date.now()){const p=cairoDayFormat.formatToParts(new Date(t));return ['year','month','day'].map(k=>p.find(s=>s.type===k).value).join('-')}
+let dayMinute278=NaN,dayValue278='';
+function day(t=Date.now()){const d=new Date(t),minute=Math.floor(Number(d)/60000);if(Number.isFinite(minute)&&minute===dayMinute278)return dayValue278;const parts=cairoDayFormat.formatToParts(d),v=['year','month','day'].map(k=>parts.find(s=>s.type===k).value).join('-');if(Number.isFinite(minute)){dayMinute278=minute;dayValue278=v}return v}
 function validDay(s){return /^\d{4}-\d{2}-\d{2}$/.test(String(s||''))&&Number.isFinite(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s}
 function season(o){const s=String(o.season||o.title||'')+' '+String(o.period||'');return /العشر الأواخر|العشر الاواخر/.test(s)?'العشر الأواخر':/شوال/.test(s)&&!/رمضان/.test(s)?'شوال':/شعبان/.test(s)&&/رمضان/.test(s)?'شعبان واستقبال رمضان':/رمضان/.test(s)?'رمضان':/شعبان/.test(s)?'شعبان':/رجب/.test(s)?'رجب':'غير مصنف'}
 function archiveKey(o){return JSON.stringify([String(o.id||''),validDay(o.start)?o.start:'',publicText(o.period)])}

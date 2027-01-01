@@ -6,7 +6,10 @@ const months={يناير:1,فبراير:2,مارس:3,ابريل:4,مايو:5,ي�
 const isDate=s=>typeof s==='string'&&/^20\d\d-\d\d-\d\d$/.test(s)&&!isNaN(Date.parse(s+'T00:00:00Z'))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
 function iso(y,m,d){let s=[y,String(m).padStart(2,'0'),String(d).padStart(2,'0')].join('-');return isDate(s)?s:null}
 function sourceOK(o){if(!o||!isDate(o.verified)||typeof o.sourceLabel!=='string'||!o.sourceLabel.trim())return false;try{if(typeof referenceFull115!=='undefined')return !viewLocal&&referenceFull115.get(o.id)===snapshot115(o);const u=new URL(o.sourceUrl);return u.protocol==='https:'&&!u.username&&!u.password}catch(e){return false}}
-function cairoDay(d=new Date()){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
+// Reuse the formatter and current UTC minute, not the local computer's calendar.
+const cairoDayFormat278=new Intl.DateTimeFormat('en-CA',{timeZone:'Africa/Cairo',year:'numeric',month:'2-digit',day:'2-digit'});
+let cairoMinute278=NaN,cairoValue278='';
+function cairoDay(d=new Date()){const k=Math.floor(Number(d)/60000);if(Number.isFinite(k)&&k===cairoMinute278)return cairoValue278;const p=Object.fromEntries(cairoDayFormat278.formatToParts(d).map(x=>[x.type,x.value]));const v=p.year+'-'+p.month+'-'+p.day;if(Number.isFinite(k)){cairoMinute278=k;cairoValue278=v}return v}
 function daysBetween(a,b){return isDate(a)&&isDate(b)?Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/86400000):null}
 function dateTokens(p){p=normal(p);const re=/\b(20\d\d)-(\d\d)-(\d\d)\b|(\d{1,2})\s+(يناير|فبراير|مارس|ابريل|مايو|يونيو|يوليو|اغسطس|سبتمبر|اكتوبر|نوفمبر|ديسمبر)\s+(20\d\d)(?!\d)/g;return [...p.matchAll(re)].map(m=>({value:m[1]?iso(m[1],m[2],m[3]):iso(m[6],months[m[5]],m[4]),at:m.index,end:m.index+m[0].length})).filter(x=>x.value)}
 function schedule(o){
