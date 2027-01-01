@@ -140,7 +140,7 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
   if(!o||!/^[A-Za-z0-9_-]{1,120}$/.test(o.id||'')){restoreMeta();return}
   const clean=x=>String(typeof safePublicText100==='function'?safePublicText100(x):x??'').trim().slice(0,120);
   const url=ROOT+'?trip='+encodeURIComponent(o.id);if(canon&&canon.href!==url)canon.href=url;
-  const desc=[clean(companyName(o)),clean(o.period||o.start),clean(o.hotel)?'مكة: '+clean(o.hotel):'',clean(o.madina)?'المدينة: '+clean(o.madina):'','شوف باقي التفاصيل على سفير.'].filter(Boolean).join(' | ').slice(0,280);
+  const desc=[window.SafirProgramReference173?.number?.(o)?'رقم البرنامج: '+window.SafirProgramReference173.number(o):'',clean(companyName(o)),clean(o.period||o.start),clean(o.hotel)?'مكة: '+clean(o.hotel):'',clean(o.madina)?'المدينة: '+clean(o.madina):'','شوف باقي التفاصيل على سفير.'].filter(Boolean).join(' | ').slice(0,280);
   const pinned=window.SafirTripPreview204?.image?.(o),photo=window.SafirStableTripPhoto235?.(o.id),valid=typeof photo==='string'&&/^card-photos234\/\d{3}\.webp$/.test(photo);
   const hd=valid&&window.SafirCardPhotoHD253?.[photo],candidate=typeof hd==='string'&&/^card-photos253-hd\/\d{3}\.webp$/.test(hd)?hd:photo;
   const image=pinned||(valid?ROOT+candidate:orig['og:image']),type=pinned||!valid?'image/jpeg':'image/webp';
