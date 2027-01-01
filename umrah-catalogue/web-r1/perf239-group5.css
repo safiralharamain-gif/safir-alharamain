@@ -408,6 +408,13 @@ html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:
 html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirCardRibbon234{color:#553b18!important;background:#efd9ad!important}
 html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page .safirCard235 .r25HotelCondition{color:#f0d5a0!important}
 
+/* R272: use the artwork's spare space for departure, one fact per line. */
+#page .safirCard235 .safirCardSummary234[data-dense238="0"]{gap:4px!important}
+#page .safirCard235 .safirCardSummary234[data-dense238="1"]{gap:3px!important}
+#page .safirCard235 .safirCardSummary234 .safirAirport272{display:block!important;font-size:12px!important;font-weight:700;line-height:1.35!important;overflow-wrap:anywhere;color:inherit}
+#page .safirCard235 .safirCardSummary234[data-dense238="2"] .safirAirport272{font-size:10.5px!important;line-height:1.25!important}
+#page .safirCard235 .shopMeta110:empty{display:none!important}
+
 
 /* cards-detail238.css */
 /* Stable subtle offer colors for non-artwork card surfaces, independent of status. */
