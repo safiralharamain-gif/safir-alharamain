@@ -45,3 +45,20 @@
 
 /* The service theme must not flatten program identities to one surface. */
 html.safirServiceTheme207 body #current-list .safirGuideTrip247[data-tone247],html.safirServiceTheme207 body #current-list .safirGuideTrip247[data-tone247] .guideTripArt247{background-color:var(--tone)!important;border-color:var(--tone-line)!important}
+
+/* The actual approved trip picture and caption appear together before sharing. */
+.guideShare311{box-sizing:border-box;width:min(94vw,660px);max-height:92dvh;overflow:auto;padding:14px;border:1px solid #b48c4a;border-radius:16px;background:#fffdfa;color:#202b2b;font-family:Shamel,Arial,sans-serif;direction:rtl;text-align:center}
+.guideShare311::backdrop{background:#171b1bb3}
+.guideShare311 h2{margin:.25rem 0 .65rem}
+.guideShare311 img{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:contain;border-radius:12px}
+.guideShare311 textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:6px 8px;border:1px solid #ae9a73;border-radius:9px;font:inherit}
+.guideShare311 button{font:inherit;min-height:44px;max-width:100%;margin:3px 4px;padding:4px 12px;border-radius:9px}
+:is(.darkType,[data-theme="dark"]) .guideShare311{background:#293235;color:#f7f2e9}
+
+.guideShare311 button{border:1px solid #b48c4a;background:#fffdfa;color:#795b2c;font-weight:700;box-shadow:none;cursor:pointer}
+.guideShare311 .guideShare311-primary{background:#795b2c;color:#fff;border-color:#795b2c}
+:is(.darkType,[data-theme="dark"]) .guideShare311 button{background:#353d3b;color:#f7f2e9}
+:is(.darkType,[data-theme="dark"]) .guideShare311 .guideShare311-primary{background:#e2c594;color:#202b2b;border-color:#e2c594}
+
+#current-list .guideTripShare247{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+#current-list .guideShareLabel311{font:700 10px/1.05 Shamel,Arial,sans-serif;color:inherit}

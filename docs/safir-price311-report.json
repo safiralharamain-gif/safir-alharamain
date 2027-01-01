@@ -1,0 +1,27 @@
+{
+  "umrahPrograms": 369,
+  "rooms": 3,
+  "viewports": [
+    390,
+    1440
+  ],
+  "priceCases": 2214,
+  "missingTriple": 3,
+  "missingDouble": 4,
+  "geometryWidths": [
+    278,
+    332,
+    362,
+    375
+  ],
+  "geometryCases": 8856,
+  "geometryBad": 0,
+  "domesticPrograms": 5,
+  "domesticCases": 30,
+  "staticPreviewFiles": 369,
+  "staticPreviewDimensions": [
+    1200,
+    630
+  ],
+  "staticPriceHashAndLinkFailures": 0
+}
