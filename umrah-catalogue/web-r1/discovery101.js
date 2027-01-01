@@ -116,27 +116,35 @@ const SafirArtwork232=(()=>{const index=Object.freeze({"bavly-5-compact.webp":["
 ;(()=>{'use strict';
 const normalize=s=>String(s??"").normalize("NFKC").replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[أإآٱ]/g,"ا").replace(/[ى]/g,"ي").replace(/ة/g,"ه").replace(/[\u0640\u064b-\u065f\u0670]/g,"").replace(/(\p{L})(\d)/gu,"$1 $2").replace(/(\d)(\p{L})/gu,"$1 $2").replace(/[^\p{L}\p{N}]+/gu," ").trim().replace(/\s+/g," ").toLowerCase();
 const key=s=>normalize(s).replace(/^(?:فندق|فنادق)\s+/,'');
+// Reviewed English search terms from the existing hotel-list95.json source
+// entries. Nawazi English spelling is already sourced in hotel-profile95.js.
+// Search aliases only: never alter property identity or merge records/facts.
+const latinHotelTerms305=Object.freeze({"madina:موفنبيك انوار المدينه":["Anwar Al Madinah Mövenpick"],"hotel:الشهداء":["Al Shohada Hotel by Palm Rich"],"madina:اركان المنار":["Arkan Al Manar Hotel"],"hotel:موفنبيك هاجر مكه":["Mövenpick Hotel & Residences Hajar Tower Makkah"],"hotel:الماسه جراند":["Al Massa Grand Hotel"],"hotel:اعمار جراند":["Emaar Grand Hotel"],"madina:اعمار رويال":["Emaar Royal Hotel"],"madina:جوار الاندلس":["Gewar Al Andalus Hotel"],"madina:وفاده الزهراء":["Wafadah Al Zahra"],"hotel:سجي مكه":["Saja by Warwick Makkah"],"madina:المني كريم":["Al Muna Kareem Hotel"],"madina:جراند ميلينيوم الحرم":["Grand Millennium Al Haram"],"madina:ميسان رحاب المسك":["Maysan Rehab Al Mysk Hotel"],"hotel:الماسه دار الفائزين":["Al Massa Dar Al Faizeen"],"hotel:بتول اجياد":["Batoul Ajyad Hotel"],"hotel:سنود الريان":["Snood Al Rayyan Hotel","Snood Al Rayan"],"madina:جوهره الرشيد":["Jawharat Al Rasheed Hotel"],"hotel:سويس اوتيل المقام":["Swissôtel Al Maqam Makkah"],"hotel:ابراج نوازي":["Nawazi Towers Hotel","Nawazi Tower Hotel"],"hotel:ابراج النوازي":["Nawazi Towers Hotel","Nawazi Tower Hotel"]});
+const latinKey305=s=>normalize(String(s).normalize('NFD').replace(/\p{M}/gu,'')).replace(/^hotel\s+|\s+hotel$/g,'').trim();
+const latinGeneric305=new Set(['hotel','hotels','makkah','mecca','madina','madinah','medina','saudi arabia','tower','towers']);
+
 const aliasGroups={hotel:[["أبراج القصواء","أبراج القصوا"],["موفنبيك هاجر مكة","موفنبيك هاجر","موفنبيك برج هاجر مكة","موفنبيك برج هاجر"],["الصفوة رويال أوركيد","الصفوة أوركيد","صفوة أوركيد"],["سجى مكة","سجى مكة (سجى مريديان)","سجى مريديان"],["فوكو إنتركونتننتال","فوكو انتركونتيننتال","فوكو إنتركونتيننتال"],["الماسة جراند","جراند الماسة"],["سدرة العالمي","سدرة العالمي (تارا أجياد سابقًا)","تارا أجياد"]],madina:[["شذا ريجنسي بلازا المدينة","شذا ريجنسي بلازا"],["جراند بلازا المدينة","جراند بلازا المدينة المنورة"]]};
 const aliasMaps={hotel:new Map,madina:new Map};for(const city of Object.keys(aliasGroups))for(const names of aliasGroups[city])for(const name of names)aliasMaps[city].set(key(name),{canonical:key(names[0]),label:names[0],aliases:names});
 // Verified distinct licensed Ansar identities: retain old umbrella key for legacy chooser only.
 for(const [label,canonical,names] of [["قصر الأنصار جولدن توليب","قصر الانصار جولدن توليب 10002435",["قصر الأنصار جولدن توليب"]],["الأنصار جولدن توليب","الانصار جولدن توليب 10002526",["أنصار جولدن توليب","الأنصار جولدن توليب"]]])for(const name of names)aliasMaps.madina.set(key(name),{canonical,label,aliases:names});
 const generic=new Set('فندق|فنادق|مكة|مكة المكرمة|المدينة|المدينة المنورة|الحرم|شركة|عمرة|رمضان|شعبان|رجب|شوال|برج العرب|القاهرة|الإسكندرية|تقسيط|برج|الكل'.split('|').map(key));
 const unknown=/^(?:غير (?:معلن|محدد|معروف)|الفندق لم يعلن|لم يعلن|بدون مبيت|المنطقه المركزيه|المنطقه الغربيه|المنطقه الشماليه|فندق غير محدد)$/u;
-function hotelRecords(o){const out=[],seen=new Set;for(const city of["hotel","madina"]){const original=String(o?.[city]??"").trim();if(!original)continue;const flagged=/أو ما يماثله|او ما يماثله|راجع التسكين/u.test(original);const reduced=original.replace(/\(\s*راجع التسكين\s*\)/g,"").replace(/\s+(?:أو|او)\s+ما يماثله\s*$/,"").trim();const bits=reduced.split(/\s*\/\s*|\s+(?:أو|او)\s+/u).map(s=>s.trim()).filter(Boolean);for(const name of bits){const own=key(name);if(!own||unknown.test(own))continue;const verifiedAnjum220=city==='hotel'&&own==='انجم'&&['manasek1894_20270204_anjum','manasek1894_20270228_anjum'].includes(o?.id)&&String(o?.license)==='1894'&&o?.company==='مناسك تورز'&&o?.sourceUrl==='https://manasektours.com/offers/';const alias=verifiedAnjum220?{canonical:'انجم مكه',label:'أنجم مكة',aliases:['أنجم','أنجم مكة']}:aliasMaps[city].get(own),identity=city+":"+(alias?.canonical||own);if(seen.has(identity))continue;seen.add(identity);const group=/^مجموعه\s/u.test(own);out.push({identity,city,label:alias?.label||name.replace(/^(?:فندق|فنادق)\s+/,"").trim(),terms:[own,...(alias?.aliases||[]).map(key)],conditional:flagged||bits.length>1,group,original})}}return out}
+function hotelRecords(o){const out=[],seen=new Set;for(const city of["hotel","madina"]){const original=String(o?.[city]??"").trim();if(!original)continue;const flagged=/أو ما يماثله|او ما يماثله|راجع التسكين/u.test(original);const reduced=original.replace(/\(\s*راجع التسكين\s*\)/g,"").replace(/\s+(?:أو|او)\s+ما يماثله\s*$/,"").trim();const bits=reduced.split(/\s*\/\s*|\s+(?:أو|او)\s+/u).map(s=>s.trim()).filter(Boolean);for(const name of bits){const own=key(name);if(!own||unknown.test(own))continue;const verifiedAnjum220=city==='hotel'&&own==='انجم'&&['manasek1894_20270204_anjum','manasek1894_20270228_anjum'].includes(o?.id)&&String(o?.license)==='1894'&&o?.company==='مناسك تورز'&&o?.sourceUrl==='https://manasektours.com/offers/';const alias=verifiedAnjum220?{canonical:'انجم مكه',label:'أنجم مكة',aliases:['أنجم','أنجم مكة']}:aliasMaps[city].get(own),identity=city+":"+(alias?.canonical||own);if(seen.has(identity))continue;seen.add(identity);const group=/^مجموعه\s/u.test(own);out.push({identity,city,label:alias?.label||name.replace(/^(?:فندق|فنادق)\s+/,"").trim(),terms:[own,...(alias?.aliases||[]).map(key),...(latinHotelTerms305[identity]||[]).map(latinKey305)],conditional:flagged||bits.length>1,group,original})}}return out}
 /* R152: city/country phrases qualify the hotel name, not its identity.
    Keep literal names and existing aliases unchanged; never fuzzy-match a real result. */
 const broadHotelWords=new Set(['ابراج','برج','قصر','فندق','فنادق','مجموعه','نزل','مكه','المدينه','الحرم','السعوديه','ال','من','في']);
 function hotelQueryParts(s){
- const literal=key(s);
+ const latin=/[A-Za-z]/.test(String(s))&&!/[\u0600-\u06ff]/.test(String(s));
+ const literal=latin?latinKey305(s):key(s);
  let needle=literal,city='',conflict=false,qualified=false;
- const names=[['hotel','(?:مكه(?: المكرمه)?)'],['madina','(?:المدينه(?: المنوره)?)']];
- const country='(?:المملكه العربيه السعوديه|السعوديه)';
+ const names=latin?[['hotel','(?:makkah|mecca)'],['madina','(?:madinah|medina|madina|al madinah)']]:[['hotel','(?:مكه(?: المكرمه)?)'],['madina','(?:المدينه(?: المنوره)?)']];
+ const country=latin?'(?:saudi arabia)':'(?:المملكه العربيه السعوديه|السعوديه)';
  const describe=(next)=>{if(next&&city&&next!==city)conflict=true;if(next)city=next;qualified=true};
  // Allow only boundary qualifiers. Never drop arbitrary words, such as room,
  // date, company, or a hotel number, or implicitly match another city.
  for(let i=0;i<6&&needle;i++){
   const before=needle;
-  needle=needle.replace(/^(?:فندق|فنادق)\s+|\s+(?:فندق|فنادق)$/g,'').trim();
+  needle=needle.replace(latin?/^(?:hotel|hotels)\s+|\s+(?:hotel|hotels)$/g:/^(?:فندق|فنادق)\s+|\s+(?:فندق|فنادق)$/g,'').trim();
   for(const [c,p] of [...names,['',country]]){
    const prefixes=new RegExp('^(?:(?:في|ب) )?(?:ب)?'+p+'(?: |$)');
    const suffixes=new RegExp('(?:^| )(?:(?:في|ب) )?(?:ب)?'+p+'$');
@@ -145,12 +153,12 @@ function hotelQueryParts(s){
   }
   if(before===needle)break
  }
- return {literal,needle,city,qualified,conflict}
+ return {literal,needle,city,qualified,conflict,latin}
 }
 function hotelRecordMatch(h,p,anyCity=false){
- if(!p.literal||p.literal.length<3||generic.has(p.literal)||p.conflict||!anyCity&&p.city&&h.city!==p.city)return false;
+ if(!p.literal||p.literal.length<3||generic.has(p.literal)||latinGeneric305.has(p.literal)||p.conflict||!anyCity&&p.city&&h.city!==p.city)return false;
  if(h.terms.some(v=>v.includes(p.literal)))return true;
- if(!p.qualified||!p.needle||p.needle.length<3||generic.has(p.needle)||broadHotelWords.has(p.needle))return false;
+ if(!p.qualified||!p.needle||p.needle.length<3||generic.has(p.needle)||latinGeneric305.has(p.needle)||broadHotelWords.has(p.needle))return false;
  return h.terms.some(v=>v.includes(p.needle))
 }
 function hotelMatches(o,s,p=hotelQueryParts(s)){if(p.literal.length<3||generic.has(p.literal)||p.conflict)return[];return hotelRecords(o).filter(h=>hotelRecordMatch(h,p))}
@@ -203,7 +211,7 @@ function hotelSuggestions(rows,s,max=6){
  const choices=(exact.length?exact:near).sort((a,b)=>a.score-b.score||a.name.localeCompare(b.name,'ar'));
  return [...new Set(choices.map(x=>x.name))].slice(0,max)
 }
-function plainMatches(o,s){const preset=normalize(s);if(preset===normalize('المدينة أولًا'))return /^(?:المدينه|المدينه اولا|المدينه مباشره)$/.test(normalize(o.first));if(preset===normalize('مكة أولًا'))return /^(?:مكه|مكه اولا)$/.test(normalize(o.first));if(preset===normalize('طيران مباشر'))return /(?:^| )مباشر(?:ه|ا)?(?: |$)/.test(normalize(o.flight))&&!/غير مباشر|ليس مباشر/.test(normalize(o.flight));if(preset===normalize('أسبوع قصير')){const days=Number(o.days);return Number.isInteger(days)&&days>=6&&days<=8}const values=[areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(" ");return norm(values).includes(norm(s))||normalize(values).includes(normalize(s))}
+function plainMatches(o,s){const preset=normalize(s);if(['عمره','العمره','umrah'].includes(preset))return true;if(preset===normalize('المدينة أولًا'))return /^(?:المدينه|المدينه اولا|المدينه مباشره)$/.test(normalize(o.first));if(preset===normalize('مكة أولًا'))return /^(?:مكه|مكه اولا)$/.test(normalize(o.first));if(preset===normalize('طيران مباشر'))return /(?:^| )مباشر(?:ه|ا)?(?: |$)/.test(normalize(o.flight))&&!/غير مباشر|ليس مباشر/.test(normalize(o.flight));if(preset===normalize('أسبوع قصير')){const days=Number(o.days);return Number.isInteger(days)&&days>=6&&days<=8}const values=[areaFor(o),o.title,o.hotel,o.area,o.period,o.madina,o.company,o.airport].join(" ");return norm(values).includes(norm(s))||normalize(values).includes(normalize(s))}
 const make=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!==undefined)x.textContent=txt;return x};
 function publicText(v){try{return safePublicText100(v)||''}catch(_){return String(v??'')}}
 function field(label,value){const v=publicText(value);if(!v)return null;const item=make('span','r25HotelField');item.append(make('small','',label),make('b','',v));return item}

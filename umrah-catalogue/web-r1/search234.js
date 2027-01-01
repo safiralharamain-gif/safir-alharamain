@@ -88,18 +88,24 @@ document.addEventListener('pointerdown',e=>{if(popup235&&!popup235.panel.contain
 window.addEventListener('resize',()=>closeOptions235());
 window.addEventListener('scroll',e=>{if(popup235&&(!(e.target instanceof Node)||!popup235.panel.contains(e.target)))closeOptions235()},true);
 
+function placeDirect305(form,hero){
+ const direct=$('directSearch305');if(!direct||!form||!hero)return;
+ if(matchMedia('(max-width: 767px)').matches){if(direct.nextElementSibling!==hero)hero.before(direct)}
+ else if(direct.parentElement!==form){form.querySelector('h2').after(direct)}
+}
+window.addEventListener('resize',()=>{if(active==='home')placeDirect305($('search234'),$('v1Opening'))},{passive:true});
 function attach(){
  if(typeof active==='undefined'||active!=='home'||document.getElementById('portalBootR27')||window.safirStatus60?.().mode==='closed')return;
  const w=document.querySelector('#page>.webSearchWrapR2'),hero=$('v1Opening');if(!w||!hero)return;
  if(hero.nextElementSibling!==w)hero.after(w);
  for(const child of w.querySelectorAll(':scope > .homeValue174,:scope > .shopSearch110,:scope > .r25-airport,:scope > .r66Needs,:scope > #homeCustom228')) child.style.setProperty('display','none','important');
  if(popup235&&!popup235.button.isConnected)closeOptions235();
- if(w.querySelector('#search234'))return;
+ if(w.querySelector('#search234')){placeDirect305($('search234'),hero);return;}
  w.classList.add('searchReady234');
  const form=document.createElement('form');form.id='search234';
  const group=currentGroup180(),budget=group?.total??limit;
- form.innerHTML='<h2>دوّر على الرحلة اللي تناسبك</h2><label class="searchDirect269" for="query234">رقم البرنامج أو اسم الفندق أو الشركة<input id="query234" type="search" value="'+esc(q)+'" placeholder="اكتب رقم البرنامج أو الاسم" autocomplete="off"></label><div class="searchFields234">'+safeSelect('gov234','شركة السياحة منين؟',[['','كل المحافظات'],...govs.map(x=>opt(x))],region)+safeSelect('duration234','مدة الرحلة كام يوم؟',[['','أي مدة'],...Array.from({length:31},(_,i)=>opt(i+5,(i+5)+((i+5)<=10?' أيام':' يوم')))],durationMin&&durationMin===durationMax?durationMin:'')+safeSelect('airport234','هتسافر من مطار إيه؟',[['','أي مطار'],['القاهرة','القاهرة'],['برج العرب','برج العرب (إسكندرية)'],['سفنكس','سفنكس'],['مطارات أخرى','مطار تاني'],...(airport&&['أكثر من مطار','المطار يحتاج تحقق'].includes(airport)?[[airport,airport]]:[])],airportChoice77(airport))+safeSelect('season234','هتسافر إمتى؟',seasonOptions(),month234?'m'+month234:chip)+'<label>على حسب الفلوس اللي معايا<select id="budget234"><option value="">أي سعر</option>'+[30000,40000,50000,60000,70000,80000,90000,100000].map(n=>'<option value="'+n+'" '+(String(n)===String(budget)?'selected':'')+'>أقل من '+n/1000+' ألف جنيه</option>').join('')+'<option value="custom" '+(budget&&!([30000,40000,50000,60000,70000,80000,90000,100000].includes(Number(budget)))?'selected':'')+'>مبلغ تاني</option></select></label><label id="customLabel234" hidden>المبلغ بالجنيه<input type="number" id="customBudget234" min="1" max="50000000" inputmode="numeric" value="'+esc(budget)+'"></label></div><div class="searchButtons234"><button type="submit" class="primary">شوف البرامج</button><button id="moreSearch234" type="button" class="minor" aria-expanded="'+expanded+'" aria-controls="advanced234">بحث أوسع⌄</button></div><section id="advanced234" '+(expanded?'':'hidden')+' class="searchFields234">'+safeSelect('pay234','هتدفع إزاي؟',[['all','كل طرق الدفع'],['cash','نقدي'],['installments','تقسيط'],...(payment154==='terms'?[['terms','حسب شروط البرنامج']]:[])],payment154)+'<label>هتسافر من إمتى؟<input id="from234" type="date" value="'+esc(dateFrom)+'"></label><label>لحد إمتى؟<input id="to234" type="date" value="'+esc(dateTo)+'"></label>'+safeSelect('hotel234','عاوز فندق إيه في مكة؟',hotels('hotel'),hotel234)+safeSelect('madina234','عاوز فندق إيه في المدينة؟',hotels('madina'),madina234)+safeSelect('room234','نوع الغرفة',rooms.map((x,i)=>opt(i,x)),room)+safeSelect('basis234','الميزانية',[['person','للفرد'],['total','إجمالي المجموعة']],group?'total':'person')+'<label id="countLabel234">عدد البالغين<input id="count234" type="number" min="1" max="100" value="'+(group?.count??2)+'"></label><button type="submit" class="primary">شوف البرامج</button><button type="button" class="minor" id="oldFilters234">باقي أدوات البحث</button></section><p id="error234" role="status"></p><div class="searchHelp234"><button type="button" id="custom234">صمّم عمرتك</button><button type="button" id="advisor234">مستشار العمرة</button><button type="button" id="market234">مؤشر الأسعار</button></div>';
- w.prepend(form);
+ form.innerHTML='<h2>دوّر على الرحلة اللي تناسبك</h2><div id="directSearch305" class="searchDirect269"><label for="query234">رقم البرنامج أو اسم الفندق أو الشركة</label><div class="directRow305"><input id="query234" form="search234" type="search" value="'+esc(q)+'" placeholder="اكتب رقم البرنامج أو الاسم" autocomplete="off"><button type="submit" form="search234" class="primary" aria-label="دوّر بالاسم أو رقم البرنامج">دوّر</button></div><small id="queryError305" role="status"></small></div><div class="searchFields234">'+safeSelect('gov234','شركة السياحة منين؟',[['','كل المحافظات'],...govs.map(x=>opt(x))],region)+safeSelect('duration234','مدة الرحلة كام يوم؟',[['','أي مدة'],...Array.from({length:31},(_,i)=>opt(i+5,(i+5)+((i+5)<=10?' أيام':' يوم')))],durationMin&&durationMin===durationMax?durationMin:'')+safeSelect('airport234','هتسافر من مطار إيه؟',[['','أي مطار'],['القاهرة','القاهرة'],['برج العرب','برج العرب (إسكندرية)'],['سفنكس','سفنكس'],['مطارات أخرى','مطار تاني'],...(airport&&['أكثر من مطار','المطار يحتاج تحقق'].includes(airport)?[[airport,airport]]:[])],airportChoice77(airport))+safeSelect('season234','هتسافر إمتى؟',seasonOptions(),month234?'m'+month234:chip)+'<label>على حسب الفلوس اللي معايا<select id="budget234"><option value="">أي سعر</option>'+[30000,40000,50000,60000,70000,80000,90000,100000].map(n=>'<option value="'+n+'" '+(String(n)===String(budget)?'selected':'')+'>أقل من '+n/1000+' ألف جنيه</option>').join('')+'<option value="custom" '+(budget&&!([30000,40000,50000,60000,70000,80000,90000,100000].includes(Number(budget)))?'selected':'')+'>مبلغ تاني</option></select></label><label id="customLabel234" hidden>المبلغ بالجنيه<input type="number" id="customBudget234" min="1" max="50000000" inputmode="numeric" value="'+esc(budget)+'"></label></div><div class="searchButtons234"><button type="submit" class="primary">شوف البرامج</button><button id="moreSearch234" type="button" class="minor" aria-expanded="'+expanded+'" aria-controls="advanced234">بحث أوسع⌄</button></div><section id="advanced234" '+(expanded?'':'hidden')+' class="searchFields234">'+safeSelect('pay234','هتدفع إزاي؟',[['all','كل طرق الدفع'],['cash','نقدي'],['installments','تقسيط'],...(payment154==='terms'?[['terms','حسب شروط البرنامج']]:[])],payment154)+'<label>هتسافر من إمتى؟<input id="from234" type="date" value="'+esc(dateFrom)+'"></label><label>لحد إمتى؟<input id="to234" type="date" value="'+esc(dateTo)+'"></label>'+safeSelect('hotel234','عاوز فندق إيه في مكة؟',hotels('hotel'),hotel234)+safeSelect('madina234','عاوز فندق إيه في المدينة؟',hotels('madina'),madina234)+safeSelect('room234','نوع الغرفة',rooms.map((x,i)=>opt(i,x)),room)+safeSelect('basis234','الميزانية',[['person','للفرد'],['total','إجمالي المجموعة']],group?'total':'person')+'<label id="countLabel234">عدد البالغين<input id="count234" type="number" min="1" max="100" value="'+(group?.count??2)+'"></label><button type="submit" class="primary">شوف البرامج</button><button type="button" class="minor" id="oldFilters234">باقي أدوات البحث</button></section><p id="error234" role="status"></p><div class="searchHelp234"><button type="button" id="custom234">صمّم عمرتك</button><button type="button" id="advisor234">مستشار العمرة</button><button type="button" id="market234">مؤشر الأسعار</button></div>';
+ w.prepend(form);placeDirect305(form,hero);
  form.querySelectorAll('select').forEach(selectEnhance235);
  const val=id=>$(id).value;
  function fields(){ $('customLabel234').hidden=val('budget234')!=='custom';$('countLabel234').hidden=val('basis234')!=='total';}
@@ -112,15 +118,15 @@ function attach(){
   if(b&&(!Number.isSafeInteger(+b)||+b<1||+b>50000000)){ $('error234').textContent='اكتب ميزانية صحيحة بالجنيه';return false }
   if(b&&basis==='total'&&(!Number.isSafeInteger(party)||party<1||party>100||!validRoom139(r,party))){$('error234').textContent='راجع عدد البالغين ونوع الغرفة';return false}
   homeReset109();q=val('query234').trim();region=val('gov234');durationMin=durationMax=val('duration234');airport=val('airport234');const season=val('season234');month234=/^m\d+$/.test(season)?season.slice(1):'';setSeasonPayment154(month234?'الكل':season,val('pay234'));dateFrom=start;dateTo=end;hotel234=val('hotel234');madina234=val('madina234');room=r;limit=b;group180=null;if(b&&basis==='total'){limit=String(Math.floor(Number(b)*100/party)/100);group180={count:party,total:b,room:r,limit}}shopPage110=1;
-  $('error234').textContent='';return true;
+  $('error234').textContent='';$('queryError305').textContent='';return true;
  }
  function exactNumber269(){
   const raw=val('query234').trim(),ascii=raw.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));
   if(!/^(?:رقم(?:\s+البرنامج)?\s*:?\s*)?[1-9][0-9]{2,8}$/.test(ascii))return false;
   const id=window.SafirProgramNumber206?.resolve(raw);
-  if(!id){$('error234').textContent='ملقيناش برنامج بالرقم ده';return true}
-  if(!activeBooking112(id)){$('error234').textContent=window.SafirControl81?.fresh()===false?'بنراجع البرنامج، جرّب تاني بعد التحميل':'البرنامج ده مش متاح دلوقتي';return true}
-  $('error234').textContent='';
+  if(!id){$('queryError305').textContent='ملقيناش برنامج بالرقم ده';return true}
+  if(!activeBooking112(id)){$('queryError305').textContent=window.SafirControl81?.fresh()===false?'بنراجع البرنامج، جرّب تاني بعد التحميل':'البرنامج ده مش متاح دلوقتي';return true}
+  $('queryError305').textContent='';$('error234').textContent='';
   if(typeof window.SafirCardOpen235==='function')window.SafirCardOpen235(id,0);else go('details',id);
   return true;
  }
@@ -129,6 +135,10 @@ function attach(){
  $('market234').addEventListener('click',()=>go('market117Page'));
  $('custom234').addEventListener('click',()=>{if(apply())window.SafirRequest66?.startSearch234?.()});
 }
+// Build the direct field in the same render before scroll restoration or another
+// card action; avoid a frame where the old search layout moves click targets.
+const previousRender305=window.render;
+if(typeof previousRender305==='function')window.render=function(){const result=previousRender305.apply(this,arguments);attach();return result};
 document.addEventListener('safir-first-layout257',attach,{once:true});
 let rq=false;function queue(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;if(popup235&&!popup235.button.isConnected)closeOptions235();attach()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue()},{once:true});else{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue()}

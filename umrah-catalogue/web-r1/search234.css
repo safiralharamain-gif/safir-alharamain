@@ -89,3 +89,15 @@ html.safirHomeV1 body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{padd
 
 #search234 .searchDirect269{display:flex!important;flex-direction:column;gap:4px!important;font-size:13px!important;font-weight:700;color:inherit}
 #search234 .searchDirect269 input{width:100%!important;min-height:44px!important;text-align:right!important;padding-inline:12px!important}
+
+/* R305: one direct search, above the large hero on smaller displays,
+   within the main search form on desktop. Existing filters remain intact. */
+#directSearch305{display:grid!important;gap:4px;min-width:0;position:relative;padding:7px!important;margin:0!important;border:1px solid #e2d3bb;border-radius:13px;background:#fffdf9;color:#483a27}
+#directSearch305 label{display:block!important;padding:0!important;margin:0!important;font-size:12px!important;line-height:1.4;font-weight:700}
+#directSearch305 .directRow305{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}
+#directSearch305 #query234{min-width:0!important;width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:6px 10px!important;text-align:right;border:1px solid #cbb795!important;border-radius:9px!important;background:#fffdfa!important;color:#3c2d20!important;font:inherit;font-size:13px!important}
+#directSearch305 button{min-height:44px!important;min-width:66px!important;padding:4px 11px!important;margin:0!important;border-radius:9px!important;font:inherit;font-weight:700;background:#99743d!important;color:#fff!important;border:0}
+#queryError305:empty{display:none!important}#queryError305{font-size:12px;color:#a32132}
+.darkType #directSearch305,html[data-safir-theme218=dark] #directSearch305{background:#28251e;color:#f6ead7;border-color:#75613f}
+.darkType #directSearch305 #query234,html[data-safir-theme218=dark] #directSearch305 #query234{background:#2a251d!important;color:#f7e7cc!important;border-color:#7d6b4d!important}
+.darkType #queryError305{color:#ffb3ba}

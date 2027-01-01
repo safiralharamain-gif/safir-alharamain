@@ -11,19 +11,19 @@ function quoteRoom139(s){return validRoom139(s.r,s.a)}
 function trip72Occupancy114(s){
  if(!Number.isInteger(s.a)||s.a<1)return 'اكتب عددًا صحيحًا من البالغين أكبر من صفر.';
  if(s.r===0){
-  if(fifth139(s))return 'نفسنا نقيم مع بعض في غرفة واحدة.\nممكن يتضاف سرير خامس للغرفة الرباعية بنفس سعر الفرد الرباعي، لو الفندق يقدر يوفره وقت الحجز.\nالطلب مش تأكيد للتوافر.\nلو مش متاح، 4 في غرفة رباعية والخامس في غرفة رباعية تانية بالمشاركة.\nالإجمالي ثابت في الحالتين.';
-  return 'التسكين الرباعي متاح بالمشاركة مع معتمرين تانيين.\nالرجال مع الرجال.\nوالستات مع الستات.\nحسب الأماكن المتاحة.'+(s.a===5?'\nالتوزيع الافتراضي 4 في غرفة والخامس في غرفة رباعية تانية بالمشاركة.':'')
+  if(fifth139(s))return 'نفسنا نقيم مع بعض في غرفة واحدة.\nممكن يتضاف سرير خامس للغرفة الرباعية بنفس سعر الفرد الرباعي، لو الفندق يقدر يوفره وقت الحجز.\nالطلب مش تأكيد للتوافر.\nلو مش متاح، 4 في غرفة رباعية والخامس في غرفة رباعية تانية بالمشاركة، مع مراعاة فصل الرجال عن الستات في غرف المشاركة.\nالإجمالي ثابت في الحالتين.';
+  return 'التسكين الرباعي متاح بالمشاركة مع معتمرين تانيين.\nالرجال مع الرجال.\nوالستات مع الستات.\nيعني الزوج والزوجة في غرف منفصلة لو اختاروا التسكين الرباعي بالمشاركة.\nحسب الأماكن المتاحة، من غير تكلفة أسِرّة فاضية.'+(s.a===5?'\nالتوزيع الافتراضي 4 + 1 بالمشاركة، حسب الأماكن المتاحة وفصل الرجال عن الستات.':'')
  }
  if(validRoom139(s.r,s.a))return '';
  return (s.r===1?'التسكين الثلاثي يتطلب 3 أفراد لكل غرفة.':'التسكين الثنائي يتطلب فردين لكل غرفة.')+' يمكنك تعديل العدد أو اختيار التسكين الرباعي بالمشاركة.'+(s.r===1&&s.a%2===0?' العدد مناسب للثنائي أيضًا.':s.r===2&&s.a%3===0?' العدد مناسب للثلاثي أيضًا.':'')
 }
 function special139(s,o){
- if(fifth139(s)&&o?.fifthBedAvailable===false)return 'السرير الخامس غير متاح للبرنامج ده. التوزيع 4 في غرفة والخامس بالمشاركة بنفس السعر.';
+ if(fifth139(s)&&o?.fifthBedAvailable===false)return 'السرير الخامس غير متاح للبرنامج ده. التوزيع 4 + 1 بالمشاركة بنفس السعر، مع فصل الرجال عن الستات في غرف المشاركة.';
  return validRoom139(s.r,s.a)?'':trip72Occupancy114(s)+' أستفسر عن توزيع خاص للغرف بدون تأكيد حجز.'
 }
 function fifthBox139(o,s,review=false){
  if(s.r!==0||s.a!==5)return '';
- if(o.fifthBedAvailable===false)return '<small>السرير الخامس غير متاح في البرنامج ده. التوزيع 4 في غرفة والخامس بالمشاركة بنفس سعر الرباعي.</small>';
+ if(o.fifthBedAvailable===false)return '<small>السرير الخامس غير متاح في البرنامج ده. التوزيع 4 + 1 بالمشاركة بنفس سعر الرباعي، مع فصل الرجال عن الستات في غرف المشاركة.</small>';
  return '<label style="display:flex;gap:8px;align-items:center;padding:10px 0"><input type="checkbox" style="width:22px;min-width:22px;height:22px" '+(review?'data-field66':'data-family81')+'="fifth" '+(s.fifth?'checked':'')+'>نرغب في الإقامة معًا في غرفة واحدة</label>'
 }
 function roomLabels139(select,n){
@@ -138,7 +138,7 @@ function trip81CostLines(o,s){
  if(f.ck)out.push('تكلفة الأطفال بشروط الإعلان ('+trip81MinorLabel126(f.ck,'child')+'): '+fmt(f.childTotal));
  if(f.ik)out.push('تكلفة الرضّع بشروط الإعلان ('+trip81MinorLabel126(f.ik,'infant')+'): '+fmt(f.infantTotal));
  if(s.c||s.i){if(f.total!==null)out.push((f.partial||f.variable?'إجمالي الخدمات المعلنة للأسرة: ':'إجمالي الأسرة حسب الأسعار المعلنة: ')+fmt(f.total));if(s.c>f.ck)out.push('تكلفة غير محتسبة للأطفال ('+trip81MinorLabel126(s.c-f.ck,'child')+'): تحتاج تأكيد العمر أو السرير أو السعر.');if(s.i>f.ik){out.push('تكلفة غير محتسبة للرضّع ('+trip81MinorLabel126(s.i-f.ik,'infant')+'): لازم نأكد العمر وشروط السعر والطيران.');if(o.id==='asl1448_13_jan21'&&fullMatch115(o)&&tripReviewedTerms237(o)&&Number.isFinite(o.baby)&&o.baby>0)out.push('سعر الرضيع المكتوب في الإعلان: '+fmt(o.baby)+'؛ مش داخل الإجمالي لحد ما نأكد الشروط.')}if(f.total===null&&quoteRoom139(s)){if(f.adult!==null&&f.minor>0)out.push('مجموع البنود اللي حسبناها بس: '+fmt(f.adult+f.minor));out.push('محتاجين نأكد تكلفة الأسرة كلها؛ المبلغ اللي فوق مش شامل البنود اللي لسه ما اتحسبتش.')}}
- const occupancy=s.r===0&&s.a===5&&o.fifthBedAvailable===false?'السرير الخامس غير متاح: 4 في غرفة والخامس بالمشاركة بنفس السعر.':special139(s,o)||trip72Occupancy114(s);if(occupancy&&quoteRoom139(s))out.push(occupancy);return out
+ const occupancy=s.r===0&&s.a===5&&o.fifthBedAvailable===false?'السرير الخامس غير متاح: 4 + 1 بالمشاركة بنفس السعر، مع فصل الرجال عن الستات في غرف المشاركة.':special139(s,o)||trip72Occupancy114(s);if(occupancy&&quoteRoom139(s))out.push(occupancy);return out
 }
 function trip81CountText(s){s=trip81Norm(s);return trip77Adults(s.a)+(s.c?' · '+trip81MinorLabel126(s.c,'child'):'')+(s.i?' · '+trip81MinorLabel126(s.i,'infant'):'')}
 function trip81AgeText(s){s=trip81Norm(s);const child=s.ca.map((v,k)=>(s.c===1?'الطفل':'طفل '+(k+1))+': '+trip81AgeLabel126(v)+'، '+(s.cb[k]==='no'?'بدون سرير':s.cb[k]==='yes'?'بسرير':'السرير غير محدد'));const infant=s.ia.map((v,k)=>(s.i===1?'الرضيع':'رضيع '+(k+1))+': '+trip81AgeLabel126(v,true));return [...child,...infant].join('؛ ')}
