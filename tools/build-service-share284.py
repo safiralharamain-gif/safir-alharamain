@@ -1,0 +1,78 @@
+"""Build remaining public service share cards from existing Safir assets and licensed photo bank.
+No customer data, no property-specific claim about generic hotel imagery."""
+from pathlib import Path
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import hashlib,json
+root=Path(__file__).resolve().parents[1]/'umrah-catalogue/web-r1'
+assets='services/assets/img/'
+cards={
+'contact':('سفير','تواصل مع سفير','أحمد شريف - 01150337383',assets+'ahmed-sherif.png'),
+'how-we-work':('سفير','إحنا بنشتغل إزاي؟','قارن الرحلات وإحنا نساعدك تختار',assets+'ahmed-sherif.png'),
+'archive':('سفير الرحلات','رحلاتنا السابقة','شوف صور وذكريات رحلاتنا',assets+'inside-trip-imgs/yacht.jpg','صورة توضيحية للرحلات'),
+'booking-conditions':('سفير','دليل الحجز والشروط','اعرف إيه اللي تسأل عنه قبل الحجز',assets+'umrah-trips.png'),
+'privacy':('سفير','الخصوصية وشروط الاستفسار','اعرف إزاي بياناتك بتتستخدم',None),
+'umrah-enquiry':('سفير الحرمين','استفسر عن العمرة','اختار التسكين وعدد المسافرين','card-photos253-hd/137.webp'),
+}
+cream='#F8F5EE'; ink='#1F2B2B'; gold='#9A7139'; champagne='#C2A46C'
+def font(size,bold=False): return ImageFont.truetype(str(root/('bold.ttf' if bold else 'reg.ttf')),size)
+def text_fit(d,text,xy,maxw,size,fill,bold=False):
+ f=font(size,bold)
+ while d.textlength(text,font=f,direction='rtl')>maxw and size>24:
+  size-=2;f=font(size,bold)
+ d.text(xy,text,font=f,fill=fill,direction='rtl',anchor='ra')
+def visual(bg,src):
+ im=Image.open(root/src).convert('RGBA')
+ # Keep the source aspect ratio; no zoom/crop. Fade only the very outer edges.
+ im.thumbnail((815,620),Image.Resampling.LANCZOS)
+ x=33+(815-im.width)//2;y=116+(620-im.height)//2
+ alpha=im.getchannel('A')
+ m=Image.new('L',im.size,0);md=ImageDraw.Draw(m)
+ inset=max(1,min(10,min(im.size)//30))
+ md.rounded_rectangle((inset,inset,im.width-inset-1,im.height-inset-1),radius=min(78,min(im.size)//5),fill=255)
+ m=m.filter(ImageFilter.GaussianBlur(7))
+ from PIL import ImageChops
+ im.putalpha(ImageChops.multiply(alpha,m))
+ shadow=Image.new('RGBA',im.size,(89,70,40,0));shadow.putalpha(im.getchannel('A').point(lambda a:int(a*.20)))
+ shadow=shadow.filter(ImageFilter.GaussianBlur(12));bg.paste(shadow,(x+6,y+12),shadow)
+ bg.paste(im,(x,y),im)
+def illustration(d,slug):
+ # Original symbolic illustration, not a stock or product claim.
+ if slug=='privacy':
+  d.rounded_rectangle((225,350,650,650),radius=48,fill='#EADDC6',outline=gold,width=9)
+  d.arc((324,183,551,455),180,360,fill=gold,width=15)
+  d.line((324,315,324,350),fill=gold,width=15);d.line((551,315,551,350),fill=gold,width=15)
+  d.ellipse((417,439,458,480),fill=gold);d.rounded_rectangle((430,470,445,535),radius=7,fill=gold)
+ elif slug=='store':
+  d.rounded_rectangle((235,290,638,625),radius=64,fill='#EADDC6',outline=gold,width=9)
+  d.arc((347,207,517,397),180,360,fill=gold,width=12)
+  d.rounded_rectangle((333,395,540,560),radius=27,outline=gold,width=8)
+  d.line((436,413,436,543),fill=gold,width=5)
+ else:
+  d.rounded_rectangle((310,173,562,690),radius=45,fill='#EADDC6',outline=gold,width=9)
+  d.rounded_rectangle((330,218,542,620),radius=26,fill=cream)
+  d.ellipse((423,642,449,668),fill=gold)
+  text_fit(d,'سفير',(515,355),180,50,ink,True)
+logo=Image.open(root/'logowide.png').convert('RGBA').crop((0,0,455,458))
+logo.thumbnail((117,117),Image.Resampling.LANCZOS)
+out={}
+for slug,(brand,title,caption,src,*label) in cards.items():
+ img=Image.new('RGB',(1600,840),cream);d=ImageDraw.Draw(img)
+ d.rounded_rectangle((19,19,1580,820),radius=56,outline=champagne,width=3)
+ # Match the cloud to the champagne background, with a subtle decorative trace.
+ d.arc((42,92,830,748),210,279,fill='#DDCBAA',width=3)
+ d.arc((53,99,824,753),29,94,fill='#E5D6BB',width=2)
+ if src:visual(img,src)
+ else:illustration(ImageDraw.Draw(img),slug)
+ img.paste(logo,(1400,62),logo);d=ImageDraw.Draw(img)
+ text_fit(d,brand,(1375,85),510,49,ink,True)
+ d.line((862,217,1510,217),fill=champagne,width=4)
+ text_fit(d,title,(1510,265),650,72,ink,True)
+ text_fit(d,caption,(1510,412),650,39,gold)
+ text_fit(d,'رحلة تليق بمقامك',(1510,545),650,37,ink,True)
+ d.rounded_rectangle((1015,676,1510,750),radius=30,fill=ink)
+ d.text((1262,714),'safiralharamain.com',font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',29),anchor='mm',fill='white')
+ if label:text_fit(d,label[0],(790,764),690,23,ink)
+ path=f'media/og/service-{slug}-284.jpg'
+ img.save(root/path,quality=95,subsampling=0,optimize=True,progressive=True)
+ out[slug]={'image':path,'source':src or 'original symbolic illustration','width':1600,'height':840,'sha256':hashlib.sha256((root/path).read_bytes()).hexdigest()}
+(root/'services/service-share284-manifest.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
