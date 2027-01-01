@@ -51,3 +51,24 @@ html.safirHomeV1 body .webHeaderInnerR2 .appearanceHead122>button:after{content:
 @media(max-width:350px){html.safirHomeV1 body .webHeaderInnerR2 .webBrandR2 .safirBrand234{width:72px!important;max-width:72px!important}html.safirHomeV1 body .webHeaderInnerR2 .entryMenu231{max-width:92px!important}}
 
 @media(max-width:1099px){html.safirHomeV1 body .webHeaderInnerR2 .webPrimary37{width:44px!important;flex:0 0 44px!important;min-width:44px!important;max-width:44px!important;gap:0!important;padding:0!important}html.safirHomeV1 body .webHeaderInnerR2 #v1HeaderMenu{width:44px!important;min-width:44px!important}html.safirHomeV1 body .webHeaderInnerR2{gap:3px!important}}
+
+/* R235: compact social-style notification list with actual read state. */
+.bell234Popover{border-radius:15px!important;padding:14px!important;max-height:65dvh!important;background:#fff!important;box-shadow:0 10px 36px #202b2b2e!important}
+.bell234Popover .bell206Head{margin-bottom:10px}.bell234Popover .bell206Head h2{font-size:22px!important;font-weight:800}
+.bell234Popover .bell206Head button{min-height:36px!important;min-width:44px;font-size:12px!important;border:0!important;background:#f2ece1!important}
+.bell235Tabs{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.bell235Tabs button{min-height:38px!important;border:0!important;border-radius:22px!important;background:#f4f3f0!important;color:#515a58!important;padding:5px 13px!important;font-weight:700}
+.bell235Tabs button[aria-pressed=true]{background:#f3e6c8!important;color:#725422!important}
+.bell234Popover .bell206Actions button{min-height:32px!important;border:0!important;background:transparent!important;color:#8a682d!important;padding:2px 4px!important;font-size:12px!important}
+.bell234Popover .bell206Item{position:relative;border:0!important;background:transparent!important;padding:10px 54px 10px 13px!important;border-radius:12px!important}
+.bell234Popover .bell206Item.bell206Unread{background:#fcf6e9!important;border:0!important}
+.bell234Popover .bell206Item.bell206Unread::after{content:'';position:absolute;inset-inline-end:7px;top:17px;width:8px;height:8px;border-radius:50%;background:#b48c4a}
+.bell235Icon{position:absolute;inset-inline-start:6px;top:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#f2e7cf;color:#806026;font:700 23px/1 sans-serif}
+.bell234Popover .bell206Item .bell206Kind{font-size:11px!important;color:#887047!important}
+.bell234Popover .bell206Item .bell206Title{font-size:14px!important;font-weight:650}
+.bell234Popover .bell206RowActions :is(button,a){min-height:34px!important;padding:3px 7px!important;font-size:12px!important;border-radius:8px!important}
+.bell234Popover .bell206Price{font-size:11px;color:#69706d}
+body.darkType .bell234Popover,html.darkType .bell234Popover{background:#263239!important}
+body.darkType .bell234Popover .bell206Item.bell206Unread,html.darkType .bell234Popover .bell206Item.bell206Unread{background:#34434a!important}
+body.darkType .bell234Popover .bell206Kind,html.darkType .bell234Popover .bell206Kind,body.darkType .bell234Popover .bell206Price,html.darkType .bell234Popover .bell206Price{color:#f5deaf!important}
+@media(prefers-reduced-motion:no-preference){.bell234Popover:not([hidden]){animation:bellSlide235 .22s cubic-bezier(.22,.72,.22,1) both}@keyframes bellSlide235{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}}

@@ -1,7 +1,7 @@
 /* Navigation recovery only: no Cache Storage, no URL persistence, no customer data. */
 'use strict';
 const ROOT='/umrah-catalogue/web-r1/';
-const PARAMS=new Set(['trip','room','adults','season','compare','localcompare','catalog','results','children','infants','ca','ia','cb','pay','fifth','quote','diff','live','fresh','utm_source','utm_medium','utm_campaign','utm_content','utm_term']);
+const PARAMS=new Set(['trip','room','adults','season','compare','localcompare','catalog','results','children','infants','ca','ia','cb','pay','fifth','quote','diff','live','fresh','utm_source','utm_medium','utm_campaign','utm_content','utm_term','section','firm','site','q','budget','area','airport','region','company','from','to','min','max','sort','priceDays','cost','month','hotel','madina']);
 const NATIVE=/(?:SafirLiveApp\/|(?:^|[;\s(])wv(?:[;\s)]|$))/i;
 function eligible(request){
  if(request.method!=='GET'||request.mode!=='navigate'||NATIVE.test(self.navigator.userAgent||'')||NATIVE.test(request.headers.get('user-agent')||''))return false;

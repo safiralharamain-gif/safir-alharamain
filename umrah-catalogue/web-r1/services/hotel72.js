@@ -15,7 +15,10 @@
  const sourceUrl='https://safiralharamain.com/umrah-catalogue/web-r1/services/hotels.html';
  form.addEventListener('input',()=>{clearDraft();sync()});
  form.addEventListener('change',()=>{clearDraft();sync()});
- document.querySelectorAll('[data-accommodation]').forEach(a=>a.addEventListener('click',()=>{kind.value=a.dataset.accommodation;clearDraft();sync()}));
+ document.querySelectorAll('[data-accommodation]').forEach(a=>a.addEventListener('click',()=>{kind.value=a.dataset.accommodation;const z=a.dataset.hotelDestination235;if(['مصر','خارج مصر','مكة المكرمة','المدينة المنورة'].includes(z))dest.value=z;clearDraft();sync()}));
+ const z235=new URLSearchParams(location.search).get('destination');
+ const zone235={egypt:'مصر',international:'خارج مصر',makkah:'مكة المكرمة',madinah:'المدينة المنورة'}[z235];
+ if(zone235&&!dest.value){dest.value=zone235;sync()}
  form.addEventListener('reset',()=>{clearDraft();setTimeout(sync,0)});
  form.addEventListener('submit',e=>{e.preventDefault();clearDraft();sync();const [min,max]=pair();if(min.value&&max.value&&!min.disabled&&!max.disabled&&Number(min.value)>Number(max.value))max.setCustomValidity('الحد الأعلى لازم يكون أكبر من أو يساوي الحد الأدنى');if(!form.reportValidity())return;const rows=[...new FormData(form)].filter(([key,val])=>String(val).trim()&&(key!=='أساس ميزانية الإقامة'||budgetPresent())).map(([key,val])=>key+': '+String(val).trim());if(region()!=='international'&&unit()&&budgetPresent())rows.push('العملة: '+unit());const app=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');message=['📩 من '+(app?'تطبيق':'موقع')+' سفير','السلام عليكم، محتاج استفسر عن حجز إقامة.',...rows,'رابط الخدمة: '+sourceUrl].join('\n');preview.textContent=message;preview.hidden=false;contact.hidden=false;prepareLinks();preview.scrollIntoView({block:'nearest',behavior:'auto'})});
  by('hotel-copy-msg72').hidden=true;by('hotel-copy-number72').hidden=true;web.hidden=true;sync();

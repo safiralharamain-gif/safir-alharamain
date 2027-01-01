@@ -1,54 +1,45 @@
-/* Safir R234 presentation only. Existing card renderers, actions, pricing and routing remain authoritative. */
+/* R235, unified presentation; catalogue, price rules, and user state unchanged. */
 (()=>{'use strict';
-const D=document,W=window;
-const old= W.card;if(typeof old!=='function')return;
-const escText=s=>String(s??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const D=document,W=window, old=W.card;
+const E=s=>String(s??'').replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-let cachedFeed=null,cachedOrder=null;function indexOf(o){try{const feed=effectiveFeed();if(cachedFeed!==feed||!cachedOrder){cachedFeed=feed;cachedOrder=new Map(visibleOffers102().filter(publicEligibleOffer105).map((x,i)=>[x.id,i]))}return cachedOrder.get(o.id)??hash(String(o.id));}catch(_){return hash(String(o.id))}}
-function asset(o){const list=(Array.isArray(W.SafirCardPhotos234)?W.SafirCardPhotos234:[]).filter(x=>typeof x==='string'&&/^card-photos234\/[\w.-]+\.webp$/.test(x));return list.length?list[indexOf(o)%list.length]:'hero31/makkah-city-384.webp'}
-function shortRibbon(o){const r=W.programThumb106.ribbonStatus195(o);if(!r)return '';let label=r.text;if(['near','travel'].includes(r.kind))label=label.replace(/ على السفر$/,'');return '<small class="safirCardRibbon234" data-program-ribbon195="'+escText(r.kind)+'" title="'+escText(r.title)+'">'+escText(label)+'</small>'}
-function changeCard(o,raw){
- const t=D.createElement('template');t.innerHTML=raw;const c=t.content.firstElementChild;
- if(!c?.classList.contains('homeV1Card'))return raw;
- const m=W.programThumb106.model(o,room,{format:fmt}), artwork=c.querySelector('.shopArtwork110'),body=c.querySelector('.v1CardBody'),tools=c.querySelector('.cardTools180');
- if(!artwork||!body||!tools)return raw;
- c.classList.add('safirCard234');c.dataset.offer234=o.id;
- const head=D.createElement('div');head.className='safirCardArt234';
- artwork.before(head);head.append(artwork,tools);artwork.innerHTML='<div class="safirCardPhoto234"><img src="'+escText(asset(o))+'" alt="صورة توضيحية للعمرة، مش للفندق" loading="lazy" decoding="async"></div><div class="safirCardSummary234">'+shortRibbon(o)+'<strong>'+escText(m.title)+'</strong><span>'+escText(m.date||m.period)+'</span><span>'+escText(m.days)+'</span></div>';
- body.querySelector('.program106title')?.remove();
- body.querySelector('.v1CardFacts')?.remove();
- for(const [i,k] of ['hotel','madina'].entries()){
-   const lodging=body.querySelector('.v1CardLodging')?.children[i];
-   const html=W.SafirHotelPhoto115?.compactVisual200(o,k,room);
-   if(lodging&&html){const clip=D.createElement('span');clip.className='safirLodgingThumb234';clip.innerHTML=html;lodging.prepend(clip)}
- }
- const price=body.querySelector('.program106price');const amount=price?.querySelector('.program106amount');
- if(amount&&amount.parentElement)amount.parentElement.prepend(amount);
- const cmp=tools.querySelector('[data-action-icon220="compare"] svg');
- if(cmp)cmp.innerHTML='<rect x="2.5" y="5" width="8" height="15" rx="1.7"/><rect x="13.5" y="5" width="8" height="15" rx="1.7"/><path d="M5 9h3m-3 4h3m8-4h3m-3 4h3"/>';
- const details=c.querySelector('.cardActions73 button');if(details)details.textContent='باقي تفاصيل الرحلة';
- const booking=c.querySelector('.shopBook112');if(booking&&booking.textContent.includes('حجز مبدئي'))booking.textContent='خلّينا نحجز لك (استفسار)';
- const generic=c.querySelector('.v1GlanceContent218 > small');if(generic&&generic.textContent.startsWith('المعلومات حسب الإعلان'))generic.remove();
- return c.outerHTML;
+let cachedFeed=null,cachedOrder=null;
+function indexOf(o){try{const feed=effectiveFeed();if(cachedFeed!==feed||!cachedOrder){cachedFeed=feed;cachedOrder=new Map(visibleOffers102().filter(publicEligibleOffer105).map((x,i)=>[x.id,i]))}return cachedOrder.get(o.id)??hash(String(o.id))}catch(_){return hash(String(o.id))}}
+function asset(o){const stable=W.SafirStableTripPhoto235?.(o.id);if(typeof stable==='string'&&/^card-photos234\/[\w.-]+\.webp$/.test(stable))return stable;const list=(Array.isArray(W.SafirCardPhotos234)?W.SafirCardPhotos234:[]).filter(x=>typeof x==='string'&&/^card-photos234\/[\w.-]+\.webp$/.test(x));return list.length?list[indexOf(o)%list.length]:'hero31/makkah-city-384.webp'}
+W.SafirTripPhoto235=asset;
+function ribbon(o){const r=W.programThumb106?.ribbonStatus195(o);if(!r)return '';let l=r.text;if(['near','travel'].includes(r.kind))l=l.replace(/ على السفر$/,'');return '<small class="safirCardRibbon234" data-program-ribbon195="'+E(r.kind)+'" title="'+E(r.title)+'">'+E(l)+'</small>'}
+function photo(o){return '<div class="safirCardPhoto234"><img src="'+E(asset(o))+'" alt="صورة توضيحية للعمرة، مش للفندق" loading="lazy" decoding="async"></div>'}
+function title(o,m){const hotel=String(m.makkah||'').trim(),trip=String(m.title||'برنامج عمرة').trim();const norm=x=>x.normalize('NFKC').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/\s+/g,' ');return hotel&&!/غير محدد|غير معلن|لم يعلن|بدون مبيت/.test(hotel)&&!norm(trip).includes(norm(hotel))?trip+' · '+hotel:trip}
+function tinyHotel(o,field,r){const html=W.SafirHotelPhoto115?.compactVisual200(o,field,r);return html&&html.includes('data-exact-photo200="1"')?'<span class="safirLodgingThumb234">'+html+'</span>':''}
+function actions(o){const id=E(o.id),saved=fav.includes(o.id),chosen=pair.includes(o.id);const a=(kind,text,aria,press,handler,cls='')=>'<button type="button" class="cardIcon180 safirCardAction220 '+cls+'" aria-label="'+E(aria)+'" title="'+E(aria)+'" '+(press===null?'':'aria-pressed="'+press+'"')+' data-action-icon220="'+kind+'" onclick="'+handler+'">'+(kind==='compare'?'<svg viewBox="0 0 24 24" class="safirActionIcon220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3.5" width="21" height="17" rx="5"/><path d="M5.4 8.3 8.5 16l3-7.7m7.1.4c-1.8-1.4-5.1-.6-5.1 1.6 0 1.3 1 1.7 2.5 2.1 1.5.4 2.6 1 2.6 2.1 0 2-3.5 2.6-5.4.9"/></svg>':safirActionIcon220(kind))+'<span class="sr-only">'+text+'</span></button>';return '<div class="cardTools180 safirTools235" role="group" aria-label="إجراءات البرنامج">'+a('favorite','المفضلة',saved?'إزالة من المفضلة':'حفظ في المفضلة',saved,"toggle('"+id+"',true)",'heart')+a('compare','قارن',chosen?'إزالة من المقارنة':'قارن البرنامج',chosen,"toggle('"+id+"')",'cardCompare180')+a('share','مشاركة','مشاركة الرحلة',null,"share69Open('"+id+"')",'shareCard73')+'</div>'}
+function open(id,r,booking=false){if(!/^[\w-]{1,120}$/.test(id))return;const o=activeBooking112(id);if(!o)return notice('العرض لم يعد متاحًا');if(Number.isInteger(r)&&r!==room&&!trip72States.has(id)){trip72States.set(id,trip81Norm({r,a:1,pay:'ask',quote:null,fromLink:false}))}if(booking)return openBooking112(id);const keep=active==='details'&&prev!=='details'?prev:null;go('details',id);if(keep)prev=keep}
+W.SafirCardOpen235=open;
+function render(o,r=room){if(!o||!W.programThumb106||typeof o.id!=='string'||!/^[-\w]{1,120}$/.test(o.id))return old(o);const n=Number.isInteger(r)&&r>=0&&r<3?r:room,m=W.programThumb106.model(o,n,{format:fmt}),id=E(o.id),parts=W.programThumb106.v1Parts(o,n,{format:fmt}),t=D.createElement('template');t.innerHTML=parts.facts;const lod=t.content.querySelector('.v1CardLodging');if(lod)for(const [i,k] of ['hotel','madina'].entries()){const h=tinyHotel(o,k,n);if(h&&lod.children[i])lod.children[i].insertAdjacentHTML('afterbegin',h)}
+ const price=priceDisplay106(o,n), basis=roomPriceLabel114(n),warn=cardCaution95(o),ref=t.content.querySelector('[data-program-ref173]')?.outerHTML||'';
+ const details="SafirCardOpen235('"+id+"',"+n+")";
+ return '<section class="trip card shopTrip110 homeV1Card safirCard234 safirCard235" data-offer234="'+id+'"><div class="safirCardArt234"><div class="shopArtwork110" role="button" tabindex="0" aria-label="تفاصيل البرنامج" onclick="'+details+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+details+'}">'+photo(o)+'<div class="safirCardSummary234">'+ribbon(o)+'<strong>'+E(title(o,m))+'</strong><span class="safirDate235">'+E(m.date||m.period)+'</span><span>'+E(m.days)+'</span><b class="safirPrice235">'+E(price)+'</b><small>'+E(basis)+'</small></div></div></div>'+actions(o)+'<div class="v1CardBody">'+ref+'<div class="shopCardHead110">'+cardCompanyIdentity202(o,true)+'</div>'+(lod?.outerHTML||'')+'<div class="shopMeta110"><span>'+E(airportLabel77(o))+'</span>'+(o.installments===true?'<span class="pill">'+E(installmentStatus72(o))+'</span>':'')+(warn?'<span class="shopWarn110" title="'+E(priceCaution95(o))+'">'+E(warn)+'</span>':'')+'</div></div><div class="safirCardActions235"><div class="actions cardActions73"><button type="button" class="primary" onclick="'+details+'">باقي التفاصيل</button></div><button type="button" class="shopBook112" onclick="SafirCardOpen235(\''+id+'\','+n+',true)">استفسر</button></div></section>';
 }
-W.card=function(o){return changeCard(o,old.apply(this,arguments))};
+W.SafirCompactCard235=render;W.card=function(o){return render(o,room)};
+const oldCompare=W.compare;
+if(typeof oldCompare==='function')W.compare=function(a){const html=oldCompare.apply(this,arguments),t=D.createElement('template');t.innerHTML=html;const grid=t.content.querySelector('.webCompareGridR2');if(!grid)return html;const rows=compareOrder102(pair.map(id=>a.find(o=>o.id===id)).filter(Boolean));for(const [i,c] of [...grid.children].entries()){const o=rows[i];if(!o)continue;const n=D.createElement('template');n.innerHTML=render(o,room);const p=c.querySelector('button[onclick^="pinCompare102"]');if(p)n.content.firstElementChild.append(p);c.replaceWith(n.content)}return [...t.content.childNodes].map(x=>x.outerHTML??x.textContent).join('')};
+
 const oldCta=W.detailCta122;if(typeof oldCta==='function')W.detailCta122=function(){const t=oldCta.apply(this,arguments);return t==='اطلب حجز مبدئي'?'خلّينا نحجز لك (استفسار)':t};
 const oldOccupancy=W.trip72Occupancy114;if(typeof oldOccupancy==='function')W.trip72Occupancy114=function(s){return oldOccupancy(s).replace('، الرجال مع الرجال والسيدات مع السيدات،','\nالرجال مع الرجال\nوالستات مع الستات،')};
+function fold(el,label){if(!el||el.closest('.safirFold235'))return;const d=D.createElement('details');d.className='safirFold235 card';const sm=D.createElement('summary');sm.textContent=label;el.before(d);d.append(sm,el);el.removeAttribute('open')}
+const oldDetails=W.details;
+if(typeof oldDetails==='function')W.details=function(o){const raw=oldDetails.apply(this,arguments);if(!o)return raw;const t=D.createElement('template');t.innerHTML=raw;const p=t.content,head=p.querySelector('.detailHead219');if(head){const box=D.createElement('div');box.className='safirDetailPhoto235';box.innerHTML=photo(o)+'<small>صورة توضيحية للعمرة، مش للفندق</small>';head.after(box);const ref=(W.SafirProgramReference173?.display?.(o)||W.SafirProgramReference173?.label(o));if(ref){const num=D.createElement('div');num.className='safirDetailRef235';num.textContent='رقم البرنامج: '+ref;box.after(num)}}
+ const labels=[['[aria-label="ملخص الرحلة"]','المواعيد وخط السير'],['#detailCostReview171','الشامل والإضافات والأسعار'],['.detailPractical224','هل الرحلة مناسبة لي؟'],['.trip72Panel','التسكين وعدد المسافرين'],['[data-price-evidence230]','مصدر السعر']];
+ labels.forEach(([sel,label])=>{const el=p.querySelector(sel);if(el){if(el.tagName==='DETAILS'){el.open=false}else fold(el,label)}});
+ return [...p.childNodes].map(x=>x.outerHTML??x.textContent).join('')};
+const oldJump=W.detailDecisionJump222;if(typeof oldJump==='function')W.detailDecisionJump222=function(sel){try{const el=D.querySelector('#page '+sel);const host=el?.closest('details');if(host)host.open=true}catch(_){}return oldJump.apply(this,arguments)};
+D.addEventListener('click',e=>{if(e.target.closest?.('.tripSummaryEdit219')){const h=D.querySelector('.trip72Panel')?.closest('details');if(h)h.open=true}},true);
 let queued=false;
-function paint(){
- queued=false;
- const page=D.getElementById('page');if(!page)return;
+function paint(){queued=false;const page=D.getElementById('page');if(!page)return;
  if(document.body.dataset.view==='companies'){if(!page.querySelector('.logoBandR4')&&typeof W.logoRailR4==='function')page.querySelector('.companyMainHeading187')?.insertAdjacentHTML('afterend',W.logoRailR4());return}
  if(typeof active==='undefined'||active!=='home')return;
- page.querySelectorAll('.logoBandR4').forEach(x=>x.remove());
- page.querySelector('.resultsDisplay223')?.setAttribute('hidden','');
+ page.querySelectorAll('.logoBandR4').forEach(x=>x.remove());page.querySelector('.resultsDisplay223')?.setAttribute('hidden','');
  const grid=page.querySelector('#results > .shopGrid110'),results=grid?[...grid.children].filter(x=>x.matches('.shopTrip110')):[],assist=page.querySelector('#homeSecondary73 .v1Assist');
- if(results.length>=6){let inline=grid.querySelector('.safirInlineAssist234');if(!inline){inline=D.createElement('section');inline.className='v1Assist safirInlineAssist234';inline.innerHTML='<h2>خلّينا نساعدك تختار</h2><div class="quickR4"><button type="button" onclick="go(\'matcher\')">على حسب الفلوس اللي معايا</button><button type="button" onclick="go(\'borg102\')">رحلات برج العرب</button><button type="button" onclick="go(\'compare\')">قارن البرامج</button></div><div class="webToolPair34">'+(typeof advisor117Button==='function'?advisor117Button():'')+(typeof market117Button==='function'?market117Button():'')+'</div>';results[5].after(inline)}if(assist)assist.hidden=true}
- else if(assist){assist.hidden=false}
- const recent=page.querySelector('#comfortResume79'),oldRecent=recent?.querySelector('.resumeLast79');
- if(recent&&oldRecent&&!recent.querySelector('.safirCard234')){
- try{const ids=read('r27RecentPublicOfferIds',[]),offers=visibleOffers102().filter(publicEligibleOffer105),o=ids.map(id=>offers.find(x=>x.id===id)).find(Boolean);if(o){oldRecent.insertAdjacentHTML('afterend',W.card(o));oldRecent.remove()}}catch(_){}
- }
+ if(results.length>=6){let inline=grid.querySelector('.safirInlineAssist234');if(!inline){inline=D.createElement('section');inline.className='v1Assist safirInlineAssist234';inline.innerHTML='<h2>خلّينا نساعدك تختار</h2><div class="quickR4"><button type="button" onclick="go(\'matcher\')">على حسب الفلوس اللي معايا</button><button type="button" onclick="go(\'borg102\')">رحلات برج العرب</button><button type="button" onclick="go(\'compare\')">قارن البرامج</button></div><div class="webToolPair34">'+(typeof advisor117Button==='function'?advisor117Button():'')+(typeof market117Button==='function'?market117Button():'')+'</div>';results[5].after(inline)}if(assist)assist.hidden=true}else if(assist)assist.hidden=false;
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(paint)}}
 function init(){new MutationObserver(queue).observe(D.getElementById('page')||D.body,{subtree:true,childList:true});queue()}

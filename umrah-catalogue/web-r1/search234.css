@@ -24,3 +24,42 @@ html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .shopSearch110,
 html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .r25-airport,
 html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 .r66Needs,
 html.safirHomeV1 body #page>.webSearchWrapR2.searchReady234 #homeCustom228{display:none!important}
+
+/* R235: Safir's soft champagne palette, comfortable touch targets and a single
+   accessible dropdown treatment; native selects remain hidden after enhancement. */
+html.safirHomeV1 body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{border-radius:22px!important;border:1px solid #e8ddcb!important;background:linear-gradient(145deg,#fffdf9,#f7f1e7)!important;box-shadow:0 8px 24px #73532610!important;padding:14px!important}
+#search234{gap:12px}
+#search234 h2{color:#4a3523;font-size:19px!important;line-height:1.5;font-weight:700;text-align:start}
+#search234 .searchFields234{gap:10px!important}
+#search234 .searchFields234 label{padding:8px!important;border:1px solid #e7dac7;border-radius:13px;background:#fffdf9!important;box-shadow:0 2px 6px #87694009}
+#search234 .searchLabel235{font-size:12px;font-weight:600;color:#79624b;line-height:1.45}
+#search234 .searchChoice235{display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:44px!important;height:44px!important;width:100%!important;padding:4px 2px!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;border-radius:8px;color:#3c2d20!important;text-align:right;font:inherit;font-size:14px!important;font-weight:700}
+#search234 .searchChoice235 .searchValue235{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#search234 .searchChoice235 svg{flex:0 0 auto;color:#a98449;transition:transform 180ms ease}
+#search234 .searchChoice235[aria-expanded=true] svg{transform:rotate(180deg)}
+#search234 .searchChoice235.chosen235{color:#88611e!important}
+#search234 .searchChoice235:focus-visible{outline:2px solid #b48c50!important;outline-offset:2px}
+#search234 select[hidden]{display:none!important}
+#search234 input{border:1px solid #e3d6c0!important;border-radius:9px;background:#fffdfa!important;color:#3c2d20!important;font-weight:500}
+#search234 #advanced234{padding:12px 0 0;border-top:1px solid #e1d3bd;animation:searchEnter235 180ms ease-out}
+#search234 .searchButtons234 button{border-radius:13px!important;font-weight:700;min-height:46px!important}
+#search234 .searchButtons234 .primary,#search234 #advanced234 .primary{background:linear-gradient(135deg,#b48b49,#99743d)!important;color:white!important;border:1px solid #a17a39!important}
+#search234 #moreSearch234{background:#fffaf0!important;color:#88611e!important;border:1px solid #d9c39f!important}
+#search234 .searchHelp234 button{border-radius:12px!important;background:transparent!important;color:#6e563d!important;font-weight:500}
+.searchOptions235{z-index:2147483000;position:fixed!important;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:6px!important;box-sizing:border-box;background:#fffdf8!important;border:1px solid #d8c2a0!important;border-radius:15px;box-shadow:0 10px 28px #432d2540!important;color:#3f2d1d!important;animation:searchEnter235 150ms ease-out;touch-action:pan-y;font-family:inherit}
+.searchOption235{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;font-size:14px;line-height:1.5;font-weight:600;cursor:pointer;user-select:none}
+.searchOption235[aria-selected=true]{background:#f2e3c8;color:#88611e}
+.searchOption235[aria-selected=true]::after{content:'✓';color:#99743d;font-weight:bold;flex:0 0 auto}
+.searchOption235.focus235{outline:2px solid #b99155;outline-offset:-2px;background:#f8eddc}
+.searchOption235[aria-disabled=true]{opacity:.45;cursor:default}
+@keyframes searchEnter235{from{opacity:.45;transform:translateY(-5px)}to{opacity:1;transform:none}}
+html.safirHomeV1 body.darkType #page:has(#v1Opening)>.webSearchWrapR2.searchReady234,html.safirHomeV1[data-safir-theme218=dark] body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{background:#28251e!important;border-color:#63543c!important}
+.darkType #search234 h2,.darkType #search234 .searchLabel235,html[data-safir-theme218=dark] #search234 h2,html[data-safir-theme218=dark] #search234 .searchLabel235{color:#e6d5b9}
+.darkType #search234 .searchFields234 label,html[data-safir-theme218=dark] #search234 .searchFields234 label{background:#353026!important;border-color:#67583e!important}
+.darkType #search234 .searchChoice235,html[data-safir-theme218=dark] #search234 .searchChoice235{color:#f7e7cc!important}
+.darkType #search234 input,html[data-safir-theme218=dark] #search234 input{background:#2a251d!important;color:#f7e7cc!important;border-color:#7d6b4d!important}
+.darkType #search234 .searchHelp234 button,html[data-safir-theme218=dark] #search234 .searchHelp234 button{color:#dfc8a5!important}
+.darkType .searchOptions235,html[data-safir-theme218=dark] .searchOptions235{background:#30291e!important;color:#f4e6cd!important;border-color:#8f7550!important}
+.darkType .searchOption235[aria-selected=true],.darkType .searchOption235.focus235,html[data-safir-theme218=dark] .searchOption235[aria-selected=true],html[data-safir-theme218=dark] .searchOption235.focus235{background:#5c482d;color:#fff1db}
+@media(max-width:550px){html.safirHomeV1 body #page:has(#v1Opening)>.webSearchWrapR2.searchReady234{padding:11px!important}#search234 .searchFields234 label{padding:6px!important;border-radius:12px}#search234 .searchFields234{gap:8px!important}#search234 .searchChoice235{font-size:13px!important}#search234 .searchHelp234 button{min-height:44px!important}}
+@media(prefers-reduced-motion:reduce){#search234 #advanced234,.searchOptions235{animation:none!important}#search234 .searchChoice235 svg{transition:none!important}}

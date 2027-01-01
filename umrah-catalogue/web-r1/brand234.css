@@ -25,3 +25,9 @@ html.safirHomeV1 .webBrandR2 .safirBrand234{width:108px!important;height:58px!im
 @media(max-width:350px){html.safirHomeV1 .webBrandR2 .safirBrand234{width:82px!important;max-width:82px!important}.webBrandR2 .safirBrandSub234{font-size:10px}}
 html.home134-paused .safirBrand234::after,html.home134-paused .safirBrandOriginal234,html.home134-paused .safirBrandPieces234,html.r24Quiet .safirBrand234::after,html.r24Quiet .safirBrandOriginal234,html.r24Quiet .safirBrandPieces234{animation:none!important}
 @media(prefers-reduced-motion:reduce){.safirBrand234::after,.safirBrandOriginal234,.safirBrandPieces234{animation:none!important;transform:none!important}.safirBrand234::after{display:none!important}}
+
+/* R235: same high-resolution 1100×458 artwork, held at a stable scale for sharper real pixels.
+   Keep the independent gold sweep; avoid resampling the glyphs during the shine. */
+.safirBrand234 :is(.safirBrandOriginal234,.safirBrandPieces234){animation:none!important;transform:none!important}
+.safirBrand234 :is(.safirBrandOriginal234 img,.safirBrandIcon234,.safirBrandWord234){image-rendering:auto}
+.safirBrand234 .safirBrandWord234{background-size:192.98245614% auto}

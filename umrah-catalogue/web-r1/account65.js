@@ -79,7 +79,7 @@ async function previewVerify148(){const expected=ownerProbe81+1,start=Date.now()
 function previewScan148(){
  if(preview148){preview148.refresh();return}
  if(!previewGrant148||!ownerSession81()||D.hidden||navigator.onLine===false){previewToggle148?.remove();previewToggle148=null;return}
- const actions=D.querySelector('.personal63-top-actions');if(!actions||previewToggle148?.isConnected)return;
+ const actions=D.querySelector('.account65-options');if(!actions||previewToggle148?.isConnected)return;
  previewToggle148=el('button','account65-login','معاينة التحكم بالموقع');previewToggle148.type='button';previewToggle148.setAttribute('aria-label','معاينة التحكم بالموقع، لا نشر');
  const launch=previewToggle148;launch.addEventListener('click',async()=>{launch.disabled=true;try{if(!await previewVerify148()||launch!==previewToggle148||preview148)return;openVisual148()}finally{if(launch.isConnected)launch.disabled=false}});
  actions.append(launch)

@@ -1,0 +1,57 @@
+/* Presentation only: reuse existing cards, original destination visual, price tiers and handlers. */
+(()=>{'use strict';
+const doc=document, mk=(tag,cls,text)=>{const e=doc.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
+const live=[...doc.querySelectorAll('[data-dx-card]')],past=[...doc.querySelectorAll('[data-archive-card]')];
+const groups=[];
+function grouped(cards,prefix){
+ if(!cards.length)return;const grid=cards[0].parentElement;if(!cards.every(c=>c.parentElement===grid))return;
+ const by=new Map();
+ for(const c of cards){const k=c.dataset.destination?.trim()||'وجهات تانية';if(!by.has(k))by.set(k,[]);by.get(k).push(c)}
+ for(const [key,members] of by){const heading=mk('h3','dxDestinationTitle235',key);heading.id=prefix+'-'+groups.length;const count=mk('span','dxDestinationCount235');heading.append(count);grid.append(heading,...members);groups.push({heading,count,members,prefix})}
+ grid.classList.add('dxGrouped235');
+}
+function syncGroups(){for(const g of groups){const n=g.members.filter(c=>!c.hidden).length;g.heading.hidden=!n;g.count.textContent=n.toLocaleString('ar-EG')+(g.prefix==='past235'?' رحلة سابقة':' برنامج')}}
+const field=(card,key)=>[...card.querySelectorAll('dl div')].find(r=>r.querySelector('dt')?.textContent.trim().startsWith(key))?.querySelector('dd')?.textContent.trim()||'';
+const tier=doc.getElementById('dx-budget-tier');
+function updatePrice(c){const chosen=tier?.value||'double';const label={single:'فردي',double:'ثنائي',triple:'ثلاثي'}[chosen]||'';const rates=[...c.querySelectorAll('.dx-rates li')],selected=rates.find(r=>r.querySelector('span')?.textContent.trim().startsWith(label));
+ rates.forEach(r=>r.classList.toggle('dxRateChosen235',r===selected));
+ const target=c.querySelector('.dxSelectedRate235');if(!target)return;
+ const value=selected?.querySelector('strong')?.textContent.trim()||'اسأل عن السعر';const basis=selected?.querySelector('span')?.textContent.trim();
+ target.querySelector('strong').textContent=value;
+ target.querySelector('small').textContent=basis?'سعر الفرد في الرحلة · '+basis:'السعر غير مذكور للتسكين المختار';
+}
+function shortenText(s){return s.replace(/\s*·\s*الإسكندرية عبر القاهرة/g,' · من إسكندرية عبر القاهرة')}
+for(const c of live){
+ const title=c.querySelector('h3'),photo=c.querySelector('.dxVisual190'),bar=c.querySelector('.dx-actions'),link=bar?.querySelector('[data-dx-link]'),request=c.querySelector('[data-dx-request]');
+ if(!title||!photo||!bar||!link||!request)continue;
+ const banner=mk('div','dxArt235'),summary=mk('div','dxArtSummary235');
+ const origin=field(c,'الانطلاق'),duration=field(c,'المدة المعلنة');
+ c.prepend(banner);banner.append(photo,summary);summary.append(title);const caption=photo.querySelector('figcaption');if(caption){const credit=mk('p','dxPhotoCredit235');const syncCredit=()=>credit.replaceChildren(...[...caption.childNodes].map(n=>n.cloneNode(true)));syncCredit();caption.hidden=true;banner.after(credit);new MutationObserver(syncCredit).observe(caption,{childList:true,characterData:true,subtree:true})}
+ if(origin)summary.append(mk('span','dxArtDate235',shortenText(origin)));
+ if(duration)summary.append(mk('span','dxArtDuration235',duration));
+ const buttons=mk('div','dxArtActions235');
+ for(const b of [...bar.querySelectorAll('[data-fav],[data-cmp],[data-dx-image]')])buttons.append(b);
+ banner.append(buttons);
+ link.textContent='باقي تفاصيل الرحلة';request.textContent='خلّينا نحجز لك';
+ request.setAttribute('aria-label','خلّينا نحجز لك — استفسار عن الرحلة، مش حجز مؤكد');
+ const chip=c.querySelector('.dx-chip');if(chip){chip.textContent='السعر والتوافر عند الاستفسار';chip.hidden=true}
+ const more=c.querySelector('.dxMore221');if(more){more.querySelector(':scope > summary').textContent='لمحة سريعة';const full=mk('div','dxFullPhoto235');full.append(window.SafirDomesticVisual190.figure(c.dataset.destination,c.querySelector('.dx-property')?.textContent||''));more.insertBefore(full,more.querySelector(':scope > summary').nextSibling);const essentials=c.querySelector(':scope > dl');if(essentials)full.after(essentials)}
+ const priceHeading=c.querySelector(':scope > h4');if(priceHeading)priceHeading.textContent='أسعار الفرد حسب نوع الغرفة';const warning=c.querySelector('.dx-warning');if(warning&&warning.textContent.trim()==='سعر منشور من الشركة؛ لا يوجد تأكيد حديث للتوافر أو مدة صلاحية السعر أو إجمالي الأسرة.')warning.textContent='السعر والتوافر وإجمالي الأسرة يتأكدوا عند الاستفسار.';const price=mk('div','dxSelectedRate235');price.append(mk('strong'),mk('small'));c.querySelector('.dx-rates').before(price);updatePrice(c);
+ c.classList.add('dxCard235');
+}
+function syncPrices(){live.forEach(updatePrice)}
+tier?.addEventListener('input',syncPrices);tier?.addEventListener('change',syncPrices);
+doc.getElementById('dx-selection-count')&&new MutationObserver(syncPrices).observe(doc.getElementById('dx-selection-count'),{childList:true,subtree:true});
+for(const c of past){
+ const pic=c.querySelector('.domPicture37'),copy=c.querySelector('.domCopy37'),title=copy?.querySelector('h3'),date=pic?.querySelector('.domDate37'),duration=copy?.querySelector('.domDuration37');
+ if(!pic||!title||!copy)continue;
+ const banner=mk('div','dxArchiveArt235'),summary=mk('div','dxArchiveSummary235');
+ pic.before(banner);banner.append(pic,summary);
+ const pastBadge=copy.querySelector('.domPast37');if(pastBadge)summary.append(pastBadge);
+ summary.append(title);if(date)summary.append(mk('span','dxArchiveDate235',date.textContent.trim()));if(duration)summary.append(duration);
+ c.classList.add('dxArchiveCard235');
+}
+grouped(live,'live235');grouped(past,'past235');syncGroups();
+const visibility=new MutationObserver(syncGroups);for(const c of [...live,...past])visibility.observe(c,{attributes:true,attributeFilter:['hidden']});
+const density=doc.querySelector('.dxResultDensity227');if(density)density.hidden=true;const grid=doc.querySelector('.dx-grid');if(grid)grid.dataset.resultDensity227='detail';
+})();

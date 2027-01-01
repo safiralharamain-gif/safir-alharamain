@@ -33,3 +33,66 @@ html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180 button[aria-
 @media(prefers-reduced-motion:reduce){#page .safirCard234 *{transition:none!important;animation:none!important}}
 
 #page #homeSecondary73 .v1Assist[hidden]{display:none!important}
+/* R235 compact cards: same artwork wherever an Umrah offer is shown. */
+#page .safirCard235{display:flex!important;flex-direction:column!important;min-width:0!important;gap:4px!important;padding:0 0 7px!important;overflow:hidden!important;max-width:none!important;background:var(--v1-surface,#fff)!important}
+#page .safirCard235 .safirCardArt234{min-height:0!important;position:relative!important;background:#f7f3ea!important}
+#page .safirCard235 .shopArtwork110{height:auto!important;min-height:150px!important;max-height:none!important;display:flex!important;position:relative!important;isolation:isolate;align-items:stretch!important;padding:0!important;overflow:hidden!important;background:#f7f3ea!important}
+#page .safirCard235 .safirCardPhoto234{width:63%;left:0;top:0;bottom:0;mask-image:linear-gradient(to right,#000 48%,#000b 70%,transparent 100%)}
+#page .safirCard235 .safirCardSummary234{position:relative!important;inset:auto!important;width:56%;margin-left:auto;min-height:150px;display:flex;justify-content:center;gap:2px;padding:6px 6px 6px 0;box-sizing:border-box}
+#page .safirCard235 .safirCardSummary234 strong{font-size:clamp(14px,2vw,18px)!important;display:block!important;overflow:visible!important;-webkit-line-clamp:unset!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.3!important}
+#page .safirCard235 .safirDate235{font-weight:700;font-size:11px!important}
+#page .safirCard235 .safirPrice235{font-size:clamp(17px,2.2vw,22px);line-height:1.25;font-weight:900;color:#795b2c;white-space:normal}
+#page .safirCard235 .safirCardSummary234>small:not(.safirCardRibbon234){font-size:10px!important}
+#page .safirCard235 .safirCardRibbon234{font-size:10px!important;padding:2px 6px}
+#page .safirCard235 .safirTools235{position:static!important;display:flex!important;justify-content:center!important;gap:3px!important;padding:0!important;margin:0!important;width:100%!important;background:transparent!important;border:0!important}
+#page .safirCard235 .safirTools235 button{position:static!important;display:grid!important;place-items:center!important;min-width:44px!important;min-height:44px!important;width:44px!important;height:44px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--v1-ink,#202b2b)!important}
+#page .safirCard235 .safirTools235 svg{width:20px!important;height:20px!important}
+#page .safirCard235 .safirTools235 button[aria-pressed=true]{color:#a66d16!important;background:#f0dfb9!important;border-radius:50%!important}
+#page .safirCard235 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#page .safirCard235 .v1CardBody{display:flex!important;flex-direction:column!important;gap:3px!important;padding:0 7px!important}
+#page .safirCard235 [data-program-ref173]{display:block!important;text-align:center!important;margin:0!important;font-size:10px!important;line-height:1.2!important}
+#page .safirCard235 .shopCardHead110{margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
+#page .safirCard235 .cardCompanyLogo202{width:28px!important;height:25px!important}
+#page .safirCard235 .v1CardLodging{gap:3px!important}
+#page .safirCard235 .v1CardLodging>div{padding:4px!important;min-width:0!important}
+#page .safirCard235 .v1CardLodging b{font-size:12px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#page .safirCard235 .v1CardLodging small{font-size:10px!important}
+#page .safirCard235 .safirLodgingThumb234{width:27px;height:26px;float:left;margin:1px 0 1px 3px;border-radius:4px}
+#page .safirCard235 .safirLodgingThumb234 small{display:none!important}
+#page .safirCard235 .shopMeta110{gap:4px!important;min-height:0!important;margin:0!important}
+#page .safirCard235 .shopMeta110 span{font-size:10px!important;line-height:1.35!important}
+#page .safirCardActions235{display:flex!important;gap:5px;align-items:stretch;margin:2px 7px 0!important}
+#page .safirCard235 .safirCardActions235 .cardActions73,#page .safirCard235 .safirCardActions235 .shopBook112{flex:1!important;width:auto!important;margin:0!important;min-width:0!important;min-height:44px!important;max-height:none!important}
+#page .safirCard235 .safirCardActions235 button{font-size:12px!important;min-height:44px!important;padding:4px!important}
+#page :is(.discoverRail101,.home134-rail,.r27rail) .safirCard235{flex:0 0 min(82vw,280px)!important;width:min(82vw,280px)!important;scroll-snap-align:start}
+#page .discoverCard101:has(.safirCard235){flex:0 0 min(82vw,280px)!important;width:min(82vw,280px)!important;max-width:none!important;min-height:0!important;padding:0!important;border:0!important;background:none!important}
+#page .discoverCard101 .safirCard235{width:100%!important}
+#page .r27grid .safirCard235{width:100%!important;min-width:0!important}
+#page .safirCard235 .safirLodgingThumb234:has(.safirCompactHotel200:not([data-exact-photo200])){display:none!important}
+#page .safirDetailPhoto235{position:relative;min-height:170px;max-height:230px;height:35vw;background:#f7f3ea;border-radius:14px;overflow:hidden}
+#page .safirDetailPhoto235 .safirCardPhoto234{width:100%;mask-image:none}
+#page .safirDetailPhoto235 .safirCardPhoto234 img{object-fit:cover}
+#page .safirDetailPhoto235>small{position:absolute;bottom:4px;right:5px;background:#fffdf0e0;padding:3px 5px;border-radius:6px;font-size:11px;color:#222}
+.safirDetailRef235{text-align:center;font-size:12px}
+#page .safirFold235{padding:7px!important;margin-block:5px!important}
+#page .safirFold235>summary{cursor:pointer;min-height:44px;padding:8px;display:list-item;font-weight:bold}
+#page .safirFold235>.card{border:0!important;box-shadow:none!important;margin:0!important;padding:6px!important}
+#comfortResume79{display:none!important}
+
+/* The rail itself, not the document, owns horizontal overflow in RTL. */
+#page :is(#home134Shelf,.home134-wrap,.home134-section,.discover101,.r27panel,.r27heading,.r27grid){min-width:0!important;max-width:100%!important}
+#page :is(.home134-rail,.discoverRail101,.r27rail){min-width:0!important;max-width:100%!important;width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;box-sizing:border-box!important}
+#page #earlyPrice112{display:none!important}
+#page .discoverCard101.safirFeatured235{display:block!important;grid-template-columns:none!important;flex:0 0 min(82vw,280px)!important;width:min(82vw,280px)!important;padding:0!important;min-width:0!important}
+#page .discoverCard101.safirFeatured235>.safirCard235{width:100%!important}
+#page .discoverCard101 .safirCardPhoto234 img{width:100%!important;height:100%!important}
+html.safirHomeV1 #page .safirCard235 .safirTools235 button{min-width:44px!important;max-width:44px!important;width:44px!important;min-height:44px!important;max-height:44px!important}
+/* Contain positioned descendants of offscreen RTL carousels within their clipping scrollport. */
+#page :is(.home134-rail,.discoverRail101,.r27rail){position:relative!important}
+#page .safirCard235 .safirTools235 button{position:relative!important}
+#page .safirCard235 .safirCardActions235{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:5px!important}
+#page .safirCard235 .safirCardActions235 .cardActions73,#page .safirCard235 .safirCardActions235 .shopBook112{width:100%!important;max-width:none!important;min-width:0!important}
+#page .safirCard235 .safirCardActions235 .cardActions73 button{width:100%!important;max-width:none!important;min-width:0!important;white-space:normal!important}
+/* Legacy .cardActions73 was a three-column action grid; a single details control spans its cell. */
+#page .safirCard235 .safirCardActions235 .cardActions73{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+#page .safirCard235 .safirCardActions235 .cardActions73>button{grid-column:1/-1!important}

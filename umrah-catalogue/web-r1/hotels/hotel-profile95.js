@@ -204,12 +204,19 @@ function adviserAirport124(o,want){
  return {exact:false,other:!uncertain,text}
 }
 function adviserSeason124(o,v){return v==='الكل'||normalize([o.title,o.period,o.season].join(' ')).includes(normalize(v))}
+function hotelTripArt235(o,r,price){
+ const file=g.SafirStableTripPhoto235?.(o.id);if(!file||!/^card-photos234\/[\w.-]+\.webp$/.test(file))return null;
+ const art=el('div','hotelTripArt235'),im=el('img','hotelTripImage235');im.src=new URL(file,ROOT).href;im.alt='صورة توضيحية للعمرة، مش للفندق';im.loading='lazy';im.decoding='async';
+ const content=el('div','hotelTripText235'),title=adviserTitle124(o.title)||'برنامج عمرة';
+ content.append(el('strong','hotelTripTitle235',title),el('span','hotelTripDate235',iso(o.start)?dateLabel(o.start):adviserTitle124(o.period)||'الموعد عند الاستفسار'),el('span','hotelTripDays235',Number.isInteger(o.days)&&o.days>0?daysCount180(o.days):'المدة عند الاستفسار'),el('b','hotelTripPrice235',price));
+ if(price!=='السعر عند الطلب')content.append(el('small','hotelTripBasis235','سعر الفرد في الغرفة '+ROOMS[r]));art.append(im,content);return art;
+}
 function adviserCard124(x,s,kind){
  const {o,firm,h,price,evidence,port,full,conditional,facts}=x;
  const c=el('article','program-card ha-card124');c.dataset.hotelId=h.identity;c.dataset.tripId=o.id;c.dataset.kind=kind;
  c.append(el('span','company-name',firm.label),el('h3','',safe(h.label)),el('p','',adviserTitle124(o.title)||'برنامج عمرة'));
  const priceText=price===null?'السعر عند الطلب':(risk(o).starting?'يبدأ من ':'')+money(price);
- c.append(el('p','ha-price-label124',adviserRoomLabel124(s.room)),el('p','price',priceText),el('p','',ROOMS[s.room]+' · '+adviserDays124(s.days)+' · '+port.text+(iso(o.start)?' · '+dateLabel(o.start):safe(o.period)?' · '+adviserTitle124(o.period):'')));
+ const art235=hotelTripArt235(o,s.room,priceText);if(art235)c.prepend(art235);else c.append(el('p','ha-price-label124',adviserRoomLabel124(s.room)),el('p','price',priceText));c.append(el('p','',ROOMS[s.room]+' · '+adviserDays124(s.days)+' · '+port.text+(iso(o.start)?' · '+dateLabel(o.start):safe(o.period)?' · '+adviserTitle124(o.period):'')));
  const why=el('ul','ha-reasons124');
  why.append(el('li','',s.city?'الفندق في '+s.city:'المدينة: '+(h.city==='hotel'?'مكة المكرمة':'المدينة المنورة')));
  if(s.season!=='الكل')why.append(el('li','','الموسم المطلوب وارد في الإعلان: '+s.season));
@@ -360,7 +367,7 @@ function render(){
  for(const row of list){const {o,firm,matches}=row,m=matches.find(h=>h.identity===TARGET),card=el('article','program-card');card.dataset.id=o.id;if(row===focused){card.dataset.tripContext185='1';card.append(el('span','company-name','البرنامج اللي اخترته'))}card.append(el('span','company-name',firm.label),el('h3','',adviserTitle124(o.title)||'برنامج عمرة'));if(g.SafirHotelPhoto115?.hasMedia())g.SafirHotelPhoto115.appendMarkup(card,g.SafirHotelPhoto115.offerCover(o,r,'profile',TARGET,matches.map(x=>({...x,conditional:ambiguousHotel(x)}))));
  const meta=el('div','program-meta');meta.append(el('p','',iso(o.start)?'السفر '+dateLabel(o.start)+(iso(o.returnDate||o.end)?' · العودة '+dateLabel(o.returnDate||o.end):''):adviserTitle124(o.period)||'الموعد غير معلن'),el('p','',airport(o)),el('p','',Number.isInteger(o.days)&&o.days>0?daysCount180(o.days):'المدة غير معلنة'),el('p','','فندق مكة: '+safe(o.hotel)),el('p','','فندق المدينة: '+safe(o.madina)));card.append(meta);
  const price=positive(o.prices[r])&&String(o.currency||'EGP').toUpperCase()==='EGP'?(risk(o).starting?'يبدأ من ':'')+money(o.prices[r]):'السعر عند الطلب';
- const v=el('div','price',price);if(price!=='السعر عند الطلب')v.append(el('small','',' / للفرد'));card.append(v);
+ const art235=hotelTripArt235(o,r,price);if(art235)card.prepend(art235);else{const v=el('div','price',price);if(price!=='السعر عند الطلب')v.append(el('small','',' / للفرد'));card.append(v);}
  const warning=note(o);if(warning)card.append(el('p','caution',warning));if(ambiguousHotel(m)&&!m.conditional)card.append(el('p','caution','الاسم في إعلان الرحلة مختلف قليلًا؛ تأكد من أنه الفندق نفسه قبل الحجز.'));if(m?.conditional||[o.hotel,o.madina].some(s=>/\s(?:أو|او)\s|\/|ما يماثله|راجع التسكين/.test(String(s||''))))card.append(el('p','caution','الفندق مذكور ضمن بدائل الإقامة؛ التسكين النهائي حسب تأكيد الشركة.'));
  card.append(el('p','terms',o.installments===true?'تقسيط معلن؛ الشروط حسب التأكيد.':'تقسيط غير معلن'));
  const a=el('a','trip-link','تفاصيل الرحلة');const url=new URL(ROOT);url.searchParams.set('trip',o.id);url.searchParams.set('room',String(r));a.href=url.href;const inquiry=hotelInquiry122(o,r,m,url,firm.label);card.append(a,inquiry);frag.append(card)}

@@ -85,8 +85,7 @@ function mount(){
  greeting=el('strong','personal63-title');context=el('p','personal63-context');words.append(greeting,context);
  toggle=button('',()=>edit.hidden?open():close());toggle.classList.add('personal63-namePref');toggle.hidden=!location.pathname.endsWith('/services/account.html');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','personal63-edit');
  const actions=el('div','personal63-top-actions');actions.append(toggle);const pref=button('تفضيلات السفر',()=>window.safirLocationOpen52?.());pref.className='personal63-travel';if(location.pathname.startsWith(BASE+'services/'))actions.append(pref);if(!location.pathname.endsWith('/services/account.html')){const a=el('a','personal63-link','سجّل حسابك المجاني في سفير');a.href=BASE+'services/account.html';actions.append(a)}row.append(words,actions);bar.append(row);
- const trust=el('p','personal63-trust','خدمتنا مجانية، والحجز بسعر شركة السياحة وشروطها وقت التأكيد.');
- bar.append(trust);
+ const trust=el('p','personal63-trust safirTrust235','خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.');
  edit=el('form','personal63-edit');edit.id='personal63-edit';edit.hidden=true;
  const desc=el('p','','اختياري تمامًا. الاسم بيتحفظ في حسابك لو سجلت دخول، أو على الجهاز لو بتتصفح كضيف. تقدر تعدله أو تمسحه.');
  const nameLabel=el('label','','تحب نناديك بإيه؟');formName=el('input');formName.type='text';formName.maxLength=32;formName.autocomplete='given-name';formName.placeholder='مثلاً أحمد أو منى';nameLabel.append(formName);
@@ -94,7 +93,7 @@ function mount(){
  const account=el('a','personal63-link','حسابي في سفير');account.href=BASE+'services/account.html';
  controls.append(submit,button('امسح اسمي',()=>{save({name:'',style:'neutral'});close();refresh();toggle.focus()}),account,button('إلغاء',()=>{close();toggle.focus()}));
  status=el('p','personal63-status');status.setAttribute('role','status');
- edit.append(desc,nameLabel,controls,status);bar.append(edit);header.after(bar);
+ edit.append(desc,nameLabel,controls,status);bar.append(edit);header.after(bar);header.after(trust);
  edit.addEventListener('submit',e=>{e.preventDefault();const v=clean({name:formName.value,style:'neutral'});if(!v){status.textContent='اكتب اسم بسيط من حروف فقط، لحد ٣٢ حرف.';return}save(v);close();refresh();toggle.focus()});
  refresh();mountUtility143(); // No automatic name-entry prompt. Legacy editor remains available in account preferences.
  const page=d.getElementById('page');if(page){let queued=false;const schedule=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;refresh()})};new MutationObserver(schedule).observe(page,{childList:true,subtree:true});new MutationObserver(schedule).observe(d.body,{attributes:true,attributeFilter:['data-view']})}

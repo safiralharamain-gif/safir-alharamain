@@ -9,7 +9,7 @@ function state(){try{const raw=localStorage.getItem(KEY);if(!raw)return {enabled
 function save(s){try{const raw=JSON.stringify({v:1,...s});if(raw.length>600000)return false;if(localStorage.getItem(KEY)!==raw)localStorage.setItem(KEY,raw);return true}catch(_){return false}}
 function fresh(){try{return main&&window.safirReady83===true&&window.SafirControl81?.fresh()===true&&!window.safirRevisionPending50?.()&&!viewLocal&&typeof data==='function'&&typeof activeBooking112==='function'}catch(_){return false}}
 function active(id){try{return activeBooking112(id)}catch(_){return null}}
-let trigger,badge,dialog,list,note,opt,watchOpt,items=[],confirmed=false,timer,queued=false,lastFresh=false;
+let trigger,badge,dialog,list,note,opt,watchOpt,filter235='all',tabs235,items=[],confirmed=false,timer,queued=false,lastFresh=false;
 // Local, non-personal activity reminders. No identifiers, account data, network telemetry or push.
 const LOCAL_KEY='safir-local-bell206-v1',DAY=86400000;
 const LOCAL_TYPES=Object.freeze({favorite:{text:'حفظنالك الرحلة في مفضلاتك.',target:'fav'},compare:{text:'ضفناه للمقارنة. تقدر تكمل اختيارك.',target:'compare'},ready:{text:'مقارنتك جاهزة للمراجعة.',target:'compare'},return:{text:'تحب تكمل آخر اختياراتك؟',target:''}});
@@ -83,11 +83,12 @@ function displayBadge(s){let n=main?((confirmed?(s?.offerCount||0):0)+(s?.announ
 function render(s){
  if(!dialog||dialog.hidden)return;list.replaceChildren();note.textContent=!s?'مش قادرين نحفظ التنبيهات على جهازك.':annBusy?'بنراجع التنبيهات…':!annVerified?'مش قادرين نراجع رسائل سفير دلوقتي.':main&&!confirmed?'بنراجع أحدث البرامج.':'';note.hidden=!note.textContent;
  opt.disabled=!s||!confirmed;opt.textContent=s?.enabled?'أوقف تحديثات العروض الجديدة':'فعّل تحديثات العروض الجديدة';watchOpt.disabled=!s;watchOpt.textContent=s?.watchEnabled?'أوقف تنبيهات الأسعار والمتابعات':'فعّل تنبيهات الأسعار والمتابعات';
- if(!s&&!items.length)return;
- if(!items.length)list.append(E('p','bell206Empty','مفيش تحديثات جديدة دلوقتي.'));
- for(const x of items){
+ if(tabs235){for(const b of tabs235.children)b.setAttribute('aria-pressed',String(b.dataset.filter235===filter235))}
+ const chosen=filter235==='unread'?items.filter(x=>!(x.kind==='local'?x.read:s?.read.includes(x.key))):items;
+ if(!chosen.length)list.append(E('p','bell206Empty',filter235==='unread'?'مفيش تنبيهات جديدة غير مقروءة.':'مفيش تحديثات جديدة دلوقتي.'));
+ for(const x of chosen){
    const row=E('article','bell206Item'+((x.kind==='local'?x.read:s?.read.includes(x.key))?'':' bell206Unread'));const heading=x.kind==='local'?'مساعد سفير · على الجهاز':x.kind==='admin'?'رسالة من سفير الحرمين':x.kind==='price'?'انخفاض سعر معلن قابل للمقارنة':x.kind==='match'?'برنامج مطابق لمتابعتك':'برنامج ظهر حديثًا في الكتالوج';
-   row.append(E('strong','bell206Kind',heading),E('p','bell206Title',x.title||'برنامج عمرة'));
+   const icon=E('span','bell235Icon',x.kind==='local'?'♡':x.kind==='admin'?'✦':x.kind==='price'?'↓':'✈');icon.setAttribute('aria-hidden','true');row.append(icon,E('strong','bell206Kind',heading),E('p','bell206Title',x.title||'برنامج عمرة'));
    if(x.kind==='local'){row.append(E('small','bell206Price',new Date(x.at).toLocaleString('ar-EG')));const tools=E('div','bell206RowActions');if(['fav','compare'].includes(x.target))tools.append(B(x.target==='fav'?'افتح المفضلة':'افتح المقارنة',()=>{localDismiss(x.type);close();if(typeof go==='function')go(x.target)}));if(!x.read)tools.append(B('تمت القراءة',()=>{localMark([x.key]);refresh()}));tools.append(B('مش دلوقتي',()=>{localDismiss(x.type);refresh()}));row.append(tools);list.append(row);continue}
    if(x.kind==='admin'){row.append(E('p','bell207Announcement',x.body),E('small','bell206Price',new Date(x.published).toLocaleString('ar-EG')));const tools=E('div','bell206RowActions');if(TARGETS[x.target]){const link=E('a','','شوف التفاصيل');link.href=TARGETS[x.target];link.addEventListener('click',()=>{const c=state();if(c)mark(c,[x.key])});tools.append(link)}if(s&&!s.read.includes(x.key))tools.append(B('تمت القراءة',()=>{const c=state();if(c){mark(c,[x.key]);refresh()}}));row.append(tools);list.append(row);continue}
    if(x.kind==='price'&&Number.isFinite(x.from)&&Number.isFinite(x.to)&&x.from>x.to)row.append(E('small','bell206Price',x.from.toLocaleString('ar-EG')+' ← '+x.to.toLocaleString('ar-EG')+' '+x.currency+' · '+x.roomLabel));
@@ -109,7 +110,8 @@ function open(){
  watchOpt=B('تنبيهات الأسعار والمتابعات',()=>{const s=state();if(!s)return;s.watchEnabled=!s.watchEnabled;if(save(s))refresh()});
  const settings=E('details','bell234Settings');settings.append(E('summary','','إعدادات التنبيهات'),opt,watchOpt);if(main){const manage=E('div','bell206Manage');manage.append(B('المفضلة',()=>{close();go('fav')}),B('مقارناتي',()=>{close();go('compare')}),B('صياد الفرص',()=>{close();go('market117Page')}));settings.append(manage)}else{const a=E('a','','تنبيهات برامج العمرة');a.href=ROOT+'?bell=1';settings.append(a)}
  const account=E('a','','حسابي على سفير');account.href=ROOT+'services/account.html';const track=E('a','','تابع استفسار سابق');track.href='https://safir-accounts.web.app/?mode=customer';settings.append(account,track);
- list=E('div','bell206List');dialog.append(head,note,actions,list,settings);D.body.append(dialog);
+ tabs235=E('div','bell235Tabs');for(const [key,label] of [['all','الكل'],['unread','غير المقروءة']]){const b=B(label,()=>{filter235=key;refresh()});b.dataset.filter235=key;b.setAttribute('aria-pressed',String(key===filter235));tabs235.append(b)}
+ list=E('div','bell206List');dialog.append(head,note,tabs235,actions,list,settings);D.body.append(dialog);
  D.addEventListener('pointerdown',e=>{if(!dialog.hidden&&!dialog.contains(e.target)&&!trigger.contains(e.target))close(false)},true);
  D.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dialog.hidden){e.preventDefault();close()}});
  addEventListener('resize',position);D.addEventListener('scroll',position,true)
@@ -120,7 +122,7 @@ function open(){
 function mount(){
  const hosts=['.webHeaderR2 .appearanceHead122','.entryBar231','.serviceHeader37 .serviceUtility37','.webHeaderInnerR2','.serviceHeader37','.hotelHeader95','header'];const nodes=hosts.flatMap(q=>Array.from(D.querySelectorAll(q)));const host=nodes.find(n=>n.getClientRects().length&&getComputedStyle(n).visibility!=='hidden')||nodes[0];if(!host)return;
  if(trigger){if(trigger.parentElement!==host)host.append(trigger);return}
- if(!D.querySelector('link[data-bell206]')){const l=E('link');l.rel='stylesheet';l.href=ROOT+'customer-bell206.css?v=header234';l.dataset.bell206='1';D.head.append(l)}
+ if(!D.querySelector('link[data-bell206]')){const l=E('link');l.rel='stylesheet';l.href=ROOT+'customer-bell206.css?v=header235';l.dataset.bell206='1';D.head.append(l)}
  trigger=B('',open,'bell206Trigger');trigger.id='safirBell206';trigger.title='تنبيهاتك';trigger.setAttribute('aria-expanded','false');trigger.setAttribute('aria-controls','safirBellPopover234');
  const svg=D.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
  for(const d of ['M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9','M10 21h4']){const p=D.createElementNS(svg.namespaceURI,'path');p.setAttribute('d',d);svg.append(p)}

@@ -1,128 +1,42 @@
-/* R220 initial V1 shell: scoped to the existing boot marker only.
- * The real catalogue owns data, search, signup, motion and navigation after render. */
-#bootStatusBar220,#bootWelcome220{display:none}
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #bootPersonal117,
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #bootUtility117{display:none!important}
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27):not(:has(#control81-status:not([hidden]))) #bootStatusBar220{
- display:block;background:var(--v1-beige)!important;color:var(--v1-ink)!important;max-width:1180px;margin:8px auto!important;padding:8px 14px;font-size:13px;text-align:center
-}
-html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220{
- display:grid!important;box-sizing:border-box;grid-template-columns:minmax(0,1fr) minmax(76px,auto);align-items:center;gap:5px;
- min-height:71px;width:100%;padding:2px 4px;margin:0 0 3px;border:1px solid var(--v1-line);border-inline-start:4px solid var(--v1-gold);
- border-radius:14px;background:var(--v1-surface);color:var(--v1-ink);direction:rtl
-}
-#bootWelcome220 .bootJoin220{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:5px;min-width:0}
-#bootWelcome220 .bootJoin220 button,#bootWelcome220 .bootPrefs220{
- display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;min-width:0;
- padding:4px 5px;margin:0;border:1px solid #88632a;border-radius:10px;background:var(--v1-surface);color:var(--v1-gold-dark);font-family:inherit;font-weight:700;font-size:13px;line-height:1.4;text-align:center;white-space:normal
-}
-#bootWelcome220 .bootJoin220 button:first-child{background:#88632a;color:#fff}
-body.darkType #bootWelcome220 .bootJoin220 button:first-child{background:#d4b070;color:#30271b;border-color:#d4b070}
-#bootWelcome220 .bootPrefs220{border-color:var(--v1-line);font-size:12px;white-space:nowrap}
-@media(min-width:768px){
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220{
- grid-template-columns:minmax(0,460px) minmax(90px,auto);justify-content:center;gap:8px;padding:4px 8px;min-height:75px
- }
-}
-@media(max-width:767px){
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27):not(:has(#control81-status:not([hidden]))) #bootStatusBar220{margin:5px auto!important;padding:5px 10px;font-size:12px;line-height:1.5}
- #bootWelcome220 .bootJoin220 button{font-size:12px}
- #bootWelcome220 .bootPrefs220{font-size:11px}
-}
-/* Preserve the final header height and compact nav before its real handlers exist. */
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37::after{
- content:"☰ القائمة";display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;border:1px solid var(--v1-line);border-radius:12px;color:var(--v1-ink);font-size:14px;font-weight:700;white-space:nowrap
-}
-@media(min-width:1100px){
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37>*:nth-child(n+4){display:none!important}
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #nav button[data-boot-compare220],html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #nav button[data-boot-fav220]{display:flex!important;align-items:center;justify-content:center;min-width:44px!important;min-height:44px!important;font-size:0!important;background:transparent!important;border:0!important}
- #nav button[data-boot-compare220]::before{content:"🛒";font-size:19px;line-height:1}
- #nav button[data-boot-fav220]::before{content:"♡";font-size:23px;line-height:1}
-}
-@media(max-width:1099px){
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37>*{display:none!important}
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #nav{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important}
-}
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #page>#v1Opening{color:white}
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #page .bootSearchControls220{display:grid!important}
-body:has(#portalBootR27) .v1FeaturePause219:disabled{cursor:wait}
-@media(prefers-reduced-motion:reduce){body:has(#portalBootR27) .v1FeaturePause219:disabled{display:none!important}}
-/* The disabled airport/needs controls reserve the real search area's space.
- * They contain labels, not data, prices, results or availability claims. */
-body:has(#portalBootR27) #page .bootAirport220{box-sizing:border-box;margin:0 0 10px;padding:13px 13px 11px;border:1px solid var(--v1-line);border-radius:16px;background:var(--v1-surface);color:var(--v1-ink);min-width:0;direction:rtl;text-align:right}
-body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 9px}
-body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head strong{font-size:16px;font-weight:800}
-body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head small{font-size:11px;color:var(--v1-muted)}
-body:has(#portalBootR27) #page .bootAirport220 .r25-airport-choices{display:grid;gap:6px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
-body:has(#portalBootR27) #page .bootAirport220 .r25-airport-btn{box-sizing:border-box;width:auto;min-height:44px;height:auto;padding:6px 4px;border:1px solid #bda67b;border-radius:11px;background:var(--v1-surface);color:var(--v1-gold-dark);font-size:13px;line-height:1.45;font-weight:700;box-shadow:none}
-body:has(#portalBootR27) #page .bootAirport220 .r25-airport-btn[aria-pressed=true]{background:#82602b;color:#fff}
-body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports{display:flex;align-items:center;gap:7px;margin:9px 0 0!important;min-width:0;flex-wrap:wrap}
-body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports span{font-size:11px;white-space:nowrap}
-body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports select{flex:1 1 175px;min-width:0;width:auto;height:39px;padding:4px 6px;border:1px solid #c9b78f;border-radius:9px;color:var(--v1-ink);background:var(--v1-surface);font-size:12px}
-body:has(#portalBootR27) #page .bootNeeds220{min-height:36px;padding:6px 8px;border:1px solid var(--v1-line);border-radius:10px;background:var(--v1-surface);font-weight:700;color:var(--v1-ink);text-align:start}
-@media(min-width:1000px){
- body:has(#portalBootR27) #page .bootAirport220{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px 20px;padding:18px;margin-bottom:14px;align-items:center}
- body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head{grid-column:1/-1;margin:0}
- body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head strong{font-size:25px}
- body:has(#portalBootR27) #page .bootAirport220 .r25-airport-head small{font-size:17px}
- body:has(#portalBootR27) #page .bootAirport220 .r25-airport-btn{font-size:19px;min-height:60px}
- body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports span{font-size:16px}
- body:has(#portalBootR27) #page .bootAirport220 .r25-other-airports select{font-size:17px;min-height:60px}
-}
-/* Existing slow-recovery status and links stay usable. Don't switch back to old
- * skeleton layout when the boot watchdog fires. */
-html.safirHomeV1[data-boot117="home"][data-safir-boot-slow219] body:has(#portalBootR27) #page>#v1Opening{display:grid!important}
-html.safirHomeV1[data-boot117="home"][data-safir-boot-slow219] body:has(#portalBootR27) #page>#bootServices220{display:block!important}
-html.safirHomeV1[data-boot117="home"][data-safir-boot-slow219] body:has(#portalBootR27) #page .bootSearchControls220{display:grid!important}
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) #page>#bootServices220{max-width:100%;margin:0!important;padding:18px!important;background:var(--v1-surface)!important;border:1px solid var(--v1-line)!important;border-radius:var(--v1-radius)!important}
 
-/* Match measured V1 mobile header and bottom tab bar before their real modules. */
-html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webPrimary37::after{box-sizing:border-box;height:44px;min-height:44px}
-@media(max-width:1099px){
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 .webHeaderInnerR2{min-height:91px!important}
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220{margin-bottom:7px}
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav{
-  position:fixed!important;inset:auto 9px 6px 9px!important;width:calc(100vw - 18px)!important;max-width:none!important;min-height:60px!important;height:60px!important;box-sizing:border-box!important;gap:2px!important;
-  margin:0!important;padding:4px!important;background:var(--v1-surface)!important;border:1px solid #d3b780!important;border-radius:18px!important;box-shadow:0 2px 12px #202b2b1a!important;z-index:65!important
- }
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav button{font-size:10px!important;line-height:1.25!important;padding:4px 1px!important;width:auto!important;min-width:0!important;min-height:44px!important;white-space:nowrap!important;border-radius:12px!important;box-shadow:none!important}
- html.safirHomeV1[data-boot117="home"] body:has(#portalBootR27) .webHeaderR2 #nav button.sel{background:var(--v1-beige)!important;border-color:var(--v1-gold)!important;color:var(--v1-ink)!important}
-}
+.boot235Panel{box-sizing:border-box;max-width:1080px;margin:18px auto;padding:20px 24px 15px;background:linear-gradient(150deg,#fffdf8,#f4eadb);border:1px solid #d8c3a0;border-radius:22px;color:#272a28;text-align:center;min-width:0;box-shadow:0 12px 42px #795b2c12;font-family:inherit}
+.boot235Panel header{display:block!important;position:static!important;margin:0 0 18px!important;padding:0!important;background:none!important;color:inherit!important;box-shadow:none!important;border:0!important}
+.boot235Panel h1{font-size:clamp(24px,4.6vw,38px);line-height:1.3;color:#795b2c;margin:5px 0;font-weight:800}
+.boot235Panel header small{font-weight:700;color:#836637;font-size:15px}
+.boot235Panel p{margin:4px 0;line-height:1.65;font-size:15px;color:inherit}
+.boot235Grid{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:stretch;width:100%;position:static!important;max-width:none!important;margin:0;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.boot235Grid a{display:flex!important;position:relative;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:100px;min-width:0;padding:8px 5px;text-decoration:none!important;color:#282c29!important;border:1px solid #d7c3a4;border-radius:15px;background:#fffefa;box-shadow:0 3px 12px #795b2c0d;font-size:14px;line-height:1.45;overflow-wrap:anywhere;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+.boot235Grid a:hover{transform:translateY(-3px);border-color:#b48c4a;background:#fff8e8}
+.boot235Grid a:focus-visible{outline:3px solid #795b2c;outline-offset:3px}
+.boot235Grid svg{width:36px;height:36px;flex:none;color:#9b763c}
+.boot235Grid b{color:inherit;font:inherit;font-weight:750}
+.boot235Progress{height:4px;max-width:220px;margin:18px auto 8px;background:#e8dac1;border-radius:8px;overflow:hidden}
+.boot235Progress:after{content:"";height:100%;width:45%;display:block;border-radius:8px;background:#b48c4a;animation:boot235Sweep 1.5s ease-in-out infinite}
+@keyframes boot235Sweep{0%{transform:translateX(130%)}100%{transform:translateX(-220%)}}
+.boot235Panel .boot235Caption{font-size:12px;color:#65716f}
+.boot235Panel .boot235Caption a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#795b2c;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+@media(max-width:800px){.boot235Grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.boot235Grid a{min-height:91px}.boot235Panel{padding:16px}}
+@media(max-width:470px){.boot235Panel{margin:8px auto;padding:12px 9px;border-radius:17px}.boot235Grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.boot235Grid a{min-height:80px;font-size:12px;gap:5px}.boot235Grid svg{width:30px;height:30px}.boot235Panel header{margin-bottom:12px!important}.boot235Panel p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.boot235Progress:after{animation:none;width:100%}.boot235Grid a{transition:none}}
 
-/* Match the independent cookie notice, including real wording and separate
-   inactive Google action, before actual preference handlers become ready. */
-html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220.bootCookie220{
- grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"prefs actions";justify-content:stretch;gap:6px 12px;padding:5px 10px
-}
-#bootWelcome220.bootCookie220 .bootCookieSummary220{grid-area:prefs;display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:3px 8px;min-height:44px;box-sizing:border-box;padding:3px;text-align:start}
-#bootWelcome220.bootCookie220 .bootCookiePurpose220{flex:1 1 220px;font-size:13px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
-#bootWelcome220.bootCookie220 .bootCookieMore220{color:var(--v1-gold-dark);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
-#bootWelcome220.bootCookie220 .bootJoin220{grid-area:actions;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:6px;align-items:center}
-#bootWelcome220.bootCookie220 .bootCookieChoices220{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
-#bootWelcome220.bootCookie220 .bootJoin220 .bootGoogle220{background:var(--v1-surface);color:var(--v1-ink);border-color:var(--v1-line)}
-@media(max-width:767px){
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220.bootCookie220{grid-template-columns:minmax(0,1fr);grid-template-areas:"prefs" "actions";gap:3px;padding:4px 5px}
- #bootWelcome220.bootCookie220 .bootCookiePurpose220{font-size:12px;line-height:1.45;flex:1 1 205px}
- #bootWelcome220.bootCookie220 .bootCookieMore220{font-size:11px}
- #bootWelcome220.bootCookie220 .bootJoin220 button{font-size:12px;min-height:44px}
-}
-
-#bootWelcome220.bootCookie220 .bootCookieSummary220{display:block;box-sizing:border-box;min-height:44px;padding:2px 3px;line-height:1.4;font-weight:400}
-#bootWelcome220.bootCookie220 .bootCookiePurpose220{display:inline;font-weight:500;line-height:1.4}
-#bootWelcome220.bootCookie220 .bootCookieMore220{display:inline;margin-inline-start:6px}
-html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:has(#portalBootR27):not(:has(#location52Consent)) #bootWelcome220.bootCookie220{align-items:stretch;grid-auto-rows:auto;min-height:0}
-@media(max-width:375px) and (max-height:700px){
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) .webHeaderR2 .webHeaderInnerR2{min-height:70px!important;height:70px!important;padding-block:5px!important;align-items:center!important}
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #bootStatusBar220{padding-block:3px!important;font-size:11px;line-height:1.45}
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #page:has(#v1Opening){gap:3px!important;padding-top:3px!important}
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #v1Opening .v1OpeningCopy{padding-block:5px!important}
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #page:has(#v1Opening) .webSearchWrapR2{padding-block:5px!important}
-}
-
-/* Match the summary's line boxes exactly; don't let the parent body's font
-   inflate the initial text before the real disclosure appears. */
-#bootWelcome220.bootCookie220 .bootCookieSummary220{font-size:13px!important;line-height:1.4!important}
-@media(max-width:767px){#bootWelcome220.bootCookie220 .bootCookieSummary220{font-size:12px!important;line-height:1.4!important}}
-@media(max-width:375px) and (max-height:700px){
- html.safirHomeV1[data-boot117="home"][data-boot-welcome220] body:not(.largeType):has(#portalBootR27) #bootStatusBar220{padding:3px 10px!important;font-size:11px!important;line-height:1.45!important}
-}
+body:has(#portalBootR27) .ayahTrack51{display:none!important}body:has(#portalBootR27) .ayahStatic51{display:block!important}
+body:has(#portalBootR27) #page{display:block!important;max-width:1180px!important;margin-inline:auto!important;min-height:0!important}
+body:has(#portalBootR27) #bootPersonal117,body:has(#portalBootR27) #bootUtility117,body:has(#portalBootR27) #bootWelcome220,body:has(#portalBootR27) #bootStatusBar220,body:has(#portalBootR27) .webHeaderR2 #nav,body:has(#portalBootR27) .webHeaderR2 .webPrimary37,body:has(#portalBootR27) .webHeaderR2 .webContactR2{display:none!important}
+#boot235Chooser{display:none}
+html[data-boot-entry235="chooser"] #boot235Chooser{display:block}
+html[data-boot-entry235="chooser"] #boot235Quiet{display:none}
+html[data-boot-entry235="quiet"] #boot235Chooser{display:none}
+#boot235Quiet{padding:18px;margin:14px auto;max-width:460px;box-shadow:none;background:transparent;border-color:transparent;color:#65716f;min-height:83px}
+#boot235Quiet .boot235Progress{margin:3px auto 7px}
+#boot235Quiet p{display:none;font-size:14px}
+html[data-boot-route235="other"] .boot235LoadingDefault,html[data-boot-route235="trip"] .boot235LoadingTrip,html[data-boot-route235="compare"] .boot235LoadingCompare{display:block!important}
+#safirBootHelp219{display:none;max-width:560px;margin:8px auto;padding:12px;text-align:center;font-size:14px}
+html[data-safir-boot-slow219] #safirBootHelp219{display:block}
+#safirBootHelp219 .bootSafeLinks219{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#safirBootHelp219 a{display:inline-flex;align-items:center;min-height:44px;border:1px solid #d7c3a4;border-radius:10px;padding:5px 10px;color:#795b2c;text-decoration:underline;background:#fffdf8}
+#safirBootHelp219 a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.darkType .boot235Panel{background:#302b23;border-color:#5d513b;color:#f8f4e8}
+.darkType .boot235Panel h1,.darkType .boot235Panel header small,.darkType .boot235Panel .boot235Caption{color:#e2c594}
+.darkType .boot235Grid a{background:#3c3429;color:#f8f4e8!important;border-color:#665238}
+.darkType .boot235Grid svg{color:#e2c594}
+.darkType #boot235Quiet{background:transparent;border-color:transparent}

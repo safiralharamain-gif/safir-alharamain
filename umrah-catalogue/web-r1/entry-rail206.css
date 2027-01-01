@@ -68,3 +68,26 @@ html:not(.safirAccountSigned233) .v1AccountPanel:has(.account65-box):not(:has(.a
 body.nativeJoinVisible233{padding-bottom:calc(210px + env(safe-area-inset-bottom,0px))!important}
 body.darkType #nativeJoin233,html.darkType #nativeJoin233{background:#263239;color:#fff3d5}
 @media(min-width:1100px){#nativeJoin233{bottom:0}}
+
+/* R235: show only the appropriate account actions; no auth logic duplicated. */
+.entryMenuLinks231>[hidden],.entrySigned235[hidden]{display:none!important}
+.entrySigned235{display:grid;gap:5px}.entrySigned235 .entryAction235{display:flex;min-height:44px;align-items:center;justify-content:flex-start;text-align:start;padding:7px 10px;border-radius:9px;border:1px solid #d8c7a4;background:#fffdf8;color:#5e4218;font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer}
+.entrySigned235 .entrySignout235{color:#9d3d31;border-color:#d4aaa1}
+body.darkType .entrySigned235 .entryAction235,html.darkType .entrySigned235 .entryAction235{color:#fff3d5;background:#34434a;border-color:#a48c60}
+.entrySigned235 .entryAction235:focus-visible{outline:2px solid #b48c4a;outline-offset:2px}
+html.safirHomeV1 .entryMenuDetails231 summary{overflow:hidden;text-overflow:ellipsis;max-width:170px}
+@media(max-width:1099px){html.safirHomeV1 .entryMenuDetails231 summary{max-width:90px}}
+/* Only desktop web duplicate selection shortcuts; never hide mobile bottom navigation or native buttons. */
+@media(min-width:1100px){html.safirHomeV1:not(.safirNative235) body .webHeaderInnerR2 #nav,html.safirHomeV1:not(.safirNative235) body .webHeaderInnerR2 .v1QuickActions{display:none!important}}
+.safirTrust235{box-sizing:border-box;margin:0!important;padding:6px 9px!important;max-width:none;width:100%;text-align:center;font:700 12px/1.55 Shamel,Arial,sans-serif;color:#765625;background:#fcf8ee;border-bottom:1px solid #d8c7a455}
+body.darkType .safirTrust235,html.darkType .safirTrust235{background:#28343a;color:#f5deaf}
+@media(prefers-reduced-motion:no-preference){.entryMenuDetails231[open] .entryMenuLinks231{animation:safirMenu235 .2s cubic-bezier(.22,.72,.22,1) both}@keyframes safirMenu235{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}}
+/* Web-only mobile: the program card contains the actions, and Services → اختياراتي
+   keeps saved programs and comparisons accessible. The native app nav is unchanged. */
+@media(max-width:1099px){
+html.safirHomeV1:not(.safirNative235) body #nav{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.safirHomeV1:not(.safirNative235) body #nav button[onclick="go('compare')"],
+html.safirHomeV1:not(.safirNative235) body #nav button[onclick="go('fav')"],
+html.safirHomeV1:not(.safirNative235) body #nav button[data-boot-compare220],
+html.safirHomeV1:not(.safirNative235) body #nav button[data-boot-fav220]{display:none!important}
+}
