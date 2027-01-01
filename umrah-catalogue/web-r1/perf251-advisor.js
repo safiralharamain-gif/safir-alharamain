@@ -416,7 +416,7 @@ function rows(opts){
   const src=String(o.sourceLabel||'').trim();let owner=false;try{owner=typeof opts.ownerSource==='function'&&opts.ownerSource(o)===true}catch(e){}if(!verified&&!src&&!owner)continue;
   for(let r=0;r<3;r++){const price=o.prices[r];if(!isPrice(price))continue;
    const key=stableKey(o,r,price,currency,season,airport);if(seen.has(key))continue;seen.add(key);
-   out.push({id,provider:norm(o.license||o.company),company:String(o.company||''),title:String(o.title||''),room:r,currency,season,airport,days:o.days,start:day(o.start)?o.start:'',price,verified,source:src,serviceBasis222:serviceBasis222(o),identity:JSON.stringify([fareIdentity66(o),airport,season,currency,r])})
+   out.push({id,provider:norm(o.license||o.company),makkahTarget:targetKey(o.hotel),madinaTarget:targetKey(o.madina),company:String(o.company||''),title:String(o.title||''),room:r,currency,season,airport,days:o.days,start:day(o.start)?o.start:'',price,verified,source:src,serviceBasis222:serviceBasis222(o),identity:JSON.stringify([fareIdentity66(o),airport,season,currency,r])})
   }
  }
  return out
@@ -436,9 +436,35 @@ function cohorts234(group){
  return cohorts
 }
 function quote(group,value){if(!group||!isPrice(value))return {status:'invalid',label:'أدخل سعر الفرد والتسكين والموسم والمطار والمدة المطابقة.'};const s=group.stats;if(group.comparable!==true)return {status:'insufficient',label:'المكونات المعلنة أو الإضافات والوجبات مختلفة أو ناقصة؛ مش هنحكم على السعر بالمقارنة بين خدمات غير متطابقة.'};if(s.count<3||s.providers<2)return {status:'insufficient',label:'العينة قليلة ولا تكفي للحكم على مناسبة السعر.',stats:s};const status=value<s.min?'below':value>s.max?'above':'within';return {status,label:{below:'السعر أقل من أسعار العينة المطابقة؛ راجع المكونات والتوفر.',above:'السعر أعلى من نطاق العينة المطابقة؛ راجع تفاصيل الخدمة.',within:'السعر داخل نطاق العينة المطابقة؛ قارن المكونات والفندق قبل الحجز.'}[status],deltaMedian:value-s.median,stats:s}}
-function validCriterion(c){return obj(c)&&validID(c.id)&&!['__proto__','constructor','prototype'].includes(c.id)&&Number.isInteger(c.room)&&c.room>=0&&c.room<3&&/^[A-Z]{3}$/.test(c.currency)&&SEASONS.includes(c.season)&&!!airportOf(c.airport)&&Number.isInteger(c.days)&&c.days>=1&&c.days<=99&&isPrice(c.budget)&&typeof c.paused==='boolean'&&(!c.from||day(c.from))&&(!c.to||day(c.to))&&(!c.from||!c.to||c.from<=c.to)}
-function criterion(input,id){const c={id,room:Number(input.room),currency:String(input.currency||''),season:String(input.season||''),airport:airportOf(input.airport),days:Number(input.days),budget:Number(input.budget),paused:!!input.paused,from:String(input.from||''),to:String(input.to||'')};return validCriterion(c)?c:null}
-function match(c,r){return validCriterion(c)&&!c.paused&&c.room===r.room&&c.currency===r.currency&&c.season===r.season&&c.airport===r.airport&&c.days===r.days&&r.price<=c.budget&&(!c.from||r.start&&r.start>=c.from)&&(!c.to||r.start&&r.start<=c.to)}
+// Follow exact named company/hotel targets, never fuzzy-match or infer unknown names.
+const WATCH_TARGETS=['companyTarget','makkahTarget','madinaTarget'];
+function targetKey(v){
+ if(typeof v!=='string'||v.length>160||/[\x00-\x1f\x7f<>]/.test(v))return '';
+ const x=norm(v);return x&&!/^(?:غير (?:معلن|محدد|معروف|متاح|مذكور|معلوم)|لم (?:يذكر|يعلن)|يحتاج تاكيد|فندق غير محدد|[-–—؟]+)$/.test(x)?x:'';
+}
+function watchTargetValues(o){return {companyTarget:targetKey(String(o.license||o.company||'')),makkahTarget:targetKey(o.hotel),madinaTarget:targetKey(o.madina)}}
+function watchTargetChoices(opts){
+ const maps=Object.fromEntries(WATCH_TARGETS.map(k=>[k,new Map()]));let offers;
+ try{offers=typeof opts.offers==='function'?opts.offers():opts.offers}catch(_){return maps}
+ for(const o of Array.isArray(offers)?offers:[]){if(!o)continue;try{if(typeof opts.eligible!=='function'||opts.eligible(o)!==true)continue}catch(_){continue}
+  const keys=watchTargetValues(o),labels={companyTarget:o.company,makkahTarget:o.hotel,madinaTarget:o.madina};
+  for(const k of WATCH_TARGETS)if(keys[k]&&typeof labels[k]==='string'&&labels[k].trim()&&!maps[k].has(keys[k]))maps[k].set(keys[k],labels[k].trim())
+ }return maps;
+}
+const hasTarget=c=>WATCH_TARGETS.some(k=>!!c[k]);
+function validCriterion(c){
+ if(!obj(c)||!validID(c.id)||['__proto__','constructor','prototype'].includes(c.id)||!Number.isInteger(c.room)||c.room<0||c.room>=3||!/^[A-Z]{3}$/.test(c.currency)||typeof c.paused!=='boolean'||c.from&&!day(c.from)||c.to&&!day(c.to)||c.from&&c.to&&c.from>c.to)return false;
+ if(WATCH_TARGETS.some(k=>c[k]!==undefined&&(typeof c[k]!=='string'||c[k]!==''&&targetKey(c[k])!==c[k])))return false;
+ const named=hasTarget(c),duration=Number.isInteger(c.days)&&c.days>=1&&c.days<=99;
+ return (SEASONS.includes(c.season)||named&&c.season==='')&&(!!airportOf(c.airport)||named&&c.airport==='')&&(duration||named&&c.days===null)&&(isPrice(c.budget)||named&&c.budget===null);
+}
+function criterion(input,id){
+ const rawAirport=String(input.airport||'');const airport=airportOf(rawAirport);if(rawAirport&&!airport)return null;
+ const c={id,room:Number(input.room),currency:String(input.currency||''),season:String(input.season||''),airport,days:input.days===null||input.days===''?null:Number(input.days),budget:input.budget===null||input.budget===''?null:Number(input.budget),paused:!!input.paused,from:String(input.from||''),to:String(input.to||'')};
+ for(const k of WATCH_TARGETS){if(input[k]===undefined||input[k]==='')continue;const target=targetKey(input[k]);if(!target)return null;c[k]=target}
+ return validCriterion(c)?c:null;
+}
+function match(c,r){return validCriterion(c)&&!c.paused&&c.room===r.room&&c.currency===r.currency&&(!c.season||c.season===r.season)&&(!c.airport||c.airport===r.airport)&&(!c.days||c.days===r.days)&&(c.budget===null||r.price<=c.budget)&&(!c.from||r.start&&r.start>=c.from)&&(!c.to||r.start&&r.start<=c.to)&&(!c.companyTarget||c.companyTarget===r.provider)&&(!c.makkahTarget||c.makkahTarget===r.makkahTarget)&&(!c.madinaTarget||c.madinaTarget===r.madinaTarget)}
 const empty=()=>({version:1,watches:[],seen:{},history:{}});
 function readState(storage){
  try{if(!storage||typeof storage.getItem!=='function')return {state:empty(),error:true};let raw=storage.getItem(KEY);if(raw===null)return {state:empty(),error:false};const p=JSON.parse(raw);
@@ -623,15 +649,21 @@ function mount(root,opts){
 
   const calc=section('هل السعر ده مناسب؟'),val=input('market117-quote','number','سعر الفرد',quoteValue),out=elem('p','',{role:'status'});
   calc.append(field('سعر الفرد في نفس الفئة والعملة',val),makeBtn('راجع السعر',()=>{quoteValue=val.value;const r=quote(current,Number(quoteValue));out.textContent=r.label+(Number.isFinite(r.deltaMedian)?' فرق الوسيط: '+fmt(r.deltaMedian)+' '+current.currency:'')}),out);panels.push(['review','تقييم عرض',calc]);
-  const watch=section('صياد الفرص على جهازك');watch.append(elem('p','اختر نفس الفئة وحد أقصى لسعر الفرد. المطابقة من آخر كتالوج محمّل عند فتح الموقع أو التطبيق أو تحديثه. ده تنبيه داخل الجهاز فقط؛ مفيش إرسال بريد أو واتساب أو إشعار في الخلفية. المكونات قد تختلف بين نتائج التنبيه؛ راجع كل عرض بنفسه.',{class:'sub'}));
+  const watch=section('صياد الفرص على جهازك');watch.append(elem('p','تابع شركة أو فندق بتحبه، أو اختار الموسم والمطار والمدة والحد الأقصى للسعر. هنوريك العروض الجديدة المكتملة والسعر الأقل لما تفتح سفير أو تحدّثه. المتابعة على الجهاز ده بس، ومفيش رسائل أو إشعارات في الخلفية.',{class:'sub'}));
   const wspec=watchSpec||current||{room:0,currency:opts.defaultCurrency||'EGP',season:'شعبان',airport:'برج العرب',days:15};
-  const wr=select('market117-watchroom',ROOMS.map((v,i)=>[i,v]),wspec.room),wc=select('market117-watchcurrency',[...new Set([opts.defaultCurrency||'EGP',...gs.map(x=>x.currency),wspec.currency])].map(x=>[x,x]),wspec.currency),ws=select('market117-watchseason',SEASONS.map(x=>[x,x]),wspec.season),wa=select('market117-watchairport',AIRPORTS.map(x=>[x,x]),wspec.airport),wd=input('market117-watchdays','number','عدد الأيام',wspec.days);
+  const wr=select('market117-watchroom',ROOMS.map((v,i)=>[i,v]),wspec.room),wc=select('market117-watchcurrency',[...new Set([opts.defaultCurrency||'EGP',...gs.map(x=>x.currency),wspec.currency])].map(x=>[x,x]),wspec.currency),ws=select('market117-watchseason',[['','أي موسم'],...SEASONS.map(x=>[x,x])],wspec.season),wa=select('market117-watchairport',[['','أي مطار'],...AIRPORTS.map(x=>[x,x])],wspec.airport),wd=input('market117-watchdays','number','عدد الأيام',wspec.days);
   const b=input('market117-budget','number','الميزانية للفرد',budgetValue),df=input('market117-from','date','',dateFrom),dt=input('market117-to','date','',dateTo);
-  const readWatch=()=>({room:Number(wr.value),currency:wc.value,season:ws.value,airport:wa.value,days:Number(wd.value)});
-  watch.append(field('التسكين',wr),field('العملة',wc),field('الموسم المحدد',ws),field('مطار السفر',wa),field('مدة الرحلة بالأيام',wd),field('الحد الأقصى للفرد',b),field('السفر من (اختياري)',df),field('إلى (اختياري)',dt),makeBtn(editID?'حفظ التعديل':'احفظ معيار البحث',()=>{budgetValue=b.value;dateFrom=df.value;dateTo=dt.value;const wasPaused=!!(editID&&watchSpec?.paused);watchSpec={...readWatch(),paused:wasPaused};const ok=changeWatch(opts,{...watchSpec,budget:budgetValue,from:dateFrom,to:dateTo},editID||undefined);msg=ok?'تم الحفظ على هذا الجهاز فقط.':'راجع الفئة والميزانية والتاريخ أو مساحة الحفظ.';if(ok){editID='';budgetValue=dateFrom=dateTo='';watchSpec=null}render()}),elem('p',msg,{role:'status'}));
+  const choices=watchTargetChoices(opts),targetLabels={companyTarget:'شركة السياحة',makkahTarget:'فندق مكة',madinaTarget:'فندق المدينة'};
+  const targetName=(k,v)=>choices[k].get(v)||v;
+  const targetSelect=k=>{const list=[...choices[k]].sort((a,b)=>a[1].localeCompare(b[1],'ar'));if(wspec[k]&&!choices[k].has(wspec[k]))list.unshift([wspec[k],wspec[k]+' (محفوظ)']);return select('market117-'+k,[['','أي '+targetLabels[k]],...list],wspec[k]||'')};
+  const ts=Object.fromEntries(WATCH_TARGETS.map(k=>[k,targetSelect(k)]));
+  const readWatch=()=>({room:Number(wr.value),currency:wc.value,season:ws.value,airport:wa.value,days:wd.value,...Object.fromEntries(WATCH_TARGETS.map(k=>[k,ts[k].value]))});
+  const onlyTarget=makeBtn('تابع من غير شروط تانية',()=>{if(!WATCH_TARGETS.some(k=>ts[k].value)){msg='اختار شركة أو فندق الأول.';watch.querySelector('[role=status]').textContent=msg;return}ws.value=wa.value=wd.value=b.value=df.value=dt.value=''});
+  const watchLabel=c=>[ROOMS[c.room],c.currency,c.season,c.airport,c.days?c.days+' يوم':'',...WATCH_TARGETS.filter(k=>c[k]).map(k=>targetLabels[k]+': '+targetName(k,c[k]))].filter(Boolean).join(' · ');
+  watch.append(...WATCH_TARGETS.map(k=>field(targetLabels[k]+' (اختياري)',ts[k])),onlyTarget,field('التسكين',wr),field('العملة',wc),field('الموسم',ws),field('مطار السفر',wa),field('مدة الرحلة بالأيام',wd),field('الحد الأقصى للفرد',b),field('السفر من (اختياري)',df),field('إلى (اختياري)',dt),makeBtn(editID?'حفظ التعديل':'احفظ معيار البحث',()=>{budgetValue=b.value;dateFrom=df.value;dateTo=dt.value;const wasPaused=!!(editID&&watchSpec?.paused);watchSpec={...readWatch(),paused:wasPaused};const ok=changeWatch(opts,{...watchSpec,budget:budgetValue,from:dateFrom,to:dateTo},editID||undefined);msg=ok?'حفظنالك المتابعة على الجهاز ده.':'اختار شركة أو فندق، أو كمّل الموسم والمطار والمدة والميزانية. راجع التاريخ ومساحة الحفظ.';if(ok){editID='';budgetValue=dateFrom=dateTo='';watchSpec=null}render()}),elem('p',msg,{role:'status'}));
   if(result.alerts.length)watch.append(elem('p',result.alerts.length+' فرصة جديدة أو سعر أقل في أحدث كتالوج محمّل.',{class:'notice',role:'status'}));
   const s=readState(opts.storage);if(s.error||result.storageError)watch.append(elem('p','الحفظ المحلي غير متاح؛ لن نفترض أن التنبيه تم حفظه.'));
-  for(const c of s.state.watches){const item=append(elem('div',undefined,{class:'market117-watch'}),elem('b',label(c)+' · حد '+fmt(c.budget)+(c.paused?' · موقوف':'')),elem('small',(c.from||c.to)?'تاريخ السفر: '+(c.from||'أي تاريخ')+' – '+(c.to||'أي تاريخ'):'أي تاريخ سفر معلوم داخل الفئة'));
+  for(const c of s.state.watches){const item=append(elem('div',undefined,{class:'market117-watch'}),elem('b',watchLabel(c)+(c.budget===null?'':' · لحد '+fmt(c.budget))+(c.paused?' · موقوف':'')),elem('small',(c.from||c.to)?'تاريخ السفر: '+(c.from||'أي تاريخ')+' – '+(c.to||'أي تاريخ'):'أي تاريخ سفر معلوم داخل الفئة'));
    const hit=result.matches.find(m=>m.criterion.id===c.id)?.rows||[];
    item.append(elem('p',c.paused?'البحث متوقف':hit.length+' عرض مطابق حاليًا'));
    const notifications=new Map(result.alerts.filter(a=>a.watchId===c.id).map(a=>[a.offer.id+'|'+a.offer.room,a]));
@@ -639,7 +671,7 @@ function mount(root,opts){
    const addHit=(container,r)=>{const line=append(elem('div',undefined,{class:'market117-hit'}),elem('span',r.company+' · '+r.title+' · '+fmt(r.price)+' '+r.currency));const update=notifications.get(r.id+'|'+r.room);if(update)line.append(elem('small',Number.isFinite(update.from)&&update.from>r.price?'السعر المعلن انخفض من '+fmt(update.from)+' إلى '+fmt(r.price)+' '+r.currency:'عرض مطابق جديد في آخر بيانات محمّلة',{class:'notice'}));if(typeof opts.openOffer==='function')line.append(makeBtn('التفاصيل',()=>opts.openOffer(r.id,r.room)));container.append(line)};
    for(const r of ordered.slice(0,6))addHit(item,r);
    if(ordered.length>6){const extra=elem('details');extra.append(elem('summary','اعرض باقي النتائج ('+(ordered.length-6)+')'));for(const r of ordered.slice(6))addHit(extra,r);item.append(extra)}
-   if((s.state.watchAlerts134||[]).some(a=>a.watchId===c.id))item.append(makeBtn('تمت مراجعة التنبيهات',()=>{msg=ackWatch134(opts,c.id)?'تمت مراجعة التنبيهات المحلية.':'تعذر الحفظ.';render()}));item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);selectedCohort='';budgetValue=String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
+   if((s.state.watchAlerts134||[]).some(a=>a.watchId===c.id))item.append(makeBtn('تمت مراجعة التنبيهات',()=>{msg=ackWatch134(opts,c.id)?'تمت مراجعة التنبيهات المحلية.':'تعذر الحفظ.';render()}));item.append(makeBtn('تعديل',()=>{editID=c.id;watchSpec=c;selected=groupKey(c);selectedCohort='';budgetValue=c.budget===null?'':String(c.budget);dateFrom=c.from;dateTo=c.to;msg='عدّل المعيار ثم احفظ.';render()}),makeBtn(c.paused?'استئناف':'إيقاف',()=>{msg=pauseWatch(opts,c.id)?'تم تحديث البحث محليًا.':'تعذر الحفظ.';render()}),makeBtn('حذف',()=>{if(typeof g.confirm==='function'&&!g.confirm('حذف معيار البحث من هذا الجهاز؟'))return;msg=removeWatch(opts,c.id)?'تم حذف المعيار محليًا.':'تعذر الحذف.';if(editID===c.id){editID='';watchSpec=null;budgetValue=dateFrom=dateTo=''}render()}));watch.append(item)
   }
   panels.push(['watch','صياد الفرص',watch]);
   const box=section('بحث بالمصري');
@@ -652,7 +684,7 @@ function mount(root,opts){
  if(g.SafirControl81)root.addEventListener('click',e=>{if(!g.SafirControl81.fresh()&&e.target?.closest?.('button')){e.preventDefault();e.stopImmediatePropagation();if(!root.querySelector('[data-market-control-stale]'))root.prepend(elem('p',g.SafirControl81.staleNote(),{class:'notice',role:'status','data-market-control-stale':''}))}},true);
  root.setAttribute('dir','rtl');root.classList.add('market117');render();return {refresh:render}
 }
-g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,serviceBasis222,comparableSample222,cohorts234,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,readState,changeWatch,removeWatch,pauseWatch,ackWatch134,scan,history,advertisedSeason242,mount});
+g.UmrahMarket117=Object.freeze({KEY,PRICE_KEY66,airfareIncluded66,fixedFare66,fareRisk95,fareIdentity66,serviceBasis222,comparableSample222,cohorts234,calendar66,priceChanges66,ROOMS,SEASONS,seasonOf,airportOf,rows,groups,groupKey,statistical,quote,criterion,match,watchTargetChoices,readState,changeWatch,removeWatch,pauseWatch,ackWatch134,scan,history,advertisedSeason242,mount});
 if(typeof module==='object'&&module.exports)module.exports=g.UmrahMarket117;
 })(typeof window==='object'?window:globalThis);
 

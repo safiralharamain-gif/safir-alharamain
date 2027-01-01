@@ -3,7 +3,7 @@
   "packs": [
     {
       "pack": "perf251-advisor.js",
-      "sha256": "92bfb29488df8dcc93ffda021b40d3a1156cb196f27611f4250b6febf1786406",
+      "sha256": "3da2701b406003883eb4556c75707d90782c32fcd6a5a72703d27900459a59b1",
       "defer": false,
       "sources": [
         {
@@ -12,7 +12,7 @@
         },
         {
           "path": "advisorMarket117.js",
-          "sha256": "d73d0977503d5cafc745b459ca5e3ed26a65093c6a37911fd8cce76dc04d2913"
+          "sha256": "29ec443f47e0a2a0cb75f3b6621326d3ec5d564146d67a67d70c4557b0d9c336"
         }
       ]
     },
