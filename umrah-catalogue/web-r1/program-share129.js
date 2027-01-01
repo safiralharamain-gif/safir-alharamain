@@ -76,7 +76,7 @@
   const qx=type==='status'?Math.floor((W-qrTarget)/2):M+18,qy=footerY;window.SafirQR129.draw(x,d.link,qx,qy,qrTarget);
   if(type!=='status'){const cx=M+qrTarget+22+(W-2*M-qrTarget-44)/2;center('امسح الكود وافتح البرنامج',footerY+85,29,true,'#292e33',cx);center('رحلة تليق بمقامك',footerY+132,27,false,'#795a2c',cx);center('safiralharamain.com',footerY+178,23,true,'#292e33',cx)}
   else center('safiralharamain.com',footerY+qrTarget+20,22,true);
-  const contactY=footerY+qrTarget+(type==='status'?45:24);x.fillStyle='#fffdfa';x.fillRect(M+10,contactY-14,W-2*M-20,72);x.font=font(25,true);x.direction='ltr';x.textAlign='center';x.fillStyle='#26392e';x.fillText(contactText(primary),W/2,contactY+4,W-2*M-60);x.fillText(contactText(other),W/2,contactY+38,W-2*M-60);
+  const contactY=footerY+qrTarget+(type==='status'?45:24);x.fillStyle='#fffdfa';x.fillRect(M+10,contactY-14,W-2*M-20,90);x.direction='ltr';x.textAlign='center';x.font=font(31,true);x.fillStyle='#795B2C';x.fillText(registry?.owner?.phone||'',W/2,contactY+2,W-2*M-60);const rest=contacts.filter(c=>c.id!=='ahmed');x.font=font(22,true);x.fillStyle='#26392e';x.fillText(contactText(rest.slice(0,3)),W/2,contactY+31,W-2*M-60);x.fillText(contactText(rest.slice(3)),W/2,contactY+56,W-2*M-60);
   return window.SafirImageQuality140.encode(c,450000,1/scale);
  }
  function close(){serial++;if(objectURL){URL.revokeObjectURL(objectURL);objectURL=''}if(dialog){const d=dialog;dialog=null;try{d.close()}catch(_){}d.remove()}}

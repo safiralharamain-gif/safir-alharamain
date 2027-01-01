@@ -26,7 +26,7 @@
  const contacts=window.SafirBusinessContacts168;
  const list=Array.isArray(contacts?.list)?contacts.list.filter(c=>typeof c.id==='string'&&typeof c.label==='string'&&/^201[0125]\d{8}$/.test(c.wa)):[];
  for(const c of list)contact.add(new Option(c.label+' · '+c.phone,c.id));
- if(list.some(c=>c.id==='office'))contact.value='office';
+ if(list.some(c=>c.id==='ahmed'))contact.value='ahmed';
  const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');
  function snapshot(){
   const fullName=safeText(name.value),mobile=safePhone(phone.value),want=safeText(program.value),people=mark(adults.value);

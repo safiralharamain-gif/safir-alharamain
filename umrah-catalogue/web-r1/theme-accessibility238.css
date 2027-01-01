@@ -133,3 +133,6 @@ html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .v1
 html body .loc195Links>a{background:#fffaf0!important;color:#573d1a!important;font-size:13px!important}
 html body #location52Consent.loc195First .loc195Links>a,
 html body.darkType #location52Consent.loc195First .loc195Links>a{background:#fffaf0!important;color:#573d1a!important;font-size:13px!important}
+
+/* Owner contact comes first and is identifiable without hiding any other team member. */
+[data-contact-id="ahmed"]{border:2px solid #C2A46C!important;box-shadow:0 3px 12px #C2A46C38!important}[data-contact-id="ahmed"] h3{font-weight:800!important}[data-contact-id="ahmed"] p[dir="ltr"]{font-size:1.35rem!important;font-weight:800!important}.bookingNumber112:has(bdi[dir="ltr"]):first-child{border-color:#C2A46C!important}.bookingNumber112:first-child bdi{font-weight:800!important}

@@ -2,11 +2,11 @@
    all catalogue selectors, web dialing/copying and the public contact page. */
 (()=>{'use strict';
  const source=[
+  ['ahmed','أحمد الشريف','01150337383',true],
   ['office','المكتب','01155011636',true],
   ['janna','جنى','01200207235',false],
   ['norhan','نورهان','01040558052',true],
   ['mai','مي','01200208245',false],
-  ['ahmed','أحمد الشريف','01150337383',true],
   ['nesma','نسمة','01206858005',true],
   ['amira','أميرة','01121024354',false]
  ];
@@ -31,7 +31,7 @@
  function renderContactPage(){
   const grid=document.querySelector('[data-business-contact-grid168]');if(!grid)return;
   grid.replaceChildren(...list.map(c=>{
-   const article=make('article','','card'),name=make('h3',c.label+(c.id==='office'?' · الاختيار الافتراضي':'')),number=make('p',c.phone),actions=make('div','','actions'),status=make('p','','note');
+   const article=make('article','','card'),name=make('h3',c.label+(c.id==='ahmed'?' · تواصل مباشر':'')),number=make('p',c.phone),actions=make('div','','actions'),status=make('p','','note');
    number.dir='ltr';status.setAttribute('role','status');article.dataset.contactId=c.id;
    let dial;if(canDial(c.international)){dial=make('a','اتصال','btn light');dial.href='tel:'+c.international}
    else{dial=make('button','انسخ الرقم للاتصال','btn light');dial.type='button';dial.addEventListener('click',()=>copyNumber(c,status))}
@@ -40,8 +40,8 @@
    actions.append(dial,wa,copy);article.append(name,number,actions,status);return article;
   }));
   const footerTel=document.querySelector('[data-business-office-tel168]'),footerWa=document.querySelector('[data-business-office-wa168]');
-  if(footerTel){footerTel.href='tel:'+office.international;footerTel.textContent=office.phone}
-  if(footerWa)footerWa.href='https://wa.me/'+office.wa;
+  if(footerTel){footerTel.href='tel:'+owner.international;footerTel.textContent=owner.phone}
+  if(footerWa)footerWa.href='https://wa.me/'+owner.wa;
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',renderContactPage,{once:true});else renderContactPage();
 })();

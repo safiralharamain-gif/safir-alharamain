@@ -1,6 +1,6 @@
 // Public booking inquiry, not a booking confirmation. A closed business-team allowlist.
 const businessContacts112=window.SafirBusinessContacts168?.list||Object.freeze([]);
-const officeBusiness168=window.SafirBusinessContacts168?.office||null;
+const ownerBusiness238=window.SafirBusinessContacts168?.owner||null;
 let booking112=null,bookingFocus112=null,companyTripBack112=null;
 function activeBooking112(id){return id?data().find(o=>o.id===id&&publicEligibleOffer105(o)):null}
 function bookingDetails114(o,index=room){
@@ -80,12 +80,12 @@ function bookingTextAnchor186(b,actions,current){
 function bookingReadyWA112(b,text){return b?.photo126?.ready&&b.photo126.manualAllowed?bookingCanonicalWA126(b,text):''}
 function bookingCustomWA112(a){const href=bookingReadyWA112(booking112,booking112?.reviewed126||'');if(!href||a.getAttribute('href')!==href){notice('الرحلة أو الرسالة اتغيرت، راجع الرسالة من جديد.');return false}return true}
 function openBooking112(id='',custom='',context126='',fast137=false){
- if(!officeBusiness168)return notice('تعذر تحميل أرقام التواصل، حدّث الصفحة وحاول مرة أخرى.');
+ if(!ownerBusiness238)return notice('تعذر تحميل أرقام التواصل، حدّث الصفحة وحاول مرة أخرى.');
  if(id&&window.safirRevisionPending50?.())return notice('فيه تحديث جديد. راجع السعر الحالي بعد تحديث الصفحة قبل المتابعة.');
  const o=activeBooking112(id);
  if(id&&(!o||!trip81CanAct(id))){if(!trip81FocusError126(document.querySelector('#page .trip72Panel')))notice('راجع بيانات المسافرين وتوفر العرض.');return}
  closeBooking112(false);bookingFocus112=document.activeElement;if(o)groupTripSelection185(id);
- const selection=o?{...trip72State(o)}:null;booking112={id,fast137:fast137===true&&!!o,channel:'wa',number:officeBusiness168.international,text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
+ const selection=o?{...trip72State(o)}:null;booking112={id,fast137:fast137===true&&!!o,channel:'wa',number:ownerBusiness238.international,text:bookingPrefix69(o?trip77InquiryText(o,selection,context126):custom||bookingText113(null)),room:selection?.r??room,selection,custom:!!custom&&!o,context126,reviewed126:'',reviewNumber126:'',snapshot:snapshot115(o)};
  drawBooking112();
 }
 /* One scrollable booking body, anchored footer, no background interaction. */
@@ -113,7 +113,7 @@ function drawBooking112(){
  panel.innerHTML='<section role="dialog" aria-modal="true" aria-labelledby="bookingTitle112" class="bookingSheet112" tabindex="-1"><div class="bookingTop112"><h2 id="bookingTitle112">'+title+'</h2><button aria-label="إغلاق" onclick="closeBooking112()">×</button></div><div class="bookingBody126">'+(o?'<p class="bookingProgram112">'+'<strong data-travel-date116>'+esc(travelDate116(o))+'</strong><br>'+esc(o.title)+'</p>':'')+'<small>المكتب هو رقم التواصل الافتراضي، وتقدر تختار رقم تاني. إحنا بنساعدك مجانًا، والحجز بسعر شركة السياحة وشروطها، من غير رسوم إضافية لسفير على المعتمر.</small><div class="actions bookingChannels112"><button aria-pressed="'+(b.channel==='call')+'" onclick="selectChannel112(&quot;call&quot;)">☎ اتصال</button><button aria-pressed="'+(b.channel==='wa')+'" onclick="selectChannel112(&quot;wa&quot;)">واتساب</button></div>'+(b.channel?'<p class="bookingHint112"><b>'+esc(selected?.label||'المكتب')+'</b> · <bdi dir="ltr">'+esc(selected?.phone||'')+'</bdi></p><details data-contact-options186'+(contactsOpen?' open':'')+'><summary>تغيير رقم التواصل</summary><fieldset><legend>اختار رقم من فريقنا</legend>'+contacts+'</fieldset></details>':'<p class="bookingHint112">اختار اتصال أو واتساب أولًا.</p>')+bookingFamily126(o,b)+'<div class="bookingPreview126"></div></div><footer class="bookingFooter126"><div class="bookingActions112">'+main+'</div><div class="bookingFooterSecondary126">'+(selected?'<button type="button" onclick="copyBooking112()">نسخ الرقم</button>':'')+'<button type="button" class="minor" onclick="closeBooking112()">رجوع</button></div></footer></section>';
  trip72Review();window.SafirCallbackForm127?.mount(b,panel);const callback=panel.querySelector('.callbackForm127');if(callback){const optional=document.createElement('details'),summary=document.createElement('summary');summary.textContent='طلب اتصال بدل واتساب (اختياري)';callback.replaceWith(optional);optional.append(summary,callback)}const body=panel.querySelector('.bookingBody126');if(body)body.scrollTop=previous;const focus=focused?panel.querySelector('input[name="contact112"]:checked'):null;(focus||panel.querySelector('section')).focus({preventScroll:true});bookingViewport126();
 }
-function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;bookingClearReview126(booking112);booking112.channel=c;booking112.number=officeBusiness168?.international||'';drawBooking112()}
+function selectChannel112(c){if(!booking112||!['call','wa'].includes(c))return;bookingClearReview126(booking112);booking112.channel=c;booking112.number=ownerBusiness238?.international||'';drawBooking112()}
 function selectBooking112(i){if(!booking112||!businessContacts112[i])return;bookingClearReview126(booking112);booking112.number=businessContacts112[i].international;drawBooking112()}
 function closeBooking112(restore=true){if(!booking112&&!$('bookingOverlay112'))return false;const el=$('bookingOverlay112');if(el)el.remove();bookingUnlock126(restore);if(typeof bookingClearReview126==='function')bookingClearReview126(booking112);booking112=null;if(restore&&bookingFocus112?.isConnected)bookingFocus112.focus({preventScroll:true});bookingFocus112=null;return true}
 function launchBooking112(){
