@@ -50,7 +50,15 @@ function cleanTitle238(o,m){
  return {original,trip,hotel:hotelKnown?hotel:''}
 }
 W.SafirArtModel238=(o,r=0)=>{const m=W.programThumb106.model(o,r,{format:fmt}),c=cleanTitle238(o,m);return {title:c.trip,hotel:c.hotel,date:m.date||m.period,duration:m.days,price:priceDisplay106(o,r),basis:roomPriceLabel114(r)}};
-function tinyHotel(o,field,r){const html=W.SafirHotelPhoto115?.compactVisual200(o,field,r);return html&&html.includes('data-exact-photo200="1"')?'<span class="safirLodgingThumb234">'+html+'</span>':''}
+function tinyHotel(o,field,r){
+ const api=W.SafirHotelPhoto115,html=api?.compactVisual200(o,field,r);if(!html||!html.includes('data-exact-photo200="1"'))return '';
+ const t=D.createElement('template');t.innerHTML=html;const real=t.content.querySelector('[data-exact-photo200="1"]'),im=real?.querySelector('img'),rec=api.allRecords(o).filter(h=>h.city===field&&!h.group&&!h.conditional);if(!im||rec.length!==1)return '';
+ const url=api.hotelUrl(rec[0].identity,r,o.id);if(!url||!url.startsWith('/umrah-catalogue/web-r1/hotels/'))return '';
+ const a=D.createElement('a');a.className='safirLodgingThumb234';a.href=url;a.setAttribute('data-hotel-internal116','');a.setAttribute('aria-label','صور الفندق وحقوق الصورة: '+rec[0].label);
+ const credit=real.querySelector('.safirCompactHotelCredit200')?.textContent?.trim();a.title=credit?'مصدر الصورة: '+credit:'صور الفندق ومصدرها';
+ a.append(im);return a.outerHTML;
+}
+D.addEventListener('error',e=>{const a=e.target?.closest?.('.safirLodgingThumb234');if(a)a.hidden=true},true);
 function lodging238(o,r,facts){const t=D.createElement('template');t.innerHTML=facts??W.programThumb106.v1Parts(o,r,{format:fmt}).facts;const lod=t.content.querySelector('.v1CardLodging');if(!lod)return '';
  for(const [i,k] of ['hotel','madina'].entries()){const h=tinyHotel(o,k,r),cell=lod.children[i];if(h&&cell){cell.classList.add('safirLodgingWithPhoto238');cell.insertAdjacentHTML('beforeend',h)}}return lod.outerHTML
 }
@@ -67,7 +75,7 @@ function summaryArt(o,r,m=W.programThumb106.model(o,r,{format:fmt}),price=priceD
 function open(id,r,booking=false){if(!/^[\w-]{1,120}$/.test(id))return;const o=activeBooking112(id);if(!o)return notice('العرض لم يعد متاحًا');if(Number.isInteger(r)&&r!==room&&!trip72States.has(id)){trip72States.set(id,trip81Norm({r,a:1,pay:'ask',quote:null,fromLink:false}))}if(booking)return openBooking112(id);const keep=active==='details'&&prev!=='details'?prev:null;go('details',id);if(keep)prev=keep}
 W.SafirCardOpen235=open;
 function render(o,r=room){if(!o||!W.programThumb106||typeof o.id!=='string'||!/^[-\w]{1,120}$/.test(o.id))return old(o);const n=Number.isInteger(r)&&r>=0&&r<3?r:room,m=W.programThumb106.model(o,n,{format:fmt}),id=E(o.id),parts=W.programThumb106.v1Parts(o,n,{format:fmt}),t=D.createElement('template');t.innerHTML=parts.facts;const lod=lodging238(o,n,parts.facts);
- const price=priceDisplay106(o,n), basis=roomPriceLabel114(n),warn=cardCaution95(o),ref=t.content.querySelector('[data-program-ref173]')?.outerHTML||'';
+ const price=priceDisplay106(o,n), basis=roomPriceLabel114(n),warn=cardCaution95(o).split(' · ').filter(x=>x!=='السعر النهائي عند الاستفسار').join(' · '),ref=t.content.querySelector('[data-program-ref173]')?.outerHTML||'';
  const details="SafirCardOpen235('"+id+"',"+n+")";
  return '<section class="trip card shopTrip110 homeV1Card safirCard234 safirCard235" data-offer234="'+id+'" data-safir-tone238="'+tone238(o)+'"><div class="safirCardArt234"><div class="shopArtwork110" role="button" tabindex="0" aria-label="تفاصيل البرنامج" onclick="'+details+'" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();'+details+'}">'+photo(o)+discountRibbon237(o)+summaryArt(o,n,m,price,basis)+'</div>'+actions(o)+'</div><div class="v1CardBody">'+ref+'<div class="shopCardHead110">'+cardCompanyIdentity202(o,true)+'</div>'+lod+'<div class="shopMeta110"><span>'+E(airportLabel77(o))+'</span>'+cardInstallment240(o,n)+(warn?'<span class="shopWarn110 safirCardCaution238" title="'+E(priceCaution95(o))+'">'+E(warn)+'</span>':'')+'</div></div><div class="safirCardActions235"><div class="actions cardActions73"><button type="button" class="primary" onclick="'+details+'">باقي التفاصيل</button></div><button type="button" class="shopBook112" onclick="SafirCardOpen235(\''+id+'\','+n+',true)">استفسر</button></div></section>';
 }

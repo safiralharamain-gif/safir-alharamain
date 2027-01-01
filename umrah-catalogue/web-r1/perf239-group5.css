@@ -388,6 +388,26 @@ html.safirHomeV1 #page .safirCard235 .safirCardArt234>.safirTools235 button,#pag
 
 #page .safirDetailArt237 .safirCardSummary234 h1{margin:0!important;padding:0!important;font-weight:700!important;color:inherit}
 
+/* R271: real hotel thumbnail only, compact two-line lodging cells and accessible source via hotel profile. */
+#page .v1CardLodging>.safirLodgingWithPhoto238{display:grid!important;grid-template-columns:minmax(0,1fr) 42px;grid-template-areas:"city thumb" "name thumb";gap:2px 4px!important;align-items:center!important}
+#page .v1CardLodging>.safirLodgingWithPhoto238>small{grid-area:city}
+#page .v1CardLodging>.safirLodgingWithPhoto238>b{grid-area:name}
+#page .v1CardLodging>.safirLodgingWithPhoto238>.safirLodgingThumb234{grid-area:thumb;display:flex!important;width:42px!important;height:42px!important;min-height:0!important;margin:0!important;padding:2px!important;align-items:center!important;justify-content:center!important;float:none!important;overflow:hidden!important;background:#fff;border:1px solid #e7dac7;border-radius:6px!important}
+#page .v1CardLodging>.safirLodgingWithPhoto238>.safirLodgingThumb234[hidden]{display:none!important}
+#page .safirLodgingThumb234 img{width:100%!important;height:100%!important;object-fit:contain!important;display:block!important;border-radius:3px!important}
+#page .safirCard235 .v1CardLodging b{font-size:13px!important;line-height:1.4!important}
+#page .safirCard235 .v1CardLodging small{font-size:11px!important}
+#page .safirCard235 .shopMeta110{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:3px!important}
+#page .safirCard235 .r25HotelCondition{color:#795b2c;display:block;margin:2px 0;font-size:11px}
+
+/* R271: contrast follows the actual dark artwork surface, not fixed light art tokens. */
+html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234{--sf238-art-ink:#f7f2e9;--sf238-art-muted:#e8dbc5;--sf238-art-gold:#f0d5a0;color:var(--sf238-art-ink)!important}
+html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 :is(strong,h1,span,b){color:var(--sf238-art-ink)!important}
+html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirPrice235{color:var(--sf238-art-gold)!important}
+html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234>small:not(.safirCardRibbon234){color:var(--sf238-art-muted)!important}
+html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirCardRibbon234{color:#553b18!important;background:#efd9ad!important}
+html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) body #page .safirCard235 .r25HotelCondition{color:#f0d5a0!important}
+
 
 /* cards-detail238.css */
 /* Stable subtle offer colors for non-artwork card surfaces, independent of status. */
