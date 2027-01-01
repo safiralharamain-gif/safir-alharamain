@@ -63,5 +63,5 @@
  * including the app WebView. Auth/account screens never load guest conversations. */
 ;(()=>{'use strict';const d=document,R='/umrah-catalogue/web-r1/',p=location.pathname;
  if(!p.startsWith(R)||/\/services\/(?:account|company-login|affiliate)\.html$/.test(p)||d.querySelector('script[data-safir-advisor296]'))return;
- const s=d.createElement('script');s.src=R+'advisor-launch296.js?site=advisor302';s.defer=true;s.dataset.safirAdvisor296='1';d.head.append(s);
+ const s=d.createElement('script');s.src=R+'advisor-launch296.js?site=advisor303';s.defer=true;s.dataset.safirAdvisor296='1';d.head.append(s);
 })();
