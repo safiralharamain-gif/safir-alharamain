@@ -99,7 +99,7 @@ function scanResume(){if(resumeDone)return;const m=/^#safir-draft230=([a-f0-9]{2
 // A non-blocking reading guide: links to existing controls, never submits or copies private fields.
 function jump231(target){if(!target?.isConnected)return;for(let n=target;n;n=n.parentElement){if(n.tagName==='DETAILS')n.open=true}const t=target.matches('button,input,select,textarea,a,summary')?target:target.querySelector('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a,summary');target.scrollIntoView({block:'center',behavior:'auto'});t?.focus({preventScroll:true})}
 function guide231(parent,steps,position='prepend'){if(!parent||parent.querySelector(':scope > [data-request-guide231]'))return;
- const d=mk('details',undefined,'safirRequestGuide231');d.dataset.requestGuide231='1';d.append(mk('summary','هنجهّز استفسارك في ٦ خطوات'));const note=mk('p','دي خريطة تساعدك تختار وترجع لأي خطوة موجودة، مش أسئلة إجبارية.');const list=mk('ol');for(const [label,hint,target] of steps){const item=mk('li'),title=mk('b',label);item.append(title,mk('p',hint));if(target)item.append(button('روح للخطوة دي',()=>{const el=typeof target==='function'?target():target;if(el?.isConnected)jump231(el);else note.textContent='راجع الخطوة اللي قبلها أولًا علشان الجزء ده يبقى متاح.'}));list.append(item)}d.append(note,list);if(position==='after')parent.after(d);else parent.prepend(d)}
+ const d=mk('details',undefined,'safirRequestGuide231');d.dataset.requestGuide231='1';d.append(mk('summary','محتاج مساعدة في خطوات الاستفسار؟'));const note=mk('p','دي خريطة تساعدك تختار وترجع لأي خطوة موجودة، مش أسئلة إجبارية.');const list=mk('ol');for(const [label,hint,target] of steps){const item=mk('li'),title=mk('b',label);item.append(title,mk('p',hint));if(target)item.append(button('روح للخطوة دي',()=>{const el=typeof target==='function'?target():target;if(el?.isConnected)jump231(el);else note.textContent='راجع الخطوة اللي قبلها أولًا علشان الجزء ده يبقى متاح.'}));list.append(item)}d.append(note,list);if(position==='after')parent.after(d);else if(position==='append')parent.append(d);else parent.prepend(d)}
 function scanGuides231(){
  if(main){const sheet=D.querySelector('#bookingOverlay112 .bookingSheet112'),body=sheet?.querySelector('.bookingBody126');if(!body)return;
  const fast=sheet.classList.contains('fastWA137');
@@ -110,7 +110,7 @@ function scanGuides231(){
  ['صاحب الطلب والتواصل',fast?'اختار جهة واتساب وطريقة الرد المناسبة. بياناتك الشخصية مش مطلوبة للحفظ المحلي.':'اختار جهة التواصل وراجع البيانات اللازمة للرسالة.',()=>sheet.querySelector('select[name="contact112"],[data-contact-options186] > summary')],
  ['مراجعة الرسالة والشروط','راجع الرسالة والأسعار والتفاصيل قبل فتح واتساب. الفتح وحده مش إرسال.',()=>sheet.querySelector('[data-review66]')||body.querySelector('.msg138')?.closest('details')?.querySelector('summary')],
  ['المتابعة','تقدر تحفظ مسودة غير شخصية على الجهاز بعد المراجعة. التسجيل والحجز المؤكد والإيصال يحتاجوا تأكيد من الجهة المسؤولة.',()=>sheet.querySelector('[data-tripfile-review230]')]
- ]);
+ ],'append');
  }else if(isKnown(service)){
  const form=getForm(),at=form|| (service==='store'?D.querySelector('main .hero'):null);if(!at)return;
  const details=form?.querySelector('.fields select:not([name="المحافظة / المدينة (اختياري)"]),.fields input:not([name="الاسم"]):not([name="رقم الموبايل"]):not([name="الاسم بالكامل"]):not([name="رقم الهاتف"])');

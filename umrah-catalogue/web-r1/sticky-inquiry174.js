@@ -1,7 +1,7 @@
 /* Compact, non-blocking inquiry shortcut for the current programme only. The existing reviewed WhatsApp path owns validation and messaging. */
 (()=>{'use strict';if(window.SafirStickyInquiry174)return;window.SafirStickyInquiry174=true;
 const bar=document.createElement('section');bar.id='safirStickyInquiry174';bar.hidden=true;bar.setAttribute('role','region');bar.setAttribute('aria-label','ملخص السعر والاستفسار');
-bar.innerHTML='<small data-sticky-room174></small><strong data-sticky-price174 aria-live="polite"></strong><small data-sticky-warn174></small><button type="button" class="primary" data-sticky-ask174 aria-label="راجع رسالة واتساب للاستفسار عن الرحلة">استفسر الآن</button>';
+bar.innerHTML='<small data-sticky-room174></small><strong data-sticky-price174 aria-live="polite"></strong><small data-sticky-warn174></small><button type="button" class="primary" data-sticky-ask174 aria-label="راجع رسالة واتساب للاستفسار عن الرحلة">استفسر</button>';
 document.body.append(bar);
 const roomLabel=bar.querySelector('[data-sticky-room174]'),priceLabel=bar.querySelector('[data-sticky-price174]'),warnLabel=bar.querySelector('[data-sticky-warn174]'),ask=bar.querySelector('[data-sticky-ask174]');
 let scheduled=false,observedPage=null,currentId='',signature='';

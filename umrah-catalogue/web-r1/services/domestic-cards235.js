@@ -36,8 +36,8 @@ for(const c of live){
    buttons.append(b)
  }
  banner.append(buttons);
- link.textContent='باقي تفاصيل الرحلة';request.textContent='خلّينا نحجز لك';bar.append(request);
- request.setAttribute('aria-label','خلّينا نحجز لك — استفسار عن الرحلة، مش حجز مؤكد');
+ link.textContent='باقي تفاصيل الرحلة';request.textContent='استفسر عن الرحلة';bar.append(request);
+ request.setAttribute('aria-label','استفسر عن الرحلة — مش حجز مؤكد');
  const chip=c.querySelector('.dx-chip');if(chip){chip.textContent='السعر والتوافر عند الاستفسار';chip.hidden=true}
  const more=c.querySelector('.dxMore221');if(more){more.querySelector(':scope > summary').textContent='معلومات أكتر';const essentials=c.querySelector(':scope > dl');if(essentials)more.querySelector(':scope > summary').after(essentials)}
  const priceHeading=c.querySelector(':scope > h4');if(priceHeading)priceHeading.textContent='أسعار الفرد حسب نوع الغرفة';const warning=c.querySelector('.dx-warning');if(warning&&warning.textContent.trim()==='سعر منشور من الشركة؛ لا يوجد تأكيد حديث للتوافر أو مدة صلاحية السعر أو إجمالي الأسرة.')warning.textContent='السعر والتوافر وإجمالي الأسرة يتأكدوا عند الاستفسار.';const price=mk('div','dxSelectedRate235');price.append(mk('strong'),mk('small'));summary.append(price);updatePrice(c);

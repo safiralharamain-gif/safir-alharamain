@@ -245,7 +245,7 @@ async function bookingImages126(b){
 function bookingPhotoClear126(b){
  const p=b?.photo126;if(!p)return;
  b.photo126=null;for(const url of p.urls||[])URL.revokeObjectURL(url);p.widget?.remove();p.share?.remove();p.manual?.remove();
- if(p.review){p.review.disabled=false;p.review.textContent='راجع الصورة والرسالة قبل واتساب'}
+ if(p.review){p.review.disabled=false;p.review.textContent=p.review.dataset.optionalPhoto273?'جهّز صورة الاستفسار (اختياري)':'راجع الصورة والرسالة قبل واتساب'}
 }
 function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  bookingPhotoClear126(b);

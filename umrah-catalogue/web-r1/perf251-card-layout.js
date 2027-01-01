@@ -84,7 +84,7 @@ W.SafirCompactCard235=render;W.card=function(o){return render(o,room)};
 const oldCompare=W.compare;
 if(typeof oldCompare==='function')W.compare=function(a){const html=oldCompare.apply(this,arguments),t=D.createElement('template');t.innerHTML=html;const grid=t.content.querySelector('.webCompareGridR2');if(!grid)return html;const rows=compareOrder102(pair.map(id=>a.find(o=>o.id===id)).filter(Boolean));for(const [i,c] of [...grid.children].entries()){const o=rows[i];if(!o)continue;const n=D.createElement('template');n.innerHTML=render(o,room);const p=c.querySelector('button[onclick^="pinCompare102"]');if(p)n.content.firstElementChild.append(p);c.replaceWith(n.content)}return [...t.content.childNodes].map(x=>x.outerHTML??x.textContent).join('')};
 
-const oldCta=W.detailCta122;if(typeof oldCta==='function')W.detailCta122=function(){const t=oldCta.apply(this,arguments);return t==='اطلب حجز مبدئي'?'خلّينا نحجز لك (استفسار)':t};
+/* The shared detail CTA already describes the inquiry action. */
 const oldOccupancy=W.trip72Occupancy114;if(typeof oldOccupancy==='function')W.trip72Occupancy114=function(s){return oldOccupancy(s).replace('، الرجال مع الرجال والسيدات مع السيدات،','\nالرجال مع الرجال\nوالستات مع الستات،')};
 function fold(el,label){if(!el||el.closest('.safirFold235'))return;const d=D.createElement('details');d.className='safirFold235 card';const sm=D.createElement('summary');sm.textContent=label;el.before(d);d.append(sm,el);el.removeAttribute('open')}
 const oldThumbRefresh=W.trip72RefreshThumb114;

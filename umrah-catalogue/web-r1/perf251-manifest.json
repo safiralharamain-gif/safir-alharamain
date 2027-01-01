@@ -48,7 +48,7 @@
     },
     {
       "pack": "perf251-compare.js",
-      "sha256": "0d85a187648309a5a4a2df4f0d365626b525e273534c399a905ef66d99aac2c3",
+      "sha256": "5183c47e1965a1c3adb5b2577e8d1ef1d7dcd2c3fdb9744fe62fdd08529f4b86",
       "defer": false,
       "sources": [
         {
@@ -61,7 +61,7 @@
         },
         {
           "path": "compare66.js",
-          "sha256": "3d40162d2b953a2968e49c481ebe8ad4fea8ec1914b5295a106551083157c5fa"
+          "sha256": "44c9f8dee9f732c4ab0a2a4b301b9cf15f51f189589e1413e8bb4fec10d0374d"
         }
       ]
     },
@@ -105,12 +105,12 @@
     },
     {
       "pack": "perf251-card-layout.js",
-      "sha256": "ce24381fe4e50f0cd42e6c7b2bacca397b16463042eff1d82ab6883c6c2c6c86",
+      "sha256": "4a599eb2b99fc1c374bfcd97019d46d26f3998a77afd29ae330217fc66394244",
       "defer": true,
       "sources": [
         {
           "path": "cards234.js",
-          "sha256": "aa0ac30a5ed5f9b622b64ec332bc084c9e8f05926658515b8a03575e42b585f3"
+          "sha256": "5afd633f19a0706070d0ae5c33d84ca98a11b31b812594e573e14e3e5df0cc99"
         },
         {
           "path": "layout238.js",
