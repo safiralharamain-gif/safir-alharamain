@@ -1,5 +1,7 @@
 /* Program artwork + explicit reviewed sharing. Existing native/file transport remains unchanged. */
 (function(){'use strict';
+ // The on-demand loader may retry after a timed-out request. Do not recreate a live share dialog.
+ if(window.SafirProgramShare129)return;
  const portraitLayouts220=Object.freeze({classic:{label:'١. كلاسيكي ذهبي',slots:[0,2,1],bg:'#292e33',ink:'#f2e4cb',sub:'#fff',frame:'#c2a46c'},right:{label:'٢. الصورة يمينًا',slots:[2,0,1],bg:'#25342f',ink:'#f2e4cb',sub:'#fff',frame:'#dfc68e'},center:{label:'٣. الصورة في المنتصف',slots:[1,0,2],bg:'#292e33',ink:'#f2e4cb',sub:'#fff',frame:'#d9b873'},ivory:{label:'٤. عاجي وذهبي',slots:[0,2,1],bg:'#f2e4cb',ink:'#332d25',sub:'#694a22',frame:'#a98649'},navy:{label:'٥. كحلي هادئ',slots:[2,0,1],bg:'#263c51',ink:'#f8e6be',sub:'#fff',frame:'#d9c58e'},cream:{label:'٦. كريمي بسيط',slots:[1,2,0],bg:'#f5ede1',ink:'#27312b',sub:'#795a2c',frame:'#a88b5a'},charcoal:{label:'٧. فحمي | هوية سفير',slots:[0,1,2],bg:'#282822',ink:'#e8d3a4',sub:'#fff',frame:'#bda478'},sand:{label:'٨. رملي دافئ',slots:[2,1,0],bg:'#e8d7b5',ink:'#42321e',sub:'#674d2d',frame:'#a2783d'},green:{label:'٩. زيتوني وذهبي',slots:[1,0,2],bg:'#3b4737',ink:'#f5e4be',sub:'#fff',frame:'#bfa36c'},white:{label:'١٠. أبيض نقي',slots:[0,1,2],bg:'#fffdfa',ink:'#26392e',sub:'#604d36',frame:'#ba9959'}});
  const labels={info:'بطاقة معلومات',ad:'إعلان رأسي',status:'حالة واتساب'};let logo=null,dialog=null,serial=0,objectURL='';
 

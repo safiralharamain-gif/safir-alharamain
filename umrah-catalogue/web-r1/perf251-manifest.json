@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "packs": [
+    {
+      "pack": "perf251-advisor.js",
+      "sha256": "c6ac1eaf0f8499822a7081dc8944689a731e479a854cf1487152cc62afc4c723",
+      "defer": false,
+      "sources": [
+        {
+          "path": "arabicMarketSearch117.js",
+          "sha256": "8b85f55dd0ee14cdbe3bb2611dba8cb9091eee8e133efac61376fc00bee936f8"
+        },
+        {
+          "path": "advisorMarket117.js",
+          "sha256": "d73d0977503d5cafc745b459ca5e3ed26a65093c6a37911fd8cce76dc04d2913"
+        }
+      ]
+    },
+    {
+      "pack": "perf251-motion.js",
+      "sha256": "3699b5368bbe421ee2dab8c7461067132e168e74afad5d5bf442090c348b3f17",
+      "defer": false,
+      "sources": [
+        {
+          "path": "motion125.js",
+          "sha256": "28d01ba09edd798462ff6dd28b56565c961a55395cc011e57ded468173f498e2"
+        },
+        {
+          "path": "council122.js",
+          "sha256": "9c467302ad35c2d5c412dbd59bb35b8ef5796a467da4964af0c7132450e49a18"
+        }
+      ]
+    },
+    {
+      "pack": "perf251-saved.js",
+      "sha256": "ccf7a7a126413c0c4e5d474bac9d8b893169ec49bca9e427e0f5a99c34ee7c6f",
+      "defer": false,
+      "sources": [
+        {
+          "path": "favorites128.js",
+          "sha256": "3038604aa9044bc6b76cf42e44b4df16ad45c5034478ed5c2894d21343c9c736"
+        },
+        {
+          "path": "watch134.js",
+          "sha256": "f641ef851da75604407a00704280f5800426ffce1c03a1032d2a8913827451df"
+        }
+      ]
+    },
+    {
+      "pack": "perf251-compare.js",
+      "sha256": "0d85a187648309a5a4a2df4f0d365626b525e273534c399a905ef66d99aac2c3",
+      "defer": false,
+      "sources": [
+        {
+          "path": "request66.js",
+          "sha256": "3018f5100e6b5a32c2808982dcfead16eb07e1c58d47f2da8138fafcd760cfd2"
+        },
+        {
+          "path": "compare71.js",
+          "sha256": "0e6f067a1b26f2deaf640df22d3f38f0f24858d6f99507dba2966c1fa9da9804"
+        },
+        {
+          "path": "compare66.js",
+          "sha256": "3d40162d2b953a2968e49c481ebe8ad4fea8ec1914b5295a106551083157c5fa"
+        }
+      ]
+    },
+    {
+      "pack": "perf251-home.js",
+      "sha256": "db5a084fef74d0e7101c029b23dd926fa6fa04d17de37a3229ade44a81ef7d95",
+      "defer": false,
+      "sources": [
+        {
+          "path": "catalog-ui205.js",
+          "sha256": "d88598a386ef3d3aad23a11accd34adc2df564e181e1c618c293bf568116c98c"
+        },
+        {
+          "path": "section-nav206.js",
+          "sha256": "3bef4976c929a60d99c361f8a518d4f1bd58ae64df4e0b9e667682114ccc85a3"
+        },
+        {
+          "path": "homepage-v1.js",
+          "sha256": "fc68e669fe79195b1afdefc2d202c566e930a169ec9799898bd149677d7762d9"
+        }
+      ]
+    },
+    {
+      "pack": "perf251-extras.js",
+      "sha256": "2807c385b5671565c023b677ef4e51a5f728a9fa99f5da67ee9254a2ac955c31",
+      "defer": true,
+      "sources": [
+        {
+          "path": "editorial-tips219.js",
+          "sha256": "aaf95b66e6c755d4d77eab48f58fa9c23426d27de37ad31d934635cc4fb2b291"
+        },
+        {
+          "path": "results-display223.js",
+          "sha256": "ece223f67f58eafe43ae017b1dc9f537c75ac0517fd3e41450adea73525ddaad"
+        },
+        {
+          "path": "shared-card223.js",
+          "sha256": "10e248fb6bb74f75c5bd3d83ac5e0fe84a07904b704fca79c41185f203c3139a"
+        }
+      ]
+    },
+    {
+      "pack": "perf251-card-layout.js",
+      "sha256": "47d4e00c62326eb66800a75bba08a75200c3c34c77fda6ac76ff4e52b19b9c23",
+      "defer": true,
+      "sources": [
+        {
+          "path": "cards234.js",
+          "sha256": "aa0ac30a5ed5f9b622b64ec332bc084c9e8f05926658515b8a03575e42b585f3"
+        },
+        {
+          "path": "layout238.js",
+          "sha256": "abb06157f55d6c9222124a2c4718fcb252c9e86e6eaaf56597a6a22e700ba07b"
+        }
+      ]
+    }
+  ]
+}

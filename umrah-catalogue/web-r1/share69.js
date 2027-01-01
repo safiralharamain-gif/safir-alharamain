@@ -44,14 +44,31 @@ function share69Capable(){return !share69Native()&&!share69Desktop()&&typeof nav
 function share69Key(o){return JSON.stringify([o.id,share69Caption(o)])}
 function share69Ready(o){return !!(o&&share69File&&share69FileID===o.id&&share69FileKey===share69Key(o))}
 function share69CanFile(o){try{return share69Capable()&&share69Ready(o)&&share69Blocked!==share69Key(o)&&navigator.canShare({files:[share69File]})}catch(_){return false}}
+let share69LoadJob251=null,share69Intent251=0;
+function share69LoadModule251(){
+ const ready=()=>window.SafirProgramShare129&&typeof window.SafirProgramShare129.open==='function'&&typeof window.SafirProgramShare129.render==='function';
+ if(ready())return Promise.resolve(window.SafirProgramShare129);
+ if(share69LoadJob251)return share69LoadJob251;
+ share69LoadJob251=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');let done=false;
+  const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);script.onload=script.onerror=null;if(ok&&ready())resolve(window.SafirProgramShare129);else{script.remove();reject(Error('share module unavailable'))}};
+  const timer=setTimeout(()=>finish(false),8000);
+  script.src='/umrah-catalogue/web-r1/program-share129.js?site=lazy251';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
+ }).finally(()=>{share69LoadJob251=null});
+ return share69LoadJob251
+}
 function share69Status(id,status){
- const o=activeBooking112(id);document.querySelectorAll('[data-share-photo69]').forEach(b=>{if(b.dataset.sharePhoto69!==id)return;b.disabled=!trip81CanAct(id);b.textContent='شارك الصورة والكابشن'});document.querySelectorAll('[data-share-status69]').forEach(n=>{if(n.dataset.shareStatus69===id)n.textContent=!trip81CanAct(id)?'راجع بيانات المسافرين أولًا.':status==='unsupported'?'تعذر تجهيز الصورة، اضغط مشاركة للمحاولة من جديد.':status==='loading'?'بنجهز الصورة حسب اختيارك.':'الصورة والكابشن حسب اختيارك الحالي.'})
+ const ok=trip81CanAct(id),text=!ok?'راجع بيانات المسافرين الأول.':status==='unsupported'?'الصورة متجهزتش، اضغط مشاركة وجرّب تاني.':status==='loading'?'بنجهّز الصورة حسب اختيارك.':'الصورة والكابشن حسب اختيارك الحالي.';
+ document.querySelectorAll('[data-share-photo69]').forEach(b=>{if(b.dataset.sharePhoto69!==id)return;if(b.disabled===ok)b.disabled=!ok;if(b.textContent!=='شارك الصورة والكابشن')b.textContent='شارك الصورة والكابشن'});
+ document.querySelectorAll('[data-share-status69]').forEach(n=>{if(n.dataset.shareStatus69===id&&n.textContent!==text)n.textContent=text})
 }
 function share69Fetch(src){return fetch(src,{credentials:'same-origin',redirect:'error'}).then(r=>{if(!r.ok||!/^image\/jpeg(?:;|$)/i.test(r.headers.get('content-type')||''))throw Error('image');return r.blob()}).then(b=>{if(b.size<=0||b.size>300000)throw Error('size');return b})}
 async function share69SelectedImage(o,selection){if(!window.SafirProgramShare129)throw Error('QR generator unavailable');return window.SafirProgramShare129.render(o,selection,'selection','info')}
-function share69Prepare(){
+function share69Prepare(explicit=false){
  if(typeof active==='undefined'||active!=='details')return;
  const o=activeBooking112(detail),src=o&&share69Image(o);if(!o||!share69PhotoAvailable(o)||!trip81CanAct(o.id))return;
+ // Price changes and DOM updates may refresh the label, never load or render artwork.
+ if(!explicit||!window.SafirProgramShare129)return;
  const key=share69Key(o);if(share69Ready(o)){share69Status(o.id,'ready');return}
  if(share69Pending===key){share69Status(o.id,'loading');return}
  if(share69Failed===key){share69Status(o.id,'unsupported');return}
@@ -74,7 +91,14 @@ function share69StillCurrent(o,msg,scope){const now=activeBooking112(o.id);retur
 function share69CopyStart(o,msg,scope){const key=share69Key(o);try{if(!navigator.clipboard?.writeText)throw Error('clipboard');return Promise.resolve(navigator.clipboard.writeText(msg)).then(()=>{const now=activeBooking112(o.id);return !!(now&&share69Key(now)===key&&(!scope||!scope.querySelector('pre')||scope.querySelector('pre').textContent===msg))},()=>false)}catch(_){return Promise.resolve(false)}}
 function share69ManualText(msg,scope){const c=scope||document.querySelector('.share69Actions');if(!c)return;let t=c.querySelector('textarea[data-share-copy77]');if(!t){t=document.createElement('textarea');t.dataset.shareCopy77='1';t.readOnly=true;t.setAttribute('aria-label','الكابشن والرابط');c.append(t)}t.value=msg;t.focus();t.select()}
 async function share69Manual(id,reviewedCaption=null,scope=null){return share69Photo(id,reviewedCaption,scope)}
-async function share69Photo(id,reviewedCaption=null,scope=null){if(window.safirRevisionPending50?.())return false;const o=activeBooking112(id);if(!o||!trip81CanAct(id)||!window.SafirProgramShare129)return notice('العرض أو تجهيز الصورة غير متاح حاليًا للمشاركة');window.SafirProgramShare129.open(o,trip81Norm(trip72State(o)));return false}
+async function share69Photo(id,reviewedCaption=null,scope=null){
+ if(window.safirRevisionPending50?.())return false;const o=activeBooking112(id);if(!o||!trip81CanAct(id))return notice('العرض مش متاح دلوقتي للمشاركة.');
+ const intent=++share69Intent251,selection=trip81Norm(trip72State(o)),before=JSON.stringify([snapshot115(o),selection]);share69Status(id,'loading');
+ let module;try{module=await share69LoadModule251()}catch(_){if(intent===share69Intent251){share69Status(id,'unsupported');notice('معرفناش نجهّز المشاركة. جرّب تاني.');}return false}
+ if(intent!==share69Intent251)return false;const now=activeBooking112(id);
+ if(active!=='details'||detail!==id||!now||!trip81CanAct(id)||window.safirRevisionPending50?.()||JSON.stringify([snapshot115(now),trip81Norm(trip72State(now))])!==before){share69Status(id,'idle');return notice('اختياراتك اتغيّرت. افتح المشاركة للرحلة الحالية تاني.')}
+ share69Status(id,'idle');module.open(now,selection);return false
+}
 async function share69Copy(id,reviewedCaption=null,scope=null){if(window.safirRevisionPending50?.())return false;
  const o=activeBooking112(id),msg=o&&share69Verified(o,reviewedCaption);if(!msg)return notice('العرض غير متاح حاليًا للمشاركة');
  const ok=await share69CopyStart(o,msg,scope);if(!share69StillCurrent(o,msg,scope)){share69Report(id,'الاختيار اتغير أثناء النسخ؛ انسخ الكابشن الحالي من جديد.',scope);return false}if(ok)share69Report(id,'تم نسخ الكابشن الحالي والرابط',scope);else{share69ManualText(msg,scope);share69Report(id,'النسخ الآلي لم يتأكد؛ حدد النص وانسخه يدويًا.',scope)}return ok
