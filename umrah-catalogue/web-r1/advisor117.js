@@ -174,6 +174,53 @@ function page(){
  content='<h3>البرامج اللي تناسبك</h3><p>'+esc(needLine())+'</p><button type="button" class="minor" onclick="advisor117.edit240()">عدّل اختياراتك</button><small>من عروض الكتالوج النشطة، لا يعني الترشيح وجود مقاعد مؤكدة. '+(r.target?'المقارنة السعرية داخل نفس المدة؛ تبدأ بمدة '+esc(daysLabel122(r.target))+'.':'')+'</small>'+(!r.matches.length?'<p class="notice">ملقيناش برنامج فيه كل اللي طلبته. جرّب تعدّل اختيارك أو اطلب مساعدة من فريقنا.</p>'+suggestionMarkup180():r.groups?r.groups.map(g=>'<section><h3>'+esc(daysLabel122(g.days))+' · أسعار لنفس المدة</h3>'+g.rows.map(x=>renderCard(x)).join('')+'</section>').join(''):r.matches.map(x=>renderCard(x)).join(''))+((r.alternatives||[]).length?'<section class="card"><h3>بدائل منفصلة أو محتاجة تأكيد</h3><small>دي مش مطابقة لكل الشروط أو الميزانية الكاملة، ولا داخلة في ترتيب الأرخص.</small>'+r.alternatives.map(x=>renderCard(x,true)).join('')+'</section>':'')+(p.all||r.count>3||r.alternativeCount>3||r.count>r.matches.length?'<button class="full minor" onclick="advisor117.showAll231()">'+(p.all?'اعرض أول 3 ترشيحات':'اعرض كل النتائج')+'</button>':'')+'<button class="full minor" onclick="advisor117.share231()">شارك المعايير العامة (بدون الأعمار واحتياج الحركة)</button>'+(deviceAllowed240()&&p.budget!==''?'<button type="button" class="full minor" onclick="advisor117.saveChoice240()">احفظ اختياراتي العامة على الجهاز</button>':'')+'<input id="advShare231" hidden readonly aria-label="رابط البحث العام"><button class="full minor" onclick="advisor117.ask()">اسأل فريقنا عن بديل</button><button class="full minor" onclick="advisor117.watch()">بلغني عند ظهور برنامج مشابه</button><small>المتابعة حسب الفلاتر المتاحة في أداة التنبيه، مش كل تفاصيل المستشار.</small>'+(draft?'<section id="advDraft117" class="card"><h3>راجع رسالة الاستفسار</h3><textarea readonly rows="8" aria-label="مسودة رسالة قبل فتح واتساب">'+esc(draft.text)+'</textarea><small>الرسالة مش هتتبعت لوحدها؛ تقدر تعدّلها جوه واتساب.</small><button class="primary full" onclick="advisor117.'+(draft.id?'open()':'openAsk()')+'">اختار طريقة التواصل</button></section>':'')}
  const labels=['مسافر مع مين؟','الميزانية','موعد السفر','المطار وأهم حاجة عندك','الترشيحات'];const stages='<ol class="advStages218" aria-label="مراحل اختيار الرحلة">'+labels.map((x,i)=>'<li '+(i===step?'aria-current="step"':'')+' data-stage218="'+(i<step?'done':i===step?'current':'pending')+'"><b>'+esc(x)+'</b><small>'+(i<step?'تم':i===step?'الخطوة الحالية':'متبقية')+'</small></li>').join('')+'</ol>';return head('خلينا نساعدك')+'<section class="adv117 card">'+stages+'<div class="advProgress117" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+(step+1)+'" aria-label="خطوة '+(step+1)+' من 5">'+[0,1,2,3,4].map(i=>'<i '+(i<=step?'class="on"':'')+'></i>').join('')+'</div><small>خطوة '+(step+1)+' من 5</small><h2>'+['مين هيسافر؟','هنحسبها معاك','إمتى؟','المطار وأهم حاجة عندك','اختياراتك'][step]+'</h2>'+content+'<div class="actions"><button onclick="advisor117.backStep()">رجوع</button>'+(step<4?'<button class="primary" onclick="advisor117.next()">التالي</button>'+(touched?'<button class="minor" type="button" onclick="advisor117.reset()">ابدأ من جديد</button>':''):'<button onclick="advisor117.reset()">ابدأ من جديد</button>')+'</div></section>';
 }
+/* R296: expose only the existing deterministic public advisor/offer actions.
+ * No alteration of the current guided advisor state, no privileged API. */
+function chatSearch296(raw){
+ if(window.SafirControl81&&!window.SafirControl81.fresh())return {error:'البيانات بتتحدث دلوقتي. جرّب تاني قبل ما تختار.'};
+ const c=safeSpec231(raw);
+ if(raw?.budget!==undefined&&c.budget===undefined)return {error:'راجع مبلغ الميزانية بالجنيه.'};
+ if(c.budget!==undefined&&!c.basis)return {error:'الفلوس دي للفرد ولا إجمالي الأسرة؟'};
+ if(c.basis==='total'&&!c.adults)return {error:'كام بالغ مسافر معاك عشان أحسب إجمالي الميزانية؟'};
+ if(raw?.origin&&!c.origin)return {error:'المطار ده محتاج اختيار مباشر من البحث؛ مش هنغيّر المطار من عندنا.'};
+ if(raw?.season&&!c.season)return {error:'حدد الموسم من البحث، عشان ما نبدّلش الموعد المطلوب.'};
+ const n=c.adults||1,r=c.room??0;
+ if(!c.adults&&r!==0)return {error:'كام بالغ مسافر معاك عشان نحدد التسكين الخاص؟'};
+ if(!validRoom139(r,n))return {error:trip72Occupancy114({r,a:n})};
+ const x={...blank(),party:n===1?'فرد':'أسرة',adults:n,room:r,budget:c.budget!==undefined?String(c.budget):'',basis:c.basis||'person',season:c.season||'',from:c.from||'',to:c.to||'',airport:c.origin==='القاهرة'?'cairo':c.origin?'borg':'',priority:c.priority||'price',duration:c.duration||0,airportMode:c.airportMode||'required',dateMode:c.dateMode||'required',kids:c.kids||0,babies:c.babies||0,install:c.install===true,hotel:c.hotel||'',company:c.company||'',destination:c.destination||'',all:true};
+ const m=match(data(),x,rules());if(m.error)return {error:m.error};
+ return {matches:m.matches.map(v=>v.o.id),alternatives:m.alternatives.map(v=>v.o.id),room:r,n, note:'الأسعار للفرد في '+roomPriceLabel114(r).replace('سعر الفرد في ','')+'؛ '+(c.basis==='total'?'الترشيح على إجمالي البالغين اللي اخترته. ':'')+'التوافر والتكلفة النهائية عند الاستفسار.'};
+}
+function chatCard296(id,r=0){
+ if(!/^[A-Za-z0-9_-]{1,120}$/.test(id)||![0,1,2].includes(r)||window.SafirControl81&&!window.SafirControl81.fresh())return null;
+ const o=activeBooking112(id);if(!o||!rules().eligible(o)||rules().hidden(o)||!Number.isFinite(o.prices?.[r])||o.prices[r]<=0||DurationPrice119.currency(o)!=='EGP')return null;
+ const a=window.SafirArtModel238?.(o,r),image=window.SafirTripPhoto235?.(o);if(!a||typeof image!=='string'||!/^card-photos234\/\d{3}\.webp$/.test(image))return null;
+ const num=window.SafirProgramReference173?.display?.(o)||'';
+ return {id,title:a.title,company:companyName(o),logo:verifiedLogo105(o.company,o.license),number:num,hotel:o.hotel||'',madina:o.madina||'',date:a.date,duration:a.duration,airport:o.airport||'',price:a.price,per:o.prices[r],basis:a.basis,install:o.installments===true,image,url:publicTripURL49(o),caution:priceCaution95(o)||''};
+}
+function chatAction296(action,id,r=0,ensure=false){
+ const c=chatCard296(id,r);if(!c)return null;
+ if(action==='details'){window.SafirCardOpen235?.(id,r);return true}
+ if(action==='favorite'){if(!ensure||!fav.includes(id))toggleState121(id,true);return fav.includes(id)}
+ if(action==='compare'){if(!pair.includes(id))toggleState121(id,false);return pair.includes(id)}
+ if(action==='inquiry'){openBooking112(id);return true}
+ if(action==='image'){share69Open(id);return true}
+ return null;
+}
+function chatCalculation296(id,c={},install=false){
+ const o=activeBooking112(id);if(!o||window.SafirControl81&&!window.SafirControl81.fresh())return {error:'محتاجين نراجع بيانات البرنامج الحالية.'};
+ const a=Number(c.adults),r=Number.isInteger(c.room)?c.room:0;
+ if(!Number.isInteger(a)||a<1||a>50)return {error:'كام بالغ مسافر معاك؟'};
+ if(!validRoom139(r,a))return {error:trip72Occupancy114({r,a})};
+ if(!chatCard296(id,r))return {error:'سعر التسكين ده مش متاح للحساب.'};
+ const s=trip81Norm({r,a,c:0,i:0,pay:install?'installment':'ask',quote:trip72Price(o,r),fromLink:false}),f=trip81Family(o,s);
+ if(f.adult===null)return {error:'محتاجين نراجع سعر الغرفة.'};
+ const x={room:r,a,total:f.adult,per:f.n,note:'حساب البالغين فقط، '+roomPriceLabel114(r).replace('سعر الفرد في ','')+'؛ مش إجمالي حجز مؤكد.'};
+ if(install){const t=installmentTerms137(o,s);if(t)x.terms={down:t.down,left:t.left,regular:t.regular,last:t.last,months:t.months};else x.installUnavailable=true}
+ return x;
+}
+function chatCompareLink296(ids,r=0,a=1){if(!Array.isArray(ids)||ids.length!==2||ids[0]===ids[1]||!ids.every(id=>chatCard296(id,r)))return '';const u=new URL('https://safiralharamain.com/umrah-catalogue/web-r1/');u.searchParams.set('compare',ids.join(','));u.searchParams.set('room',String(r));u.searchParams.set('adults',String(Number.isInteger(a)&&a>=1&&a<=50?a:1));return u.href}
+window.SafirAdvisor296Catalog=Object.freeze({parse(raw,service='umrah'){return window.SafirSentence231.parse(raw,{names:names231(),service})},search:chatSearch296,card:chatCard296,action:chatAction296,calculate:chatCalculation296,compareLink:chatCompareLink296});
 return {blank,validate,match,near,airportOf,page,start,reset,resumeStatus,edit240,saveChoice240,forgetChoice240,restoreChoice240,resumeMarkup240,set,next,backStep,details,preview,open,ask,watch,openAsk,applySuggestion,suggestions180,priorityEvidence180,readSentence231,setSentence231,clearSentence231,applySentence231,restoreSentence231,showAll231,share231,setMinor236,toggleResult236};
 })();
 function advisor117Page(){return advisor117.page()}

@@ -82,6 +82,7 @@ function parse(raw,opts={}){
  for(const v of [...destinations].sort((a,b)=>b.length-a.length)){const re=new RegExp('(?<![\\p{L}\\p{N}])(?:ل|الى|في|وجهه\\s+)?'+escRE(norm(v))+'(?![\\p{L}\\p{N}])','gu');if(re.test(work)){add('destination',v);work=work.replace(re,' ')}}
  take('season',season.map(v=>[v,[v]]));
  take('room',[[0,['رباعي']],[1,['ثلاثي']],[2,['ثنائي','مزدوج']]]);
+ take('install',[[true,['بالتقسيط','تقسيط','قسط','اقساط']]]);
  take('basis',[['person',['للفرد','لكل فرد','لكل شخص','للشخص']],['total',['للاسرة','للاسره','للمجموعه','اجمالي','للكل','للاتنين','للشخصين']]])
  work=work.replace(/(?<![\p{L}\p{N}])(?:انا\s+و(?:مراتي|زوجتي|جوزي|زوجي)|ل?شخصين|ل?فردين|ل?اتنين\s+بالغين)(?![\p{L}\p{N}])/gu,()=>{add('adults',2);return ' '});
  if(criteria.service==='umrah'||!criteria.service)work=work.replace(/(?<![\p{L}\p{N}])(?:و)?(?:عايزين\s+|عاوزين\s+|عايز\s+|عاوز\s+)?فندق\s+قريب\s+(?:من\s+)?الحرم(?![\p{L}\p{N}])/gu,()=>{add('priority','near');return ' '});
@@ -91,14 +92,14 @@ function parse(raw,opts={}){
  const dateOk=s=>/^\d{4}-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
  work=work.replace(/(?<![\p{L}\p{N}])(?:من\s+)?(\d{4}-\d\d-\d\d)(?:\s+(?:الي|حتي|لحد)\s+(\d{4}-\d\d-\d\d))?(?![\p{L}\p{N}])/gu,(m,a,b)=>{if(dateOk(a)&&(!b||dateOk(b)&&a<=b)){add('from',a);add('to',b||a)}else note('تاريخ غير صحيح.');return ' '});
  for(let i=0;i<months.length;i++){const re=new RegExp('(?<![\\p{L}\\p{N}])(?:شهر\\s+)?'+months[i]+'(?:\\s+(20\\d{2}))?(?![\\p{L}\\p{N}])','gu');work=work.replace(re,(m,y)=>{const mm=String(i+1).padStart(2,'0');const today=new Date(),year=y?+y:today.getUTCFullYear()+(i<today.getUTCMonth()?1:0);if(!y)criteria.yearReview=true;add('from',year+'-'+mm+'-01');add('to',year+'-'+mm+'-'+new Date(Date.UTC(year,i+1,0)).getUTCDate());return ' '})}
- const money=/(?<![\p{L}\p{N}])(?:في\s+حدود|حدود|حد\s+اقصي|(?:ب)?ميزانيه|ميزانيتي|معانا|معايا|لحد|اقل\s+من|حتي)\s*(\d[\d,]*(?:\.\d{1,2})?)\s*(الف|الاف)?(?:\s*(?:جنيه|جنيهات|ج\.م))?(?![\p{L}\p{N}])/gu;
+ const money=/(?<![\p{L}\p{N}])(?:و)?(?:في\s+حدود|حدود|حد\s+اقصي|(?:ب)?ميزانيه|ميزانيتي|معانا|معايا|لحد|اقل\s+من|حتي)\s*(\d[\d,]*(?:\.\d{1,2})?)\s*(الف|الاف)?(?:\s*(?:جنيه|جنيهات|ج\.م))?(?![\p{L}\p{N}])/gu;
  work=work.replace(money,(m,v,s)=>{if(v.includes(',')&&!/^\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?$/.test(v)){note('راجع مبلغ الميزانية.');return ' '}const x=Number(v.replace(/,/g,''))*(s?1000:1);if(Number.isSafeInteger(x)&&x>0&&x<=100000000)add('budget',x);else note('راجع مبلغ الميزانية.');return ' '});
  if(criteria.budget!==undefined&&!criteria.basis)note('حدد الميزانية للفرد ولا إجمالي الأسرة.');
  if(criteria.service===undefined)criteria.service=opts.service||(criteria.destination&&!['مكة','المدينة'].includes(criteria.destination)?'domestic':'umrah');
  if(criteria.service==='umrah'&&criteria.destination&&!['مكة','المدينة'].includes(criteria.destination))note('الوجهة مش مكة أو المدينة؛ اختار الخدمة المناسبة.');
  if(criteria.service==='domestic'&&criteria.season)note('اختار موعد ميلادي للرحلات الداخلية.');
  if(/(?:مش|بدون|غير|لا)\s/.test(work))note('في شرط نفي محتاج تحديد يدوي.');
- let remainder=work.replace(/[؟?،,.;:!\-]/g,' ').replace(/(?<![\p{L}\p{N}])(?:انا|عايزين|عاوزين|وعايزين|وعاوزين|عايز|عاوز|محتاج|ابحث|ادور|دور|عن|في|من|الي|ل|على|علي|رحله|رحلات|برنامج|فنادق|فندق|شركه|اشخاص|مصر|بالجنيه|جنيه|مصري|في حدود|و|ب|السفر)(?![\p{L}\p{N}])/gu,' ').replace(/\s+/g,' ').trim();
+ let remainder=work.replace(/[؟?،,.;:!\-]/g,' ').replace(/(?<![\p{L}\p{N}])(?:انا|عايزين|عاوزين|وعايزين|وعاوزين|عايز|عاوز|وعايز|وعاوز|اسافر|نسافر|محتاج|ابحث|ادور|دور|دورلي|هاتلي|وريني|عن|في|من|الي|ل|على|علي|رحله|رحلات|برنامج|فنادق|فندق|شركه|اشخاص|مصر|بالجنيه|جنيه|مصري|في حدود|و|ب|السفر)(?![\p{L}\p{N}])/gu,' ').replace(/\s+/g,' ').trim();
  if(remainder)note('في كلمات أو شروط محتاجة توضيح: '+remainder.slice(0,120));
  return {criteria,issues,complete:!issues.length,found};
 }
