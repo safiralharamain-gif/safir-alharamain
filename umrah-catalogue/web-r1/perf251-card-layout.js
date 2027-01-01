@@ -87,7 +87,7 @@ if(typeof oldDetails==='function')W.details=function(o){
  if(head&&summary){
   const n=trip72State(o).r,box=D.createElement('div');box.className='safirDetailPhoto235 safirCard235 safirDetailArt237';box.dataset.safirTone238=String(tone238(o));box.dataset.offer234=o.id;
   box.innerHTML='<div class="safirCardArt234"><div class="shopArtwork110">'+photo(o)+discountRibbon237(o)+summaryArt(o,n)+'</div>'+actions(o)+'</div><small class="safirDetailArtCaption237"><a href="'+E(asset(o))+'" target="_blank" rel="noopener">شوف الصورة كاملة</a></small>';
-  const heroTitle=box.querySelector('.safirCardSummary234 strong');heroTitle?.setAttribute('role','heading');heroTitle?.setAttribute('aria-level','1');
+  const heroTitle=box.querySelector('.safirCardSummary234 strong');if(heroTitle){const h=D.createElement('h1');h.textContent=heroTitle.textContent;for(const a of heroTitle.attributes)h.setAttribute(a.name,a.value);heroTitle.replaceWith(h)}
   const heroPrice=box.querySelector('.safirPrice235'),heroRoom=box.querySelector('.safirCardSummary234>small:not(.safirCardRibbon234)');
   const oldPrice=summary.querySelector('[data-detail-price219]'),oldRoom=summary.querySelector('[data-detail-room219]');
   if(heroPrice&&oldPrice){heroPrice.setAttribute('data-detail-price219','');heroPrice.setAttribute('aria-live','polite');heroPrice.textContent=oldPrice.textContent}

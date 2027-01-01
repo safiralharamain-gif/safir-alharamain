@@ -130,7 +130,23 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
 
 /* R77: titles follow the current public view; do not touch URL or OG metadata. */
 (()=>{'use strict';
- const HOME='سفير | برامج العمرة والخدمات السياحية',BRAND=' | سفير الحرمين';
+ const HOME='سفير | برامج العمرة والخدمات السياحية',BRAND=' | سفير الحرمين',ROOT='https://safiralharamain.com/umrah-catalogue/web-r1/';
+ const headKeys=['og:title','og:description','og:url','og:image','og:image:type','og:image:width','og:image:height','og:image:alt','twitter:title','twitter:description','twitter:image'];
+ const attr=k=>k.startsWith('og:')?'property':'name',find=k=>document.querySelector('meta['+attr(k)+'="'+k+'"]'),orig=Object.fromEntries(headKeys.map(k=>[k,find(k)?.content??null]));
+ const canon=document.querySelector('link[rel="canonical"]'),homeCanonical=canon?.href||ROOT;
+ function set(k,v){let el=find(k);if(v==null){el?.remove();return}if(!el){el=document.createElement('meta');el.setAttribute(attr(k),k);document.head.append(el)}if(el.content!==v)el.content=v}
+ function restoreMeta(){if(canon&&canon.href!==homeCanonical)canon.href=homeCanonical;for(const k of headKeys)set(k,orig[k])}
+ function programMeta(o,t){
+  if(!o||!/^[A-Za-z0-9_-]{1,120}$/.test(o.id||'')){restoreMeta();return}
+  const clean=x=>String(typeof safePublicText100==='function'?safePublicText100(x):x??'').trim().slice(0,120);
+  const url=ROOT+'?trip='+encodeURIComponent(o.id);if(canon&&canon.href!==url)canon.href=url;
+  const desc=[clean(companyName(o)),clean(o.period||o.start),clean(o.hotel)?'مكة: '+clean(o.hotel):'',clean(o.madina)?'المدينة: '+clean(o.madina):'','شوف باقي التفاصيل على سفير.'].filter(Boolean).join(' | ').slice(0,280);
+  const pinned=window.SafirTripPreview204?.image?.(o),photo=window.SafirStableTripPhoto235?.(o.id),valid=typeof photo==='string'&&/^card-photos234\/\d{3}\.webp$/.test(photo);
+  const hd=valid&&window.SafirCardPhotoHD253?.[photo],candidate=typeof hd==='string'&&/^card-photos253-hd\/\d{3}\.webp$/.test(hd)?hd:photo;
+  const image=pinned||(valid?ROOT+candidate:orig['og:image']),type=pinned||!valid?'image/jpeg':'image/webp';
+  const values={'og:title':t,'og:description':desc,'og:url':window.SafirTripPreview204?.url?.(o)||url,'og:image':image,'og:image:type':type,'og:image:width':type==='image/jpeg'?'1200':null,'og:image:height':type==='image/jpeg'?'630':null,'og:image:alt':'عمرة مع سفير الحرمين','twitter:title':t,'twitter:description':desc,'twitter:image':image};
+  for(const k of headKeys)set(k,values[k]??null)
+ }
  function title(){if(typeof active==='undefined')return;let t=HOME;
   if(active==='details'){const o=typeof activeBooking112==='function'&&activeBooking112(detail);t=o?String(o.title||'تفاصيل رحلة العمرة').trim().slice(0,120)+BRAND:(window.SafirControl81&&!window.SafirControl81.fresh()?'جاري التحقق من البرنامج':'برنامج غير متاح')+BRAND}
   else if(active==='firm')t=(window.SafirCompanyPage200?.byKey(chosenFirm)?.name||'الشركة غير متاحة')+BRAND;
@@ -138,7 +154,8 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
   else if(active==='compare')t='سلة المقارنة'+BRAND;
   else if(active==='home'&&typeof airport==='string'&&airport.trim())t='برامج العمرة من '+airport.trim().slice(0,70)+BRAND;
   else if(active==='fav')t='الرحلات المفضلة'+BRAND;
-  if(document.title!==t)document.title=t
+  if(document.title!==t)document.title=t;
+  if(active==='details')programMeta(typeof activeBooking112==='function'&&activeBooking112(detail),t);else restoreMeta();
  }
  let pending=false;function schedule(){if(pending)return;pending=true;queueMicrotask(()=>{pending=false;title()})}
  function start(){const p=document.getElementById('page');if(!p)return;const obs=new MutationObserver(schedule);obs.observe(p,{childList:true,subtree:true});obs.observe(document.body,{attributes:true,attributeFilter:['data-view']});window.addEventListener('popstate',schedule);window.addEventListener('pageshow',schedule);schedule()}
