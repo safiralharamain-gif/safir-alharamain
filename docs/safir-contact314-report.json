@@ -1,0 +1,23 @@
+{
+  "before": "office selected, Ahmed first visible",
+  "after": "owner selected",
+  "viewports": [
+    390,
+    1440
+  ],
+  "hotelProfiles": [
+    "makkah/snood-al-rayyan",
+    "makkah/maysan-al-maqam",
+    "madinah/jawharat-al-rasheed"
+  ],
+  "programNumberCases": 738,
+  "logoCases": 712,
+  "uniqueVerifiedLogoFiles": 29,
+  "programsWithoutVerifiedLogo": 13,
+  "publicServiceForms": 12,
+  "additionalForms": [
+    "detailed umrah photo enquiry",
+    "store enquiry"
+  ],
+  "actualSends": 0
+}

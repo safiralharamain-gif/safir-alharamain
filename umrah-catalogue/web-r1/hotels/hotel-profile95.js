@@ -384,7 +384,7 @@ function hotelInquiry122(o,r,m,url,firm){
   const update=registry=>{const c=registry.list.find(x=>x.id===select.value);if(c&&/^201[0125][0-9]{8}$/.test(c.wa))wa.href='https://wa.me/'+c.wa+'?text='+encodeURIComponent(draft.value);else wa.removeAttribute('href')};
   hotelContacts180().then(registry=>{if(!details.isConnected)return;
    for(const c of registry.list)select.append(new Option(c.label+' · '+c.phone,c.id));
-   select.value=registry.office.id;update(registry);select.addEventListener('change',()=>update(registry));contactArea.hidden=false;
+   select.value=registry.owner.id;update(registry);select.addEventListener('change',()=>update(registry));contactArea.hidden=false;
   }).catch(()=>{if(details.isConnected)status.textContent='تعذر تحميل جهات التواصل. يمكنك نسخ الاستفسار أو فتح البرنامج للتواصل.'});
   wa.addEventListener('click',event=>{if(!valid()||!wa.hasAttribute('href')){event.preventDefault();status.textContent='حدّث اختياراتك قبل التواصل.'}});
   details.append(note,draft,contactArea,copy,link,status);
