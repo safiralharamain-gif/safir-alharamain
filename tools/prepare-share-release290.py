@@ -20,7 +20,10 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--chrome',required=True);p.add_argument('--expected-feed-sha',required=True)
 p.add_argument('--write-review-art',action='store_true');p.add_argument('--fixture-feed',type=Path);p.add_argument('--plan',type=Path)
+p.add_argument('--refresh-title',action='append',default=[],help='Review and rebuild only the title text for this exact unchanged approved offer; preserve photo, price, identity and other layout data.')
 a=p.parse_args()
+if a.fixture_feed and a.refresh_title:raise SystemExit('Title review requires the real approved feed')
+if len(set(a.refresh_title))!=len(a.refresh_title):raise SystemExit('Duplicate title-review ID')
 if a.fixture_feed and a.write_review_art:raise SystemExit('Synthetic or alternate feed is dry-run only')
 feed_path=a.fixture_feed or P/'data.js';raw=feed_path.read_bytes();data_sha=sha(raw)
 if data_sha!=a.expected_feed_sha:raise SystemExit('Approved feed SHA mismatch; do not generate')
@@ -88,10 +91,16 @@ for o in feed['offers']:
  # Some existing cards intentionally use approved original-photo variant.
  # Keep unchanged exact previous assignment when no explicit new design.
  same=old and op and old['identityPin']==fixed['identityPin'] and old['pricePin']==fixed['pricePin'] and old.get('quad')==m['quad'] and oldlogos.get(id)==logos.get(id)
+ if id in a.refresh_title:
+  if not same or not isinstance(m.get('title'),str) or m['title']==old.get('title') or not m['title'].strip():raise SystemExit('Refuse non-title or unchanged review for '+id)
+  m={**old,'title':m['title'],'reviewedTitle313':True};rebuild.append(id);out.append(m);continue
  if same and not o.get('designPhoto'):m=old
  if same and old.get('file')==m.get('file'):accepted[id]=op
- else:rebuild.append(id)
+ else:
+  m={**m,'reviewedTitle313':True}
+  rebuild.append(id)
  out.append(m)
+if set(a.refresh_title)-set(rebuild):raise SystemExit('Missing reviewed title IDs')
 plan={'schema':1,'dataSha256':data_sha,'programs':out,'rebuildIds':rebuild,'logos':logos,'retainedCount':len(accepted)}
 if a.plan:a.plan.write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'programs':len(out),'rebuild':rebuild,'retained':len(accepted),'verifiedLogos':len(logos),'writes':a.write_review_art},ensure_ascii=False))

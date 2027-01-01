@@ -105,12 +105,16 @@
     },
     {
       "pack": "perf251-card-layout.js",
-      "sha256": "86ae7dc967bf7ce8f5f58e1fb4cc3bba613b16cb2b50b327b1827c436b07394b",
+      "sha256": "f7f20c2a9514ab1bbf8678e31544f5cde3ad801f378426c96c16f8d3e7ddb9fb",
       "defer": true,
       "sources": [
         {
+          "path": "program-art-title313.js",
+          "sha256": "baa4d1628743de18c8bce30f6e892d60fbb29dbf4620263b45b2bd71910b6839"
+        },
+        {
           "path": "cards234.js",
-          "sha256": "7067856d762ba403faff6601db19af16835525c143583bbd917461731a4876bb"
+          "sha256": "7c7d14aa8077447d34bd619ed04ec99c225117f0dce0d4dd33a0dac9f0087637"
         },
         {
           "path": "layout238.js",

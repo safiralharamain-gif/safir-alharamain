@@ -12,41 +12,7 @@ W.SafirTripPhoto235=asset;
 function ribbon(o){const r=W.programThumb106?.ribbonStatus195(o);if(!r)return '';let l=r.text;if(['near','travel'].includes(r.kind))l=l.replace(/ على السفر$/,'');return '<small class="safirCardRibbon234" data-program-ribbon195="'+E(r.kind)+'" title="'+E(r.title)+'">'+E(l)+'</small>'}
 function discountRibbon237(o){try{const api=W.SafirDiscount237;if(!api||typeof api.ownerOffer!=='function'||api.ownerOffer(o))return '';const status=api.publicStatus(o);return status?.eligible===true&&status.ribbon==='يوجد خصم'?'<span class="safirDiscountRibbon237" aria-label="يوجد خصم">يوجد خصم</span>':''}catch(_){return ''}}
 function photo(o){return '<div class="safirCardPhoto234"><img src="'+E(asset(o))+'" alt="صورة العمرة" loading="lazy" decoding="async"></div>'}
-const asciiDigits238=x=>String(x).replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)-(c.charCodeAt(0)>=1776?1776:1632)));
-const normTitle238=x=>asciiDigits238(x).normalize('NFKC').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/\s+/g,' ').trim();
-const escRE238=s=>String(s).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function cleanTitle238(o,m){
- const original=String(m.title||'برنامج عمرة').trim();let trip=original;
- const hotel=String(m.makkah||'').trim(),hotelKnown=hotel&&!/^(?:الفندق\s+)?(?:غير محدد|غير معلن|غير معروف|لم يُ?علن|بدون مبيت)$/.test(hotel);
- // Match only an explicitly published identical date; never erase a conflicting date or a date range.
- function stripExact(pattern,range=false){
-  const normalized=asciiDigits238(trip),re=new RegExp('(?:^|[\\s·،–—|:])('+pattern+')(?=$|[\\s·،–—|:])','g');let match,spans=[];
-  while((match=re.exec(normalized))){const at=match.index+match[0].indexOf(match[1]),before=normalized.slice(0,at),after=normalized.slice(at+match[1].length);
-   if(range&&(/(?:\d\s*[-–—]\s*|(?:من|إلى|لغاية|حتى)\s+)$/u.test(before)||/^(?:\s*[-–—]\s*\d{1,2}(?:\s*[-/]\s*\d|\s+(?:يناير|فبراير|مارس|أبريل|ابريل|مايو|يونيو|يوليو|أغسطس|اغسطس|سبتمبر|أكتوبر|اكتوبر|نوفمبر|ديسمبر))|\s+(?:إلى|لغاية|حتى)\s+\d)/u.test(after)))continue;
-   spans.push([at,at+match[1].length])
-  }
-  for(const [a,b] of spans.reverse())trip=trip.slice(0,a)+' '+trip.slice(b);
- }
- if(typeof o.start==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(o.start)&&m.date){
-  const d=new Date(o.start+'T00:00:00Z');
-  if(Number.isFinite(+d)&&d.toISOString().slice(0,10)===o.start){
-   const year=d.getUTCFullYear(),day=d.getUTCDate(),month=d.getUTCMonth()+1,monthWord=new Intl.DateTimeFormat('ar-EG',{month:'long',timeZone:'UTC'}).format(d);
-   const dd='0?'+day,mm='0?'+month,y=''+year;
-   stripExact('(?:'+y+'[-/]'+mm+'[-/]'+dd+'|'+dd+'[-/]'+mm+'(?:[-/]'+y+'|(?![-/]\\d))|'+dd+'\\s+'+escRE238(monthWord)+'(?:\\s+'+y+'|(?!\\s+\\d{4})))',true);
-  }
- }
- if(Number.isInteger(o.days)&&o.days>0){stripExact(String(o.days)+'\\s*(?:أيام|ايام|يوم(?:ًا|ا)?)(?!\\s*وليل)',false)}
- if(hotelKnown){
-  const key=normTitle238(hotel);
-  // Replace whole hotel suffix, including a short explicit suffix such as "أبراج" when the
-  // authoritative hotel field contains the full matching name. Never infer a different hotel.
-  const split=trip.split(/\s*[·–—|]\s*|\s+-\s+/);
-  if(split.length>1){const last=normTitle238(split.at(-1));if(last&&last.length>=4&&key.startsWith(last+' '))split.pop();trip=split.filter((part,i)=>i===0||normTitle238(part)!==key).join(' · ')}
-  if(normTitle238(trip).endsWith(key)){for(let i=0;i<trip.length;i++)if((i===0||/[\s·–—|:]/.test(trip[i-1]))&&normTitle238(trip.slice(i))===key){trip=trip.slice(0,i);break}}
- }
- trip=trip.replace(/\s*([·–—|])\s*(?=[·–—|])/g,' ').replace(/^[\s·–—|:-]+|[\s·–—|:-]+$/g,'').replace(/\s+/g,' ').trim()||'برنامج عمرة';
- return {original,trip,hotel:hotelKnown?hotel:''}
-}
+const cleanTitle238=(o,m)=>W.SafirCleanProgramTitle313(o,m);
 W.SafirArtModel238=(o,r=0)=>{const m=W.programThumb106.model(o,r,{format:fmt}),c=cleanTitle238(o,m);return {title:c.trip,hotel:c.hotel,date:m.date||m.period,duration:m.days,price:priceDisplay106(o,r),basis:roomPriceLabel114(r)}};
 function tinyHotel(o,field,r){
  const api=W.SafirHotelPhoto115,html=api?.compactVisual200(o,field,r);if(!html||!html.includes('data-exact-photo200="1"'))return '';

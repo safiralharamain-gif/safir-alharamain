@@ -71,7 +71,11 @@ def render(o):
  makkah=known(o['makkah']);madina=known(o['madina']);company=known(o['company'])
  if company=='أصل المقام - سفير الحرمين':company='أصل المقام'
  stamp=verified_stamp(o['id']) if company and company!='أصل المقام' else None
+ # A confirmed no-flight qualifier has its own line, rather than breaking the title across parentheses.
+ qualifier='بدون طيران' if title.endswith('(بدون طيران)') else ''
+ if qualifier:title=title.removesuffix('(بدون طيران)').strip() or 'برنامج عمرة'
  rows=[(title,42,True,INK,7)]
+ if qualifier:rows.append((qualifier,25,True,GOLD,5))
  if date:rows.append((date,30,True,GOLD,5))
  if duration:rows.append((duration,27,True,INK,6))
  if makkah:rows.extend([('مكة المكرمة',20,False,GOLD,1),(makkah,29,True,INK,5)])

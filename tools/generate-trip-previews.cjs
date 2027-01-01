@@ -22,8 +22,9 @@ function known(v){const s=publicText(v);return s&&!/^(?:[-—–]+|غير\s|لم
 function date(s){if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return '';const t=Date.parse(s+'T00:00:00Z');if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==s)return '';let [y,m,d]=s.split('-').map(Number);return d+' '+MONTHS[m-1]+' '+y}
 function days(v){return Number.isInteger(v)&&v>0&&v<=365?v===1?'يوم واحد':v===2?'يومان':v+' '+(v<=10?'أيام':'يومًا'):''}
 function safeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function metadata(o){const t=publicText(o.title)||'عمرة',label=/^برنامج(?:\s|$)/.test(t)?t:'برنامج '+t,company=known(o.company),when=date(o.start)||known(o.period),facts=DateFacts276.dates(o),end=date(facts.end);
- const title=[label,when].filter(Boolean).join(' | '),desc=[numbers269.number(o)?'رقم البرنامج: '+numbers269.number(o):'',company,when?'السفر حسب الإعلان: '+when:'',end?(facts.source==='period'?'العودة حسب الإعلان: ':'العودة: ')+end:'',days(o.days),DateFacts276.dateDurationIssue(o),known(o.hotel)?'مكة حسب الإعلان: '+known(o.hotel):'',known(o.madina)?'المدينة حسب الإعلان: '+known(o.madina):'','افتح البرنامج لمعرفة الأسعار والتفاصيل الحالية.'].filter(Boolean).join(' · ');
+function metadata(o){const review=REVIEWED_TITLES313.get(o.id),reviewed=review&&review.identityPin===identityPin(o)&&review.pricePin===pricePin(o)&&validPinned(o,review.identityPin),t=publicText(reviewed?review.title:o.title)||'عمرة',label=/^برنامج(?:\s|$)/.test(t)?t:'برنامج '+t,company=known(o.company),when=date(o.start)||known(o.period),facts=DateFacts276.dates(o),end=date(facts.end);
+ const range=reviewed&&/[0-9٠-٩]{1,2}\s*[-–—]\s*[0-9٠-٩]{1,2}\s+(?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)/u.test(t);
+ const title=[label,range?'':when].filter(Boolean).join(' | '),desc=[numbers269.number(o)?'رقم البرنامج: '+numbers269.number(o):'',company,when?'السفر حسب الإعلان: '+when:'',end?(facts.source==='period'?'العودة حسب الإعلان: ':'العودة: ')+end:'',days(o.days),DateFacts276.dateDurationIssue(o),known(o.hotel)?'مكة حسب الإعلان: '+known(o.hotel):'',known(o.madina)?'المدينة حسب الإعلان: '+known(o.madina):'','افتح البرنامج لمعرفة الأسعار والتفاصيل الحالية.'].filter(Boolean).join(' · ');
  return {title,desc,company,when};
 }
 const PINNED_IMAGE={
@@ -58,6 +59,16 @@ if(fs269.existsSync(bulkPath269)){
   if(!ID.test(id)||!p||!/^([a-f0-9]{16})$/.test(p.identityPin)||!/^([a-f0-9]{16})$/.test(p.pricePin)||!Number.isFinite(p.quad)||p.quad<=0||p.number!==numbers269.number(id)||!/^([a-f0-9]{64})$/.test(p.sha256)||p.width!==1200||p.height!==630||p.path!==ROOT+'trip/'+id+'/preview-'+p.sha256.slice(0,16)+'.jpg')throw Error('Invalid artwork '+id);
   const data=fs269.readFileSync(path269.join(__dirname,'..',p.path.slice(1)));if(crypto269.createHash('sha256').update(data).digest('hex')!==p.sha256)throw Error('Artwork changed '+id);
   PINNED_IMAGE[id]=[p.identityPin,p.path,p.pricePin];
+ }
+}
+const REVIEWED_TITLES313=new Map();
+const titlePath313=path269.join(__dirname,'trip-art-models269.json');
+if(fs269.existsSync(titlePath313)){
+ const doc=JSON.parse(fs269.readFileSync(titlePath313,'utf8'));
+ if(doc.schema!==1||!Array.isArray(doc.programs))throw Error('Invalid art model');
+ for(const m of doc.programs)if(m.reviewedTitle313===true){
+  if(!ID.test(m.id)||typeof m.title!=='string'||!m.title.trim()||!PINNED_IMAGE[m.id]||PINNED_IMAGE[m.id][0]!==m.identityPin||PINNED_IMAGE[m.id][2]!==m.pricePin)throw Error('Reviewed title without matching image '+m.id);
+  REVIEWED_TITLES313.set(m.id,m);
  }
 }
 const GENERIC=ROOT+'media/og/safir.jpg';

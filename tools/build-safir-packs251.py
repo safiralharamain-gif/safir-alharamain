@@ -16,7 +16,7 @@ GROUPS=[
  ('compare',['request66.js','compare71.js','compare66.js'],False),
  ('home',['catalog-ui205.js','section-nav206.js','homepage-v1.js'],False),
  ('extras',['editorial-tips219.js','results-display223.js','shared-card223.js'],True),
- ('card-layout',['cards234.js','layout238.js'],True),
+ ('card-layout',['program-art-title313.js','cards234.js','layout238.js'],True),
 ]
 def pin(data):return sha256(data).hexdigest()[:16]
 def original_tag(name,defer):
