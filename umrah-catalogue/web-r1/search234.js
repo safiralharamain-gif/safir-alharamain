@@ -119,6 +119,7 @@ function attach(){
  $('market234').addEventListener('click',()=>go('market117Page'));
  $('custom234').addEventListener('click',()=>{if(apply())window.SafirRequest66?.startSearch234?.()});
 }
+document.addEventListener('safir-first-layout257',attach,{once:true});
 let rq=false;function queue(){if(rq)return;rq=true;requestAnimationFrame(()=>{rq=false;if(popup235&&!popup235.button.isConnected)closeOptions235();attach()})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue()},{once:true});else{new MutationObserver(queue).observe(document.body,{childList:true,subtree:true});queue()}
 })();

@@ -167,7 +167,7 @@ function compactHome(){
  // No controls are cloned and all existing links, IDs and click handlers are retained.
  const assist=page.querySelector('#homeSecondary73 .v1Assist');const inline=results.querySelector('.safirInlineAssist234');if(assist&&inline&&!assist.hidden)assist.hidden=true;
 }
-let queued=false;function run(){queued=false;compactHome();updateNav()}function queue(){if(!queued){queued=true;requestAnimationFrame(run)}}
+let queued=false;function run(){queued=false;compactHome();updateNav()}D.addEventListener('safir-first-layout257',run,{once:true});function queue(){if(!queued){queued=true;requestAnimationFrame(run)}}
 function install(){const page=D.getElementById('page'),nav=D.getElementById('nav');if(page)new MutationObserver(queue).observe(page,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});if(nav)new MutationObserver(queue).observe(nav,{childList:true});mq.addEventListener?.('change',queue);queue();if(typeof active==='string'&&active==='home'&&D.getElementById('results')?.querySelector('.shopResultsHead110')&&!D.getElementById('resultsOptions219')&&typeof showResults==='function')showResults()}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',install,{once:true});else install();
 })();

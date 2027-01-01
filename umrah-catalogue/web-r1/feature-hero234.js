@@ -132,6 +132,7 @@ d.addEventListener('pointerdown',()=>{keyboard=false},true);
 function release(){if(holding){holding=false;schedule()}}
 d.addEventListener('pointerup',release,true);d.addEventListener('pointercancel',release,true);window.addEventListener('blur',release);
 window.addEventListener('pageshow',refreshMotion);
+d.addEventListener('safir-first-layout257',setup,{once:true});
 let queued=false;const reconcile=()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;setup()})};
 new MutationObserver(reconcile).observe(d.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-brand234','class']});setup();
 })();

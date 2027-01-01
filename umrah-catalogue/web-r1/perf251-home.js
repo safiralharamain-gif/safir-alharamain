@@ -170,7 +170,7 @@ window.SafirV1Feedback216=function(change){
   featureRun();
  }
  motionQ.addEventListener?.('change',featureRun);d.addEventListener('visibilitychange',featureRun);
- let pending=false;function run(){pending=false;header();dock();services();shelves();entrance();featureCycle();}function queue(){if(!pending){pending=true;requestAnimationFrame(run)}}
+ let pending=false;function run(){pending=false;header();dock();services();shelves();entrance();featureCycle();}d.addEventListener('safir-first-layout257',run,{once:true});function queue(){if(!pending){pending=true;requestAnimationFrame(run)}}
 d.addEventListener('keydown',e=>{const m=d.getElementById('v1HeaderMenu');if(m?.open&&e.key==='Escape'){e.stopPropagation();m.open=false;m.querySelector('summary').focus()}},true);d.addEventListener('pointerdown',e=>{const m=d.getElementById('v1HeaderMenu');if(m?.open&&!m.contains(e.target))m.open=false});desktop.addEventListener('change',queue);new MutationObserver(queue).observe(d.body,{childList:true,subtree:true});queue();
 })();
 ;
