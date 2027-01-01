@@ -1,0 +1,135 @@
+/* Safir R238: shared semantic palette and readable typography, no data or art layout changes.
+ * Dark theme affects the surrounding UI, not the deliberately light illustrated card artwork.
+ * Fixed light artwork tokens are separate from theme-dependent text tokens. */
+:root {
+ --sf238-charcoal:#202b2b;
+ --sf238-white:#ffffff;
+ --sf238-beige:#f3eadb;
+ --sf238-champagne:#e2c594;
+ --sf238-page:#f8f9f6;
+ --sf238-surface:#ffffff;
+ --sf238-ink:#202b2b;
+ --sf238-muted:#505d59;
+ --sf238-accent:#795b2c;
+ --sf238-line:#c0c8c1;
+ --sf238-primary-bg:#795b2c;
+ --sf238-primary-ink:#ffffff;
+ --sf238-success-bg:#e5f2e8;
+ --sf238-success-ink:#21563a;
+ --sf238-error-bg:#fae8e6;
+ --sf238-error-ink:#842e34;
+ --sf238-warning-bg:#fff0d4;
+ --sf238-warning-ink:#604319;
+ --sf238-art-ink:#202b2b;
+ --sf238-art-muted:#59482e;
+ --sf238-art-gold:#735328;
+ --sf238-art-pill:#efd9ad;
+ --sf238-art-pill-text:#553b18;
+ --sf238-font:Shamel,Arial,sans-serif;
+}
+html:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:has(body[data-theme="dark"])) {
+ --sf238-page:#171f1e;
+ --sf238-surface:#253030;
+ --sf238-ink:#f2f4f0;
+ --sf238-muted:#c5d0c8;
+ --sf238-accent:#e2c594;
+ --sf238-line:#65746e;
+ --sf238-primary-bg:#e2c594;
+ --sf238-primary-ink:#202b2b;
+ --sf238-success-bg:#234b36;
+ --sf238-success-ink:#e2f6e7;
+ --sf238-error-bg:#57272e;
+ --sf238-error-ink:#ffdee1;
+ --sf238-warning-bg:#493a24;
+ --sf238-warning-ink:#ffebc0;
+}
+/* Bridge the two existing surfaces without replacing their established component system. */
+html.safirHomeV1 {--v1-ink:var(--sf238-ink);--v1-muted:var(--sf238-muted);--v1-gold-dark:var(--sf238-accent)}
+html.safirServiceV1 {--sv1-ink:var(--sf238-ink);--sv1-muted:var(--sf238-muted);--sv1-gold-text:var(--sf238-accent)}
+html.safirHomeV1 body,html.safirServiceV1 body {font-family:var(--sf238-font);line-height:1.6}
+html body :is(button,input,select,textarea,summary){font-family:inherit}
+html body :is(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--sf238-accent)!important;outline-offset:3px!important}
+/* Header, footer, and the spiritual verse: keep verse animation intact. */
+html body .webFooterR2 #status{color:var(--sf238-muted)!important;font-size:13px;line-height:1.6}
+html body .loc52Footer a.loc52Link{color:#573d1a!important;background:#fffaf0!important;font-size:13px!important;text-decoration:underline}
+html body .webHeaderR2 .ayah49{font-size:clamp(14px,1.2vw,16px);line-height:1.5}
+html body .webHeaderR2 .ayah49 .ayahSource54{font-size:12px!important;line-height:1.45!important;color:#684c24!important;opacity:1!important}
+html body.darkType .webHeaderR2 .ayah49 .ayahSource54,html[data-safir-theme218=dark] body .webHeaderR2 .ayah49 .ayahSource54{color:#ffe4b2!important}
+html body .safirTrust235{font-size:13px!important;line-height:1.55!important}
+@media(max-width:767px){
+ html body .webHeaderR2 .ayah49{height:62px;min-height:62px}
+ html body .webHeaderR2 .ayahGroup51>span{padding-block:3px!important}
+}
+/* Headline and action hierarchy: primary button for the hero, quiet secondary controls. */
+html body .sf234Actions .sf234Go{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important;border-color:var(--sf238-primary-bg)!important;font-weight:700!important;font-size:14px!important;min-height:44px!important}
+html body .sf234Brand{line-height:1.35}
+html body .sf234Count{font-size:12px;line-height:1.35}
+html body :is(.sf234MotionControl,.sf234Original>summary){font-size:13px}
+html.safirHomeV1 body:not(.largeType) #page :is(.homeValue174 h2,.serviceHead139 h2,.safirInlineAssist234 h2){font-size:clamp(19px,2vw,23px)!important;line-height:1.45!important}
+html.safirHomeV1 body:not(.largeType) #search234 :is(.searchLabel235,label){font-size:13px!important;line-height:1.45!important}
+html.safirHomeV1 body:not(.largeType) #search234 :is(input,select,.searchChoice235,.searchButtons234 button,.searchHelp234 button){font-size:14px!important;line-height:1.45!important}
+html.safirHomeV1 body:not(.largeType) #search234 input{font-size:16px!important}
+html body:not(.largeType) :is(.searchOption235,.loc52Link,.serviceMenuToolsV1 a){font-size:14px;line-height:1.5}
+html.safirServiceV1 body:not(.largeType) main :is(.hero p,.storeHero p,.blogHero p,.intro,.card p){font-size:16px;line-height:1.65}
+html.safirServiceV1 body:not(.largeType) main :is(.form label,.form input:not([type=checkbox]):not([type=radio]),.form select,.form textarea){font-size:16px;line-height:1.5}
+html.safirServiceV1 body:not(.largeType) main :is(.dxExperienceTag225,.domPast37,.storePriceLabel205,.storePriceBlock205 small){font-size:12px;line-height:1.5}
+/* Fixed matte artwork is always on the light cream surface (even in dark mode).
+ * Use weight and contrast, not geometry; R238 card module owns all layout. */
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234,
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 :is(strong,span,small,b){color:var(--sf238-art-ink)!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 strong{font-weight:700!important;line-height:1.4!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirPrice235{color:var(--sf238-art-gold)!important;font-weight:800!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234>small:not(.safirCardRibbon234){color:var(--sf238-art-muted)!important;font-size:12px!important;line-height:1.4!important}
+html.safirHomeV1 body #page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234 .safirCardRibbon234{background:var(--sf238-art-pill)!important;color:var(--sf238-art-pill-text)!important;font-size:12px!important;line-height:1.3!important}
+html.safirHomeV1 body #page .safirCard235 .safirDate235{font-size:12px!important;line-height:1.4!important}
+html.safirHomeV1 body #page .safirCard235 :is(.program106caption,[data-program-ref173],.v1CardLodging small,.shopMeta110 span){font-size:12px!important;line-height:1.45!important}
+html.safirHomeV1 body #page .safirCard235 .v1CardLodging b{font-size:13px!important;line-height:1.45!important}
+html.safirHomeV1 body #page .safirCard235 .safirCardActions235 button{font-size:13px!important}
+html.safirHomeV1 body #page .safirCard235 .safirLodgingThumb234 :is(.safirCompactHotelCaption200,.safirCompactHotelCredit200,.hotelPhotoCredit115){font-size:11px!important;line-height:1.4!important}
+html.safirHomeV1 body #page .safirDetailArt237>.safirDetailArtCaption237{font-size:12px!important;line-height:1.45!important}
+html.safirHomeV1 body #page .shopMeta110 .shopWarn110{background:var(--sf238-warning-bg)!important;color:var(--sf238-warning-ink)!important;border-color:var(--sf238-line)!important;font-size:12px!important;line-height:1.45!important}
+html body.safirDomestic206 #dx-current :is(.dxArtSummary235,.dxArtSummary235 h3,.dxArtSummary235 span),
+html body.safirDomestic206 :is(.dxArchiveSummary235,.dxArchiveSummary235 .domDuration37){color:var(--sf238-art-ink)!important}
+html body.safirDomestic206 #dx-current .dxArtSummary235 h3{line-height:1.4!important;font-weight:700!important}
+html body.safirDomestic206 .dxSelectedRate235 small{color:var(--sf238-art-muted)!important;font-size:12px!important;line-height:1.4!important}
+html body.safirDomestic206 .dxSelectedRate235 strong{color:var(--sf238-art-gold)!important}
+html body.safirDomestic206 :is(.dxPhotoCredit235,.dxArchivePhoto206,.dxVisual190 figcaption,.dxSlides207 figcaption){font-size:12px!important;line-height:1.5!important}
+/* Actual text surfaces with formerly mismatched dark colours. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .hotelTile120 :is(.hotelTileName120,.hotelTileName120 a,.hotelTileCity120,.hotelTileAttribution120 small,.hotelTileAttribution120 a){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price{background:var(--sf238-surface)!important;color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price :is(strong,b){color:var(--sf238-accent)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price :is(span,small,p){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price a{color:#735328!important;text-decoration:underline}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price small:has(a){background:#fff!important;color:#202b2b!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .serviceMenuToolsV1 .personal63-link{color:#533a18!important;background:#f2e5ca!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .storePriceBlock205 :is(.storeQuote205,.storePriceLabel205,.storePrice){color:var(--sf238-accent)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .storeFloatCart57 small{color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #productCount{color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .dxArchiveDetails207>summary,
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .d66current>p,
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .destinationPane223 .destinationSummary223{color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .program-card a.trip-link{background:#842e34!important;color:white!important;border-color:#842e34!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .webHeaderR2 .ayah49{background:#332b20!important;color:#f7e8c5!important;border-color:#746245!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .webHeaderR2 .ayah49 :is(.ayahStatic51,.ayahGroup51>span){color:#f7e8c5!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .service139Rail>a{background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .service139Rail>a>b{color:var(--sf238-ink)!important}
+/* Screen-reader-only labels retain their semantics; the visible icon uses dark-on-light. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .safirCard235 .cardIcon180{color:var(--sf238-art-gold)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .safirCard235 .cardIcon180 .sr-only{color:var(--sf238-art-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price small:has(a){background:var(--sf238-surface)!important;color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .trip72Price small:has(a) a{color:var(--sf238-accent)!important}
+/* Consent/booking links have their own known surface, so inherited colours cannot
+ * accidentally become white on gold, or gold on white at desktop widths. */
+html body :is(.loc52Consent,.loc201Prefs,.locCookieInfo220) .loc52Primary{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important;border-color:var(--sf238-primary-bg)!important}
+html.safirHomeV1 body #page .trip72Price a[data-cost-link171]{background:#fffaf0!important;color:#684c24!important;border-radius:3px;text-decoration:underline;font-size:13px!important;line-height:1.4!important}
+html body .hotelTripText235 :is(.hotelTripTitle235,.hotelTripDate235,.hotelTripDays235,.hotelTripBasis235){color:var(--sf238-art-ink)!important}
+html body .hotelTripText235 :is(.hotelTripDate235,.hotelTripDays235,.hotelTripBasis235){font-size:12px!important;line-height:1.4!important}
+html body .hotelTripText235 .hotelTripPrice235{color:var(--sf238-art-gold)!important;font-weight:800!important}
+html body :is(.hm236Source,.home134-source194,.storeProductCategory,.storeFloatCart57 small,.layout109Shown){font-size:12px!important;line-height:1.45!important}
+html body .dxArtSummary235 .dxSelectedRate235 small{font-size:12px!important;line-height:1.35!important}
+html body .webHeaderR2 .safirTrust235,html body #page .personal63>.safirTrust235{font-size:13px!important;line-height:1.55!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .v1ExtrasRail>a{background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body #page .v1ExtrasRail>a>b{color:var(--sf238-ink)!important}
+html body .loc195Links>a{background:#fffaf0!important;color:#573d1a!important;font-size:13px!important}
+html body #location52Consent.loc195First .loc195Links>a,
+html body.darkType #location52Consent.loc195First .loc195Links>a{background:#fffaf0!important;color:#573d1a!important;font-size:13px!important}

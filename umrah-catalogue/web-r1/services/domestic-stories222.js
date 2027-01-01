@@ -92,9 +92,9 @@ function render(){
    content.append(imageScene(story.figure),n('p','دي صورة للوجهة، مش صورة الفندق أو مكان الإقامة ولا وعد بزيارة المكان المصوّر.','dxStoryNote222'));
  }else if(step===1){
    const activities=r.included.filter(x=>/زيار|مزار|مرشد|معبد|بحير/.test(x));
-   if(activities.length){content.append(n('h4','المذكور ضمن المشمول'),list(activities))}
+   if(activities.length){content.append(n('h4','إيه اللي داخل في السعر؟'),list(activities))}
    else content.append(n('p','البرنامج المنشور لا يحدد نشاطًا أو زيارة بالاسم. اسألنا عن التفاصيل.','dxStoryNote222'));
-   if(r.excluded.length)content.append(n('h4','اختياري / غير مشمول / يحتاج تأكيدًا'),list(r.excluded));
+   if(r.excluded.length)content.append(n('h4','حاجات اختيارية أو بتدفعها زيادة أو محتاجة تأكيد'),list(r.excluded));
    content.append(n('p','ترتيب الزيارات ومواعيدها مش منشورة بدقة وبتحتاج تأكيدًا؛ الصورة العامة مش دليل على زيارة المكان.','dxStoryNote222'));
  }else{
    content.append(timeline(r),n('p','البرنامج منشور للاستفسار؛ التوافر والأسعار النهائية بتحتاج تأكيد.','dxStoryNote222'));

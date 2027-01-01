@@ -1,5 +1,5 @@
 import {subject} from './core.mjs?v=comments206';
-import {mountComments} from './client.mjs?v=comments206';
+import {mountComments} from './client.mjs?v=release238';
 import {makeNativeApi1} from './native-runtime.mjs?v=comments206';
 const nativeApi=makeNativeApi1();
 const ROOT='/umrah-catalogue/web-r1/';
@@ -16,7 +16,7 @@ function railFor(page,tripId,entry){
  let rail=page.querySelector(':scope > .sc205-trip-rail');
  if(rail?.dataset.tripRail205===tripId)return;
  rail?.remove();rail=make('aside');rail.className='sc205-trip-rail';rail.dir='rtl';rail.dataset.tripRail205=tripId;rail.setAttribute('aria-label','إجراءات البرنامج');
- const comment=make('button','اترك تعليقك'),share=make('button','شارك البرنامج'),help=make('small');comment.type=share.type='button';comment.className='sc205-comment-cta';share.className='sc205-share-cta';help.setAttribute('role','status');help.setAttribute('aria-live','polite');
+ const comment=make('button','سيب تعليقك'),share=make('button','شارك البرنامج'),help=make('small');comment.type=share.type='button';comment.className='sc205-comment-cta';share.className='sc205-share-cta';help.setAttribute('role','status');help.setAttribute('aria-live','polite');
  const still=()=>{try{return active==='details'&&detail===tripId&&rail.isConnected&&entry.isConnected&&page.querySelector('[data-trip114]')?.dataset.trip114===tripId}catch{return false}};
  comment.addEventListener('click',()=>{if(!still())return;const target=entry.querySelector('textarea')||entry.querySelector('h2')||entry;if(!target.matches('textarea'))target.tabIndex=-1;try{target.focus({preventScroll:true})}catch{target.focus()};entry.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})});
  share.addEventListener('click',()=>{if(!still())return;const original=[...page.querySelectorAll('.share69Actions [data-share-photo69]')].find(b=>b.dataset.sharePhoto69===tripId);if(!original||original.disabled||original.getAttribute('aria-disabled')==='true'){help.textContent='راجع بيانات المسافرين وتوافر البرنامج الأول.';return}help.textContent='';original.click()});
@@ -30,9 +30,9 @@ function build(id){
  const domestic=id.startsWith('domestic_'),box=make(domestic?'details':'section');
  box.dataset.comments199=id;box.className='commentEntry199'+(domestic?' dxCommentDisclosure221':'');box.dir='rtl';
  let host=box;
- if(domestic){box.append(make('summary','اترك تعليقك / شوف التعليقات'));host=make('div');box.append(host)}
+ if(domestic){box.append(make('summary','سيب تعليقك / شوف تعليقات الناس'));host=make('div');box.append(host)}
  if(NATIVE&&!nativeApi){
-  host.setAttribute('aria-label','تعليقات الصفحة');host.append(make('h2','اترك تعليقك'),make('p','ميزة التعليق مباشرة في نفس الصفحة تحتاج تحديث تطبيق سفير. مش هنفتح لك صفحة تانية.'));return box;
+  host.setAttribute('aria-label','تعليقات الصفحة');host.append(make('h2','سيب تعليقك'),make('p','ميزة التعليق مباشرة في نفس الصفحة تحتاج تحديث تطبيق سفير. مش هنفتح لك صفحة تانية.'));return box;
  }
  box.dispose=mountComments(host,id,NATIVE?nativeApi:proxy);return box;
 }

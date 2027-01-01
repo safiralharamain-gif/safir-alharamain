@@ -3,13 +3,13 @@ const el=(tag,text,cls)=>{let x=document.createElement(tag);if(text!==undefined)
 export function mountComments(host,subject,api){
  if(!host||!subject||!api||!api.enabled)return ()=>{};
  const box=el('section',undefined,'safir-comments199');box.dir='rtl';box.setAttribute('aria-label','تعليقات الصفحة');
- const title=el('h2','اترك تعليقك'), intro=el('p','شارك رأيك أو اسأل عن الخدمة. مش محتاج تسجل حساب.');
+ const title=el('h2','سيب تعليقك'), intro=el('p','شارك رأيك أو اسأل عن الخدمة. مش محتاج تسجل حساب.');
  const list=el('div',undefined,'sc199-list'), more=el('button','عرض المزيد من التعليقات'), form=el('form'), label=el('label','تعليقك (من 3 إلى 600 حرف)');
  list.setAttribute('aria-live','polite');more.type='button';more.hidden=true;
  const input=el('textarea');input.required=true;input.minLength=3;input.maxLength=600;input.rows=4;input.placeholder='اكتب رأيك من غير موبايل أو بريد أو عنوان أو رقم جواز';label.append(input);
  const disclosure=el('p',api.instant===true?(api.identity==='guest'?'بالضغط على نشر التعليق، هيظهر تعليقك للناس باسم زائر فور التسجيل، وقد يُخفى المحتوى المخالف بعد المراجعة.':'بالضغط على نشر التعليق، هيظهر تعليقك واسمك الظاهر (أو زائر) للناس فور التسجيل، وقد يُخفى المحتوى المخالف بعد المراجعة.'):(api.identity==='guest'?'بالضغط على نشر التعليق، تعليقك هيظهر للناس باسم زائر بعد الفحص.':'بالضغط على نشر التعليق، تعليقك واسمك الظاهر (أو زائر) هيظهروا للناس بعد الفحص.'),'sc205-disclosure');
- const post=el('button','نشر التعليق'), status=el('p'), listStatus=el('p','جارٍ انتظار تحميل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';
- form.append(label,disclosure,post,status);box.append(title,intro,form,el('h3','التعليقات المنشورة'),listStatus,list,more);host.append(box);
+ const post=el('button','نشر التعليق'), status=el('p'), listStatus=el('p','بنحمّل التعليقات…');status.setAttribute('role','status');status.setAttribute('aria-live','polite');listStatus.setAttribute('role','status');post.type='submit';
+ form.append(label,disclosure,post,status);box.append(title,intro,form,el('h3','تعليقات الناس'),listStatus,list,more);host.append(box);
  let active=true,busy=false,listBusy=false,seq=0,receipt=null,cursor=null,observer=null,loaded=false,shown=0,pageShown=true,retryUsed=false,retryTimer=null,postRefreshQueued=false;
  const followups=new Set();
  function clearFollowups(){for(const t of followups)clearTimeout(t);followups.clear();if(retryTimer!==null){clearTimeout(retryTimer);retryTimer=null}}
@@ -26,7 +26,7 @@ export function mountComments(host,subject,api){
  window.addEventListener('pagehide',onPageHide);window.addEventListener('pageshow',onPageShow);document.addEventListener('visibilitychange',flushReceiptRefresh);
  async function reload(append=false){
   if(listBusy||append&&!cursor)return;
-  const q=++seq;listBusy=true;more.disabled=true;listStatus.textContent='جارٍ تحميل التعليقات…';
+  const q=++seq;listBusy=true;more.disabled=true;listStatus.textContent='بنحمّل التعليقات…';
   try{
    const result=api.listPage?await api.listPage(subject,append?cursor:null):{comments:await api.list(subject),next:null};
    if(!active||q!==seq)return;if(!result||!Array.isArray(result.comments))throw Error('invalid list');
@@ -38,8 +38,8 @@ export function mountComments(host,subject,api){
    // An authoritative refresh must not keep potentially withdrawn comments
    // visible if the server list could not be read. Never use a cached list.
    if(!append){list.replaceChildren();shown=0;cursor=null;more.hidden=true}
-   if(!append&&!retryUsed&&pageShown&&document.visibilityState==='visible'){retryUsed=true;listStatus.textContent='تعذر تحميل التعليقات، بنحاول تاني…';retryTimer=setTimeout(()=>{retryTimer=null;if(active&&pageShown&&host.isConnected&&box.isConnected&&document.visibilityState==='visible'&&!listBusy)void reload()},10000)}
-   else listStatus.textContent=append?'تعذر تحميل المزيد. جرّب عرض المزيد مرة تانية.':'تعذر تحميل التعليقات دلوقتي.';
+   if(!append&&!retryUsed&&pageShown&&document.visibilityState==='visible'){retryUsed=true;listStatus.textContent='التعليقات متحمّلتش، بنحاول تاني…';retryTimer=setTimeout(()=>{retryTimer=null;if(active&&pageShown&&host.isConnected&&box.isConnected&&document.visibilityState==='visible'&&!listBusy)void reload()},10000)}
+   else listStatus.textContent=append?'مقدرناش نحمّل باقي التعليقات. جرّب تاني.':'مقدرناش نحمّل التعليقات دلوقتي.';
   }}
   finally{if(active&&q===seq){listBusy=false;more.disabled=false;flushReceiptRefresh()}}
  }

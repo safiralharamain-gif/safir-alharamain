@@ -33,7 +33,7 @@
   const sw=E('div','status60Switch');sw.setAttribute('role','group');sw.setAttribute('aria-label','حالة البرامج');
   sw.append(button('برامج حالية','status60Tab',showing==='current',()=>changeMode('current'),a.length),button('مواعيد منتهية أو مقفولة','status60Tab',showing==='closed',()=>changeMode('closed'),z.length));section.append(sw);
   const rail=E('div','status60Months');rail.setAttribute('role','group');rail.setAttribute('aria-label','شهر السفر');const selected=selectedMonth();
-  rail.append(button('كل المواعيد','status60Month',selected==='',()=>setMonth(''),rows.length));
+  rail.append(button('شوف كل مواعيد الرحلة','status60Month',selected==='',()=>setMonth(''),rows.length));
   for(const [m,n] of [...counts.entries()].sort((a,b)=>a[0].localeCompare(b[0]))){
    const [y,v]=m.split('-').map(Number);rail.append(button(months[v-1]+' '+y,'status60Month',selected===m,()=>setMonth(m),n));
   }section.append(rail);
@@ -74,7 +74,7 @@
   const compact=typeof resultOptionsEligible219==='function'&&resultOptionsEligible219(!!(String(q||'').trim()||dateFrom||dateTo),rows.length),statusBar=bar();r.replaceChildren();const headline=E('div','shopResultsHead110');headline.append(E('h2','','مواعيد سابقة أو مقفولة ('+rows.length+')'));
   if(compact){headline.dataset.compactResults219='1';r.append(headline);r.insertAdjacentHTML('beforeend',resultOptionsMarkup219('',true));r.querySelector('.resultsOptionsBody219').append(statusBar)}else r.append(statusBar,headline);
   r.append(E('p','status60ArchiveNote','دي مواعيد محفوظة للتوضيح فقط، لا يمكن الحجز منها. إغلاق موعد على منصة الإعلان لا يعني إلغاء الرحلة من الشركة.'));
-  if(!rows.length)r.append(E('section','card empty','لا توجد مواعيد مطابقة.'));
+  if(!rows.length)r.append(E('section','card empty','ملقيناش مواعيد تناسب اختياراتك.'));
   else{const grid=E('div','status60ClosedGrid');for(const x of rows)grid.append(archivedCard207(x));r.append(grid)}
   r.renderRows127=null;
  }
