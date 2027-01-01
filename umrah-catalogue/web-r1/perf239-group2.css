@@ -89,6 +89,28 @@ body.darkType .account65-welcome187{border-color:#536067;color:#f1e2c4}
 .homeCustom228 label{display:flex;flex-direction:column;min-width:0;gap:4px;font-size:14px}.homeCustom228 select,.homeCustom228 input,.homeCustom228 button{min-height:44px;max-width:100%;font-size:16px}.homeCustom228 form button{white-space:normal}
 .homeCustom228 .homeCustomReset228{margin-top:6px;background:transparent;color:inherit;border:none;text-decoration:underline}.homeCustom228 [hidden]{display:none!important}
 @media(max-width:550px){.homeCustom228 form{grid-template-columns:repeat(2,minmax(0,1fr))}.homeCustom228 form button{grid-column:1/-1}.homeCustom228 summary{font-size:14px}}
+.requestSummary242{border:1px solid var(--v1-line,#e0e5e0);border-radius:13px;padding:13px;margin:12px 0;background:var(--v1-card,#fffdf9)}
+.requestSummary242 h3{margin:0 0 7px;font-size:17px}
+.requestSummary242 ul{padding-inline-start:19px;margin:0;line-height:1.85}
+.requestSummary242 li b{color:inherit}
+.priceEvidence242{border-block-start:1px solid var(--v1-line,#e0e5e0);padding:12px 0 4px;margin:10px 0 0;text-align:start}
+.priceEvidenceHead242{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:15px}
+.priceState242{display:inline-block;font-size:12px;font-weight:bold;border-radius:999px;padding:4px 9px;background:#e7eef4;color:#314b66}
+.priceState242.review{background:#f7e8d5;color:#7a4d14}.priceState242.variable{background:#ededed;color:#474747}.priceState242.recorded{background:#dcefe2;color:#1d6139}
+.priceEvidence242 ul{font-size:13px;margin:7px 0;padding-inline-start:20px;line-height:1.7}
+:where(html.darkType,body.darkType) .requestSummary242{background:#293235;color:#f6ead7;border-color:#675d4a}
+:where(html.darkType,body.darkType) .priceEvidence242{border-color:#675d4a;color:#f6ead7}
+.market-season242{border:1px solid var(--v1-line,#e0e5e0);border-radius:13px;padding:12px;margin-top:15px;text-align:start}
+.market-season242>summary{font-weight:700;font-size:17px;cursor:pointer}
+.market-season242>p,.market-season242 small{font-size:13px;line-height:1.6}
+.market-season-controls242{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.market-season-controls242 label{display:flex;flex-direction:column;min-width:0;gap:4px;font-size:13px}
+.market-season-controls242 select{min-width:0;max-width:100%}
+.market-season-row242{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;border-top:1px solid var(--v1-line,#e0e5e0);padding:9px 0;align-items:center}
+.market-season-row242 strong,.market-season-row242 small{display:block}.market-season-row242 p{margin:0;font-size:12px}
+.market-season-track242{grid-column:1/-1;background:#e9e4dc;border-radius:6px;height:11px;overflow:hidden}
+.market-season-bar242{height:100%;background:#c2a46c;border-radius:6px}
+:where(html.darkType,body.darkType) .market-season242{border-color:#675d4a;color:#f6ead7}
 
 
 /* cost66.css */
