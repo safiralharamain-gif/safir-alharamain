@@ -17,7 +17,7 @@ function date(s){const [year,month,day]=String(s).split('-'),months=['يناير
 function round(ctx,x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.stroke()}}
 async function draw(c,r,t,price,approved,source,portrait){
  await ready();const logo=await loadAsset(ROOT+'logowide.png');c.width=1200;c.height=630;const x=c.getContext('2d');x.fillStyle=BG;x.fillRect(0,0,1200,630);round(x,10,10,1180,610,32,null,'#c8ab72');
- const fit=(v,px,py,w,n,color=INK,weight=700,align='right')=>{x.direction='rtl';x.textAlign=align;x.textBaseline='top';x.fillStyle=color;for(;n>15;n-=1){x.font=weight+' '+n+'px Shamel';if(x.measureText(String(v)).width<=w)break};x.fillText(String(v),px,py,w)};
+ const fit=(v,px,py,w,n,color=INK,weight=700,align='right')=>{x.direction='rtl';x.textAlign=align;x.textBaseline='top';x.fillStyle=color;for(;n>15;n-=1){x.font=weight+' '+n+'px Shamel';if(x.measureText(String(v)).width<=w)break};x.fillText(String(v),px,py,w);return Math.min(w,x.measureText(String(v)).width)};
  const visual=window.SafirDomesticVisual190;
  if(source?.img&&visual?.draw)visual.draw(x,source,18,22,630,464);else if(visual?.paint)visual.paint(x,visual.kind(r.destination,r.property),38,50,590,403);
  x.drawImage(logo,0,0,455,458,1000,13,66,66);x.drawImage(logo,530,0,570,245,1069,15,84,36);fit('الرحلات',1160,48,90,23,'#bd9447');x.fillStyle='#c8ab72';x.fillRect(670,86,490,3);
@@ -25,7 +25,11 @@ async function draw(c,r,t,price,approved,source,portrait){
  fit(r.title,1160,104,495,42);fit(date(r.departureDate),1160,168,495,31,GOLD);
  fit((r.departureDate!==r.start?'مدة الإقامة: ':'')+r.days+' أيام / '+r.nights+' ليالي',1160,216,495,27);
  fit('مكان الإقامة',1160,261,495,20,GOLD,400);fit(r.property,1160,290,495,31);
- fit('الانطلاق',1160,343,495,20,GOLD,400);fit(r.origin,1160,373,495,29);fit(r.companyName,1160,419,495,25,GOLD);
+ fit('الانطلاق',1160,343,495,20,GOLD,400);fit(r.origin,1160,373,495,29);
+ const mark=window.SafirDomesticCompanyLogo287?.[String(r.registeredLicense)];let stamp=null;
+ if(mark?.company===r.companyName&&/^firm[0-9]+\.png$/.test(mark.logo||''))try{stamp=await loadAsset(ROOT+mark.logo)}catch(_){}
+ const width=fit(r.companyName,1160,419,stamp?375:495,25,GOLD);
+ if(stamp){const k=Math.min(100/stamp.naturalWidth,38/stamp.naturalHeight,1),w=stamp.naturalWidth*k,h=stamp.naturalHeight*k;x.drawImage(stamp,1160-width-10-w,414+(38-h)/2,w,h)}
  fit(r.priceBasisConflict?'القطار: أساس متعارض 2,900 أو 4,200 ج':r.priceBasis?'النقل متغير حسب تذكرة القطار':'التوافر عند الاستفسار',1160,471,495,22,GOLD);
  round(x,660,525,505,85,20,INK);const room=t==='single'?'فردي':t==='double'?'ثنائي':r.roomPricesEGP.triple_family?'ثلاثي/عائلي':'ثلاثي';
  fit('سعر الفرد المعلن - '+room,912,526,475,20,'#F4E7CF',700,'center');fit(new Intl.NumberFormat('en-US').format(price)+' ج',912,550,475,36,'#fff',700,'center');

@@ -5,12 +5,13 @@
     "basis": "published",
     "price": 9100,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-siwa-shali-20270125&room=single&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-siwa-shali-20270125-single-af490bbfaab2.jpg",
-    "sha256": "af490bbfaab269edadef643a9d5f9f79e76baa15ec3459bafcc909b54016fb4c",
+    "image": "media/og/domestic-dom-kadmar1247-siwa-shali-20270125-single-3922874821bd.jpg",
+    "sha256": "3922874821bd92c59f628aafc05e76b36d11a31b715e2d093b995a7ff9feddd6",
     "source": "assets/img/dest207/siwa-768.webp",
     "credit": "Marsupium · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siwa_salt_pools_18.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-siwa-shali-20270125/double.html": {
     "id": "dom-kadmar1247-siwa-shali-20270125",
@@ -18,12 +19,13 @@
     "basis": "published",
     "price": 7750,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-siwa-shali-20270125&room=double&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-siwa-shali-20270125-double-c223da9373d8.jpg",
-    "sha256": "c223da9373d87023d945989c1c0dda86f5d05d0bc836aedc220453653a7dca8a",
+    "image": "media/og/domestic-dom-kadmar1247-siwa-shali-20270125-double-64b392accb0a.jpg",
+    "sha256": "64b392accb0a7325e416c8283bef3411ec783964b6a8cc8a650381282884e90c",
     "source": "assets/img/dest207/siwa-768.webp",
     "credit": "Marsupium · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siwa_salt_pools_18.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-siwa-shali-20270125/triple.html": {
     "id": "dom-kadmar1247-siwa-shali-20270125",
@@ -31,12 +33,13 @@
     "basis": "published",
     "price": 7750,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-siwa-shali-20270125&room=triple&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-siwa-shali-20270125-triple-589d5c9ef670.jpg",
-    "sha256": "589d5c9ef67064f81b2c6627ba9f62f3ec79d81a66d6582145443909f4942ab8",
+    "image": "media/og/domestic-dom-kadmar1247-siwa-shali-20270125-triple-313ef306bfdb.jpg",
+    "sha256": "313ef306bfdb84169bbc19235a8d37d8c025c6120c79104e9b0724407b9a3efe",
     "source": "assets/img/dest207/siwa-768.webp",
     "credit": "Marsupium · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Siwa_salt_pools_18.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-luxor-jolievill-20270122/single.html": {
     "id": "dom-kadmar1247-luxor-jolievill-20270122",
@@ -44,12 +47,13 @@
     "basis": "published",
     "price": 24500,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-luxor-jolievill-20270122&room=single&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-luxor-jolievill-20270122-single-1dd89ebf8c83.jpg",
-    "sha256": "1dd89ebf8c830184ca3ce4aeb028c460c5fab6c0847d5b605c4bbf8dab9b2f32",
+    "image": "media/og/domestic-dom-kadmar1247-luxor-jolievill-20270122-single-086f5bca3351.jpg",
+    "sha256": "086f5bca33518d1d059e1d25c41989a6efc37d235a7fbab2a359a0f1395ecd3f",
     "source": "assets/img/dest207/luxor-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor%2C_Egypt%2C_Karnak%2C_Great_Hypostyle_Hall%2C_Columns.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-luxor-jolievill-20270122/double.html": {
     "id": "dom-kadmar1247-luxor-jolievill-20270122",
@@ -57,12 +61,13 @@
     "basis": "published",
     "price": 19250,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-luxor-jolievill-20270122&room=double&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-luxor-jolievill-20270122-double-6905516cff7d.jpg",
-    "sha256": "6905516cff7d3f8ab066d810806f4e7d17de47c88a38aa672e66a7febda0869b",
+    "image": "media/og/domestic-dom-kadmar1247-luxor-jolievill-20270122-double-b6e855a442c8.jpg",
+    "sha256": "b6e855a442c80391767c7f19c8034d509d2d41ca2db4ee8e247673d644fd95a0",
     "source": "assets/img/dest207/luxor-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor%2C_Egypt%2C_Karnak%2C_Great_Hypostyle_Hall%2C_Columns.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-luxor-jolievill-20270122/triple.html": {
     "id": "dom-kadmar1247-luxor-jolievill-20270122",
@@ -70,12 +75,13 @@
     "basis": "published",
     "price": 20300,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-luxor-jolievill-20270122&room=triple&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-luxor-jolievill-20270122-triple-e11c05c4bb05.jpg",
-    "sha256": "e11c05c4bb051e776c6198464c03abc32929e3b63ad103e6c50cbd508f462cf9",
+    "image": "media/og/domestic-dom-kadmar1247-luxor-jolievill-20270122-triple-8305470c980b.jpg",
+    "sha256": "8305470c980bff96c2b5b0d8902c71cb0e769cc842cdfcdc82d1a7c0c2b2f1f0",
     "source": "assets/img/dest207/luxor-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Luxor%2C_Egypt%2C_Karnak%2C_Great_Hypostyle_Hall%2C_Columns.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-nilestyle-20270129/single.html": {
     "id": "dom-kadmar1247-nilestyle-20270129",
@@ -83,12 +89,13 @@
     "basis": "published",
     "price": 45950,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-nilestyle-20270129&room=single&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-nilestyle-20270129-single-68e169889aa4.jpg",
-    "sha256": "68e169889aa4d528e4308fa016250607e4213b0b384fbd3fa94565ad2ea4b2d1",
+    "image": "media/og/domestic-dom-kadmar1247-nilestyle-20270129-single-b53f7ebdca8f.jpg",
+    "sha256": "b53f7ebdca8f35d28c051b6b8ca92eaa9db930f850e218a8a1ad54d683f4916c",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-nilestyle-20270129/double.html": {
     "id": "dom-kadmar1247-nilestyle-20270129",
@@ -96,12 +103,13 @@
     "basis": "published",
     "price": 34950,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-nilestyle-20270129&room=double&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-nilestyle-20270129-double-3ee068dd0099.jpg",
-    "sha256": "3ee068dd0099ffafa508807e66d21f05418c34f4daf2b89de32f7059fcda76be",
+    "image": "media/og/domestic-dom-kadmar1247-nilestyle-20270129-double-c77cbd5ffa83.jpg",
+    "sha256": "c77cbd5ffa83023382c05c51cd15f820c06b32ccaff169d868c9be3c324b1e5c",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-nilestyle-20270129/triple.html": {
     "id": "dom-kadmar1247-nilestyle-20270129",
@@ -109,12 +117,13 @@
     "basis": "published",
     "price": 34950,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-nilestyle-20270129&room=triple&basis=published",
-    "image": "media/og/domestic-dom-kadmar1247-nilestyle-20270129-triple-6c820f61ecaa.jpg",
-    "sha256": "6c820f61ecaa1091a2fe00500f5ab71c5067df1773c2f1ec83df54eb72383ea4",
+    "image": "media/og/domestic-dom-kadmar1247-nilestyle-20270129-triple-2b7f997778fc.jpg",
+    "sha256": "2b7f997778fc92496632ccb5dda36da75bfc1360690cc3432e6ab3d1410cc637",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-magic2-20270130/single.html": {
     "id": "dom-kadmar1247-magic2-20270130",
@@ -122,12 +131,13 @@
     "basis": "variable",
     "price": 38350,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-magic2-20270130&room=single&basis=variable",
-    "image": "media/og/domestic-dom-kadmar1247-magic2-20270130-single-3f69d51e2b79.jpg",
-    "sha256": "3f69d51e2b790239fd0421c716678afabdd3fef00226898a480cc22b10e6f89d",
+    "image": "media/og/domestic-dom-kadmar1247-magic2-20270130-single-f87307dab4f1.jpg",
+    "sha256": "f87307dab4f1508f8f8c5a92fbe8f3951141404b52f5682680d22bb3a35f447b",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-magic2-20270130/double.html": {
     "id": "dom-kadmar1247-magic2-20270130",
@@ -135,12 +145,13 @@
     "basis": "variable",
     "price": 25600,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-magic2-20270130&room=double&basis=variable",
-    "image": "media/og/domestic-dom-kadmar1247-magic2-20270130-double-9bb4fd56b36c.jpg",
-    "sha256": "9bb4fd56b36c84bbb1ec8f3439fad2ddbfdc95de16ff15cbc39ef7fb25568002",
+    "image": "media/og/domestic-dom-kadmar1247-magic2-20270130-double-a16bfd80a9cd.jpg",
+    "sha256": "a16bfd80a9cdc99b2f967a974f59b9f15c4927d93d2180fa4298ba5fb3eda631",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-magic2-20270130/triple.html": {
     "id": "dom-kadmar1247-magic2-20270130",
@@ -148,12 +159,13 @@
     "basis": "variable",
     "price": 25600,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-magic2-20270130&room=triple&basis=variable",
-    "image": "media/og/domestic-dom-kadmar1247-magic2-20270130-triple-57d8999c6d6e.jpg",
-    "sha256": "57d8999c6d6eee83621472ab83456e4674d75f1e451f4fb2fb4fbedc7becda6a",
+    "image": "media/og/domestic-dom-kadmar1247-magic2-20270130-triple-d8d47e652e82.jpg",
+    "sha256": "d8d47e652e82373d827194db97861bc4efcd88a8a3837d216b9a84deee853d7c",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-kandaka-20270124/single.html": {
     "id": "dom-kadmar1247-kandaka-20270124",
@@ -161,12 +173,13 @@
     "basis": "variable",
     "price": 16700,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-kandaka-20270124&room=single&basis=variable",
-    "image": "media/og/domestic-dom-kadmar1247-kandaka-20270124-single-f0768fdf2745.jpg",
-    "sha256": "f0768fdf274554a8898dce87338928301081c387b2c70bbe7a45eaa18b7ef680",
+    "image": "media/og/domestic-dom-kadmar1247-kandaka-20270124-single-2640fe67f0ad.jpg",
+    "sha256": "2640fe67f0ad46ab5eb33970ffa2893852b70d55e1997c16cdecd315234bf18c",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-kandaka-20270124/double.html": {
     "id": "dom-kadmar1247-kandaka-20270124",
@@ -174,12 +187,13 @@
     "basis": "variable",
     "price": 14880,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-kandaka-20270124&room=double&basis=variable",
-    "image": "media/og/domestic-dom-kadmar1247-kandaka-20270124-double-b35f76ebc6fb.jpg",
-    "sha256": "b35f76ebc6fb645a41e67536b95442a250e9902b6571d18dbb3f9324aaf3a120",
+    "image": "media/og/domestic-dom-kadmar1247-kandaka-20270124-double-f84a8e667b39.jpg",
+    "sha256": "f84a8e667b397681f351a2c80903449d1e5a794f81d8a45d83b93ab24fe036f7",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   },
   "services/domestic-share/dom-kadmar1247-kandaka-20270124/triple.html": {
     "id": "dom-kadmar1247-kandaka-20270124",
@@ -187,11 +201,12 @@
     "basis": "variable",
     "price": 14880,
     "target": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html?offer=dom-kadmar1247-kandaka-20270124&room=triple&basis=variable",
-    "image": "media/og/domestic-dom-kadmar1247-kandaka-20270124-triple-399761c18e47.jpg",
-    "sha256": "399761c18e47df478da41c02ce846297cb3ea64b1895fe6440886834c45bebb3",
+    "image": "media/og/domestic-dom-kadmar1247-kandaka-20270124-triple-5a3513a9d07d.jpg",
+    "sha256": "5a3513a9d07da4b5de1bfb3447da66b68f936084131b8b3d3b13a4f2263b02ec",
     "source": "assets/img/dest207/aswan-768.webp",
     "credit": "Vyacheslav Argenberg · CC BY 4.0",
     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Panoramic_view_of_Aswan%2C_Egypt.jpg",
-    "approved": false
+    "approved": false,
+    "companyLogo": "firm1247.png"
   }
 }

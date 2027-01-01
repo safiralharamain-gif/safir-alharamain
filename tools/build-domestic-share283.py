@@ -12,6 +12,10 @@ root=Path(__file__).resolve().parents[1]/'umrah-catalogue/web-r1';services=root/
 BASE='https://safiralharamain.com/umrah-catalogue/web-r1/'
 cream='#F8F5EE';ink='#1F2B2B';gold='#795B2C';champagne='#C2A46C'
 records=json.JSONDecoder().raw_decode((services/'domestic149.js').read_text().split('const cfg=',1)[1])[0]['records']
+feed=json.JSONDecoder().raw_decode((root/'data.js').read_text().split('const bundledFeed=',1)[1])[0]
+companies={str(p['license']):{'company':p['name'],'logo':p['logo']} for p in feed['profiles'] if p.get('license') and p.get('name') and (p.get('logoChecked') or p.get('verifiedDate')) and p.get('logoSource') and re.fullmatch(r'firm[0-9]+\.png',p.get('logo','')) and (root/p['logo']).is_file()}
+def company_logo(r):
+ p=companies.get(str(r.get('registeredLicense')),{});return p.get('logo','') if p.get('company')==r.get('companyName') else ''
 art=json.JSONDecoder().raw_decode((services/'domestic-visual190.js').read_text().split('const art=Object.freeze(',1)[1])[0]
 registry=json.loads((services/'domestic-islamic282.js').read_text().split('/* APPROVALS_BEGIN */',1)[1].split('/* APPROVALS_END */',1)[0])
 today=datetime.datetime.now(ZoneInfo('Africa/Cairo')).date().isoformat()
@@ -23,6 +27,7 @@ def fit(d,s,pos,w,n,fill=ink,b=False):
  while n>16 and d.textlength(s,font=font(n,b),direction='rtl')>w:n-=2
  assert d.textlength(s,font=font(n,b),direction='rtl')<=w,s
  d.text(pos,s,font=font(n,b),fill=fill,direction='rtl',anchor='ra')
+ return d.textlength(s,font=font(n,b),direction='rtl')
 def arabic_date(s):
  d=datetime.date.fromisoformat(s);months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];return f'{d.day} {months[d.month-1]} {d.year}'.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
 def visual(out,src):
@@ -66,7 +71,11 @@ for r in records:
   fit(d,r['property'],(1160,290),495,31,b=True)
   fit(d,'الانطلاق',(1160,343),495,20,gold)
   fit(d,r['origin'],(1160,373),495,29,b=True)
-  fit(d,r['companyName'],(1160,419),495,25,gold,True)
+  mark=company_logo(r)
+  width=fit(d,r['companyName'],(1160,419),375 if mark else 495,25,gold,True)
+  if mark:
+   stamp=Image.open(root/mark).convert('RGBA');stamp.thumbnail((100,38),Image.Resampling.LANCZOS)
+   img.paste(stamp,(round(1160-width-10-stamp.width),414+(38-stamp.height)//2),stamp)
   note='التوافر عند الاستفسار'
   if r.get('priceBasisConflict'):note='القطار: أساس متعارض 2,900 أو 4,200 ج'
   elif r.get('priceBasis'):note='النقل متغير حسب تذكرة القطار'
@@ -86,8 +95,8 @@ for r in records:
   if verified(r):description='بالضوابط الإسلامية · '+description
   attr=html.escape;alt=a['label']+'؛ '+credit+'؛ مش صورة مكان الإقامة'
   p.write_text(f'''<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>{attr(title)}</title><meta name="description" content="{attr(description)}"><link rel="canonical" href="{attr(target)}"><meta property="og:type" content="website"><meta property="og:site_name" content="سفير الرحلات"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="{attr(title)}"><meta property="og:description" content="{attr(description)}"><meta property="og:url" content="{attr(url)}"><meta property="og:image" content="{BASE+imagepath}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{attr(alt)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{attr(title)}"><meta name="twitter:description" content="{attr(description)}"><meta name="twitter:image" content="{BASE+imagepath}"><meta http-equiv="refresh" content="0;url={attr(target)}"><style>body{{font:18px system-ui;background:#f8f5ee;color:#202b2b;text-align:center;margin:24px}}img{{max-width:100%;width:800px;height:auto}}a{{color:#795b2c}}</style></head><body><h1>{attr(title)}</h1><p>{attr(description)}</p><img src="{BASE+imagepath}" alt="{attr(alt)}" width="1200" height="630"><p><a href="{attr(target)}">افتح تفاصيل الرحلة</a></p><p>الصورة: <a href="{commons}">{attr(credit)}</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>؛ تم تصغيرها وتنعيم الحواف.</p></body></html>\n''')
-  manifest[path]={'id':id,'room':tier,'basis':basis,'price':value,'target':target,'image':imagepath,'sha256':sha,'source':src,'credit':credit,'sourceUrl':commons,'approved':bool(verified(r))}
+  manifest[path]={'id':id,'room':tier,'basis':basis,'price':value,'target':target,'image':imagepath,'sha256':sha,'source':src,'credit':credit,'sourceUrl':commons,'approved':bool(verified(r)),'companyLogo':mark}
   sharemap.setdefault(id,{'record':r,'approved':bool(verified(r)),'links':{},'images':{}})['links'][tier]=BASE+path
   sharemap[id]['images'][tier]='/umrah-catalogue/web-r1/'+imagepath
 (services/'domestic-share283-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
-(services/'domestic-share283.js').write_text('/* Generated stable public share links. Internal routing still uses travel.html?offer. */\nwindow.SafirDomesticShare283=Object.freeze('+json.dumps(sharemap,ensure_ascii=False,separators=(',',':'))+');\n')
+(services/'domestic-share283.js').write_text('/* Generated stable public share links; exact verified domestic company logos. */\nwindow.SafirDomesticShare283=Object.freeze('+json.dumps(sharemap,ensure_ascii=False,separators=(',',':'))+');\nwindow.SafirDomesticCompanyLogo287=Object.freeze('+json.dumps({str(r['registeredLicense']):companies[str(r['registeredLicense'])] for r in records if company_logo(r)},ensure_ascii=False,separators=(',',':'))+');\n')
