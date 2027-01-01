@@ -242,7 +242,9 @@ html.safirHomeV1 #page .safirCard234 .safirCardArt234 .cardTools180 button[aria-
 #page .safirCard235 .v1CardBody{display:flex!important;flex-direction:column!important;gap:3px!important;padding:0 7px!important}
 #page .safirCard235 [data-program-ref173]{display:block!important;text-align:center!important;margin:0!important;font-size:10px!important;line-height:1.2!important}
 #page .safirCard235 .shopCardHead110{margin:0!important;padding:0!important;min-height:0!important;height:auto!important}
-#page .safirCard235 .cardCompanyLogo202{width:28px!important;height:25px!important}
+/* R263: align the company badge dimensions with its actual image; never clip the logo. */
+#page .safirCard235 .cardCompanyLogo202{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 52px!important;width:52px!important;height:44px!important;min-width:0!important;min-height:0!important;padding:2px!important;box-sizing:border-box!important}
+#page .safirCard235 .cardCompanyLogo202 img{display:block!important;flex:none!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;border:0!important}
 #page .safirCard235 .v1CardLodging{gap:3px!important}
 #page .safirCard235 .v1CardLodging>div{padding:4px!important;min-width:0!important}
 #page .safirCard235 .v1CardLodging b{font-size:12px!important;line-height:1.35!important;white-space:normal!important;overflow-wrap:anywhere!important}
