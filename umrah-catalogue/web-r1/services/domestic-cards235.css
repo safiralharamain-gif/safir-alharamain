@@ -61,19 +61,25 @@ html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{height:auto!important;
 html body.safirDomestic206 .dxCard235.dx-linked .dxArtSummary235{min-height:clamp(205px,32vw,330px)!important}
 html body.safirDomestic206 .dxArchiveArt235>.domPicture37 img{object-fit:contain!important}
 
-/* R238: same full-size illustration stage and cloud edge as Umrah cards. */
-html body.safirDomestic206 :is(.dxArt235,.dxArchiveArt235){--art-h:208px;min-height:var(--art-h)!important;background:#f7f3ea!important}
-html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{--art-h:clamp(208px,30vw,330px);min-height:var(--art-h)!important}
-html body.safirDomestic206 :is(.dxArt235>.dxVisual190,.dxArchiveArt235>.domPicture37){left:0!important;right:auto!important;top:0!important;bottom:0!important;width:59%!important;height:100%!important;background:#f7f3ea!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:hidden!important}
-html body.safirDomestic206 :is(.dxArt235>.dxVisual190>img,.dxArchiveArt235>.domPicture37 img){width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='f' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23f)' fill='white' d='M0 0H115C145 0 171 7 172 27C173 42 196 43 197 62C198 83 167 90 171 107C175 124 190 126 190 143C190 161 165 164 166 180C166 193 151 200 130 200H0Z'/%3E%3C/svg%3E")!important;-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='f' x='-25%25' y='-25%25' width='150%25' height='150%25'%3E%3CfeGaussianBlur stdDeviation='8'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url(%23f)' fill='white' d='M0 0H115C145 0 171 7 172 27C173 42 196 43 197 62C198 83 167 90 171 107C175 124 190 126 190 143C190 161 165 164 166 180C166 193 151 200 130 200H0Z'/%3E%3C/svg%3E")!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important}
-html body.safirDomestic206 :is(.dxArt235>.dxVisual190,.dxArchiveArt235>.domPicture37):after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 47%,#fffdf74a 68%,#f7f3ea 93%),linear-gradient(0deg,#f7f3ea 0%,transparent 9%,transparent 94%,#f7f3ea 100%);}
-html body.safirDomestic206 .dxArtSummary235{z-index:1;width:55%!important;min-height:var(--art-h,208px)!important;padding:9px 12px 51px 1px!important;color:#1f2b2b!important}
-html body.safirDomestic206 .dxArchiveSummary235{z-index:1;left:45%!important;color:#1f2b2b!important}
+
+/* Compact image treatment: same cloud edge on actual image pixels, never crop them. */
+html body.safirDomestic206 :is(.dxArt235,.dxArchiveArt235){--art-h:204px;height:auto!important;min-height:var(--art-h)!important;display:flex;align-items:stretch;background:#f7f3ea!important}
+html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{--art-h:clamp(218px,30vw,330px);height:auto!important;min-height:var(--art-h)!important}
+html body.safirDomestic206 :is(.dxArt235>.dxVisual190,.dxArchiveArt235>.domPicture37){position:absolute!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:59%!important;height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;background:radial-gradient(ellipse at 38% 49%,#fff 35%,#ffffffa0 57%,#f7f3ea 76%)!important;mask-image:none!important;-webkit-mask-image:none!important;overflow:hidden!important}
+html body.safirDomestic206 :is(.dxArt235>.dxVisual190>img,.dxArchiveArt235>.domPicture37 img){width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;mask-image:url("../guides/guide-cloud247.svg")!important;-webkit-mask-image:url("../guides/guide-cloud247.svg")!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important;mask-repeat:no-repeat!important;-webkit-mask-repeat:no-repeat!important}
+html body.safirDomestic206 :is(.dxArt235>.dxVisual190,.dxArchiveArt235>.domPicture37):after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 50%,#fffdf74a 68%,#f7f3ea 96%)}
+html body.safirDomestic206 :is(.dxArtSummary235,.dxArchiveSummary235){z-index:1;position:relative!important;inset:auto!important;width:55%!important;min-height:var(--art-h)!important;box-sizing:border-box;padding:9px 8px 49px 1px!important;margin-left:auto;display:flex;flex-direction:column;justify-content:center;gap:3px;color:#1f2b2b!important;overflow-wrap:anywhere}
+html body.safirDomestic206 .dxArchiveSummary235{padding-bottom:9px!important}
 html body.safirDomestic206 .dxArtSummary235 h3{font-size:clamp(15px,2.2vw,18px)!important;font-weight:700!important;line-height:1.3!important}
-html body.safirDomestic206 .dxArtSummary235 span{font-size:12px!important;font-weight:700!important}
+html body.safirDomestic206 .dxArtSummary235 span{font-size:12px!important;font-weight:700!important;line-height:1.3!important}
 html body.safirDomestic206 .dxArtSummary235 .dxSelectedRate235 strong{font-size:clamp(20px,3vw,26px)!important;color:#795b2c!important}
-html body.safirDomestic206 .dxArtSummary235 .dxSelectedRate235 small{font-size:11px!important;color:#3f423b!important;font-weight:600!important}
-html body.safirDomestic206 :is(.dxArt235,.dxArchiveArt235){height:var(--art-h,208px)!important;min-height:var(--art-h,208px)!important}
-html body.safirDomestic206 .dxCard235.dx-linked .dxArt235{height:var(--art-h,208px)!important}
-html body.safirDomestic206 .dxArtSummary235{height:100%!important;min-height:0!important;padding:9px 10px 9px 2px!important;justify-content:center!important}
-html body.safirDomestic206 .dxArtActions235{left:26%!important;right:auto!important;bottom:4px!important;transform:translateX(-50%)!important;margin:0!important}
+html body.safirDomestic206 .dxArtSummary235 .dxSelectedRate235 small{font-size:12px!important;color:#3f423b!important;font-weight:600!important}
+html body.safirDomestic206 .dxArtActions235{left:50%!important;right:auto!important;bottom:3px!important;transform:translateX(-50%)!important;margin:0!important}
+html body.safirDomestic206 .dxCard235 .dx-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important;margin:3px 0!important}
+html body.safirDomestic206 .dxCard235 .dx-actions .btn{white-space:normal!important;min-height:44px!important;font-size:12px!important;padding:6px 3px!important}
+html body.safirDomestic206 .dxCard235 .dx-warning{margin:1px 0!important;font-size:12px!important;padding:5px 7px!important}
+html body.safirDomestic206 .dxCard235 .dxPhotoCredit235{font-size:12px!important;line-height:1.35}
+html body.safirDomestic206 .dxFullPhoto235 .dxVisual190 img{width:auto!important;height:auto!important;max-width:100%!important;max-height:520px!important;aspect-ratio:auto!important;object-fit:contain!important}
+html body.safirDomestic206 .dxFullPhoto235 .dxVisual190{display:grid;justify-items:center}
+html body.safirDomestic206 .dxArtSummary235 h3,html body.safirDomestic206 .dxArchiveSummary235 h3{color:#1f2b2b!important}
+@media(max-width:380px){html body.safirDomestic206 .dxArtSummary235{padding-right:7px!important}html body.safirDomestic206 .dxArtSummary235 span{font-size:12px!important}}
