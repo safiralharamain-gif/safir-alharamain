@@ -1,0 +1,1588 @@
+{
+  "build": 308,
+  "method": "Local Chromium fixture, actual saved theme preference. Text/background ratio on flat composited surfaces only; large text 3:1, ordinary text 4.5:1. Offscreen/no-layout gradient/image surfaces not certified. Counts include repeats across screen sizes and pages.",
+  "routes": 49,
+  "visits": 196,
+  "checked": 28602,
+  "gradientOrUnknownSkipped": 360,
+  "flagged": 0,
+  "themeUnavailable": [
+    {
+      "width": 390,
+      "route": "services/download.html",
+      "mode": "dark"
+    },
+    {
+      "width": 1440,
+      "route": "services/download.html",
+      "mode": "dark"
+    }
+  ],
+  "beforeSpecialExamples": {
+    "detailImageLinkDark": 1.41,
+    "domesticCreditDark": 1.28,
+    "stayHeadingDark": 1.19,
+    "guideLoginDark": 1.11,
+    "transportCaptionDark": 2.31,
+    "directSearchButtonWhiteOnGold": 4.27
+  },
+  "fixedKeyPalette": {
+    "ribbonOnLightArt": 7.505,
+    "directButtonLight": 6.277,
+    "directButtonDark": 8.772
+  },
+  "perVisit": [
+    {
+      "width": 390,
+      "route": "?section=programs",
+      "mode": "light",
+      "checked": 334,
+      "skipped": 14,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "?trip=asl1448_13_jan21",
+      "mode": "light",
+      "checked": 212,
+      "skipped": 1,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/travel.html",
+      "mode": "light",
+      "checked": 1348,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/hajj.html",
+      "mode": "light",
+      "checked": 129,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/flights.html",
+      "mode": "light",
+      "checked": 134,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/transport.html",
+      "mode": "light",
+      "checked": 137,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/visa.html",
+      "mode": "light",
+      "checked": 126,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/store.html",
+      "mode": "light",
+      "checked": 303,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/how-we-work.html",
+      "mode": "light",
+      "checked": 64,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/stay-preview.html",
+      "mode": "light",
+      "checked": 91,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/faq.html",
+      "mode": "light",
+      "checked": 74,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/contact.html",
+      "mode": "light",
+      "checked": 112,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/guides.html",
+      "mode": "light",
+      "checked": 72,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-from-cairo/",
+      "mode": "light",
+      "checked": 260,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/index.html",
+      "mode": "light",
+      "checked": 199,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/hotels.html",
+      "mode": "light",
+      "checked": 150,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/barcode.html",
+      "mode": "light",
+      "checked": 123,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/gift.html",
+      "mode": "light",
+      "checked": 112,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/gallery.html",
+      "mode": "light",
+      "checked": 62,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/archive.html",
+      "mode": "light",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/download.html",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/blog.html",
+      "mode": "light",
+      "checked": 460,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/umrah-enquiry.html",
+      "mode": "light",
+      "checked": 91,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/privacy.html",
+      "mode": "light",
+      "checked": 98,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/booking-conditions.html",
+      "mode": "light",
+      "checked": 110,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/account.html",
+      "mode": "light",
+      "checked": 82,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/affiliate.html",
+      "mode": "light",
+      "checked": 120,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/company-login.html",
+      "mode": "light",
+      "checked": 53,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-installments/",
+      "mode": "light",
+      "checked": 115,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-full-ramadan-february-12-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/hamsa-half-year-qasr-alolayan/",
+      "mode": "light",
+      "checked": 61,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-manasek-anjum-february-4-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-first-mas-prestige-january-29-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-bavly-qasr-alolayan-january-20-2027-12-days/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-shaaban/",
+      "mode": "light",
+      "checked": 264,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-maalem-yaqootah-january-21-2027/",
+      "mode": "light",
+      "checked": 45,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-mahmoud-shohada-january-30-2027/",
+      "mode": "light",
+      "checked": 45,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-rotana-january-28-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-15-days/",
+      "mode": "light",
+      "checked": 268,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-snood-rayyan-january-21-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-mahmoud-shohada-february-23-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-shaaban-ramadan-february-2-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-mahmoud-lamar-february-13-2027/",
+      "mode": "light",
+      "checked": 42,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-manasek-last-10-february-28-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-from-alexandria/",
+      "mode": "light",
+      "checked": 271,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-ramadan/",
+      "mode": "light",
+      "checked": 265,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-short-january-22-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-safa-fairmont-january-23-2027/",
+      "mode": "light",
+      "checked": 45,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-first-mas-shawwal-march-24-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "?section=programs",
+      "mode": "dark",
+      "checked": 344,
+      "skipped": 4,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "?trip=asl1448_13_jan21",
+      "mode": "dark",
+      "checked": 212,
+      "skipped": 1,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/travel.html",
+      "mode": "dark",
+      "checked": 1348,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/hajj.html",
+      "mode": "dark",
+      "checked": 129,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/flights.html",
+      "mode": "dark",
+      "checked": 134,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/transport.html",
+      "mode": "dark",
+      "checked": 137,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/visa.html",
+      "mode": "dark",
+      "checked": 126,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/store.html",
+      "mode": "dark",
+      "checked": 303,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/how-we-work.html",
+      "mode": "dark",
+      "checked": 64,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/stay-preview.html",
+      "mode": "dark",
+      "checked": 91,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/faq.html",
+      "mode": "dark",
+      "checked": 74,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/contact.html",
+      "mode": "dark",
+      "checked": 112,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/guides.html",
+      "mode": "dark",
+      "checked": 72,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-from-cairo/",
+      "mode": "dark",
+      "checked": 263,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/index.html",
+      "mode": "dark",
+      "checked": 199,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/hotels.html",
+      "mode": "dark",
+      "checked": 152,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/barcode.html",
+      "mode": "dark",
+      "checked": 123,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/gift.html",
+      "mode": "dark",
+      "checked": 112,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/gallery.html",
+      "mode": "dark",
+      "checked": 62,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/archive.html",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/blog.html",
+      "mode": "dark",
+      "checked": 460,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/umrah-enquiry.html",
+      "mode": "dark",
+      "checked": 91,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/privacy.html",
+      "mode": "dark",
+      "checked": 98,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/booking-conditions.html",
+      "mode": "dark",
+      "checked": 110,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/account.html",
+      "mode": "dark",
+      "checked": 82,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/affiliate.html",
+      "mode": "dark",
+      "checked": 120,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "services/company-login.html",
+      "mode": "dark",
+      "checked": 53,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-installments/",
+      "mode": "dark",
+      "checked": 118,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-full-ramadan-february-12-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/hamsa-half-year-qasr-alolayan/",
+      "mode": "dark",
+      "checked": 64,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-manasek-anjum-february-4-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-first-mas-prestige-january-29-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-bavly-qasr-alolayan-january-20-2027-12-days/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-shaaban/",
+      "mode": "dark",
+      "checked": 267,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-maalem-yaqootah-january-21-2027/",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-mahmoud-shohada-january-30-2027/",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-rotana-january-28-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-15-days/",
+      "mode": "dark",
+      "checked": 271,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-snood-rayyan-january-21-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-mahmoud-shohada-february-23-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-shaaban-ramadan-february-2-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-mahmoud-lamar-february-13-2027/",
+      "mode": "dark",
+      "checked": 45,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-manasek-last-10-february-28-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-from-alexandria/",
+      "mode": "dark",
+      "checked": 274,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/umrah-ramadan/",
+      "mode": "dark",
+      "checked": 268,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-true-dream-short-january-22-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-safa-fairmont-january-23-2027/",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 390,
+      "route": "guides/program-first-mas-shawwal-march-24-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "?section=programs",
+      "mode": "light",
+      "checked": 473,
+      "skipped": 14,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "?trip=asl1448_13_jan21",
+      "mode": "light",
+      "checked": 213,
+      "skipped": 1,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/travel.html",
+      "mode": "light",
+      "checked": 1351,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/hajj.html",
+      "mode": "light",
+      "checked": 132,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/flights.html",
+      "mode": "light",
+      "checked": 137,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/transport.html",
+      "mode": "light",
+      "checked": 140,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/visa.html",
+      "mode": "light",
+      "checked": 129,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/store.html",
+      "mode": "light",
+      "checked": 306,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/how-we-work.html",
+      "mode": "light",
+      "checked": 67,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/stay-preview.html",
+      "mode": "light",
+      "checked": 94,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/faq.html",
+      "mode": "light",
+      "checked": 77,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/contact.html",
+      "mode": "light",
+      "checked": 115,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/guides.html",
+      "mode": "light",
+      "checked": 75,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-from-cairo/",
+      "mode": "light",
+      "checked": 260,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/index.html",
+      "mode": "light",
+      "checked": 202,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/hotels.html",
+      "mode": "light",
+      "checked": 153,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/barcode.html",
+      "mode": "light",
+      "checked": 126,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/gift.html",
+      "mode": "light",
+      "checked": 115,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/gallery.html",
+      "mode": "light",
+      "checked": 65,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/archive.html",
+      "mode": "light",
+      "checked": 51,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/download.html",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/blog.html",
+      "mode": "light",
+      "checked": 463,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/umrah-enquiry.html",
+      "mode": "light",
+      "checked": 94,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/privacy.html",
+      "mode": "light",
+      "checked": 99,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/booking-conditions.html",
+      "mode": "light",
+      "checked": 113,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/account.html",
+      "mode": "light",
+      "checked": 85,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/affiliate.html",
+      "mode": "light",
+      "checked": 123,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/company-login.html",
+      "mode": "light",
+      "checked": 56,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-installments/",
+      "mode": "light",
+      "checked": 115,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-full-ramadan-february-12-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/hamsa-half-year-qasr-alolayan/",
+      "mode": "light",
+      "checked": 61,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-manasek-anjum-february-4-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-first-mas-prestige-january-29-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-bavly-qasr-alolayan-january-20-2027-12-days/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-shaaban/",
+      "mode": "light",
+      "checked": 264,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-maalem-yaqootah-january-21-2027/",
+      "mode": "light",
+      "checked": 45,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-mahmoud-shohada-january-30-2027/",
+      "mode": "light",
+      "checked": 45,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-rotana-january-28-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-15-days/",
+      "mode": "light",
+      "checked": 268,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-snood-rayyan-january-21-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-mahmoud-shohada-february-23-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-shaaban-ramadan-february-2-2027/",
+      "mode": "light",
+      "checked": 43,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-mahmoud-lamar-february-13-2027/",
+      "mode": "light",
+      "checked": 42,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-manasek-last-10-february-28-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-from-alexandria/",
+      "mode": "light",
+      "checked": 271,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-ramadan/",
+      "mode": "light",
+      "checked": 265,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-short-january-22-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-safa-fairmont-january-23-2027/",
+      "mode": "light",
+      "checked": 45,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-first-mas-shawwal-march-24-2027/",
+      "mode": "light",
+      "checked": 41,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "?section=programs",
+      "mode": "dark",
+      "checked": 483,
+      "skipped": 4,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "?trip=asl1448_13_jan21",
+      "mode": "dark",
+      "checked": 213,
+      "skipped": 1,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/travel.html",
+      "mode": "dark",
+      "checked": 1351,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/hajj.html",
+      "mode": "dark",
+      "checked": 132,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/flights.html",
+      "mode": "dark",
+      "checked": 137,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/transport.html",
+      "mode": "dark",
+      "checked": 140,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/visa.html",
+      "mode": "dark",
+      "checked": 129,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/store.html",
+      "mode": "dark",
+      "checked": 306,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/how-we-work.html",
+      "mode": "dark",
+      "checked": 67,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/stay-preview.html",
+      "mode": "dark",
+      "checked": 94,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/faq.html",
+      "mode": "dark",
+      "checked": 77,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/contact.html",
+      "mode": "dark",
+      "checked": 115,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/guides.html",
+      "mode": "dark",
+      "checked": 75,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-from-cairo/",
+      "mode": "dark",
+      "checked": 263,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/index.html",
+      "mode": "dark",
+      "checked": 200,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/hotels.html",
+      "mode": "dark",
+      "checked": 155,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/barcode.html",
+      "mode": "dark",
+      "checked": 126,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/gift.html",
+      "mode": "dark",
+      "checked": 115,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/gallery.html",
+      "mode": "dark",
+      "checked": 65,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/archive.html",
+      "mode": "dark",
+      "checked": 51,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/blog.html",
+      "mode": "dark",
+      "checked": 463,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/umrah-enquiry.html",
+      "mode": "dark",
+      "checked": 94,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/privacy.html",
+      "mode": "dark",
+      "checked": 101,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/booking-conditions.html",
+      "mode": "dark",
+      "checked": 113,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/account.html",
+      "mode": "dark",
+      "checked": 85,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/affiliate.html",
+      "mode": "dark",
+      "checked": 123,
+      "skipped": 3,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "services/company-login.html",
+      "mode": "dark",
+      "checked": 56,
+      "skipped": 5,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-installments/",
+      "mode": "dark",
+      "checked": 118,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-full-ramadan-february-12-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/hamsa-half-year-qasr-alolayan/",
+      "mode": "dark",
+      "checked": 64,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-manasek-anjum-february-4-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-first-mas-prestige-january-29-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-bavly-qasr-alolayan-january-20-2027-12-days/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-shaaban/",
+      "mode": "dark",
+      "checked": 267,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-maalem-yaqootah-january-21-2027/",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-mahmoud-shohada-january-30-2027/",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-rotana-january-28-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-15-days/",
+      "mode": "dark",
+      "checked": 271,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-snood-rayyan-january-21-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-mahmoud-shohada-february-23-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-shaaban-ramadan-february-2-2027/",
+      "mode": "dark",
+      "checked": 46,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-mahmoud-lamar-february-13-2027/",
+      "mode": "dark",
+      "checked": 45,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-manasek-last-10-february-28-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-from-alexandria/",
+      "mode": "dark",
+      "checked": 274,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/umrah-ramadan/",
+      "mode": "dark",
+      "checked": 268,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-true-dream-short-january-22-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-safa-fairmont-january-23-2027/",
+      "mode": "dark",
+      "checked": 48,
+      "skipped": 0,
+      "bad": 0
+    },
+    {
+      "width": 1440,
+      "route": "guides/program-first-mas-shawwal-march-24-2027/",
+      "mode": "dark",
+      "checked": 44,
+      "skipped": 0,
+      "bad": 0
+    }
+  ]
+}

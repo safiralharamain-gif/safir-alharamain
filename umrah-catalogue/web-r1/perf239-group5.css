@@ -676,6 +676,44 @@ html body.darkType #location52Consent.loc195First .loc195Links>a{background:#fff
 /* Owner contact comes first and is identifiable without hiding any other team member. */
 [data-contact-id="ahmed"]{border:2px solid #C2A46C!important;box-shadow:0 3px 12px #C2A46C38!important}[data-contact-id="ahmed"] h3{font-weight:800!important}[data-contact-id="ahmed"] p[dir="ltr"]{font-size:1.35rem!important;font-weight:800!important}.bookingNumber112:has(bdi[dir="ltr"]):first-child{border-color:#C2A46C!important}.bookingNumber112:first-child bdi{font-weight:800!important}
 
+/* R308: semantic colour corrections on actual measured surfaces.
+ * Preserve the deliberately light photographs/artwork, use dark text there;
+ * use theme tokens for real dark panels. No image or geometry changes. */
+html body #directSearch305 .directRow305>button.primary{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important;border-color:var(--sf238-primary-bg)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body #page .safirDetailArtCaption237>a{background:var(--sf238-surface)!important;color:var(--sf238-accent)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .sf234Art figcaption .sf238Credit{color:var(--sf238-art-gold)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main .d66sub{color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main :is(.previewGrid>article,.guideLinks>a,.guide-links>a){background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main :is(.guideLinks>a,.guide-links>a) :is(strong,b,small){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main .guideBack{color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body header.safirUnifiedHeader238{--h238-text:var(--sf238-ink)!important;--h238-surface:var(--sf238-surface)!important;--h238-line:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body header.safirUnifiedHeader238 :is(.entryMenuDetails231>summary,.servicePanel238 .serviceMenuToolsV1>a){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main .previewGrid>article :is(p,small,li){color:var(--sf238-muted)!important}
+/* Homepage hero has a transparent figure over a dark gradient, unlike
+   service heroes with a permanently light caption surface. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body #v1Opening .sf234Art figcaption{background:var(--sf238-surface)!important;color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body #v1Opening .sf234Art figcaption .sf238Credit{color:var(--sf238-accent)!important}
+html.safirServiceTheme207 body .hero .eyebrow{color:var(--sf238-muted)!important}
+html.safirServiceTheme207 body .blogFilters button[aria-pressed=true]{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important;border-color:var(--sf238-primary-bg)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main :is(.serviceCount,.serviceKind42:not(.servicePreviewLabel)){color:var(--sf238-muted)!important}
+/* The blog has its own legacy fixed brown type; map only its dark surfaces. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .blogWrap :is(.blogCard h3,.blogSearch label,.blogArticleText){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .blogWrap :is(.blogHero p,.blogIllustration>span,.blogRead,.blogExcerpt,#blogCount,.blogReviewDate){color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .blogWrap :is(.blogEyebrow,.blogIllustration,.blogIllustration strong,.blogArticleText h4,.blogSources a,.blogPermalink){color:var(--sf238-accent)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .blogWrap :is(.blogChecklist,#blogEmpty){background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .guide-offer>small{color:var(--sf238-muted)!important}
+/* Customer/partner public portals: styling only, never touch permissions or forms. */
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .account59 :is(.account59-section,.account59-step,.guestLeadCaptureR225,.safirTripFileCard230){background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .account59 .account59-section :is(h2,h3){color:var(--sf238-ink)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body .account59 .account59-section :is(p,.account59-note){color:var(--sf238-muted)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) :is(body.affiliate59,body .affiliate59) :is(.affCard59,.affSteps59 li){background:var(--sf238-surface)!important;color:var(--sf238-ink)!important;border-color:var(--sf238-line)!important}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) :is(body.affiliate59,body .affiliate59) :is(.affCard59 p,.affSteps59 p,form label small){color:var(--sf238-muted)!important}
+html.safirServiceTheme207 :is(body.affiliate59,body .affiliate59) .affSteps59 li>span{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important}
+
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType),:has(body[data-theme=dark])) body main .servicePreviewLabel{color:var(--sf238-art-pill-text)!important}
+
+html.safirServiceTheme207 body .account59 .account59-step>span{background:var(--sf238-primary-bg)!important;color:var(--sf238-primary-ink)!important}
+
 
 /* cards-actions292.css */
 
