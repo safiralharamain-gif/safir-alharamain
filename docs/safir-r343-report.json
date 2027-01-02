@@ -1,0 +1,607 @@
+{
+  "release": 343,
+  "parent": "435bfc5e93a7fe01f581db83fa1ef318a167bbba",
+  "scope": "public web; fixtures only, no Android device or production actions",
+  "requirements": [
+    "SF-0311",
+    "SF-0312"
+  ],
+  "counts": {
+    "E": 96,
+    "U": 0,
+    "P": 143,
+    "N": 76,
+    "B": 17,
+    "R": 1
+  },
+  "baseline": "R342: absolute photo link at bottom overlapped action row; decision controls scattered, 1120px page width",
+  "cases": [
+    {
+      "width": 1440,
+      "dark": false,
+      "geometry": {
+        "a": {
+          "x": 666.515625,
+          "y": 724.71875,
+          "width": 130,
+          "height": 44,
+          "right": 796.515625,
+          "bottom": 768.71875
+        },
+        "s": {
+          "x": 863.765625,
+          "y": 724.71875,
+          "width": 100,
+          "height": 44,
+          "right": 963.765625,
+          "bottom": 768.71875
+        },
+        "art": {
+          "x": 666.515625,
+          "y": 268.59375,
+          "width": 676.484375,
+          "height": 500.125,
+          "right": 1343,
+          "bottom": 768.71875
+        },
+        "d": {
+          "x": 97.015625,
+          "y": 268.59375,
+          "width": 553.5,
+          "height": 510.421875,
+          "right": 650.515625,
+          "bottom": 779.015625
+        },
+        "photo": {
+          "x": 759.765625,
+          "y": 268.59375,
+          "width": 490,
+          "height": 266.390625,
+          "right": 1249.765625,
+          "bottom": 534.984375
+        },
+        "p": {
+          "x": 123.015625,
+          "y": 294.59375,
+          "width": 501.5,
+          "height": 52.640625,
+          "right": 624.515625,
+          "bottom": 347.234375
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 97.015625,
+          "y": 795.015625,
+          "width": 1245.984375,
+          "height": 73.1875,
+          "right": 1343,
+          "bottom": 868.203125
+        }
+      }
+    },
+    {
+      "width": 1920,
+      "dark": false,
+      "geometry": {
+        "a": {
+          "x": 906.515625,
+          "y": 728.328125,
+          "width": 130,
+          "height": 44,
+          "right": 1036.515625,
+          "bottom": 772.328125
+        },
+        "s": {
+          "x": 1103.765625,
+          "y": 728.328125,
+          "width": 100,
+          "height": 44,
+          "right": 1203.765625,
+          "bottom": 772.328125
+        },
+        "art": {
+          "x": 906.515625,
+          "y": 268.59375,
+          "width": 676.484375,
+          "height": 503.734375,
+          "right": 1583,
+          "bottom": 772.328125
+        },
+        "d": {
+          "x": 337.015625,
+          "y": 268.59375,
+          "width": 553.5,
+          "height": 512.34375,
+          "right": 890.515625,
+          "bottom": 780.9375
+        },
+        "photo": {
+          "x": 999.765625,
+          "y": 268.59375,
+          "width": 490,
+          "height": 270,
+          "right": 1489.765625,
+          "bottom": 538.59375
+        },
+        "p": {
+          "x": 363.015625,
+          "y": 294.59375,
+          "width": 501.5,
+          "height": 52.640625,
+          "right": 864.515625,
+          "bottom": 347.234375
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 337.015625,
+          "y": 796.9375,
+          "width": 1245.984375,
+          "height": 73.1875,
+          "right": 1583,
+          "bottom": 870.125
+        }
+      }
+    },
+    {
+      "width": 1280,
+      "dark": true,
+      "geometry": {
+        "a": {
+          "x": 588.921875,
+          "y": 692.125,
+          "width": 130,
+          "height": 44,
+          "right": 718.921875,
+          "bottom": 736.125
+        },
+        "s": {
+          "x": 772.96875,
+          "y": 692.125,
+          "width": 100,
+          "height": 44,
+          "right": 872.96875,
+          "bottom": 736.125
+        },
+        "art": {
+          "x": 588.921875,
+          "y": 266.78125,
+          "width": 650.078125,
+          "height": 469.34375,
+          "right": 1239,
+          "bottom": 736.125
+        },
+        "d": {
+          "x": 41.015625,
+          "y": 266.78125,
+          "width": 531.90625,
+          "height": 509.15625,
+          "right": 572.921875,
+          "bottom": 775.9375
+        },
+        "photo": {
+          "x": 668.96875,
+          "y": 266.78125,
+          "width": 490,
+          "height": 236.796875,
+          "right": 1158.96875,
+          "bottom": 503.578125
+        },
+        "p": {
+          "x": 67.015625,
+          "y": 292.78125,
+          "width": 479.90625,
+          "height": 51.84375,
+          "right": 546.921875,
+          "bottom": 344.625
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 41.015625,
+          "y": 791.9375,
+          "width": 1197.984375,
+          "height": 71.984375,
+          "right": 1239,
+          "bottom": 863.921875
+        }
+      }
+    },
+    {
+      "width": 1440,
+      "dark": true,
+      "geometry": {
+        "a": {
+          "x": 666.515625,
+          "y": 724.71875,
+          "width": 130,
+          "height": 44,
+          "right": 796.515625,
+          "bottom": 768.71875
+        },
+        "s": {
+          "x": 863.765625,
+          "y": 724.71875,
+          "width": 100,
+          "height": 44,
+          "right": 963.765625,
+          "bottom": 768.71875
+        },
+        "art": {
+          "x": 666.515625,
+          "y": 268.59375,
+          "width": 676.484375,
+          "height": 500.125,
+          "right": 1343,
+          "bottom": 768.71875
+        },
+        "d": {
+          "x": 97.015625,
+          "y": 268.59375,
+          "width": 553.5,
+          "height": 510.421875,
+          "right": 650.515625,
+          "bottom": 779.015625
+        },
+        "photo": {
+          "x": 759.765625,
+          "y": 268.59375,
+          "width": 490,
+          "height": 266.390625,
+          "right": 1249.765625,
+          "bottom": 534.984375
+        },
+        "p": {
+          "x": 123.015625,
+          "y": 294.59375,
+          "width": 501.5,
+          "height": 52.640625,
+          "right": 624.515625,
+          "bottom": 347.234375
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 97.015625,
+          "y": 795.015625,
+          "width": 1245.984375,
+          "height": 73.1875,
+          "right": 1343,
+          "bottom": 868.203125
+        }
+      }
+    },
+    {
+      "width": 390,
+      "dark": false,
+      "geometry": {
+        "a": {
+          "x": 21,
+          "y": 651.84375,
+          "width": 130,
+          "height": 44,
+          "right": 151,
+          "bottom": 695.84375
+        },
+        "s": {
+          "x": 164.5,
+          "y": 651.84375,
+          "width": 44,
+          "height": 44,
+          "right": 208.5,
+          "bottom": 695.84375
+        },
+        "art": {
+          "x": 21,
+          "y": 319.484375,
+          "width": 348,
+          "height": 376.359375,
+          "right": 369,
+          "bottom": 695.84375
+        },
+        "d": {
+          "x": 21,
+          "y": 703.84375,
+          "width": 348,
+          "height": 469.3125,
+          "right": 369,
+          "bottom": 1173.15625
+        },
+        "photo": {
+          "x": 21,
+          "y": 319.484375,
+          "width": 348,
+          "height": 163.796875,
+          "right": 369,
+          "bottom": 483.28125
+        },
+        "p": {
+          "x": 34,
+          "y": 717.125,
+          "width": 322,
+          "height": 36.4375,
+          "right": 356,
+          "bottom": 753.5625
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 21,
+          "y": 1173.15625,
+          "width": 348,
+          "height": 88.1875,
+          "right": 369,
+          "bottom": 1261.34375
+        }
+      }
+    },
+    {
+      "width": 360,
+      "dark": true,
+      "geometry": {
+        "a": {
+          "x": 115,
+          "y": 723.921875,
+          "width": 130,
+          "height": 44,
+          "right": 245,
+          "bottom": 767.921875
+        },
+        "s": {
+          "x": 81.5,
+          "y": 673.921875,
+          "width": 44,
+          "height": 44,
+          "right": 125.5,
+          "bottom": 717.921875
+        },
+        "art": {
+          "x": 21,
+          "y": 335.984375,
+          "width": 318,
+          "height": 431.9375,
+          "right": 339,
+          "bottom": 767.921875
+        },
+        "d": {
+          "x": 21,
+          "y": 775.921875,
+          "width": 318,
+          "height": 469.3125,
+          "right": 339,
+          "bottom": 1245.234375
+        },
+        "photo": {
+          "x": 21,
+          "y": 335.984375,
+          "width": 318,
+          "height": 151.1875,
+          "right": 339,
+          "bottom": 487.171875
+        },
+        "p": {
+          "x": 34,
+          "y": 789.203125,
+          "width": 292,
+          "height": 36.4375,
+          "right": 326,
+          "bottom": 825.640625
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 21,
+          "y": 1245.234375,
+          "width": 318,
+          "height": 110.6875,
+          "right": 339,
+          "bottom": 1355.921875
+        }
+      }
+    },
+    {
+      "width": 768,
+      "dark": false,
+      "geometry": {
+        "a": {
+          "x": 31,
+          "y": 701.5625,
+          "width": 130,
+          "height": 44,
+          "right": 161,
+          "bottom": 745.5625
+        },
+        "s": {
+          "x": 353.5,
+          "y": 701.5625,
+          "width": 44,
+          "height": 44,
+          "right": 397.5,
+          "bottom": 745.5625
+        },
+        "art": {
+          "x": 31,
+          "y": 310.59375,
+          "width": 706,
+          "height": 434.96875,
+          "right": 737,
+          "bottom": 745.5625
+        },
+        "d": {
+          "x": 31,
+          "y": 753.5625,
+          "width": 706,
+          "height": 469.3125,
+          "right": 737,
+          "bottom": 1222.875
+        },
+        "photo": {
+          "x": 159,
+          "y": 310.59375,
+          "width": 450,
+          "height": 245,
+          "right": 609,
+          "bottom": 555.59375
+        },
+        "p": {
+          "x": 44,
+          "y": 766.84375,
+          "width": 680,
+          "height": 36.4375,
+          "right": 724,
+          "bottom": 803.28125
+        },
+        "overlap": 0,
+        "overflow": 0,
+        "price": "42,500 ج",
+        "rates": [
+          "42,500 ج",
+          "45,500 ج",
+          "51,500 ج"
+        ],
+        "name": "عمرة نصف العام",
+        "hotels": [
+          "مكة\nأبراج نوازي",
+          "المدينة\nالأنصار جولدن توليب"
+        ],
+        "lod": {
+          "x": 31,
+          "y": 1222.875,
+          "width": 706,
+          "height": 65.6875,
+          "right": 737,
+          "bottom": 1288.5625
+        }
+      }
+    }
+  ],
+  "actualDarkToggleTests": [
+    360,
+    1280,
+    1440
+  ],
+  "darkContrast": {
+    "price": "#ffebbd",
+    "priceBackground": [
+      "#4b3725",
+      "#30251d"
+    ],
+    "roomEdit": "#fff1d4 on #382d24"
+  },
+  "keyboardTests": {
+    "390": "image opened only expected image; share opened only actual dialog",
+    "1440": "same"
+  },
+  "regression": {
+    "cards": {
+      "count": 2952,
+      "viewports": [
+        390,
+        1440
+      ],
+      "widths": [
+        278,
+        332,
+        362,
+        375
+      ],
+      "failures": 0,
+      "commentRoute": true
+    },
+    "rooms": {
+      "viewports": [
+        390,
+        1440
+      ],
+      "twoAdultsDouble": 103000,
+      "threeAdultsTriple": 136500,
+      "fiveAdults567": 225000,
+      "installmentDown": 135000,
+      "installmentMonthly": 18000,
+      "knownChild": 33500,
+      "unknownInfantWithheld": true,
+      "groupFilterPreserved": true
+    },
+    "share": {
+      "program": 567,
+      "dimensions": [
+        1440,
+        1872
+      ],
+      "mime": "image/jpeg",
+      "bytes": 345484,
+      "captionAndDirectLink": true,
+      "simulatedOnly": true
+    },
+    "releaseVersionNote": "First share run overlapped writing site-live and reloaded, final run with aligned and stable R343 manifest passed."
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollbackSha256": "de4363d52803b3b2cd53cd588dfe5c204d54475e90be761de38b0112204c9c6c"
+}

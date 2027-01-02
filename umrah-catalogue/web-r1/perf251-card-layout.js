@@ -156,10 +156,27 @@ if(typeof oldDetails==='function')W.details=function(o){
   const meta=D.createElement('div');meta.className='safirUnifiedMeta238';if(operator)meta.append(operator);
   const ref=(W.SafirProgramReference173?.display?.(o)||W.SafirProgramReference173?.label(o));
   if(ref){const num=D.createElement('div');num.className='safirDetailRef235';num.textContent='رقم البرنامج: '+ref;meta.append(num)}
-  box.after(meta);head.querySelector('.detailMeta219')?.remove();head.after(summary);
+  // R343: keep original price, inquiry, source, and room controls; group them together.
+  const artwork=box.querySelector('.safirCardArt234'),tools=box.querySelector('.safirTools235'),caption=box.querySelector('.safirDetailArtCaption237');
+  const actionsRow=D.createElement('div');actionsRow.className='safirDetailActions343';
+  if(tools)actionsRow.append(tools);if(caption)actionsRow.append(caption);
+  if(artwork)artwork.append(meta,actionsRow);else box.append(meta,actionsRow);
+  head.querySelector('.detailMeta219')?.remove();head.after(summary);
+  const decision=D.createElement('div');decision.className='safirDetailDecision343';
+  const price=box.querySelector('.safirPricePanel294');
+  if(price)decision.append(price);
+  const rates=D.createElement('div');rates.className='safirDetailRates343';rates.setAttribute('aria-label','أسعار الفرد حسب التسكين');
+  for(const [i,label] of ['رباعي','ثلاثي','ثنائي'].entries()){
+   const item=D.createElement('div');const name=D.createElement('span'),value=D.createElement('b');
+   name.textContent=label;value.textContent=priceDisplay106(o,i);item.append(name,value);rates.append(item)
+  }
+  decision.append(rates);
+  const edit=summary.querySelector('.tripSummaryEdit219'),cta=summary.querySelector('.tripDetailGrid219'),notice=summary.querySelector('.tripDetailNotice219'),evidence=summary.querySelector('.priceEvidence242');
+  for(const el of [edit,cta,notice,evidence])if(el)decision.append(el);
+  summary.classList.add('safirDetailTwo343');summary.append(decision);
   const prevThumb=p.querySelector('.offerVisual.programCard106');
   if(prevThumb){const lodging=D.createElement('div');lodging.className='safirDetailLodging238';lodging.innerHTML=lodging238(o,n);prevThumb.replaceWith(lodging);
-   const body=lodging.closest('section.card');if(body){body.classList.add('safirDetailBody238');const rateHead=[...body.children].find(x=>x.tagName==='H2'&&x.textContent.trim()==='سعر الفرد');const cost=body.querySelector('#detailCostReview171');
+   const body=lodging.closest('section.card');if(body){body.classList.add('safirDetailBody238');if(lodging.querySelector('.v1CardLodging')){summary.append(lodging);box.querySelector('.safirHotelName238')?.remove()}const rateHead=[...body.children].find(x=>x.tagName==='H2'&&x.textContent.trim()==='سعر الفرد');const cost=body.querySelector('#detailCostReview171');
     if(rateHead){const rates=D.createElement('details');rates.className='safirFold235 safirRates238';const sm=D.createElement('summary');sm.textContent='أسعار الغرف وباقي التفاصيل';rates.append(sm);rateHead.before(rates);
      for(let e=rateHead;e;){const next=e.nextElementSibling;if(e===cost)rates.before(e);else if(e===rateHead)e.remove();else rates.append(e);e=next}
     }

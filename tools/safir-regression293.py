@@ -55,7 +55,7 @@ def cards():
    card.locator('[data-action-icon220=comment]').click()
    pg.wait_for_selector('[data-comments199="trip_'+card_id+'"]',timeout=10000)
    assert pg.evaluate("active==='details' && detail==="+json.dumps(card_id))
-   room=pg.locator('.safirDetailArt237 [data-detail-room219]').inner_text().strip()
+   room=pg.locator('.safirUnifiedDetail238 [data-detail-room219]').inner_text().strip()
    assert room and 'الغرفة' in room
    assert pg.locator('.safirDetailArt237 .safirCardLabel292').all_inner_texts()==['احفظ','قارن','علّق','ابعته']
    print(viewport,'comment route OK',card_id,flush=True)
@@ -113,7 +113,7 @@ def rooms():
    x=state();assert x['s']['a']==5 and x['f']['adult']==225000,x
    pay=pg.evaluate('installmentTerms137(activeBooking112(detail),trip72State(activeBooking112(detail)))')
    assert pay['down']==135000 and pay['left']==90000 and pay['regular']==18000 and pay['months']==5,pay
-   assert pg.locator('#page .safirDetailArt237 .safirPrice235').inner_text().strip().find('45,000')>=0
+   assert pg.locator('#page .safirUnifiedDetail238 [data-detail-price219]').inner_text().strip().find('45,000')>=0
    setv('#trip72Adults',2);setv('[data-family81=c]',1);setv('[data-family81=ca]',7);setv('[data-family81=cb]','no')
    x=state();assert x['f']['childTotal']==33500 and x['f']['total']==123500,x
    setv('[data-family81=i]',1);setv('[data-family81=ia]',8)
