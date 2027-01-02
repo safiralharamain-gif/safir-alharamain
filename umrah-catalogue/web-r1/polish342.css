@@ -120,3 +120,18 @@ html.safirHomeV1.safirPolish342 body #page .safirUnifiedPrice350>small{font-size
 html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350>.safirPrice235>.safirPriceAmount350{color:#f4dba7!important;font-size:inherit!important;font-weight:900!important;text-shadow:none!important}
 html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350>.safirPrice235>.safirPricePrefix350{color:#f4dba7!important;font-size:12px!important;text-shadow:none!important}
 html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350[data-price-kind350=unknown]>.safirPrice235>.safirPriceAmount350{font-size:17px!important}
+
+/* R352: compact secondary shortcuts in the existing search surface, with no
+   additional gold actions or duplicated filter controls. */
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352{display:flex;align-items:center;gap:8px;min-width:0;width:100%;max-width:100%;box-sizing:border-box;margin:5px 0 0;padding:3px 0;color:#594931}
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickTitle352{font-size:12px;font-weight:700;flex:0 0 auto;white-space:nowrap}
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickRail352{display:flex;align-items:center;gap:6px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:thin;padding:2px 2px 4px;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 button[data-quick352]{flex:0 0 auto;scroll-snap-align:start;min-height:44px;min-width:44px;height:auto;max-width:none;padding:7px 12px;font-size:13px;font-weight:700;line-height:1.4;white-space:nowrap;border:1px solid #d5c6ae;border-radius:12px;background:#fffaf2;color:#4b3824;box-shadow:none;transform:none}
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 button[data-quick352]:focus-visible{outline:2px solid #9a6d32;outline-offset:2px}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] #page>.webSearchWrapR2>.searchQuick352{color:#efe2c9}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] #page>.webSearchWrapR2>.searchQuick352 button[data-quick352]{background:#283239;color:#f3e8d2;border-color:#796956}
+@media(max-width:767px){html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352{flex-direction:column;align-items:stretch;gap:1px;margin-top:2px}html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickTitle352{font-size:12px}html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 button[data-quick352]{padding:5px 10px;font-size:13px}}
+
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickHead352{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;flex:0 0 auto}
+html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickHint352{display:none;color:inherit;opacity:.9;font-size:11px;font-weight:500}
+@media(max-width:767px){html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickHint352{display:block}}

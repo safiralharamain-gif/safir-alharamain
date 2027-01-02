@@ -1,0 +1,630 @@
+{
+  "release": 352,
+  "parent": "c117b5fe16be1f6a1e11cbb44b58195b49507751",
+  "requirements": [
+    "SF-0316",
+    "SF-0317",
+    "SF-0318",
+    "SF-0319",
+    "SF-0320",
+    "SF-0321"
+  ],
+  "scope": "Six public homepage marketing shortcuts to existing search fields and group controls. No new search engine, calculator, GPS, account, data, financial or app changes.",
+  "baseline": {
+    "390 light": {
+      "formHeight": 336.296875,
+      "fields": [
+        {
+          "id": "gov234",
+          "value": ""
+        },
+        {
+          "id": "duration234",
+          "value": ""
+        },
+        {
+          "id": "airport234",
+          "value": ""
+        },
+        {
+          "id": "season234",
+          "value": "الكل"
+        },
+        {
+          "id": "budget234",
+          "value": ""
+        },
+        {
+          "id": "customBudget234",
+          "value": ""
+        },
+        {
+          "id": "pay234",
+          "value": "all"
+        },
+        {
+          "id": "from234",
+          "value": ""
+        },
+        {
+          "id": "to234",
+          "value": ""
+        },
+        {
+          "id": "hotel234",
+          "value": ""
+        },
+        {
+          "id": "madina234",
+          "value": ""
+        },
+        {
+          "id": "room234",
+          "value": "0"
+        },
+        {
+          "id": "basis234",
+          "value": "person"
+        },
+        {
+          "id": "count234",
+          "value": "2"
+        }
+      ],
+      "advanced": false,
+      "quick": [
+        {
+          "text": "على حسب الفلوس اللي معايا",
+          "action": "go('matcher')"
+        },
+        {
+          "text": "رحلات برج العرب",
+          "action": "go('borg102')"
+        },
+        {
+          "text": "قارن البرامج",
+          "action": "go('compare')"
+        }
+      ],
+      "filters": 369,
+      "ramadan": 95,
+      "installments": 4
+    },
+    "1440 light": {
+      "formHeight": 131.6875,
+      "fields": [
+        {
+          "id": "query234",
+          "value": ""
+        },
+        {
+          "id": "gov234",
+          "value": ""
+        },
+        {
+          "id": "duration234",
+          "value": ""
+        },
+        {
+          "id": "airport234",
+          "value": ""
+        },
+        {
+          "id": "season234",
+          "value": "الكل"
+        },
+        {
+          "id": "budget234",
+          "value": ""
+        },
+        {
+          "id": "customBudget234",
+          "value": ""
+        },
+        {
+          "id": "pay234",
+          "value": "all"
+        },
+        {
+          "id": "from234",
+          "value": ""
+        },
+        {
+          "id": "to234",
+          "value": ""
+        },
+        {
+          "id": "hotel234",
+          "value": ""
+        },
+        {
+          "id": "madina234",
+          "value": ""
+        },
+        {
+          "id": "room234",
+          "value": "0"
+        },
+        {
+          "id": "basis234",
+          "value": "person"
+        },
+        {
+          "id": "count234",
+          "value": "2"
+        }
+      ],
+      "advanced": false,
+      "quick": [
+        {
+          "text": "على حسب الفلوس اللي معايا",
+          "action": "go('matcher')"
+        },
+        {
+          "text": "رحلات برج العرب",
+          "action": "go('borg102')"
+        },
+        {
+          "text": "قارن البرامج",
+          "action": "go('compare')"
+        }
+      ],
+      "filters": 369,
+      "ramadan": 95,
+      "installments": 4
+    },
+    "390 dark": {
+      "formHeight": 336.296875,
+      "fields": [
+        {
+          "id": "gov234",
+          "value": ""
+        },
+        {
+          "id": "duration234",
+          "value": ""
+        },
+        {
+          "id": "airport234",
+          "value": ""
+        },
+        {
+          "id": "season234",
+          "value": "الكل"
+        },
+        {
+          "id": "budget234",
+          "value": ""
+        },
+        {
+          "id": "customBudget234",
+          "value": ""
+        },
+        {
+          "id": "pay234",
+          "value": "all"
+        },
+        {
+          "id": "from234",
+          "value": ""
+        },
+        {
+          "id": "to234",
+          "value": ""
+        },
+        {
+          "id": "hotel234",
+          "value": ""
+        },
+        {
+          "id": "madina234",
+          "value": ""
+        },
+        {
+          "id": "room234",
+          "value": "0"
+        },
+        {
+          "id": "basis234",
+          "value": "person"
+        },
+        {
+          "id": "count234",
+          "value": "2"
+        }
+      ],
+      "advanced": false,
+      "quick": [
+        {
+          "text": "على حسب الفلوس اللي معايا",
+          "action": "go('matcher')"
+        },
+        {
+          "text": "رحلات برج العرب",
+          "action": "go('borg102')"
+        },
+        {
+          "text": "قارن البرامج",
+          "action": "go('compare')"
+        }
+      ],
+      "filters": 369,
+      "ramadan": 95,
+      "installments": 4
+    }
+  },
+  "acceptance": {
+    "390 light": {
+      "geometry": {
+        "height": 76.1875,
+        "width": 344,
+        "client": 344,
+        "scroll": 1052,
+        "buttons": [
+          {
+            "text": "عمرتك على قد ميزانيتك",
+            "h": 44,
+            "w": 170
+          },
+          {
+            "text": "سافر من أقرب مطار ليك",
+            "h": 44,
+            "w": 170
+          },
+          {
+            "text": "استقبل رمضان في الحرم",
+            "h": 44,
+            "w": 173
+          },
+          {
+            "text": "اختار الفندق اللي يناسبك",
+            "h": 44,
+            "w": 174
+          },
+          {
+            "text": "اعتمر بتسهيلات في السداد",
+            "h": 44,
+            "w": 191
+          },
+          {
+            "text": "عمرة ليك ولوالديك",
+            "h": 44,
+            "w": 140
+          }
+        ],
+        "page": 390,
+        "viewport": 390
+      },
+      "budget": {
+        "strict": [],
+        "alternative": [
+          "alex415_101_1",
+          "classy1183_r8_feb22",
+          "rts2112_105_2",
+          "moon23a"
+        ],
+        "expected": [
+          "moon23a",
+          "alex415_101_1",
+          "rts2112_105_2",
+          "classy1183_r8_feb22"
+        ]
+      },
+      "airport": {
+        "n": 118,
+        "ok": true
+      },
+      "hotel": {
+        "n": 8,
+        "hotel": "hotel:سنود الريان"
+      },
+      "ramadan": {
+        "n": 95,
+        "all": true,
+        "shaaban": 22
+      },
+      "payment": {
+        "n": 4,
+        "all": true
+      },
+      "family": {
+        "count": 3,
+        "total": "180000",
+        "room": 0,
+        "limit": "60000"
+      },
+      "preserved": {
+        "airport": "برج العرب",
+        "sort": "price",
+        "limit": "60000",
+        "quality": true,
+        "duration": 15
+      }
+    },
+    "1440 light": {
+      "geometry": {
+        "height": 56,
+        "width": 1313.59375,
+        "client": 1219,
+        "scroll": 1219,
+        "buttons": [
+          {
+            "text": "عمرتك على قد ميزانيتك",
+            "h": 44,
+            "w": 174
+          },
+          {
+            "text": "سافر من أقرب مطار ليك",
+            "h": 44,
+            "w": 174
+          },
+          {
+            "text": "استقبل رمضان في الحرم",
+            "h": 44,
+            "w": 177
+          },
+          {
+            "text": "اختار الفندق اللي يناسبك",
+            "h": 44,
+            "w": 178
+          },
+          {
+            "text": "اعتمر بتسهيلات في السداد",
+            "h": 44,
+            "w": 195
+          },
+          {
+            "text": "عمرة ليك ولوالديك",
+            "h": 44,
+            "w": 144
+          }
+        ],
+        "page": 1440,
+        "viewport": 1440
+      },
+      "budget": {
+        "strict": [],
+        "alternative": [
+          "alex415_101_1",
+          "classy1183_r8_feb22",
+          "rts2112_105_2",
+          "moon23a"
+        ],
+        "expected": [
+          "moon23a",
+          "alex415_101_1",
+          "rts2112_105_2",
+          "classy1183_r8_feb22"
+        ]
+      },
+      "airport": {
+        "n": 118,
+        "ok": true
+      },
+      "hotel": {
+        "n": 8,
+        "hotel": "hotel:سنود الريان"
+      },
+      "ramadan": {
+        "n": 95,
+        "all": true,
+        "shaaban": 22
+      },
+      "payment": {
+        "n": 4,
+        "all": true
+      },
+      "family": {
+        "count": 3,
+        "total": "180000",
+        "room": 0,
+        "limit": "60000"
+      },
+      "preserved": {
+        "airport": "برج العرب",
+        "sort": "price",
+        "limit": "60000",
+        "quality": true,
+        "duration": 15
+      }
+    },
+    "320 dark": {
+      "geometry": {
+        "height": 76.1875,
+        "width": 274,
+        "client": 274,
+        "scroll": 1052,
+        "buttons": [
+          {
+            "text": "عمرتك على قد ميزانيتك",
+            "h": 44,
+            "w": 170
+          },
+          {
+            "text": "سافر من أقرب مطار ليك",
+            "h": 44,
+            "w": 170
+          },
+          {
+            "text": "استقبل رمضان في الحرم",
+            "h": 44,
+            "w": 173
+          },
+          {
+            "text": "اختار الفندق اللي يناسبك",
+            "h": 44,
+            "w": 174
+          },
+          {
+            "text": "اعتمر بتسهيلات في السداد",
+            "h": 44,
+            "w": 191
+          },
+          {
+            "text": "عمرة ليك ولوالديك",
+            "h": 44,
+            "w": 140
+          }
+        ],
+        "page": 320,
+        "viewport": 320
+      },
+      "budget": {
+        "strict": [],
+        "alternative": [
+          "alex415_101_1",
+          "classy1183_r8_feb22",
+          "rts2112_105_2",
+          "moon23a"
+        ],
+        "expected": [
+          "moon23a",
+          "alex415_101_1",
+          "rts2112_105_2",
+          "classy1183_r8_feb22"
+        ]
+      },
+      "airport": {
+        "n": 118,
+        "ok": true
+      },
+      "hotel": {
+        "n": 8,
+        "hotel": "hotel:سنود الريان"
+      },
+      "ramadan": {
+        "n": 95,
+        "all": true,
+        "shaaban": 22
+      },
+      "payment": {
+        "n": 4,
+        "all": true
+      },
+      "family": {
+        "count": 3,
+        "total": "180000",
+        "room": 0,
+        "limit": "60000"
+      },
+      "preserved": {
+        "airport": "برج العرب",
+        "sort": "price",
+        "limit": "60000",
+        "quality": true,
+        "duration": 15
+      }
+    },
+    "1440 dark": {
+      "geometry": {
+        "height": 56,
+        "width": 1313.59375,
+        "client": 1219,
+        "scroll": 1219,
+        "buttons": [
+          {
+            "text": "عمرتك على قد ميزانيتك",
+            "h": 44,
+            "w": 174
+          },
+          {
+            "text": "سافر من أقرب مطار ليك",
+            "h": 44,
+            "w": 174
+          },
+          {
+            "text": "استقبل رمضان في الحرم",
+            "h": 44,
+            "w": 177
+          },
+          {
+            "text": "اختار الفندق اللي يناسبك",
+            "h": 44,
+            "w": 178
+          },
+          {
+            "text": "اعتمر بتسهيلات في السداد",
+            "h": 44,
+            "w": 195
+          },
+          {
+            "text": "عمرة ليك ولوالديك",
+            "h": 44,
+            "w": 144
+          }
+        ],
+        "page": 1440,
+        "viewport": 1440
+      },
+      "budget": {
+        "strict": [],
+        "alternative": [
+          "alex415_101_1",
+          "classy1183_r8_feb22",
+          "rts2112_105_2",
+          "moon23a"
+        ],
+        "expected": [
+          "moon23a",
+          "alex415_101_1",
+          "rts2112_105_2",
+          "classy1183_r8_feb22"
+        ]
+      },
+      "airport": {
+        "n": 118,
+        "ok": true
+      },
+      "hotel": {
+        "n": 8,
+        "hotel": "hotel:سنود الريان"
+      },
+      "ramadan": {
+        "n": 95,
+        "all": true,
+        "shaaban": 22
+      },
+      "payment": {
+        "n": 4,
+        "all": true
+      },
+      "family": {
+        "count": 3,
+        "total": "180000",
+        "room": 0,
+        "limit": "60000"
+      },
+      "preserved": {
+        "airport": "برج العرب",
+        "sort": "price",
+        "limit": "60000",
+        "quality": true,
+        "duration": 15
+      }
+    }
+  },
+  "fix": "Compact secondary rail under existing search form; budget/airport/hotel open existing accessible choices; family opens existing group choice/count without auto selection; Ramadan/installments select existing field and use current apply(), retain legacy active filters and sorting. Existing normal submit unchanged. Popup opens after scroll settles so it does not close immediately.",
+  "keyboard": "390/1440 Enter opens choices, ArrowDown+Enter selects, Escape closes; no search/group applied until user submits.",
+  "visuals": [
+    "after-390-light.png",
+    "after-1440-light.png",
+    "after-320-dark.png",
+    "after-1440-dark.png"
+  ],
+  "regression": "390/1440 search budget/number/advisor/child/infant/payment, household room calculations, 4-program compare/shared isolation, 2952 card geometry, share stub, R352 368/hajj/travel smoke; no runtime errors.",
+  "counts": {
+    "E": 111,
+    "P": 140,
+    "N": 65,
+    "B": 17,
+    "R": 0,
+    "total": 333,
+    "open": 222
+  },
+  "rollback": {
+    "library_id": "libfile_f46fd037e3288191bfa6f5ae50c8235b",
+    "sha256": "bfff70e8541fe18ee1b4cbd124e01caa47d02dc5f30eec9a3e5d8f140cc409a6",
+    "validated": true
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2"
+}

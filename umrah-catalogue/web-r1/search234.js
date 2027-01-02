@@ -7,6 +7,19 @@ function safeSelect(id,label,items,value=''){return '<label>'+esc(label)+'<selec
 function hotels(city){const m=new Map();for(const o of data())for(const h of (window.HotelSearch135?.records(o)||[]))if(h.city===city&&!h.group&&h.label&&h.identity)m.set(h.identity,h.label);return [['','كل الفنادق'],...[...m].sort((a,b)=>a[1].localeCompare(b[1],'ar'))]}
 function seasonOptions(){return [['الكل','أي وقت'],...[8,9,10,11,12,1,2,3,4,5,6,7].map(m=>['m'+m,months[m-1]]),...seasons.slice(1).map(x=>[x,x])]}
 let expanded=false;
+/* R352: the six requested marketing shortcuts are entry points to the
+   existing search form only; no second catalogue, calculator or GPS. */
+const quickChoices352=[
+ ['budget','عمرتك على قد ميزانيتك'],['airport','سافر من أقرب مطار ليك'],
+ ['ramadan','استقبل رمضان في الحرم'],['hotel','اختار الفندق اللي يناسبك'],
+ ['installments','اعتمر بتسهيلات في السداد'],['family','عمرة ليك ولوالديك']
+];
+function quickMarkup352(){
+ const box=document.createElement('section');box.className='searchQuick352';box.setAttribute('aria-label','اختيارات سريعة للعمرة');
+ box.innerHTML='<div class="searchQuickHead352"><b class="searchQuickTitle352">اختيارات سريعة</b><small class="searchQuickHint352" aria-hidden="true">اسحب عشان تشوف الباقي ←</small></div><div class="searchQuickRail352" role="group" aria-label="اختيار الرحلة">'+quickChoices352.map(([key,label])=>'<button type="button" data-quick352="'+key+'">'+esc(label)+'</button>').join('')+'</div>';
+ return box
+}
+
 
 /* R235: accessible select-only combobox enhancement. The original select stays
  * the single source of truth for all search logic and programmatic integrations.
@@ -109,6 +122,7 @@ function attach(){
  const group=currentGroup180(),budget=group?.total??limit;
  form.innerHTML='<h2>دوّر على الرحلة اللي تناسبك</h2><div id="directSearch305" class="searchDirect269"><label for="query234">رقم البرنامج أو اسم الفندق أو الشركة</label><div class="directRow305"><input id="query234" form="search234" type="search" value="'+esc(q)+'" placeholder="اكتب رقم البرنامج أو الاسم" autocomplete="off"><button type="submit" form="search234" class="primary" aria-label="دوّر بالاسم أو رقم البرنامج">دوّر</button></div><small id="queryError305" role="status"></small></div><div class="searchFields234">'+safeSelect('gov234','شركة السياحة منين؟',[['','كل المحافظات'],...govs.map(x=>opt(x))],region)+safeSelect('duration234','مدة الرحلة كام يوم؟',[['','أي مدة'],...Array.from({length:31},(_,i)=>opt(i+5,(i+5)+((i+5)<=10?' أيام':' يوم')))],durationMin&&durationMin===durationMax?durationMin:'')+safeSelect('airport234','هتسافر من مطار إيه؟',[['','أي مطار'],['القاهرة','القاهرة'],['برج العرب','برج العرب (إسكندرية)'],['سفنكس','سفنكس'],['مطارات أخرى','مطار تاني'],...(airport&&['أكثر من مطار','المطار يحتاج تحقق'].includes(airport)?[[airport,airport]]:[])],airportChoice77(airport))+safeSelect('season234','هتسافر إمتى؟',seasonOptions(),month234?'m'+month234:chip)+'<label>على حسب الفلوس اللي معايا<select id="budget234"><option value="">أي سعر</option>'+[30000,40000,50000,60000,70000,80000,90000,100000].map(n=>'<option value="'+n+'" '+(String(n)===String(budget)?'selected':'')+'>أقل من '+n/1000+' ألف جنيه</option>').join('')+'<option value="custom" '+(budget&&!([30000,40000,50000,60000,70000,80000,90000,100000].includes(Number(budget)))?'selected':'')+'>مبلغ تاني</option></select></label><label id="customLabel234" hidden>المبلغ بالجنيه<input type="number" id="customBudget234" min="1" max="50000000" inputmode="numeric" value="'+esc(budget)+'"></label></div><div class="searchButtons234"><button type="submit" class="primary">شوف البرامج</button><button id="moreSearch234" type="button" class="minor" aria-expanded="'+expanded+'" aria-controls="advanced234">بحث أوسع⌄</button></div><section id="advanced234" '+(expanded?'':'hidden')+' class="searchFields234">'+safeSelect('pay234','هتدفع إزاي؟',[['all','كل طرق الدفع'],['cash','نقدي'],['installments','تقسيط'],...(payment154==='terms'?[['terms','حسب شروط البرنامج']]:[])],payment154)+'<label>هتسافر من إمتى؟<input id="from234" type="date" value="'+esc(dateFrom)+'"></label><label>لحد إمتى؟<input id="to234" type="date" value="'+esc(dateTo)+'"></label>'+safeSelect('hotel234','عاوز فندق إيه في مكة؟',hotels('hotel'),hotel234)+safeSelect('madina234','عاوز فندق إيه في المدينة؟',hotels('madina'),madina234)+safeSelect('room234','نوع الغرفة',rooms.map((x,i)=>opt(i,x)),room)+safeSelect('basis234','الميزانية',[['person','للفرد'],['total','إجمالي المجموعة']],group?'total':'person')+'<label id="countLabel234">عدد البالغين<input id="count234" type="number" min="1" max="100" value="'+(group?.count??2)+'"></label><button type="submit" class="primary">شوف البرامج</button><button type="button" class="minor" id="oldFilters234">باقي أدوات البحث</button></section><p id="error234" role="status"></p><div class="searchHelp234"><button type="button" id="custom234">صمّم عمرتك</button><button type="button" id="advisor234">مستشار العمرة</button><button type="button" id="market234">مؤشر الأسعار</button></div>';
  w.prepend(form);placeDirect305(form,hero);
+ const quick=quickMarkup352();form.after(quick);
  form.querySelectorAll('select').forEach(selectEnhance235);
  const val=id=>$(id).value;
  function fields(){ $('customLabel234').hidden=val('budget234')!=='custom';$('countLabel234').hidden=val('basis234')!=='total';}
@@ -123,6 +137,40 @@ function attach(){
   homeReset109();q=val('query234').trim();region=val('gov234');durationMin=durationMax=val('duration234');airport=val('airport234');const season=val('season234');month234=/^m\d+$/.test(season)?season.slice(1):'';setSeasonPayment154(month234?'الكل':season,val('pay234'));dateFrom=start;dateTo=end;hotel234=val('hotel234');madina234=val('madina234');room=r;limit=b;group180=null;if(b&&basis==='total'){limit=String(Math.floor(Number(b)*100/party)/100);group180={count:party,total:b,room:r,limit}}shopPage110=1;
   $('error234').textContent='';$('queryError305').textContent='';return true;
  }
+ function showSearch352(preserve=false){
+  // Normal submit keeps its existing behavior. Marketing shortcuts retain
+  // filters not represented in this compact form, including sorting.
+  const prior=preserve?{area,searchCompany,sortMode,priceDuration119,resultCostFilter82,durationMin,durationMax}:null;
+  if(!apply())return false;
+  if(prior){area=prior.area;searchCompany=prior.searchCompany;sortMode=prior.sortMode;priceDuration119=prior.priceDuration119;resultCostFilter82=prior.resultCostFilter82;
+   if(!val('duration234')&&prior.durationMin&&prior.durationMax&&prior.durationMin!==prior.durationMax){durationMin=prior.durationMin;durationMax=prior.durationMax}
+  }
+  go('home');requestAnimationFrame(()=>{document.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'});if(window.SafirControl81?.fresh()===true&&!filteredOffers100().length&&!document.querySelector('#results .other138 .safirCard235'))window.SafirLocalBell206?.empty()});return true
+ }
+ function revealAdvanced352(){if($('advanced234').hidden)$('moreSearch234').click()}
+ function focusChoice352(id,advanced=false){
+  if(advanced)revealAdvanced352();
+  const button=$('searchToggle235-'+id);if(!button||!button.isConnected)return;
+  const select=$(id);closeOptions235();button.scrollIntoView({block:'center',behavior:'instant'});button.focus({preventScroll:true});
+  // The original popup intentionally closes on scrolling. Let the page settle
+  // before opening it; do not reopen if the customer has moved elsewhere.
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(active==='home'&&button.isConnected&&select?.isConnected&&document.activeElement===button&&button.getAttribute('aria-expanded')!=='true')openOptions235(select,button)}))
+ }
+ function quickFilter352(id,value){
+  closeOptions235();const select=$(id);if(!select||!Array.from(select.options).some(o=>o.value===value&&!o.disabled))return;
+  select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}));showSearch352(true)
+ }
+ quick.addEventListener('click',e=>{
+  const button=e.target.closest('button[data-quick352]');if(!button||!quick.contains(button))return;
+  switch(button.dataset.quick352){
+   case 'budget':focusChoice352('budget234');break;
+   case 'airport':focusChoice352('airport234');break;
+   case 'ramadan':quickFilter352('season234','رمضان');break;
+   case 'hotel':focusChoice352('hotel234',true);break;
+   case 'installments':quickFilter352('pay234','installments');break;
+   case 'family':revealAdvanced352();if(val('basis234')==='total'){const field=$('count234');field.scrollIntoView({block:'center',behavior:'auto'});field.focus({preventScroll:true})}else focusChoice352('basis234',true);break;
+  }
+ });
  function exactNumber269(){
   const raw=val('query234').trim(),ascii=raw.replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776));
   if(!/^(?:رقم(?:\s+البرنامج)?\s*:?\s*)?[1-9][0-9]{2,8}$/.test(ascii))return false;
@@ -133,7 +181,7 @@ function attach(){
   if(typeof window.SafirCardOpen235==='function')window.SafirCardOpen235(id,0);else go('details',id);
   return true;
  }
- form.addEventListener('submit',e=>{e.preventDefault();if(exactNumber269())return;if(apply()){go('home');requestAnimationFrame(()=>{document.getElementById('results')?.scrollIntoView({block:'start',behavior:'auto'});if(window.SafirControl81?.fresh()===true&&!filteredOffers100().length&&!document.querySelector('#results .other138 .safirCard235'))window.SafirLocalBell206?.empty()})}});
+ form.addEventListener('submit',e=>{e.preventDefault();if(exactNumber269())return;showSearch352()});
  $('advisor234').addEventListener('click',()=>advisor117.start());
  $('market234').addEventListener('click',()=>go('market117Page'));
  $('custom234').addEventListener('click',()=>{if(apply())window.SafirRequest66?.startSearch234?.()});
