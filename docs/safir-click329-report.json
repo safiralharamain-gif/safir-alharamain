@@ -1,0 +1,84 @@
+{
+  "release": 329,
+  "parent": "7f957723b5dd433fdc4462b608930b5ec64e0cb5",
+  "scope": "Desktop main Umrah catalogue and asynchronous image sharing/booking only; no external writes or downloads. Data and existing prices unchanged. Other service sharing handlers still need separate testing.",
+  "before": [
+    {
+      "width": 1366,
+      "catalogFetches": 1,
+      "searchCount": 3,
+      "filterSortFavCompareDetailBack": true,
+      "program": {
+        "downloads": 2,
+        "copies": 2
+      },
+      "programDisabled": false,
+      "inquiry": {
+        "downloads": 2,
+        "copies": 2
+      },
+      "inquiryDisabled": false
+    },
+    {
+      "width": 1440,
+      "catalogFetches": 1,
+      "searchCount": 3,
+      "filterSortFavCompareDetailBack": true,
+      "program": {
+        "downloads": 2,
+        "copies": 2
+      },
+      "programDisabled": false,
+      "inquiry": {
+        "downloads": 2,
+        "copies": 2
+      },
+      "inquiryDisabled": false
+    }
+  ],
+  "after": [
+    {
+      "width": 1366,
+      "catalogFetches": 1,
+      "searchCount": 3,
+      "filterSortFavCompareDetailBack": true,
+      "program": {
+        "downloads": 1,
+        "copies": 1
+      },
+      "programDisabled": true,
+      "inquiry": {
+        "downloads": 1,
+        "copies": 1
+      },
+      "inquiryDisabled": true
+    },
+    {
+      "width": 1440,
+      "catalogFetches": 1,
+      "searchCount": 3,
+      "filterSortFavCompareDetailBack": true,
+      "program": {
+        "downloads": 1,
+        "copies": 1
+      },
+      "programDisabled": true,
+      "inquiry": {
+        "downloads": 1,
+        "copies": 1
+      },
+      "inquiryDisabled": true
+    }
+  ],
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "regression_passed": [
+    "cards",
+    "rooms",
+    "search",
+    "domestic",
+    "share",
+    "reload",
+    "compare"
+  ],
+  "startup_packs_and_inventory": "verified"
+}

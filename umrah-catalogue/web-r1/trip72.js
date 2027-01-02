@@ -272,7 +272,7 @@ function bookingPhotoClear126(b){
 function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  bookingPhotoClear126(b);
  const contact=businessContacts112.find(c=>c.international===b.number);if(!contact||!bookingCanonicalWA126(b,text))return;
- const p={urls:[],files:[],ready:false,manualAllowed:false,review};b.photo126=p;
+ const p={urls:[],files:[],ready:false,manualAllowed:false,busy329:false,review};b.photo126=p;
  const widget=document.createElement('section');widget.className='bookingPhoto126';p.widget=widget;const title=document.createElement('h4');title.textContent='صورة الاختيار الحالي';const note=document.createElement('p');note.className='sub';note.setAttribute('role','status');note.textContent='بنجهز الصورة والرسالة للاختيار الحالي…';widget.append(title,note);panel.append(widget);
  review.disabled=true;review.textContent='جارٍ تجهيز الصورة…';if(copy){copy.hidden=true;copy.style.setProperty('display','none','important')}ready.removeAttribute('href');ready.hidden=true;ready.style.setProperty('display','none','important');
  const still=()=>booking112===b&&b.photo126===p&&!!bookingCanonicalWA126(b,text)&&!window.safirRevisionPending50?.();
@@ -281,8 +281,10 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
  const footer=ready.parentElement||panel;footer.insertBefore(share,ready);widget.append(manual);
  const show=e=>{e.hidden=false;e.style.removeProperty('display')};
  const target=contact.label+' · '+contact.phone;
+ const enter329=()=>{if(!still()||!p.ready||p.busy329)return false;p.busy329=true;manual.disabled=share.disabled=true;return true};
+ const leave329=()=>{p.busy329=false;if(still()){manual.disabled=share.disabled=false}};
  manual.addEventListener('click',async()=>{
-  if(!still()||!p.ready)return;
+  if(!enter329())return;try{
   let downloads=0;for(let i=0;i<p.files.length;i++){try{const a=document.createElement('a');a.href=p.urls[i];a.download=p.files[i].name;document.body.append(a);a.click();a.remove();downloads++}catch(_){}}
   let copied=false;try{await navigator.clipboard.writeText(text);copied=true}catch(_){if(still()){const details=preview.closest('details');if(details)details.open=true;preview.focus();preview.select()}}
   if(!still())return;
@@ -290,14 +292,16 @@ function bookingPhoto126(b,text,panel,status,ready,copy,review,preview){
   ready.href=href;ready.textContent='افتح واتساب مع '+contact.label+' وأرفق الصورة';share.hidden=true;share.style.display='none';widget.append(manual);manual.classList.remove('primary','bookingWa126');manual.classList.add('minor');show(ready);
   if(share69Desktop())photoShare116.desktopOptions(p.files.map(f=>f.file).filter(Boolean),text,still,widget,note,false);
   note.textContent=(downloads?'بدأ طلب حفظ الصورة؛ تأكد من حفظها على جهازك. ':'احفظ الصورة بالضغط المطوّل عليها. ')+(copied?'تم نسخ نص الرسالة. ':'انسخ النص المحدد يدويًا. ')+'واتساب لا يرفق الصورة تلقائيًا. أرفق الصورة قبل الضغط على إرسال إلى '+target+'. لم تُرسل أي رسالة.';
+  }finally{leave329()}
  });
  share.addEventListener('click',async()=>{
-  if(!still()||!p.ready)return;
-  try{
+  if(!enter329())return;
+  try{try{
    if(p.native&&window.SafirNativePhoto44.pending?.()){note.textContent='لحظة… بنجهز نافذة مشاركة أندرويد.';return}if(p.native&&window.SafirNativePhoto44.launch(p.encoded,text,still,ok=>{if(still())note.textContent=ok?'الصورة والرسالة جاهزين لنافذة المشاركة. اختر '+target+'؛ لم نتحقق من الإرسال.':'تعذر تجهيز نافذة المشاركة. جرّب تاني أو احفظ الصورة وانسخ النص.'})){note.textContent='بنجهز نافذة مشاركة أندرويد…';return}
    if(p.web){await navigator.share({title:'سفير الحرمين',text,files:p.files.map(x=>x.file)});if(still())note.textContent='تم فتح المشاركة. اختار '+target+'؛ لم نتحقق من إرسال الرسالة.';return}
   }catch(e){if(!still())return;if(e?.name==='AbortError'){note.textContent='المشاركة اتلغت؛ لم تُرسل الرسالة.';return}}
   if(still())note.textContent='تعذرت المشاركة المباشرة. احفظ الصورة وانسخ الرسالة وأرفقها يدويًا لـ '+target+'.';
+  }finally{leave329()}
  });
  Promise.resolve().then(()=>bookingImageCache274(b)).then(async files=>{
   if(!still()||!files?.length)return;p.files=files;
