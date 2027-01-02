@@ -66,7 +66,7 @@
   }catch(_){}
   return out
  }
- function ribbonMarkup195(o,index){const r=ribbonStatus195(o),promos=r&&['past','closed'].includes(r.kind)?[]:promoRibbon205(o,index);const tags=[r,...promos].filter(Boolean);return tags.length?'<div class="program195RibbonRow">'+tags.map(t=>'<small class="program195Ribbon" data-program-ribbon195="'+t.kind+'" title="'+html(t.title)+'">'+html(t.text)+'</small>').join('')+'</div>':''}
+ function ribbonMarkup195(o,index){const r=ribbonStatus195(o),promos=r&&['past','closed'].includes(r.kind)?[]:promoRibbon205(o,index);const tags=[r,...promos].filter(Boolean).slice(0,2);return tags.length?'<div class="program195RibbonRow">'+tags.map(t=>'<small class="program195Ribbon" data-program-ribbon195="'+t.kind+'" title="'+html(t.title)+'">'+html(t.text)+'</small>').join('')+'</div>':''}
  function markup(o,large,index,options){
   const m=model(o,index,options),size=large?'offerVisual':'offerMini',ref=(root.SafirProgramReference173?.display?.(o)||root.SafirProgramReference173?.label(o))||'';
   // Never inject o.thumb, sourceUrl, notes, public contacts, branch addresses, or a raw flyer into public markup.

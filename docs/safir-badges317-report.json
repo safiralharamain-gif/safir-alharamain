@@ -1,0 +1,28 @@
+{
+  "build": 317,
+  "baseline": 316,
+  "publicCounts": {
+    "total": 369,
+    "installment": 4,
+    "discount": 0,
+    "travel": 369,
+    "plain": 0,
+    "maxProminent": 2,
+    "maxLegacy": 2,
+    "invalid": []
+  },
+  "fixtureBeforeProminent": 3,
+  "fixtureAfterProminent": 2,
+  "fixtureTests": 4,
+  "unsignedDiscountRejected": true,
+  "domestic": {
+    "live": 5,
+    "past": 24,
+    "approved": 0,
+    "bad": 0,
+    "pastBad": 0
+  },
+  "guideCardsPerWidth": 65,
+  "fallbackCardsPerWidth": 369,
+  "note": "Fixture-only approved eligibility simulated isolated; no real discount configuration, policy, source, price or availability changed. All 369 current programmes keep actual labels; no invented demand ranking or Islamic badge."
+}

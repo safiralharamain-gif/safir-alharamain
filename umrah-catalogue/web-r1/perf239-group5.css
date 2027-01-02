@@ -433,6 +433,9 @@ html.safirHomeV1:is(.darkType,[data-safir-theme218="dark"],:has(body.darkType),:
 #page .safirFallbackActions316 .cardActions73{display:block!important;padding:0!important}
 #page .safirFallbackActions316 button{font:700 13px/1.35 Shamel,Arial,sans-serif!important}
 
+/* R317: when two genuine promotional statuses already have prominence, keep the actual travel status as readable text. */
+#page :is(.safirCard235,.safirDetailArt237) .safirCardSummary234>.safirRibbonPlain317{display:block;max-width:100%;padding:2px 0;line-height:1.3!important;font-weight:600;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+
 
 /* cards-detail238.css */
 /* Stable subtle offer colors for non-artwork card surfaces, independent of status. */

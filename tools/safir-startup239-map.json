@@ -67,7 +67,7 @@
         "theme-accessibility238.css",
         "cards-actions292.css"
       ],
-      "sha256": "99702a5513fd784601cbe5dda7cc9765fa69adc3d87cdb3330b4bc5ada7501c2"
+      "sha256": "3cb5864087846a978a46aecdf9448daf8b82dc8ede877950cf599966e0c70f7d"
     }
   ],
   "scripts": [
@@ -129,7 +129,7 @@
     },
     {
       "src": "offerThumb106.js?site=v1-design211",
-      "sha256": "0801c058a0cb6cfb287e461ceb30172f8a459062aad08f6c46deb2c0bfc629b1"
+      "sha256": "8b174001155c66cffb07238b8e3b5a783537facb44da1bcf8e430090c1294176"
     },
     {
       "src": "form-callback127.js?site=r127",
