@@ -1,0 +1,2 @@
+/* Keep the pre-existing native video header, without changing player or bridge. */
+(()=>{'use strict';if(!/(?:SafirLiveApp\/|(?:^|[;\s(])wv(?:[;\s)]|$))/i.test(navigator.userAgent||''))return;const h=document.querySelector('header.v48Header.safirStatic266');if(!h)return;const p=h.querySelector('.servicePanel238'),n=p?.querySelector('.v48HeaderLinks');if(n)p.replaceWith(n);h.querySelector(':scope > .serviceUtility37')?.remove();h.querySelector('[data-service-boot266]')?.remove();h.classList.remove('safirUnifiedHeader238','safirStatic266')})();
