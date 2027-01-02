@@ -256,11 +256,24 @@ function detailPublicFact224(value){
  // Preserve published clauses while reusing the existing public sanitizer on each.
  return String(value??'').slice(0,720).replace(/([.؛])\s+/g,'$1\n').split('\n').slice(0,4).map(x=>safePublicText100(x)).filter(Boolean).join(' ');
 }
+// Display the same reviewed terms as the calculator, never infer an infant
+// age band (or bed/airfare condition) from an advertised amount alone.
+function detailMinor328(o){
+ const terms=tripMinorRules237(o),price=x=>Number.isFinite(x)&&x>0;
+ const describe=(rules,kind,amount)=>{
+  if(!rules.length)return (price(amount)?'سعر '+kind+' مذكور في الإعلان. ':'سعر '+kind+' مش مذكور. ')+'شروط حساب '+(kind==='الطفل'?'الأطفال':'الرضّع')+' لسه محتاجة تأكيد.';
+  return rules.map(r=>{
+   const age='من '+r.minAge+' لحد أقل من '+r.maxAgeExclusive+(r.unit==='years'?' سنة':' شهر');
+   const bed=r.bed==='yes'?'، بسرير':r.bed==='no'?'، من غير سرير':'';
+   const air=r.airfare==='included'?'الطيران داخل في السعر':r.airfare==='excluded'?'الطيران مش داخل في السعر':'الطيران محتاج تأكيد';
+   return kind+' '+age+bed+'؛ '+air+'.';
+  }).join(' ');
+ };
+ return describe(terms.child,'الطفل',o.kid)+' '+describe(terms.infant,'الرضيع',o.baby)+' راجع العمر وقت السفر والتوافر.';
+}
 function detailPractical224(o){
  const clean=x=>durationCopy122(detailPublicFact224(x)).trim();
- const distance=clean(o.distance),meals=clean(o.meals),price=x=>Number.isFinite(x)&&x>0;
- const exact=o.id==='asl1448_13_jan21'&&o.kid===33500&&o.baby===18500&&String(o.notes||'').includes('الطفل من سنتين إلى 12 سنة بدون سرير');
- const child=exact?'شروط السعر في الحاسبة لهذا العرض: طفل من سنتين إلى أقل من 12 سنة بدون سرير؛ رضيع أقل من 24 شهرًا. أكّد العمر وقت السفر والتوفر.':(price(o.kid)?'سعر الطفل مذكور':'سعر الطفل غير مذكور')+'؛ '+(price(o.baby)?'سعر الرضيع مذكور':'سعر الرضيع غير مذكور')+'. الأعمار المسموحة وشروط السرير والإشغال تحتاج تأكيدًا قبل الاعتماد على السعر.';
+ const distance=clean(o.distance),meals=clean(o.meals),child=detailMinor328(o);
  return '<details open class="card detailPractical224" aria-label="هل الرحلة مناسبة لي؟"><summary><b>هل الرحلة مناسبة لي؟</b></summary><p class="sub">شوف اللي يهمك في الرحلة، واسألنا عن اللي مش مكتوب.</p>'+line('الوصول للحرم',distance?'حسب وصف الإعلان: '+distance:'وسيلة الوصول للحرم ومسافة المشي غير مذكورتين؛ اسأل الفريق.')+line('الوجبات حسب الإعلان',meals||'الوجبات غير محددة بشكل مستقل؛ راجع الخدمات المشمولة واسأل عن النظام.')+line('الأطفال والرضّع',child)+line('المشي والسلالم وسهولة الوصول','غير مذكورين في إعلان الرحلة؛ اسأل عن مسار المشي والسلالم والمصعد وتجهيزات الوصول قبل الحجز.')+'<p class="sub">مسار السفر في ملخص الرحلة أعلاه. تفاصيل الفندق لو متاحة لا تعني أن غرفة أو تجهيزًا معينًا متوفر في البرنامج.</p></details>'
 }
 // Keep one detailed cost disclosure beside the room prices; the selected price repeats only a short contextual caution.
