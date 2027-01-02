@@ -1,0 +1,272 @@
+{
+  "release": 325,
+  "scope": "Actual Chromium service worker on isolated loopback origin; old R237 worker bytes and legacy URL test, no production storage or account; no real message.",
+  "before": [
+    {
+      "mode": "fresh",
+      "before": [],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release237"
+        }
+      ],
+      "storagePreserved": true
+    },
+    {
+      "mode": "owned-old",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release234"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release237"
+        }
+      ],
+      "storagePreserved": true,
+      "offline503RetryExactURL": true,
+      "askRecovery": false,
+      "unknownTokenNotRecovered": true
+    },
+    {
+      "mode": "owned-current",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release237"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release237"
+        }
+      ],
+      "storagePreserved": true
+    },
+    {
+      "mode": "foreign-exact",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/foreign.js"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/foreign.js"
+        }
+      ],
+      "storagePreserved": true
+    },
+    {
+      "mode": "foreign-parent",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:36133/",
+          "script": "http://127.0.0.1:36133/foreign-root.js"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:36133/",
+          "script": "http://127.0.0.1:36133/foreign-root.js"
+        }
+      ],
+      "storagePreserved": true
+    },
+    {
+      "mode": "unrelated-nested",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/nested/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/nested/foreign.js"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/nested/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/nested/foreign.js"
+        },
+        {
+          "scope": "http://127.0.0.1:36133/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:36133/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release237"
+        }
+      ],
+      "storagePreserved": true
+    },
+    {
+      "mode": "native",
+      "before": [],
+      "after": [],
+      "storagePreserved": true
+    },
+    {
+      "mode": "iframe",
+      "before": [],
+      "after": [],
+      "storagePreserved": true
+    }
+  ],
+  "after": [
+    {
+      "mode": "fresh",
+      "before": [],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release325"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "owned-old",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release234"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release325"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true,
+      "offline503RetryExactURL": true,
+      "askRecovery": true,
+      "unknownTokenNotRecovered": true,
+      "invalidAskFormsNotRecovered": [
+        "?ask=1",
+        "?trip=fixture&ask=2",
+        "?trip=fixture&ask=1&ask=1",
+        "?trip=fixture&ask=1&compare=fixture"
+      ]
+    },
+    {
+      "mode": "owned-previous",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release237"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release325"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "owned-current",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release325"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release325"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "foreign-exact",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/foreign.js"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/foreign.js"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "foreign-parent",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:37513/",
+          "script": "http://127.0.0.1:37513/foreign-root.js"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/",
+          "script": "http://127.0.0.1:37513/foreign-root.js"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "unrelated-nested",
+      "before": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/nested/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/nested/foreign.js"
+        }
+      ],
+      "after": [
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/nested/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/nested/foreign.js"
+        },
+        {
+          "scope": "http://127.0.0.1:37513/umrah-catalogue/web-r1/",
+          "script": "http://127.0.0.1:37513/umrah-catalogue/web-r1/offline-recovery-sw.js?site=release325"
+        }
+      ],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "native",
+      "before": [],
+      "after": [],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    },
+    {
+      "mode": "iframe",
+      "before": [],
+      "after": [],
+      "storagePreserved": true,
+      "unrelatedCachePreserved": true
+    }
+  ],
+  "regressions": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "status": "PASS",
+    "sha256": "8d2071840e11198cbc53a4cb7e3cb7991eb72f23124472e042a66f34411b798e"
+  }
+}

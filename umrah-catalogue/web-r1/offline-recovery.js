@@ -1,6 +1,6 @@
 /* Public catalogue only: optional recovery worker, not an application cache. */
 (()=>{'use strict';
- const ROOT='/umrah-catalogue/web-r1/',SCRIPT=ROOT+'offline-recovery-sw.js?site=release237';
+ const ROOT='/umrah-catalogue/web-r1/',SCRIPT=ROOT+'offline-recovery-sw.js?site=release325';
  if(!window.isSecureContext||!('serviceWorker'in navigator)||/(?:SafirLiveApp\/|(?:^|[;\s(])wv(?:[;\s)]|$))/i.test(navigator.userAgent||'')||window.top!==window.self||![ROOT,ROOT+'index.html'].includes(location.pathname))return;
  async function start(){
   try{
