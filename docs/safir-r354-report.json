@@ -1,0 +1,50 @@
+{
+  "release": 354,
+  "parent": "7ee8cde83c681fbdc63c77612ec7b4b09c521090",
+  "requirement_ids": [
+    "SF-0333",
+    "SF-0127",
+    "SF-0128",
+    "SF-0129"
+  ],
+  "status": "tested candidate; live verification pending",
+  "counts": {
+    "E": 111,
+    "U": 0,
+    "P": 141,
+    "N": 64,
+    "B": 17,
+    "R": 0
+  },
+  "total": 333,
+  "open": 222,
+  "changed_user_content": [
+    "guide index: eight links to existing content",
+    "Alexandria guide: exact combined installment-airport route",
+    "installment guide: existing fresh-reader optional Borg filter",
+    "15-day guide: practical price comparison",
+    "travel: verified-only filter explanation"
+  ],
+  "unchanged_data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "tests": {
+    "static_pages": 14,
+    "screen_cases": 4,
+    "fixture_exact_airport_cases": 4,
+    "guide_and_travel_ui_cases": 2,
+    "image_share_cases": 9,
+    "startup": "pass",
+    "packs": "pass"
+  },
+  "cases": {
+    "current_bundle_installments": 4,
+    "current_bundle_with_borg_airport": 0,
+    "current_bundle_airport_unspecified": 4,
+    "fixture_only_known_borg_matched": true,
+    "offline_clears_results": true,
+    "no_external_send": true,
+    "canonical_and_index_policy_unchanged": true,
+    "no_new_pages": true
+  },
+  "limitations": "Search Console change not measured; no availability or airport inferred. No real registered account or device test.",
+  "next": "SF-0323/0324, preserve permissions; adviser last."
+}
