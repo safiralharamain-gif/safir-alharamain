@@ -1,0 +1,416 @@
+{
+  "release": 345,
+  "parent": "b52011aa8b7e1bffa668649130a8eed38a215e03",
+  "requirement": "SF-0327",
+  "scope": "public web hajj and travel; native UA simulated not physical device; no native code, data or permissions changed",
+  "counts": {
+    "E": 99,
+    "P": 142,
+    "B": 17,
+    "N": 75
+  },
+  "reproduction": {
+    "hajj1440": {
+      "oldHeight": 366,
+      "interimHeight": 309,
+      "finalHeight": 440,
+      "oldWidth": 1180,
+      "finalWidth": 1354,
+      "initialOldAtMs": 120,
+      "newHeroAtMs": 1639,
+      "desktopDecorAtMs": 3064
+    },
+    "travel1440": {
+      "oldHeight": 323,
+      "interimHeight": 309,
+      "finalHeight": 440,
+      "initialOldAtMs": 322,
+      "newHeroAtMs": 2103,
+      "desktopDecorAtMs": 3762
+    }
+  },
+  "rootCauses": [
+    "deferred feature hero replaced visible static old hero",
+    "deferred desktop decor altered dimensions",
+    "late trust and utility insertion above hero",
+    "focused Next overlaid primary CTA in test"
+  ],
+  "fix": "CSP-safe pre-render exact first slide, hydrate existing frame, original hero retained collapsed/hidden as before; same existing actions and image credits; early desktop decor; trust reused with reserved mobile height; optional utility/share below hero; focus-only Next stays in flow; no hiding of whole page",
+  "webGeometry": [
+    {
+      "case": "320 hajj",
+      "frameDimensionsYHW": [
+        [
+          133,
+          302,
+          292
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          66,
+          320
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 405
+    },
+    {
+      "case": "320 travel",
+      "frameDimensionsYHW": [
+        [
+          133,
+          302,
+          292
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          66,
+          320
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 495
+    },
+    {
+      "case": "360 hajj",
+      "frameDimensionsYHW": [
+        [
+          135,
+          328,
+          332
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          360
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 277
+    },
+    {
+      "case": "360 travel",
+      "frameDimensionsYHW": [
+        [
+          135,
+          328,
+          332
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          360
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 672
+    },
+    {
+      "case": "390 hajj",
+      "frameDimensionsYHW": [
+        [
+          135,
+          342,
+          362
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          390
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 671
+    },
+    {
+      "case": "390 travel",
+      "frameDimensionsYHW": [
+        [
+          135,
+          342,
+          362
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          390
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 1432
+    },
+    {
+      "case": "768 hajj",
+      "frameDimensionsYHW": [
+        [
+          128,
+          244,
+          720
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          768
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 975
+    },
+    {
+      "case": "768 travel",
+      "frameDimensionsYHW": [
+        [
+          128,
+          244,
+          720
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          768
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 768
+    },
+    {
+      "case": "1440 hajj",
+      "frameDimensionsYHW": [
+        [
+          118,
+          440,
+          1354
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          84,
+          1440
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 320
+    },
+    {
+      "case": "1440 travel",
+      "frameDimensionsYHW": [
+        [
+          118,
+          440,
+          1354
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          84,
+          1440
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 636
+    },
+    {
+      "case": "390 dark hajj",
+      "frameDimensionsYHW": [
+        [
+          135,
+          342,
+          362
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          390
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 692
+    },
+    {
+      "case": "390 dark travel",
+      "frameDimensionsYHW": [
+        [
+          135,
+          342,
+          362
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          68,
+          390
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 1566
+    },
+    {
+      "case": "1440 dark hajj",
+      "frameDimensionsYHW": [
+        [
+          144,
+          309,
+          1180
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          84,
+          1440
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 318
+    },
+    {
+      "case": "1440 dark travel",
+      "frameDimensionsYHW": [
+        [
+          144,
+          309,
+          1180
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          84,
+          1440
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 458
+    }
+  ],
+  "nativeGeometry": [
+    {
+      "case": "390 native hajj",
+      "frameDimensionsYHW": [
+        [
+          138,
+          342,
+          362
+        ],
+        [
+          341,
+          342,
+          362
+        ],
+        [
+          267,
+          342,
+          362
+        ],
+        [
+          259,
+          342,
+          362
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          71,
+          390
+        ],
+        [
+          0,
+          69,
+          390
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 183
+    },
+    {
+      "case": "390 native travel",
+      "frameDimensionsYHW": [
+        [
+          138,
+          342,
+          362
+        ],
+        [
+          341,
+          342,
+          362
+        ],
+        [
+          267,
+          342,
+          362
+        ],
+        [
+          259,
+          342,
+          362
+        ]
+      ],
+      "headerDimensionsYHW": [
+        [
+          0,
+          71,
+          390
+        ],
+        [
+          0,
+          69,
+          390
+        ]
+      ],
+      "oldVisible": false,
+      "firstFrameAtMs": 683
+    }
+  ],
+  "nativeNote": "Old hero never visible; first hero width/height stable; native prior utility strip changes vertical offset (existing app behavior intentionally preserved).",
+  "interactionTests": [
+    "PASS 320 hajj hydrate, one trust, slide, CTA, share image; no send",
+    "PASS 320 travel hydrate, one trust, slide, CTA, share image; no send",
+    "PASS 390 hajj hydrate, one trust, slide, CTA, share image; no send",
+    "PASS 390 travel hydrate, one trust, slide, CTA, share image; no send",
+    "PASS 1440 hajj hydrate, one trust, slide, CTA, share image; no send",
+    "PASS 1440 travel hydrate, one trust, slide, CTA, share image; no send"
+  ],
+  "visualTests": [
+    "PASS 390 hajj False 341.546875 358",
+    "PASS 390 travel False 341.546875 358",
+    "PASS 1440 hajj False 440 662",
+    "PASS 1440 travel False 440 662",
+    "PASS 390 hajj True 341.546875 358",
+    "PASS 390 travel True 341.546875 358",
+    "PASS 1440 hajj True 308.59375 662",
+    "PASS 1440 travel True 308.59375 662"
+  ],
+  "smokeTests": [
+    "PASS 390 R345 homepage, programme number/alias/price, hajj/travel hydrated with one trust",
+    "PASS 1440 R345 homepage, programme number/alias/price, hajj/travel hydrated with one trust"
+  ],
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollback": {
+    "library": "libfile_23cdc8e79c80819181184dd0c0932717",
+    "sha256": "16e5c0e40fddd1c0dd713c255b13ec6759d9667aae1a5843d490aa0982799c93"
+  },
+  "next": "SF-0328 comparison route animation artifact audit and fix if reproduced; adviser LAST"
+}

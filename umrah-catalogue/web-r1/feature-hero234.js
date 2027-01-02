@@ -100,7 +100,7 @@ function setup(){
  globalPause();
  const host=service?(svc[service]?query('main section.hero, main section.storeHero'):null):query('#v1Opening:not(.bootHome117)');
  if(host===mounted){if(host&&lastMode!==name()){lastMode=name();draw()}if(host&&lastMotion!==motion()){refreshMotion()}return}stop();observer?.disconnect();mounted=host;frame=null;if(!host)return;
- frame=d.createElement('div');frame.className='sf234Frame'+(service==='travel'?' sf235Travel':'');frame.setAttribute('role','region');frame.setAttribute('aria-label','مميزات سفير');frame.innerHTML='<div class="sf234Copy"><div class="sf234Brand"><b class="sf234Name"></b><span>رحلة تليق بمقامك</span></div><div class="sf234Phrase"></div><div class="sf234Actions"><button type="button" class="sf234Go"></button><button type="button" class="sf234Next" aria-label="الميزة اللي بعدها">الميزة اللي بعدها</button></div></div><figure class="sf234Art"><div class="sf238Media"><img class="sf238Photo" alt="" decoding="async"><span class="sf238Icon" aria-hidden="true"></span></div><figcaption><span class="sf238Caption"></span> <a class="sf238Credit" href="#dx-photo-credits" hidden>مصدر الصورة</a></figcaption></figure>';
+ const initial=service&&query('main.wrap > .sf234Frame[data-initial345]');frame=initial||d.createElement('div');if(!initial){frame.className='sf234Frame'+(service==='travel'?' sf235Travel':'');frame.setAttribute('role','region');frame.setAttribute('aria-label','مميزات سفير');frame.innerHTML='<div class="sf234Copy"><div class="sf234Brand"><b class="sf234Name"></b><span>رحلة تليق بمقامك</span></div><div class="sf234Phrase"></div><div class="sf234Actions"><button type="button" class="sf234Go"></button><button type="button" class="sf234Next" aria-label="الميزة اللي بعدها">الميزة اللي بعدها</button></div></div><figure class="sf234Art"><div class="sf238Media"><img class="sf238Photo" alt="" decoding="async"><span class="sf238Icon" aria-hidden="true"></span></div><figcaption><span class="sf238Caption"></span> <a class="sf238Credit" href="#dx-photo-credits" hidden>مصدر الصورة</a></figcaption></figure>';
  if(service){
   // Preserve original service hero, its links/share controls, photo attribution, and destination stories.
   if(service==='travel'&&query('.destinationPreview223[data-compact238="1"]')){
@@ -110,9 +110,9 @@ function setup(){
    const title=frame.querySelector('.sf234Name'),h=d.createElement('h1');h.className=title.className;title.replaceWith(h);
   }else{const old=d.createElement('details');old.className='sf234Original';const summ=d.createElement('summary');summ.textContent='عن الخدمة';old.append(summ);host.before(frame);frame.after(old);old.append(host)}
 
- }else{host.classList.add('sf234Host');host.append(frame)}
+ }else{host.classList.add('sf234Host');host.append(frame)}}else{frame.querySelector('.sf234Go').removeAttribute('onclick');frame.querySelector('.sf234Next').disabled=false;}
  frame.querySelector('.sf238Credit').addEventListener('click',e=>{const c=d.getElementById('dx-photo-credits');if(!c)return;e.preventDefault();c.open=true;c.scrollIntoView({block:'start',behavior:motion()?'auto':'smooth'});c.querySelector('summary')?.focus({preventScroll:true})});
- frame.querySelector('.sf234Go').addEventListener('click',()=>slides()[index%slides().length].action());
+ frame.querySelector('.sf234Go').addEventListener('click',e=>{if(frame.querySelector('.sf234Go').tagName==='A')e.preventDefault();slides()[index%slides().length].action()});
  frame.querySelector('.sf234Next').addEventListener('click',()=>{index=(index+1)%slides().length;draw();schedule()});
  // Mouse/touch hover must not freeze the rotation indefinitely. Pause only
  // during a press or keyboard focus, so a CTA never changes mid-click.

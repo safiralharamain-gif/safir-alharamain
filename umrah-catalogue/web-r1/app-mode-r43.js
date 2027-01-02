@@ -15,6 +15,6 @@
 
 /* R63 optional, local display preferences also on service pages. */
 (()=>{if(!location.pathname.startsWith('/umrah-catalogue/web-r1/services/'))return;
-function start(){if([...document.scripts].some(s=>s.src.includes('/personal63.js')))return;const css=document.createElement('link');css.rel='stylesheet';css.href='/umrah-catalogue/web-r1/personal63.css?site=r103';document.head.append(css);const script=document.createElement('script');script.src='/umrah-catalogue/web-r1/personal63.js?site=r111';document.head.append(script)}
+function start(){if([...document.scripts].some(s=>s.src.includes('/personal63.js')))return;const css=document.createElement('link');css.rel='stylesheet';css.href='/umrah-catalogue/web-r1/personal63.css?site=r103';if(!document.querySelector('link[href*="/personal63.css"]'))document.head.append(css);const script=document.createElement('script');script.src='/umrah-catalogue/web-r1/personal63.js?site=first345-cee7902b0564';document.head.append(script)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()
 })();
