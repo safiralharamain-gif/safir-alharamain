@@ -17,6 +17,16 @@ def main():
   version=re.search(r'<meta name="safir-site-build" content="(\d+)">',s)
   release=json.loads((root/'site-live.json').read_text())
   assert version and int(version[1])==release['build'], 'Main document build differs from global site-live.json: bump the main HTML even for guide/service-only releases'
+  snapshot=root/'api/v1/umrah/catalogue.json'
+  if snapshot.is_file():
+   pub=json.loads(snapshot.read_text())
+   assert pub['schema']=='safir.public.umrah.v1' and pub['source']['dataSha256']==sha((root/'data.js').read_bytes()) and pub['source']['numberLedgerSha256']==sha((root/'program-number-ledger206.js').read_bytes()), 'Public catalogue source changed: regenerate with tools/safir-build-public-catalogue359.py or withhold stale snapshot'
+   pin=re.search(r"const SNAP_SHA='([a-f0-9]{64})';",(snapshot.parent/'reader.mjs').read_text())
+   assert pin and pin[1]==sha(snapshot.read_bytes()), 'Public catalogue snapshot digest mismatch'
+   policies=['public.js', 'catalog100.js', 'contact112.js', 'planning102.js', 'booking137.js', 'trip72.js', 'advisorMarket117.js', 'perf251-advisor.js', 'discovery101.js', 'control81.js', 'seed.js', 'views.js', 'program-number206.js', 'comparison103.js', 'duration119.js', 'flow128.js']
+   assert pub['source'].get('policyDigests')=={n:sha((root/n).read_bytes()) for n in policies}, 'Public catalogue policy changed: regenerate snapshot'
+
+
  for js in m['scripts']:
   url=js['src'];name=url.split('?')[0];assert re.fullmatch(r'[\w.-]+\.js',name) and name!='data.js',name
   b=(root/name).read_bytes();assert b'</script' not in b.lower() and all(x not in b for x in [b'document.currentScript',b'document.scripts',b'document.write']),name

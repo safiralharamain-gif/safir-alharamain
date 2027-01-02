@@ -1,0 +1,98 @@
+{
+  "release": 359,
+  "parent": "5b4ac2ecd3b2407739cdd90890c9a26711384e8e",
+  "status": "tested candidate; pending live verification",
+  "ids": [
+    "SF-0132"
+  ],
+  "counts": {
+    "E": 112,
+    "U": 0,
+    "P": 144,
+    "N": 58,
+    "B": 19,
+    "R": 0
+  },
+  "total": 333,
+  "open": 221,
+  "path": "https://safiralharamain.com/umrah-catalogue/web-r1/api/v1/umrah/",
+  "scope": "published Umrah catalogue projection, no account or customer information, no payment/booking or admin access",
+  "snapshot_sha256": "bb874b09b4924a813ce8993fabd86c95608e6ccdb802fe2664be42991ba78811",
+  "programs": 369,
+  "announced_installments": 4,
+  "source_data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "control_manifest_revision": 0,
+  "control_public_CORS": "https://safiralharamain.com",
+  "control_actual_checked_before_after_generation": true,
+  "checks": [
+    {
+      "mode": "normal",
+      "viewport": 320,
+      "control_reads": 2,
+      "success": true
+    },
+    {
+      "mode": "normal",
+      "viewport": 390,
+      "control_reads": 2,
+      "success": true
+    },
+    {
+      "mode": "normal",
+      "viewport": 1440,
+      "control_reads": 2,
+      "success": true
+    },
+    {
+      "mode": "changed",
+      "viewport": 390,
+      "control_reads": 1,
+      "success": true
+    },
+    {
+      "mode": "race",
+      "viewport": 390,
+      "control_reads": 2,
+      "success": true
+    },
+    {
+      "mode": "offline",
+      "viewport": 390,
+      "control_reads": 1,
+      "success": true
+    },
+    {
+      "mode": "badData",
+      "viewport": 390,
+      "control_reads": 1,
+      "success": true
+    },
+    {
+      "mode": "badLedger",
+      "viewport": 390,
+      "control_reads": 1,
+      "success": true
+    },
+    {
+      "mode": "tampered",
+      "viewport": 390,
+      "control_reads": 1,
+      "success": true
+    },
+    {
+      "mode": "expired",
+      "viewport": 390,
+      "control_reads": 2,
+      "success": true
+    },
+    {
+      "mode": "downloadRace",
+      "viewport": 390,
+      "control_reads": 3,
+      "success": true
+    }
+  ],
+  "guard": "snapshot hash, data hash, number ledger hash, 16 relevant policy code digests at release gate; live read GET only, public manifest before/after, base/ledger and pinned snapshot hashes, expiry, duplicate IDs, strict field allowlist, reverify before download. Source/pin tamper rejected.",
+  "limitations": "read-only snapshot, no guarantee availability, external client should verify before using. Nonzero controls fail closed until supported. Umrah only. Browser fixture, actual public manifest read verified; no external assistant integration or server dynamic JSON promise.",
+  "regression": "main cards, rooms, search, compare, domestic, share, update restore; no source data changed"
+}
