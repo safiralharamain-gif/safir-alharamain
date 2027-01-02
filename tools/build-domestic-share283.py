@@ -4,6 +4,7 @@ Run whenever the domestic catalog or approved nature registry changes.
 Static image describes the dated published offer, not current availability.
 """
 from pathlib import Path
+from share_fade318 import mask_for
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
 import json,hashlib,html,datetime,re
 from zoneinfo import ZoneInfo
@@ -34,9 +35,7 @@ def visual(out,src):
  im=Image.open(services/src).convert('RGBA')
  im.thumbnail((630,464),Image.Resampling.LANCZOS)
  x=18+(630-im.width)//2;y=22+(464-im.height)//2
- edge=max(6,min(16,round(min(im.size)*.045)))
- m=Image.new('L',im.size);ImageDraw.Draw(m).rounded_rectangle((edge,edge,im.width-edge-1,im.height-edge-1),radius=max(15,edge*2),fill=255)
- m=m.filter(ImageFilter.GaussianBlur(edge*.8));im.putalpha(ImageChops.multiply(im.getchannel('A'),m));out.paste(im,(x,y),im)
+ m=mask_for(im.size);im.putalpha(ImageChops.multiply(im.getchannel('A'),m));out.paste(im,(x,y),im)
 original=Image.open(root/'logowide.png').convert('RGBA')
 logo=original.crop((0,0,455,458));logo.thumbnail((66,66),Image.Resampling.LANCZOS)
 word=original.crop((530,0,1100,245));word.thumbnail((91,36),Image.Resampling.LANCZOS)

@@ -3,6 +3,7 @@
 Uses the exact current stable card photo and source data identity pins. No network.
 """
 from pathlib import Path
+from share_fade318 import mask_for
 from PIL import Image,ImageOps,ImageDraw,ImageFont,ImageFilter
 import json,hashlib,re,io,sys
 ROOT=Path(__file__).resolve().parents[1]
@@ -60,8 +61,8 @@ def render(o):
  im=Image.new('RGB',(W,H),BG);d=ImageDraw.Draw(im);d.rounded_rectangle((10,10,1190,620),radius=32,outline='#c8ab72',width=2)
  photo=ImageOps.exif_transpose(Image.open(P/o['file'])).convert('RGB')
  scale=min(1,630/photo.width,530/photo.height);pic=photo.resize((round(photo.width*scale),round(photo.height*scale)),Image.Resampling.LANCZOS)
- edge=max(6,min(16,round(min(pic.size)*.045)));mask=Image.new('L',pic.size,0);ImageDraw.Draw(mask).rounded_rectangle((edge,edge,pic.width-edge-1,pic.height-edge-1),radius=max(15,edge*2),fill=255)
- im.paste(pic,(18+(630-pic.width)//2,22+(530-pic.height)//2),mask.filter(ImageFilter.GaussianBlur(edge*.8)))
+ mask=mask_for(pic.size)
+ im.paste(pic,(18+(630-pic.width)//2,22+(530-pic.height)//2),mask)
  im.paste(logo,(1160-logo.width,13),logo);d=ImageDraw.Draw(im);d.line((670,86,1160,86),fill='#c8ab72',width=3)
  title=clean(o['title']) or 'برنامج عمرة'
  title=title.replace('شعبان واستقبال رمضان','أيام من شعبان وأيام من رمضان').replace('استقبال رمضان','أيام من شعبان وأيام من رمضان')
