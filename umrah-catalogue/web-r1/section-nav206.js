@@ -18,7 +18,7 @@ const groups={
 };
 function close(restore=false){const from=opener;if(from)from.setAttribute('aria-expanded','false');panel?.remove();panel=opener=null;if(restore&&from?.isConnected)from.focus({preventScroll:true})}
 function item(label,dst){const n=mk(dst.href?'a':'button',label,'nav205Item');if(dst.href){n.href=dst.href;n.addEventListener('click',()=>close())}else{n.type='button';n.onclick=()=>{close();dst.action()}}return n}
-function place(){if(!panel||!opener)return;const r=opener.getBoundingClientRect(),w=Math.min(330,innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';panel.style.top=Math.min(Math.max(8,r.bottom+5),innerHeight-128)+'px';panel.style.maxHeight=Math.max(120,innerHeight-parseFloat(panel.style.top)-12)+'px'}
+function place(){if(!panel||!opener)return;const r=(opener.closest('.nav205Parent')||opener).getBoundingClientRect(),w=Math.min(310,innerWidth-16);panel.style.width=w+'px';panel.style.left=Math.max(8,Math.min(innerWidth-w-8,(r.left+r.right-w)/2))+'px';panel.style.top=Math.min(Math.max(8,r.bottom+5),innerHeight-128)+'px';panel.style.maxHeight=Math.max(120,innerHeight-parseFloat(panel.style.top)-12)+'px'}
 function open(button,label){
  if(button===opener){close(true);return}close();opener=button;button.setAttribute('aria-expanded','true');
  panel=mk('div','','nav205Panel');panel.id='safirNav205Panel';panel.setAttribute('role','region');panel.setAttribute('aria-label',label?'أقسام '+label:'أقسام الموقع');

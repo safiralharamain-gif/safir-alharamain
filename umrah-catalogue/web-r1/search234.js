@@ -97,7 +97,10 @@ window.addEventListener('resize',()=>{if(active==='home')placeDirect305($('searc
 function attach(){
  if(typeof active==='undefined'||active!=='home'||document.getElementById('portalBootR27')||window.safirStatus60?.().mode==='closed')return;
  const w=document.querySelector('#page>.webSearchWrapR2'),hero=$('v1Opening');if(!w||!hero)return;
- if(hero.nextElementSibling!==w)hero.after(w);
+ // The trust strip is now an intentional sibling directly below the opening.
+ // Keep the search wrapper stable after it; repeated reparenting loses input focus.
+ const anchor=hero.nextElementSibling?.classList.contains('safirTrust342')?hero.nextElementSibling:hero;
+ if(anchor.nextElementSibling!==w)anchor.after(w);
  for(const child of w.querySelectorAll(':scope > .homeValue174,:scope > .shopSearch110,:scope > .r25-airport,:scope > .r66Needs,:scope > #homeCustom228')) child.style.setProperty('display','none','important');
  if(popup235&&!popup235.button.isConnected)closeOptions235();
  if(w.querySelector('#search234')){placeDirect305($('search234'),hero);return;}

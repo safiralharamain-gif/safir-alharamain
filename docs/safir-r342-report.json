@@ -1,0 +1,405 @@
+{
+  "candidate": "R342",
+  "parent": "5647cf8e9e553ecdcc82701eb6611b92a26139e8",
+  "scope": "public web; local Chromium fixtures, no real Android or customer writes",
+  "visual_card_states": 798,
+  "visual": [
+    {
+      "w": 360,
+      "dark": false,
+      "motion": "reduce",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "20px",
+        "slogan": "15px",
+        "tools": "29px",
+        "svc": "34px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "none"
+      },
+      "menu": {
+        "a": [
+          216,
+          77,
+          44,
+          44
+        ],
+        "r": [
+          42,
+          127,
+          310,
+          494
+        ],
+        "overflow": 0,
+        "background": "rgb(255, 255, 255)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 6,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 390,
+      "dark": false,
+      "motion": "no-preference",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "20px",
+        "slogan": "15px",
+        "tools": "29px",
+        "svc": "34px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "block"
+      },
+      "menu": {
+        "a": [
+          246,
+          77,
+          44,
+          44
+        ],
+        "r": [
+          72,
+          127,
+          310,
+          494
+        ],
+        "overflow": 0,
+        "background": "rgb(255, 255, 255)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 369,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 390,
+      "dark": true,
+      "motion": "reduce",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "20px",
+        "slogan": "15px",
+        "tools": "29px",
+        "svc": "34px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "none"
+      },
+      "menu": {
+        "a": [
+          246,
+          77,
+          44,
+          44
+        ],
+        "r": [
+          72,
+          127,
+          310,
+          494
+        ],
+        "overflow": 0,
+        "background": "rgb(35, 47, 45)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 6,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 768,
+      "dark": false,
+      "motion": "no-preference",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "20px",
+        "slogan": "15px",
+        "tools": "29px",
+        "svc": "34px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "block"
+      },
+      "menu": {
+        "a": [
+          624,
+          71,
+          44,
+          44
+        ],
+        "r": [
+          450,
+          121,
+          310,
+          542
+        ],
+        "overflow": 0,
+        "background": "rgb(255, 255, 255)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 12,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 1100,
+      "dark": false,
+      "motion": "no-preference",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "20px",
+        "slogan": "15px",
+        "tools": "29px",
+        "svc": "34px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "block"
+      },
+      "menu": {
+        "a": [
+          429,
+          70,
+          94,
+          44
+        ],
+        "r": [
+          321,
+          120,
+          310,
+          350
+        ],
+        "overflow": 0,
+        "background": "rgb(255, 255, 255)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 12,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 1280,
+      "dark": false,
+      "motion": "no-preference",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "20px",
+        "slogan": "15.36px",
+        "tools": "33px",
+        "svc": "46px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "block"
+      },
+      "menu": {
+        "a": [
+          567,
+          78,
+          113,
+          44
+        ],
+        "r": [
+          468.5,
+          128,
+          310,
+          350
+        ],
+        "overflow": 0,
+        "background": "rgb(255, 244, 229)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 369,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 1440,
+      "dark": true,
+      "motion": "reduce",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "21.6px",
+        "slogan": "17.28px",
+        "tools": "33px",
+        "svc": "46px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "none"
+      },
+      "menu": {
+        "a": [
+          618,
+          78,
+          113,
+          44
+        ],
+        "r": [
+          519.5,
+          128,
+          310,
+          350
+        ],
+        "overflow": 0,
+        "background": "rgb(41, 37, 33)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 12,
+      "bad": [],
+      "errors": []
+    },
+    {
+      "w": 1920,
+      "dark": false,
+      "motion": "no-preference",
+      "meta": {
+        "trust": "خدمات مجانية والحجز بسعر شركة السياحة وشروطها وقت التأكيد.",
+        "under": true,
+        "n": 1,
+        "overflow": 0,
+        "clip": "none",
+        "fit": "contain",
+        "fog": "radial-gradient(at 0px 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.61) 9%, rgba(0, 0, 0, 0) 30%), radial-gradient(at 100% 0px, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.52) 8%, rgba(0, 0, 0, 0) 27%), linear-gradient(0deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.333) 5%, rgba(0, 0, 0, 0) 18%), linear-gradient(90deg, rgb(255, 255, 255) 0%, rgba(255, 255, 255, 0.4) 5%, rgba(0, 0, 0, 0) 16%, rgba(0, 0, 0, 0) 84%, rgba(255, 255, 255, 0.4) 95%, rgb(255, 255, 255) 100%)",
+        "imageMask": "linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 88%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%), linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.6) 4%, rgb(0, 0, 0) 12%, rgb(0, 0, 0) 87%, rgba(0, 0, 0, 0.6) 96%, rgba(0, 0, 0, 0) 100%)",
+        "font": "23px",
+        "slogan": "18px",
+        "tools": "33px",
+        "svc": "46px",
+        "ayah": "ayahSlide57",
+        "track": "none",
+        "trackDisplay": "block"
+      },
+      "menu": {
+        "a": [
+          846.5,
+          78,
+          113,
+          44
+        ],
+        "r": [
+          748,
+          128,
+          310,
+          350
+        ],
+        "overflow": 0,
+        "background": "rgb(255, 244, 229)",
+        "position": "fixed",
+        "under": true,
+        "within": true,
+        "overlap": true
+      },
+      "cards": 12,
+      "bad": [],
+      "errors": []
+    }
+  ],
+  "visual_extra": "Each viewport verified focus retention, zero search-node reparenting for 400ms; each desktop no-preference verified 6 timed slides one active; two reduced motion cases verified explicit on/off/auto and actual transform change; 1920 renewed after fixture-only expression CSP error.",
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "exit_code": 0,
+    "sha256": "aed2c7f59d32cbc238fb690819a81066f08883d45f8e4f2c7c5d95b7cad7cd66"
+  },
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollback_library_id": "libfile_ba89afd7feac8191b3104b3b5e229ca5",
+  "rollback_version": 1,
+  "rollback_sha256": "95b3e777700ba1af93a933dc0cfd2f1689b79ea58f3517160d730be7cf67324a",
+  "new_report_source": "Sentinel_e2dee3efb3c08191ae52e0d7342754ea",
+  "requirements": {
+    "E": 94,
+    "P": 144,
+    "B": 17,
+    "N": 77,
+    "R": 1
+  },
+  "fixed": [
+    "SF-0301",
+    "SF-0302",
+    "SF-0303",
+    "SF-0304",
+    "SF-0305",
+    "SF-0306",
+    "SF-0307",
+    "SF-0308"
+  ],
+  "next": "SF-0311/0312 trip detail; adviser remains deferred at owner request."
+}
