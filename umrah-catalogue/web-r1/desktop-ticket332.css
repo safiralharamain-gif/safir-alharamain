@@ -415,3 +415,10 @@ html.safirArt332.refArtHome332.refExpanded332 #serviceStrip139 .v1ServicesTail25
 html.safirArt332.refArtHome332:not(.refExpanded332) #search234 #moreSearch234{transform:translateY(-14px)!important}
 html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label .searchChoice235{font-size:11px!important}
 }
+/* R333: a new visitor's privacy decision is a floating, dismissible panel;
+   it must not shift the scenic hero or cover the header/search headings. */
+@media(min-width:1280px){
+html.safirArt332.refArtHome332.safirHomeV1 #location52Consent:not([hidden]){position:fixed!important;inset:auto auto 18px 50%!important;transform:translateX(-50%)!important;width:min(850px,82vw)!important;max-width:850px!important;box-sizing:border-box!important;z-index:72!important;padding:12px 16px!important;background:#fff7e9fa!important;border:1px solid #ad7e35!important;border-radius:22px!important;box-shadow:0 10px 34px #3f2a1d36!important;color:#30241b!important}
+html.safirArt332.refArtHome332[data-safir-theme218=dark].safirHomeV1 #location52Consent:not([hidden]){background:#2d251ef5!important;color:#ffeed1!important;border-color:#b78b50!important}
+html.safirArt332.refArtHome332.safirHomeV1 #location52Consent:not([hidden]) button{min-height:44px!important}
+}

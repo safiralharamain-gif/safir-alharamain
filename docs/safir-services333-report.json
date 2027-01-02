@@ -1,0 +1,569 @@
+{
+  "build": 333,
+  "parent": "376a592484acd9c71bf09bb88e7c0fed45ce4804",
+  "scope": "5 desktop service pages (light design, dark preserves original), desktop first-visit consent layout. No data, account, price, app, advisor, hotel facts or financial logic changes.",
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "service_light": [
+    {
+      "page": "travel",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "travel",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "travel",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hotels",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hotels",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hotels",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "store",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "store",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "store",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    }
+  ],
+  "service_dark": [
+    {
+      "page": "travel",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "travel",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hotels",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hotels",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "store",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "store",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    }
+  ],
+  "final_hajj_and_guide": [
+    {
+      "page": "hajj",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "hajj",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 1536,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 1366,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    },
+    {
+      "page": "haramain-guide",
+      "width": 390,
+      "build": "333",
+      "errors": [],
+      "overflow": 0,
+      "nightOverflow": 0
+    }
+  ],
+  "domestic_regression": "PASS 390/1440 real Siwa 3 adults triple 23,250, four labels, comment/favorite/compare, phone normalization and geometry.",
+  "form_previews": [
+    {
+      "width": 1366,
+      "service": "hajj",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "flights",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "transport",
+      "entries": 5,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "visa",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "umrah-enquiry",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "hotels",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "barcode",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "advertise",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "affiliate",
+      "entries": 1,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "gift",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "travel",
+      "entries": 8,
+      "status": "PASS",
+      "domesticFamily": true
+    },
+    {
+      "width": 1366,
+      "service": "contact",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "hajj",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "flights",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "transport",
+      "entries": 5,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "visa",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "umrah-enquiry",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "hotels",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "barcode",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "advertise",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "affiliate",
+      "entries": 1,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "gift",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "travel",
+      "entries": 8,
+      "status": "PASS",
+      "domesticFamily": true
+    },
+    {
+      "width": 1440,
+      "service": "contact",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    }
+  ],
+  "share_lock": [
+    {
+      "width": 1366,
+      "page": "hajj.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 275404
+    },
+    {
+      "width": 1366,
+      "page": "haramain-guide.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 272002
+    },
+    {
+      "width": 1366,
+      "page": "hotels.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 349169
+    },
+    {
+      "width": 1366,
+      "page": "store.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 133327
+    },
+    {
+      "width": 1366,
+      "page": "travel.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 233291
+    },
+    {
+      "width": 1440,
+      "page": "hajj.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 275404
+    },
+    {
+      "width": 1440,
+      "page": "haramain-guide.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 272002
+    },
+    {
+      "width": 1440,
+      "page": "hotels.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 349169
+    },
+    {
+      "width": 1440,
+      "page": "store.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 133327
+    },
+    {
+      "width": 1440,
+      "page": "travel.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 233291
+    }
+  ],
+  "first_visit_consent": [
+    {
+      "width": 1366,
+      "consent": "fixed",
+      "heroTop": 149.984375,
+      "searchTop": 613.984375,
+      "heroTextBottom": 374.015625,
+      "featureTop": 423.578125,
+      "overflow": 0,
+      "after": {
+        "heroTop": 149.984375,
+        "searchTop": 613.984375
+      },
+      "dismissed": true
+    },
+    {
+      "width": 1536,
+      "consent": "fixed",
+      "heroTop": 168.640625,
+      "searchTop": 688.640625,
+      "heroTextBottom": 414.65625,
+      "featureTop": 482.359375,
+      "overflow": 0,
+      "after": {
+        "heroTop": 168.640625,
+        "searchTop": 688.640625
+      },
+      "dismissed": true
+    }
+  ],
+  "asset": {
+    "file": "store-decor333.webp",
+    "sha256": "01c487b0aad249d1a446f45f7b5b15b786562ffab1ccb0fce450bdc163d3823d",
+    "purpose": "Decorative generated travel-prep illustration, not actual goods inventory."
+  },
+  "rollback_sha256": "61e9d7e70d53bf5ca06820d647d6e0a9d425ed4260ab5f96f52c785fecfe8ad3"
+}
