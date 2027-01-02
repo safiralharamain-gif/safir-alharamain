@@ -1,0 +1,493 @@
+{
+  "release": 337,
+  "base": "81fc2ebbff5c233c71c43d32ce87412150bb082b",
+  "scope": "desktop visual presentation in trip details, calculator, compare, favorites; mobile unchanged visually and regression tested",
+  "status": "candidate tests passed, deployment verification follows",
+  "marker": {
+    "schema": 1,
+    "revision": "c24b7298b0b3d7249107ab8dfd4511b4d5419e5d37f9d2665e8bff8933b3fb59",
+    "build": 337
+  },
+  "sha256": {
+    "data.js": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+    "desktop-ticket332.css": "6028aa803323f38c19cfd3fbe1a3f3acf6cff2a574fe534976e4eb341a61f149",
+    "desktop-ticket332.js": "c5154c5cc015544328adad4f3838c90275f21877b3ba2b6109d8e38fe2c0a501",
+    "index.html": "708a97a2d8bfa3ebc894a823fd485e87d412d08ebe94566ad35aa92d767664d3",
+    "site-live.json": "7125bc25bbafe17e1919a7179058fb511b4f6c46bcd7394bea8866d006a72956"
+  },
+  "visualTests": [
+    {
+      "viewport": 1280,
+      "dark": false,
+      "detailIcons": 11,
+      "calculatorIcons": 10,
+      "comparisonIcons": 42,
+      "summaryIcons": 8,
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transfer": {
+        "s": {
+          "r": 2,
+          "a": 2,
+          "c": 1,
+          "i": 0,
+          "ca": [
+            7
+          ],
+          "cb": [
+            "no"
+          ],
+          "ia": [],
+          "pay": "installment",
+          "fifth": false,
+          "quote": 51500,
+          "fromLink": false
+        },
+        "id": "alex415_101_0",
+        "invalid": [],
+        "pending": false,
+        "fresh": true,
+        "can": true,
+        "notice": null
+      },
+      "price": "تفاصيل الحساب\nسعر الفرد في الغرفة الثنائية\n55,000 ج\nإجمالي البالغين فقط: 110,000 ج\nتكلفة الأطفال بشروط الإعلان (طفل واحد): 33,500 ج\nإجمالي الخدمات المعلنة للأسرة: 143,500 ج\nفي تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.\nتقسيط البالغين فقط · 5 شهور\nالمقدم قبل السفر\n66,000 ج\nالمتبقي بعد العودة\n44,000 ج\nالقسط الشهري\n8,800 ج\nتقدير على أسعار البالغين المعلنة بس، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي تكلفة ناقصة.\n\nتقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.\n\nملخص الخدمات حسب الإعلان\n\nالأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.",
+      "cardPrices": [
+        {
+          "id": "alex415_101_0",
+          "width": 297.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "42,500\nج",
+            "45,500\nج",
+            "51,500\nج"
+          ],
+          "photo": 295.5
+        },
+        {
+          "id": "alex415_101_1",
+          "width": 297.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "37,500\nج",
+            "39,500\nج",
+            "43,500\nج"
+          ],
+          "photo": 295.5
+        },
+        {
+          "id": "alex415_101_2",
+          "width": 297.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "49,900\nج",
+            "52,900\nج",
+            "58,900\nج"
+          ],
+          "photo": 295.5
+        },
+        {
+          "id": "asl1448_13_jan21",
+          "width": 297.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "45,000\nج",
+            "51,000\nج",
+            "55,000\nج"
+          ],
+          "photo": 246.25
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": 1440,
+      "dark": false,
+      "detailIcons": 11,
+      "calculatorIcons": 10,
+      "comparisonIcons": 42,
+      "summaryIcons": 8,
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transfer": {
+        "s": {
+          "r": 2,
+          "a": 2,
+          "c": 1,
+          "i": 0,
+          "ca": [
+            7
+          ],
+          "cb": [
+            "no"
+          ],
+          "ia": [],
+          "pay": "installment",
+          "fifth": false,
+          "quote": 51500,
+          "fromLink": false
+        },
+        "id": "alex415_101_0",
+        "invalid": [],
+        "pending": false,
+        "fresh": true,
+        "can": true,
+        "notice": null
+      },
+      "price": "تفاصيل الحساب\nسعر الفرد في الغرفة الثنائية\n55,000 ج\nإجمالي البالغين فقط: 110,000 ج\nتكلفة الأطفال بشروط الإعلان (طفل واحد): 33,500 ج\nإجمالي الخدمات المعلنة للأسرة: 143,500 ج\nفي تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.\nتقسيط البالغين فقط · 5 شهور\nالمقدم قبل السفر\n66,000 ج\nالمتبقي بعد العودة\n44,000 ج\nالقسط الشهري\n8,800 ج\nتقدير على أسعار البالغين المعلنة بس، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي تكلفة ناقصة.\n\nتقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.\n\nملخص الخدمات حسب الإعلان\n\nالأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.",
+      "cardPrices": [
+        {
+          "id": "alex415_101_0",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "42,500\nج",
+            "45,500\nج",
+            "51,500\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "alex415_101_1",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "37,500\nج",
+            "39,500\nج",
+            "43,500\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "alex415_101_2",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "49,900\nج",
+            "52,900\nج",
+            "58,900\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "asl1448_13_jan21",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "45,000\nج",
+            "51,000\nج",
+            "55,000\nج"
+          ],
+          "photo": 272.90625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": 1440,
+      "dark": true,
+      "detailIcons": 11,
+      "calculatorIcons": 10,
+      "comparisonIcons": 42,
+      "summaryIcons": 8,
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transfer": {
+        "s": {
+          "r": 2,
+          "a": 2,
+          "c": 1,
+          "i": 0,
+          "ca": [
+            7
+          ],
+          "cb": [
+            "no"
+          ],
+          "ia": [],
+          "pay": "installment",
+          "fifth": false,
+          "quote": 51500,
+          "fromLink": false
+        },
+        "id": "alex415_101_0",
+        "invalid": [],
+        "pending": false,
+        "fresh": true,
+        "can": true,
+        "notice": null
+      },
+      "price": "تفاصيل الحساب\nسعر الفرد في الغرفة الثنائية\n55,000 ج\nإجمالي البالغين فقط: 110,000 ج\nتكلفة الأطفال بشروط الإعلان (طفل واحد): 33,500 ج\nإجمالي الخدمات المعلنة للأسرة: 143,500 ج\nفي تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.\nتقسيط البالغين فقط · 5 شهور\nالمقدم قبل السفر\n66,000 ج\nالمتبقي بعد العودة\n44,000 ج\nالقسط الشهري\n8,800 ج\nتقدير على أسعار البالغين المعلنة بس، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي تكلفة ناقصة.\n\nتقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.\n\nملخص الخدمات حسب الإعلان\n\nالأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.",
+      "cardPrices": [
+        {
+          "id": "alex415_101_0",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "42,500\nج",
+            "45,500\nج",
+            "51,500\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "alex415_101_1",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "37,500\nج",
+            "39,500\nج",
+            "43,500\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "alex415_101_2",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "49,900\nج",
+            "52,900\nج",
+            "58,900\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "asl1448_13_jan21",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "45,000\nج",
+            "51,000\nج",
+            "55,000\nج"
+          ],
+          "photo": 272.90625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": 1920,
+      "dark": false,
+      "detailIcons": 11,
+      "calculatorIcons": 10,
+      "comparisonIcons": 42,
+      "summaryIcons": 8,
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transfer": {
+        "s": {
+          "r": 2,
+          "a": 2,
+          "c": 1,
+          "i": 0,
+          "ca": [
+            7
+          ],
+          "cb": [
+            "no"
+          ],
+          "ia": [],
+          "pay": "installment",
+          "fifth": false,
+          "quote": 51500,
+          "fromLink": false
+        },
+        "id": "alex415_101_0",
+        "invalid": [],
+        "pending": false,
+        "fresh": true,
+        "can": true,
+        "notice": null
+      },
+      "price": "تفاصيل الحساب\nسعر الفرد في الغرفة الثنائية\n55,000 ج\nإجمالي البالغين فقط: 110,000 ج\nتكلفة الأطفال بشروط الإعلان (طفل واحد): 33,500 ج\nإجمالي الخدمات المعلنة للأسرة: 143,500 ج\nفي تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.\nتقسيط البالغين فقط · 5 شهور\nالمقدم قبل السفر\n66,000 ج\nالمتبقي بعد العودة\n44,000 ج\nالقسط الشهري\n8,800 ج\nتقدير على أسعار البالغين المعلنة بس، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي تكلفة ناقصة.\n\nتقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.\n\nملخص الخدمات حسب الإعلان\n\nالأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.",
+      "cardPrices": [
+        {
+          "id": "alex415_101_0",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "42,500\nج",
+            "45,500\nج",
+            "51,500\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "alex415_101_1",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "37,500\nج",
+            "39,500\nج",
+            "43,500\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "alex415_101_2",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "49,900\nج",
+            "52,900\nج",
+            "58,900\nج"
+          ],
+          "photo": 327.5
+        },
+        {
+          "id": "asl1448_13_jan21",
+          "width": 329.5,
+          "overflow": 9,
+          "bad": [],
+          "price": [
+            "45,000\nج",
+            "51,000\nج",
+            "55,000\nج"
+          ],
+          "photo": 272.90625
+        }
+      ],
+      "pageErrors": []
+    },
+    {
+      "viewport": 390,
+      "dark": false,
+      "detailIcons": 0,
+      "calculatorIcons": 0,
+      "comparisonIcons": 0,
+      "summaryIcons": 0,
+      "overflow": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "transfer": {
+        "s": {
+          "r": 2,
+          "a": 2,
+          "c": 1,
+          "i": 0,
+          "ca": [
+            7
+          ],
+          "cb": [
+            "no"
+          ],
+          "ia": [],
+          "pay": "installment",
+          "fifth": false,
+          "quote": 51500,
+          "fromLink": false
+        },
+        "id": "alex415_101_0",
+        "invalid": [],
+        "pending": false,
+        "fresh": true,
+        "can": true,
+        "notice": null
+      },
+      "price": "تفاصيل الحساب\nسعر الفرد في الغرفة الثنائية\n55,000 ج\nإجمالي البالغين فقط: 110,000 ج\nتكلفة الأطفال بشروط الإعلان (طفل واحد): 33,500 ج\nإجمالي الخدمات المعلنة للأسرة: 143,500 ج\nفي تكاليف مش مذكورة. أكّد الإجمالي قبل الحجز.\nتقسيط البالغين فقط · 5 شهور\nالمقدم قبل السفر\n66,000 ج\nالمتبقي بعد العودة\n44,000 ج\nالقسط الشهري\n8,800 ج\nتقدير على أسعار البالغين المعلنة بس، يخضع للموافقة ولا يشمل الأطفال والرضّع أو أي تكلفة ناقصة.\n\nتقسيط حسب الإعلان، تفاصيل الأسرة والتكاليف تحتاج مراجعة.\n\nملخص الخدمات حسب الإعلان\n\nالأرقام من الخدمات المعتد بها في الإعلان؛ التكاليف غير المذكورة لم تُحتسب.",
+      "cardPrices": [],
+      "pageErrors": []
+    }
+  ],
+  "favoriteFinal": {
+    "view": "fav",
+    "items": [
+      {
+        "id": "alex415_101_0",
+        "price": [
+          "42,500\nج",
+          "45,500\nج",
+          "51,500\nج"
+        ],
+        "width": 350,
+        "icons": 10
+      },
+      {
+        "id": "alex415_101_1",
+        "price": [
+          "37,500\nج",
+          "39,500\nج",
+          "43,500\nج"
+        ],
+        "width": 350,
+        "icons": 10
+      }
+    ],
+    "over": 0
+  },
+  "darkDetailPseudo": "Computed button ::before content none and text rgb(255,234,198), verified after targeted CSS; installment blocks dark contrast visually verified.",
+  "logs": {
+    "r337-visual-release.log": {
+      "sha256": "f597e26e491ab078999c47598a142733b172906836c4c799292af7c605ad326c",
+      "tail": "390 False passed"
+    },
+    "r337-regression-stable.log": {
+      "sha256": "acb8ce76d93c4b521790d0d28de4abd16f86983768295f027d6fbb8149c0136c",
+      "tail": "1440 PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation"
+    },
+    "r337-dark-final.log": {
+      "sha256": "fefe9dbd01ce76c29c269857e48b0b7f7eaba34135eea11c4fe18313a94b3d1e",
+      "tail": "1440 True passed"
+    },
+    "r337-share-final.log": {
+      "sha256": "47170b8bfcb73a44105cc42c0ca3229db477e8123e15a60bd2dd296707c28b01",
+      "tail": "SHARE {'text': 'برنامج عمرة يناير بالتقسيط\\nالسفر: 21 يناير 2027 · 13 يومًا\\nأصل المقام · سفير الحرمين (التسويق والمتابعة)\\nرقم البرنامج: 567\\nمكة حسب الإعلان: سنود الريان\\nالمدينة حسب الإعلان: جوهرة الرشيد\\nسعر الفرد المعلن: رباعي 45,000 ج | ثلاثي 51,000 ج | ثنائي 55,000 ج\\nالتقسيط متاح وفق شروط الإعلان.\\nالسعر للخدمات المعلنة\\nتفاصيل العرض في الرابط.\\n\\n01150337383  |  01155011636  |  01200207235  |  01040558052\\n01200208245  |  01206858005  |  01121024354\\n\\nhttps://safiralharamain.com/p/SF-GYPY1YAX2C/', 'title': 'برنامج عمرة يناير بالتقسيط | 21 يناير 2027', 'files': [{'name': 'Safir-asl1448_13_jan21-info.jpg', 'type': 'image/jpeg', 'size': 345484}]}"
+    },
+    "r337-reload-final.log": {
+      "sha256": "a9998cf0e34eca770ebb85a7f93db2abcc468d4b51584c2b01b3f7dc4953d824",
+      "tail": "after update {'group': {'count': 2, 'room': 2, 'total': '120000', 'limit': '60000'}, 'room': 2, 'limit': '60000', 'month': '8', 'hotel': 'hotel:افاق السد', 'madina': 'madina:اركان المنار', 'scroll': 498, 'build': '337'} navs 2"
+    },
+    "r337-compare-final.log": {
+      "sha256": "ebd312913c85b5e05d8263c0075eb4b46d22ed19b382f5a0d467e57b79e69e49",
+      "tail": "1440 PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation"
+    },
+    "r337-favorite-final3.log": {
+      "sha256": "a981ac148da8ee2b955b704fec22c4810c0890b16ce2d1485ae2290b251394f4",
+      "tail": "{\"view\": \"fav\", \"items\": [{\"id\": \"alex415_101_0\", \"price\": [\"42,500\\nج\", \"45,500\\nج\", \"51,500\\nج\"], \"width\": 350, \"icons\": 10}, {\"id\": \"alex415_101_1\", \"price\": [\"37,500\\nج\", \"39,500\\nج\", \"43,500\\nج\"], \"width\": 350, \"icons\": 10}], \"over\": 0}"
+    }
+  },
+  "rollbackLibraryId": "libfile_ae3c5e36a1f48191af33a520d469aba0",
+  "rollbackSha256": "eba7eb508e6b31aa97230a84b85b0d9c3eeb85403bd750850a3aba86a1b6513b",
+  "counts": {
+    "total": 280,
+    "E": 72,
+    "P": 132,
+    "N": 60,
+    "B": 16
+  },
+  "next": "unify 71 service pages in tested batches, then responsive website; adviser last"
+}

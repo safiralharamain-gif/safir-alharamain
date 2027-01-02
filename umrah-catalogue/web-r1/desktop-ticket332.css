@@ -885,3 +885,114 @@ html.safirArt332.refArtHome332 button:hover>.livingIcon336,html.safirArt332.refA
 }
 @media(prefers-reduced-motion:reduce){html.safirArt332 .livingIcon336,html.safirArt332 .livingIcon336 *{animation:none!important;transition:none!important}}
 }
+/* R336 candidate: real calculator, same input state & price engine, side-by-side on desktop. */
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=calc] #viewport{width:100%!important;max-width:1480px!important;padding-inline:24px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page{width:100%!important;max-width:1120px!important;margin:12px auto 30px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.top{margin:0 0 15px!important;padding:0!important;display:flex!important;align-items:center!important;gap:16px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.top h1,html.safirRef332.safirHomeV1 body[data-view=calc] #page>.top h2{font-size:29px!important;line-height:1.6!important;color:#3d2d1c!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;grid-auto-flow:row dense!important;align-items:start!important;gap:12px 18px!important;background:radial-gradient(ellipse at 100% 0,#f8e3c1a0,transparent 60%),linear-gradient(145deg,#fffaf1,#f4e7d1)!important;border:1px solid #d2ad71!important;box-shadow:0 8px 30px #74522015!important;border-radius:26px!important;padding:18px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>*{grid-column:1!important;min-width:0!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>label:first-child{grid-row:1!important;grid-column:1!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>figure.hotelPhoto-calculator{grid-row:1!important;grid-column:2!important;display:flex!important;align-items:center!important;min-height:80px!important;height:80px!important;padding:0!important;background:linear-gradient(135deg,#fff2d8,#f5e3c8)!important;border:1px solid #d4b17e!important;border-radius:16px!important;overflow:hidden!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>figure.hotelPhoto-calculator img{height:80px!important;width:132px!important;min-width:0!important;max-width:38%!important;object-fit:contain!important;background:none!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>figure.hotelPhoto-calculator figcaption{font-size:14px!important;color:#6c4b22!important;padding:8px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total{grid-column:2!important;grid-row:2/span 7!important;min-width:0!important;align-self:start!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>.trip72Fields{grid-column:1!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;background:#fffaf0!important;border:1px solid #e0caab!important;border-radius:17px!important;padding:12px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>.trip72Fields label:nth-child(3){grid-column:1/-1!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel label{font-size:16px!important;font-weight:700!important;color:#3c2d20!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel select,html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel input{font-size:16px!important;background:#fffdf7!important;min-height:46px!important;border-radius:12px!important;border-color:#d4b98d!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .cost66-box{margin:0!important;border:1px solid #d0ab70!important;background:linear-gradient(145deg,#fff8e7,#f5e4c5)!important;padding:14px!important;border-radius:19px!important;box-shadow:0 4px 18px #79572415!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .cost66-box h3{font-size:23px!important;color:#4b3218!important;margin:0 0 10px!important;line-height:1.6!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .trip72Price{padding:14px!important;background:linear-gradient(145deg,#fff2d3,#e9c78d)!important;border:1px solid #d5b37a!important;box-shadow:none!important;border-radius:17px!important;color:#402c18!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .trip72Price>strong{font-size:34px!important;color:#3f2a14!important;font-weight:800!important;line-height:1.6!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .trip72Price>span,html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .trip72Price>small{line-height:1.65!important;color:#4d351c!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>#total .trip72Price>span:first-of-type{font-size:18px!important;font-weight:700!important;border-bottom:1px solid #c69b5d!important;padding-bottom:8px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.primary{min-height:48px!important;background:linear-gradient(145deg,#f0d49c,#ca9a50)!important;border:1px solid #c79e5c!important;color:#3d2916!important;border-radius:18px!important;font-size:17px!important;font-weight:800!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel{background:linear-gradient(145deg,#362a20,#271f18)!important;border-color:#907047!important;color:#fff0d9!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel :is(label,.trip72Fields,figure.hotelPhoto-calculator,figure.hotelPhoto-calculator figcaption),html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.top :is(h1,h2){color:#fff0d9!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel .trip72Fields,html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel>figure.hotelPhoto-calculator,html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel>#total .cost66-box{background:#3b2e22!important;border-color:#84663f!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel :is(select,input){background:#262421!important;color:#fff0d9!important;border-color:#94764a!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel>#total .cost66-box h3{color:#fff0d9!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel>#total .trip72Price{background:linear-gradient(145deg,#56402b,#3a2a20)!important;border-color:#997448!important;color:#f7dfa9!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel>#total .trip72Price :is(strong,span,small){color:#f7dfa9!important}
+}
+
+/* R337 unified details, calculation and comparison, presentation only. */
+@media(min-width:1280px){
+html.safirArt332:not(.refArtHome332) .livingIcon336{width:24px!important;height:24px!important;min-width:24px!important;vertical-align:middle!important;flex:none!important;overflow:visible!important;margin-inline-end:5px!important}
+html.safirArt332:not(.refArtHome332) .safirTools235 .livingIcon336{width:27px!important;height:27px!important;margin:0!important}
+html.safirRef332.safirHomeV1 body:is([data-view=compare],[data-view=summary],[data-view=fav]) #viewport{width:100%!important;max-width:1540px!important;padding-inline:24px!important}
+html.safirRef332.safirHomeV1 body:is([data-view=compare],[data-view=summary],[data-view=fav]) #page{width:100%!important;max-width:1360px!important;margin:12px auto 30px!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px 16px!important;align-items:stretch!important}
+html.safirRef332.safirHomeV1 body:is([data-view=compare],[data-view=summary],[data-view=fav]) #page>*{grid-column:1/-1!important;min-width:0!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page>:is(select,label),html.safirRef332.safirHomeV1 body[data-view=summary] #page>:is(select,label){grid-column:auto!important;background:linear-gradient(145deg,#fffaf0,#f7ead5)!important;border:1px solid #d6b781!important;border-radius:15px!important;padding:10px!important}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page>.webCompareGridR2{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page>.webCompareGridR2:has(>.refCard332:only-child){grid-template-columns:minmax(0,350px)!important;justify-content:center}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page>.webCompareGridR2:has(>.refCard332:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,350px))!important;justify-content:center}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page>.webCompareGridR2:has(>.refCard332:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,350px))!important;justify-content:center}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page .refCard332>button.full{margin:8px 12px 12px!important;width:calc(100% - 24px)!important;background:linear-gradient(145deg,#fff9ec,#ead5ad)!important;border:1px solid #cfaf7b!important;color:#65471e!important;font-size:13px!important;box-shadow:0 2px 0 #b99b67!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;background:linear-gradient(145deg,#fff9ef,#f3e3c8)!important;border:1px solid #d3af72!important;border-radius:22px!important;padding:14px!important;box-shadow:0 3px 14px #80571a15!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240 h2{grid-column:1/-1!important;font-size:21px!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240>div{margin:0!important;padding:12px!important;background:#fffaf1!important;border:1px solid #dcc49d!important;border-radius:16px!important;min-width:0!important;line-height:1.7!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240>div strong{display:block!important;font-size:16px!important;margin-bottom:5px}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240>div span{font-size:15px!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240 button{grid-column:1/-1!important}
+html.safirRef332.safirHomeV1 body:is([data-view=compare],[data-view=summary]) #page :is(.primary,.compareDecision240>button){background:linear-gradient(180deg,#f8daa0,#c7954b)!important;color:#332418!important;border:1px solid #c59d5d!important;box-shadow:0 3px 0 #a87b3f,0 5px 10px #583c151a!important;font-weight:700!important;min-height:46px!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page .webCompareScrollR2{border:1px solid #d1ae75!important;border-radius:18px!important;background:#fffbf2!important;box-shadow:0 4px 14px #67451b14!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page .webCompareTableR2 thead th{background:linear-gradient(150deg,#f7dfb3,#e7c485)!important;color:#43321e!important;font-size:15px!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page .webCompareTableR2 tbody th{background:#f8ead2!important;color:#46341c!important;font-size:15px!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page .webCompareTableR2 td{font-size:15px!important;line-height:1.6!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234 img{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235 button{box-shadow:0 2px 0 #c5a476,0 4px 9px #72502017!important;border:1px solid #d7b784!important;background:linear-gradient(135deg,#fffdf7,#f3e2c7)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235 button[aria-pressed=true]{background:linear-gradient(145deg,#ffefd0,#dbb66d)!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body:is([data-view=compare],[data-view=summary]) #page>:is(select,label,.compareDecision240),html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=summary] #page .compareDecision240>div{background:linear-gradient(145deg,#413428,#30261e)!important;color:#fff0db!important;border-color:#8f7146!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=summary] #page .webCompareScrollR2{background:#2e2923!important;border-color:#84663f!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=summary] #page .webCompareTableR2 :is(thead th,tbody th){background:#463629!important;color:#ffedce!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .safirTools235 button{background:linear-gradient(145deg,#4d3926,#352a20)!important;color:#ffeac6!important;border-color:#926b3c!important;box-shadow:none!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .safirTools235 button[aria-pressed=true]{background:#866135!important;color:#fff4dc!important}
+@media(prefers-reduced-motion:no-preference){
+html.safirArt332:not(.refArtHome332) .livingIcon336:is(.livingIcon-calendar,.livingIcon-hotel,.livingIcon-favorite,.livingIcon-comment,.livingIcon-headset,.livingIcon-chart){animation:s336Bob 9s ease-in-out infinite}
+html.safirArt332:not(.refArtHome332) .livingIcon336 .s336Flight{animation:s336Flight 8s ease-in-out infinite}
+html.safirArt332:not(.refArtHome332) .livingIcon336 .s336ClockHand{transform-box:view-box;transform-origin:15px 14px;animation:s336Clock 60s linear infinite}
+html.safirArt332:not(.refArtHome332) body.motionHidden119 .livingIcon336,html.safirArt332:not(.refArtHome332) body.motionHidden119 .livingIcon336 *{animation-play-state:paused!important}
+}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body:is([data-view=compare],[data-view=summary]) #page>select[aria-label="تسكين"]{grid-column:2!important;grid-row:2!important;align-self:stretch!important;min-height:66px!important}
+html.safirRef332.safirHomeV1 body:is([data-view=compare],[data-view=summary]) #page>label{grid-column:1!important;grid-row:2!important;align-self:stretch!important;display:flex!important;align-items:center!important;gap:12px!important;justify-content:space-between!important}
+html.safirRef332.safirHomeV1 body[data-view=compare] #page>label input{width:110px!important;min-width:70px!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>label input{width:20px!important;min-width:20px!important}
+html.safirRef332.safirHomeV1 body[data-view=calc] #page>.trip72Panel>.pair{padding:12px!important;background:#fffaf0!important;border:1px solid #e0caab!important;border-radius:17px!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=calc] #page>.trip72Panel>.pair{background:#3b2e22!important;border-color:#84663f!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=summary] #page>.compareDecision240:has(>div:nth-of-type(4)){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+@media(min-width:1280px){
+html.safirArt332.safirHomeV1 body:is([data-view=compare],[data-view=fav]) #page .refCard332 .safirTools235{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;box-sizing:border-box!important;width:auto!important;max-width:100%!important;min-width:0!important;align-self:stretch!important;justify-content:stretch!important;justify-items:stretch!important;gap:4px!important;padding-inline:6px!important}
+html.safirArt332.safirHomeV1 body:is([data-view=compare],[data-view=fav]) #page .refCard332 .safirTools235>button{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;padding-inline:2px!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .shopArtwork110{grid-template-columns:minmax(0,1fr) minmax(0,40%)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234{padding-inline:17px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235{width:100%!important;justify-content:center!important}
+html.safirRef332.safirHomeV1 body:is([data-view=details],[data-view=calc]) #page .pay138>div{background:linear-gradient(145deg,#fff7e7,#ead3a8)!important;color:#4c3417!important;border:1px solid #caa56b!important}
+html.safirRef332.safirHomeV1 body:is([data-view=details],[data-view=calc]) #page .pay138>div b{color:#3c2a13!important;font-size:19px!important;font-weight:800!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body:is([data-view=details],[data-view=calc]) #page .pay138>div{background:linear-gradient(145deg,#513d29,#30261c)!important;color:#f7e0b3!important;border-color:#8f6d42!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body:is([data-view=details],[data-view=calc]) #page .pay138>div b{color:#ffe5a7!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235>button::before{content:none!important;display:none!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235>button>.safirCardLabel292{background:transparent!important;color:inherit!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=fav] #page:has(>.favSaved128){grid-template-columns:repeat(4,minmax(0,1fr))!important}
+html.safirRef332.safirHomeV1 body[data-view=fav] #page>.favSaved128{grid-column:auto!important;min-width:0!important;max-width:100%!important}
+html.safirRef332.safirHomeV1 body[data-view=fav] #page>.favSaved128>.refCard332{width:100%!important;max-width:100%!important;min-width:0!important}
+html.safirRef332.safirHomeV1 body[data-view=fav] #page:has(>.favSaved128):not(:has(>.favSaved128~.favSaved128))>.favSaved128{grid-column:2/span 2!important;width:350px!important;max-width:100%!important;justify-self:center!important}
+html.safirRef332.safirHomeV1 body[data-view=fav] #page:has(>.favSaved128~.favSaved128):not(:has(>.favSaved128~.favSaved128~.favSaved128))>.favSaved128:nth-child(1 of .favSaved128){grid-column:2!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=fav] #page .favSaved128{width:min(100%,350px)!important;max-width:350px!important;min-width:0!important;justify-self:center!important;align-self:start!important}
+html.safirRef332.safirHomeV1 body[data-view=fav] #page .favSaved128>.refCard332{width:100%!important;max-width:350px!important;min-width:0!important;margin-inline:auto!important}
+}
