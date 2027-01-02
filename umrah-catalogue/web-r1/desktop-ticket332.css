@@ -996,3 +996,36 @@ html.safirRef332.safirHomeV1 body[data-view=fav] #page:has(>.favSaved128~.favSav
 html.safirRef332.safirHomeV1 body[data-view=fav] #page .favSaved128{width:min(100%,350px)!important;max-width:350px!important;min-width:0!important;justify-self:center!important;align-self:start!important}
 html.safirRef332.safirHomeV1 body[data-view=fav] #page .favSaved128>.refCard332{width:100%!important;max-width:350px!important;min-width:0!important;margin-inline:auto!important}
 }
+/* R338: the approved illustrated icons stay in place; motion is decorative and never changes layout. */
+@media(min-width:1280px){
+html.safirArt332.refArtHome332 #serviceStrip139 .service139Rail a .livingIcon336{width:40px!important;height:40px!important;min-width:40px!important;flex:none!important;overflow:visible!important}
+html.safirArt332.safirHomeV1 body #page .refCard332 .safirTools235 button .livingIcon336,
+html.safirArt332:not(.refArtHome332) .safirTools235 .livingIcon336{width:29px!important;height:29px!important;min-width:29px!important}
+html.safirArt332.safirHomeV1 body #page .refCard332 .safirCardSummary234 .livingIcon336{scale:1.10}
+html.safirArt332.safirHomeV1 body #page .refCard332 .v1CardLodging small .livingIcon336{scale:1.10}
+@media(prefers-reduced-motion:no-preference){
+@keyframes safir338IconLift{0%,100%{transform:translateY(0)}35%{transform:translateY(-3px)}60%{transform:translateY(0)}}
+@keyframes safir338IconFly{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(2px,-3px) rotate(-5deg)}65%{transform:translate(-1px,-1px) rotate(2deg)}}
+@keyframes safir338IconRoll{0%,100%{transform:translateX(0)}35%{transform:translateX(2px)}65%{transform:translateX(-2px)}}
+@keyframes safir338IconHeart{0%,100%{transform:scale(1)}28%{transform:scale(1.09)}42%{transform:scale(1)}55%{transform:scale(1.06)}70%{transform:scale(1)}}
+@keyframes safir338IconTilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}58%{transform:rotate(4deg)}75%{transform:rotate(0)}}
+html.safirArt332 #serviceStrip139 .service139Rail a .livingIcon336{animation:safir338IconLift 4.2s ease-in-out infinite;transform-origin:center}
+html.safirArt332 #serviceStrip139 .service139Rail a:nth-child(2n) .livingIcon336{animation-delay:-1.5s}
+html.safirArt332 #serviceStrip139 .service139Rail a:nth-child(3n) .livingIcon336{animation-delay:-2.6s}
+html.safirArt332 #serviceStrip139 .service139Rail a .livingIcon-plane{animation-name:safir338IconFly}
+html.safirArt332 #serviceStrip139 .service139Rail a .livingIcon-bus{animation-name:safir338IconRoll}
+html.safirArt332 #serviceStrip139 .service139Rail a .livingIcon-visa{animation-name:safir338IconTilt}
+html.safirArt332 #serviceStrip139 .service139Rail a .livingIcon-store{animation-name:safir338IconLift}
+html.safirArt332.safirHomeV1 body #page .safirTools235 .livingIcon-favorite{animation:safir338IconHeart 5.5s ease-in-out infinite}
+html.safirArt332.safirHomeV1 body #page .safirTools235 .livingIcon-comment{animation:safir338IconLift 5.5s ease-in-out infinite}
+html.safirArt332.safirHomeV1 body #page .safirTools235 .livingIcon-compare{animation:safir338IconTilt 5.5s ease-in-out infinite}
+html.safirArt332.safirHomeV1 body #page .safirTools235 .livingIcon-share{animation:safir338IconFly 5.5s ease-in-out infinite}
+html.safirArt332 .refCard332:nth-child(3n) .safirTools235 .livingIcon336{animation-delay:-2s}
+html.safirArt332 .refCard332:nth-child(3n+1) .safirTools235 .livingIcon336{animation-delay:-3.7s}
+html.safirArt332.safirHomeV1 .livingIcon336 .s336ClockHand{animation-duration:15s}
+html.safirArt332 body.motionHidden119 .livingIcon336,html.safirArt332 body.motionHidden119 .livingIcon336 *{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){
+html.safirArt332 .livingIcon336,html.safirArt332 .livingIcon336 *{animation:none!important;transition:none!important}
+}
+}

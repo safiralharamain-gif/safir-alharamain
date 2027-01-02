@@ -1,0 +1,288 @@
+{
+  "build": 338,
+  "base": "727d52671a8f1dc25eb6f5067d529fc644d1471a",
+  "scope": "desktop ticket photo/nickname and approved current illustrated icons",
+  "visual": [
+    {
+      "w": 1280,
+      "motion": "no-preference",
+      "dark": false,
+      "result": {
+        "width": 1280,
+        "overflow": 0,
+        "all": 369,
+        "allNames": 70,
+        "allNamesMatch": true,
+        "icons": [
+          {
+            "kind": "kaaba",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "hajj",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "travel",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "hotel",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "plane",
+            "w": 40,
+            "animation": "safir338IconFly"
+          },
+          {
+            "kind": "bus",
+            "w": 40,
+            "animation": "safir338IconRoll"
+          },
+          {
+            "kind": "visa",
+            "w": 40,
+            "animation": "safir338IconTilt"
+          },
+          {
+            "kind": "store",
+            "w": 40,
+            "animation": "safir338IconLift"
+          }
+        ],
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 29,
+            "animation": "safir338IconHeart"
+          },
+          {
+            "kind": "compare",
+            "w": 29,
+            "animation": "safir338IconTilt"
+          },
+          {
+            "kind": "comment",
+            "w": 29,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "share",
+            "w": 29,
+            "animation": "safir338IconFly"
+          }
+        ],
+        "bad": []
+      }
+    },
+    {
+      "w": 1440,
+      "motion": "no-preference",
+      "dark": true,
+      "result": {
+        "width": 1440,
+        "overflow": 0,
+        "all": 369,
+        "allNames": 70,
+        "allNamesMatch": true,
+        "icons": [
+          {
+            "kind": "kaaba",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "hajj",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "travel",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "hotel",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "plane",
+            "w": 40,
+            "animation": "safir338IconFly"
+          },
+          {
+            "kind": "bus",
+            "w": 40,
+            "animation": "safir338IconRoll"
+          },
+          {
+            "kind": "visa",
+            "w": 40,
+            "animation": "safir338IconTilt"
+          },
+          {
+            "kind": "store",
+            "w": 40,
+            "animation": "safir338IconLift"
+          }
+        ],
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 29,
+            "animation": "safir338IconHeart"
+          },
+          {
+            "kind": "compare",
+            "w": 29,
+            "animation": "safir338IconTilt"
+          },
+          {
+            "kind": "comment",
+            "w": 29,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "share",
+            "w": 29,
+            "animation": "safir338IconFly"
+          }
+        ],
+        "bad": []
+      }
+    },
+    {
+      "w": 1440,
+      "motion": "reduce",
+      "dark": false,
+      "result": {
+        "width": 1440,
+        "overflow": 0,
+        "all": 369,
+        "allNames": 70,
+        "allNamesMatch": true,
+        "icons": [
+          {
+            "kind": "kaaba",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "hajj",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "travel",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "hotel",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "plane",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "bus",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "visa",
+            "w": 40,
+            "animation": "none"
+          },
+          {
+            "kind": "store",
+            "w": 40,
+            "animation": "none"
+          }
+        ],
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 29,
+            "animation": "none"
+          },
+          {
+            "kind": "compare",
+            "w": 29,
+            "animation": "none"
+          },
+          {
+            "kind": "comment",
+            "w": 29,
+            "animation": "none"
+          },
+          {
+            "kind": "share",
+            "w": 29,
+            "animation": "none"
+          }
+        ],
+        "bad": []
+      }
+    },
+    {
+      "w": 390,
+      "motion": "reduce",
+      "dark": false,
+      "result": {
+        "width": 390,
+        "overflow": 0,
+        "all": 369,
+        "allNames": 70,
+        "allNamesMatch": true,
+        "icons": [],
+        "cardIcons": [],
+        "bad": []
+      }
+    }
+  ],
+  "allCards": {
+    "checked": 369,
+    "uniqueNames": 70,
+    "shapes": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "bad": [],
+    "errors": []
+  },
+  "dataSHA256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollbackLibraryId": "libfile_1fb22419cf4881918135bf6d4f65b222",
+  "rollbackSHA256": "881010041388db1399a611c1a414a0ce5b74da42466e1fd3a7c79d9efa4452f4",
+  "pending": [
+    "mobile web design",
+    "share image artwork",
+    "SEO index integration",
+    "remaining services",
+    "adviser last"
+  ],
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "sha256": "632e1e2afcdfa98f6079821f168d2989bf6a5293e272d84b6ff8d7b5f6abba54",
+    "result": "passed 7 groups; 390/1440 widths as applicable"
+  }
+}

@@ -1,0 +1,24 @@
+/* Static, short phrases on the photograph. Soft fog follows each card color; keep images contained. */
+@media(min-width:1280px){
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339]{position:relative!important;isolation:isolate;overflow:hidden!important;--p339-fog:color-mix(in srgb,var(--safir-tone238,#f9f0e1) 70%,#f6e2bd)}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="0"]{border-radius:22px 7px 24px 4px!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="1"]{border-radius:6px 24px 5px 22px!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="2"]{border-radius:22px 22px 4px 26px!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="3"]{border-radius:24px 5px 20px 22px!important}
+html.safirArt332.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339] img{object-fit:contain!important;object-position:center!important;transform:none!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339]::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(0deg,var(--p339-fog) 0%,transparent 17%),linear-gradient(90deg,var(--p339-fog),transparent 11%,transparent 89%,var(--p339-fog))!important;opacity:.62!important}
+html.safirHomeV1 body #page .safirPhotoPhrase339{position:absolute!important;inset:auto 8px 33px 8px!important;z-index:6!important;display:block!important;text-align:center!important;font-family:Shamel,Arial,sans-serif!important;font-weight:700!important;font-size:clamp(18px,1.55vw,24px)!important;line-height:1.5!important;letter-spacing:0!important;color:#fff4d5!important;text-shadow:0 2px 3px #201307,0 0 9px #201307!important;pointer-events:none;white-space:normal!important;max-width:100%;padding:5px 8px!important;background:linear-gradient(90deg,transparent,#241b12b5 18%,#241b12b5 82%,transparent)!important;border-radius:18px!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirPhotoPhrase339{font-size:clamp(24px,2.1vw,34px)!important;inset:auto 14px 15px 14px!important}
+html.safirHomeV1[data-safir-theme218=dark] body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339]{--p339-fog:color-mix(in srgb,var(--safir-tone238,#30261b) 65%,#34271c)}
+}
+@media(min-width:1280px){
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="0"]{clip-path:polygon(0 5%,5% 0,96% 0,100% 4%,100% 96%,96% 100%,0 100%)!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="1"]{clip-path:polygon(0 0,95% 0,100% 6%,100% 100%,5% 100%,0 94%)!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="2"]{clip-path:polygon(0 4%,4% 0,100% 0,100% 91%,95% 100%,0 100%)!important}
+html.safirHomeV1 body #page :is(.refCard332,.safirDetailArt237) .safirCardPhoto234[data-phrase-shape339="3"]{clip-path:polygon(4% 0,100% 0,100% 94%,96% 100%,4% 100%,0 95%,0 5%)!important}
+html.safirHomeV1 body #page .safirPhotoPhrase339{inset:auto 8px 28px 8px!important;padding:4px 8px!important;line-height:1.35!important;background:linear-gradient(90deg,transparent,#241b12c9 12%,#241b12c9 88%,transparent)!important}
+html.safirHomeV1 body #page .safirPhotoPhrase339 .safirMarketingName339{display:block!important;font-size:clamp(17px,1.35vw,22px)!important;color:#fff3ce!important;font-weight:800!important;line-height:1.45!important}
+html.safirHomeV1 body #page .safirPhotoPhrase339 .safirSlogan339{display:block!important;font-size:clamp(13px,1.05vw,16px)!important;color:#fff!important;font-weight:600!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirPhotoPhrase339 .safirMarketingName339{font-size:clamp(22px,1.9vw,30px)!important}
+html.safirHomeV1 body #page .safirDetailArt237 .safirPhotoPhrase339 .safirSlogan339{font-size:clamp(16px,1.25vw,20px)!important}
+}
