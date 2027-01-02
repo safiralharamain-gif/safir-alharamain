@@ -581,3 +581,134 @@ html.safirRef332[data-safir-theme218=dark] body #page .safirPricePanel294:not(.r
 html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>details[open]{display:block!important;max-height:none!important;min-height:44px!important}
 html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>details[open] summary{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
 }
+
+/* R335 desktop details: existing site stylesheet, no extra HTTP request. */
+/* Desktop trip page: keep original calculators/forms, organize their visual priorities. */
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #viewport{width:100%!important;max-width:1480px!important;padding-inline:24px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page{width:100%!important;max-width:1200px!important;margin:6px auto 30px!important;display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:11px 16px!important;align-items:start}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>*{grid-column:1/-1!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.detailHead219{grid-column:1!important;grid-row:1!important;margin:0!important;padding:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.sc205-trip-rail{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:center!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238{grid-row:2!important;position:relative;isolation:isolate;background:radial-gradient(ellipse at 18% 3%,#f3d7ae70,transparent 56%),linear-gradient(135deg,#fff8ed,#f5e8d1)!important;border:2px double #d1a86b!important;border-radius:32px!important;box-shadow:0 7px 22px #7b4f1c18!important;padding:10px 15px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237{max-width:none!important;width:100%!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardArt234{border:0!important;box-shadow:none!important;background:transparent!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .shopArtwork110{height:275px!important;min-height:275px!important;max-height:none!important;display:grid!important;grid-template-columns:1.15fr 1fr!important;align-items:center!important;isolation:isolate;overflow:hidden!important;border-radius:26px!important;background:linear-gradient(130deg,#fff0d8,#fff7ea)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234{position:relative!important;inset:auto!important;grid-area:1/2!important;display:grid!important;place-items:center!important;height:275px!important;width:100%!important;min-height:275px!important;max-height:none!important;background:radial-gradient(ellipse at center,#f8e3c4,#fff2e0 74%)!important;overflow:hidden!important;border-radius:24px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234 img{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234{position:relative!important;inset:auto!important;grid-area:1/1!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center!important;text-align:center!important;padding:9px 22px!important;gap:6px!important;width:100%!important;height:auto!important;min-height:0!important;background:transparent!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 .safirCardRibbon234{grid-column:1/-1;justify-self:center}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 h1{grid-column:1/-1;font-size:31px!important;line-height:1.3!important;text-align:center!important;color:#30261b!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 .safirHotelName238{grid-column:1/-1;font-size:18px!important;text-align:center!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 :is(.safirDate235,.safirDuration238,.safirAirport272){font-size:13px!important;text-align:center!important;border-inline-end:1px solid #cfad73}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirPricePanel294{grid-column:1/-1!important;width:100%!important;min-height:70px!important;margin:4px 0!important;border-radius:20px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirPricePanel294 b{font-size:33px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235{position:relative!important;inset:auto!important;transform:none!important;display:flex!important;justify-content:center!important;width:100%!important;max-width:none!important;margin:4px auto!important;gap:18px!important;box-shadow:none!important;background:transparent!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235 button{min-height:44px!important;min-width:72px!important;border:0!important;background:#fff1db!important;border-radius:19px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirUnifiedMeta238{display:flex!important;justify-content:space-between!important;align-items:center!important;min-height:42px!important;padding:4px 8px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirUnifiedMeta238 .safirDetailRef235{font-size:15px!important;color:#78521f!important;font-weight:700!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .primary{background:linear-gradient(145deg,#eeca8b,#ae7930)!important;color:#fff!important;border-color:#c69a5b!important;border-radius:24px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>nav[aria-label="انتقل لأهم تفاصيل الرحلة"]{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin:0!important;grid-row:3!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>nav[aria-label="انتقل لأهم تفاصيل الرحلة"] button{border:1px solid #d1ab72!important;background:linear-gradient(140deg,#fff7e8,#efdfc2)!important;border-radius:20px!important;color:#69471d!important;font-weight:700!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirFold235:has(>[aria-label="ملخص الرحلة"]){grid-column:1!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirDetailBody238{grid-column:2!important;grid-row:4!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirFold235:has(>[aria-label="ملخص الرحلة"]){grid-row:4!important;grid-column:1!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirFold235:has(.trip72Panel){grid-column:1/-1!important;order:-1}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.detailPractical224{order:0}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.card,html.safirRef332.safirHomeV1 body[data-view=details] #page>details:not(.reviewFold121){background:linear-gradient(145deg,#fffaf0,#f6e8d1)!important;border:1px solid #d5b27f!important;border-radius:22px!important;box-shadow:0 3px 12px #80571a10!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.card h2,html.safirRef332.safirHomeV1 body[data-view=details] #page>details>summary{font-size:19px!important;color:#50391e!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirDetailBody238 .v1CardLodging{gap:10px!important;background:none!important;border:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirDetailBody238 .v1CardLodging>div{background:linear-gradient(135deg,#fff7e8,#eed9b4)!important;border-radius:16px!important;border-color:#d6b47e66!important;min-height:92px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirDetailBody238 .v1CardLodging b{font-size:20px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.bookRed113{grid-column:1!important;background:linear-gradient(145deg,#dcb573,#a36e26)!important;border-radius:24px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.trip72Inquiry{grid-column:2!important;background:#fff2d8!important;color:#63431c!important;border:1px solid #c79854!important;border-radius:24px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>br{display:none!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>.card,html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>details:not(.reviewFold121),html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .shopArtwork110{background:linear-gradient(145deg,#362a20,#241e19)!important;color:#fff0d9!important;border-color:#8d6a3a!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 h1,html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>details>summary{color:#fff0d9!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234{background:#352c24!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234{display:block!important;position:relative!important;overflow:hidden!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234 img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center!important;transform:none!important;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent),linear-gradient(#000 85%,transparent)!important;mask-composite:intersect!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page:has(.safirDetailArt237 .safirTools235 [data-action-icon220=share])>.sc205-trip-rail{display:none!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.detailHead219{margin-bottom:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235 button{padding:3px 8px!important;min-height:44px!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .shopArtwork110{height:315px!important;min-height:315px!important;grid-template-columns:minmax(0,1fr) minmax(240px,34%)!important;background:linear-gradient(115deg,#fff5e4 40%,#f7dec0)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234{height:315px!important;min-height:315px!important;background:transparent!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234 img{mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent),linear-gradient(#000 91%,transparent)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234{max-width:640px!important;justify-self:center!important;gap:8px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235{margin:6px auto!important;gap:12px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235 button{display:flex!important;flex-direction:row!important;gap:7px!important;align-items:center!important;justify-content:center!important;min-width:90px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235 button .safirActionLabel220{font-size:14px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .primary{color:#332412!important;background:linear-gradient(145deg,#f5d89e,#d0a25c)!important;font-weight:800!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirFold235:has(.trip72Panel){order:0!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .shopArtwork110{background:linear-gradient(115deg,#29231e,#463322)!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 :is(.safirHotelName238,.safirDate235,.safirDuration238,.safirAirport272){color:#fff0d9!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #page{max-width:1120px!important;gap:8px 14px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238{display:grid!important;grid-template-columns:1.15fr .85fr!important;gap:4px 14px!important;align-items:center!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>*{grid-column:1/-1}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>.safirUnifiedMeta238{grid-column:1!important;grid-row:2!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>.tripDetailGrid219{grid-column:2!important;grid-row:2!important;display:block!important;padding:0!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>.tripDetailGrid219 .tripSummaryBook219{margin:0!important;min-height:46px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237{position:relative!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .shopArtwork110{height:290px!important;min-height:290px!important;grid-template-columns:minmax(0,1fr) minmax(215px,27%)!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234{height:290px!important;min-height:290px!important;border-radius:24px!important;background:transparent!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234{max-width:none!important;padding:8px 28px!important;gap:6px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 h1{font-size:34px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirTools235{width:78%!important;margin:4px 0!important;max-width:none!important;justify-content:flex-start!important;gap:8px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArtCaption237{position:absolute!important;bottom:3px!important;left:8px!important;right:auto!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .tripDetailNotice219{margin:1px 5px!important;text-align:start!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .tripSummaryEdit219{min-height:42px!important;margin:1px 0!important;border:1px solid #d6bb8d!important;border-radius:14px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .safirCardArt234{padding-bottom:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>nav[aria-label="انتقل لأهم تفاصيل الرحلة"]{width:100%!important;max-width:none!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .safirCardAction220 svg{flex:none!important}
+}
+@media(min-width:1280px){
+/* Keep price evidence, source details and room editing visible and usable even for long notices. */
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>.priceEvidence242{grid-column:1!important;grid-row:4!important;margin:0!important;min-width:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>.tripSummaryEdit219{grid-column:2!important;grid-row:4!important;align-self:start!important;width:100%!important;margin:4px 0!important;color:#62401d!important;background:#fffaf1!important;font-weight:700!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238 .priceEvidence242 ul{padding-block:2px!important;margin-block:2px 4px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirUnifiedDetail238>.tripDetailNotice219{grid-column:1/-1!important;grid-row:3!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .shopArtwork110{height:auto!important;min-height:290px!important;align-items:stretch!important;overflow:visible!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardPhoto234{height:100%!important;min-height:290px!important;align-self:stretch!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234{align-self:center!important;min-width:0!important;overflow:visible!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 h1{overflow-wrap:anywhere!important;white-space:normal!important;overflow:visible!important;display:block!important;-webkit-line-clamp:unset!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 .safirHotelName238{white-space:normal!important;max-height:none!important;overflow:visible!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirFold235:has(>[aria-label="ملخص الرحلة"]){align-self:stretch!important;margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirDetailBody238{align-self:stretch!important;margin:0!important;padding:10px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.detailPractical224,html.safirRef332.safirHomeV1 body[data-view=details] #page>.safirFold235:has(.trip72Panel){margin:0!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page>.bookRed113,html.safirRef332.safirHomeV1 body[data-view=details] #page>.trip72Inquiry{margin-block:2px!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirUnifiedMeta238 .safirDetailRef235{color:#f3dba6!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>.safirUnifiedDetail238>.tripSummaryEdit219{color:#f9e9cb!important;background:#453526!important;border-color:#947243!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>.safirDetailBody238 .v1CardLodging>div{background:linear-gradient(135deg,#463427,#32281e)!important;color:#fff0d9!important;border-color:#896b40!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>.safirDetailBody238 .v1CardLodging a{color:#f8e8c5!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page>.card h2{color:#f8e8c5!important}
+}
+/* Keep the previous layout when the viewport is narrower than desktop. */
+@media(min-width:1280px){
+/* FF Shamel Arabic ascenders/descenders need more than 1.3 line height. */
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailArt237 .safirCardSummary234 h1{line-height:1.65!important;padding-block:3px!important}
+html.safirRef332[data-safir-theme218=dark] .webHeaderInnerR2 .webBrandR2>.refBrandFull332{background:#fff0db!important;border-radius:14px!important;padding:4px!important;box-sizing:border-box!important;box-shadow:0 2px 12px #0002}
+}
+
+@media(min-width:1280px){
+/* Expand a detailed section across both columns rather than creating a large blank companion card. */
+html.safirRef332.safirHomeV1 body[data-view=details] #page:has(>.safirDetailBody238 details[open])>.safirFold235:has(>[aria-label="ملخص الرحلة"]){grid-column:1/-1!important;grid-row:4!important;align-self:start!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page:has(>.safirDetailBody238 details[open])>.safirDetailBody238{grid-column:1/-1!important;grid-row:5!important;align-self:start!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page:has(>.safirDetailBody238 details[open])>.safirFold235>[aria-label="ملخص الرحلة"]{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important;gap:8px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page:has(>.safirDetailBody238 details[open])>.safirFold235>[aria-label="ملخص الرحلة"]>.row{display:flex!important;flex-direction:column!important;align-items:start!important;justify-content:flex-start!important;gap:3px!important;min-width:0!important;padding:8px!important;border-inline-start:1px solid #cfad73!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page :is([aria-label="ملخص الرحلة"],#detailCostReview171,.trip72Panel){scroll-margin-top:104px!important}
+}
+@media(min-width:1280px){
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 details[open] #detailCostReview171{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr)!important;gap:8px 16px!important;align-items:start!important;padding:14px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>h4{grid-row:1!important;margin:3px 0!important;color:#745023!important;font-size:16px!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>ul{grid-row:2!important;font-size:14px!important;line-height:1.7!important;min-width:0!important;overflow-wrap:anywhere!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>h4:nth-of-type(1),html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>ul:nth-of-type(1){grid-column:1!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>h4:nth-of-type(2),html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>ul:nth-of-type(2){grid-column:2!important}
+html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>h4:nth-of-type(3),html.safirRef332.safirHomeV1 body[data-view=details] #page .safirDetailBody238 #detailCostReview171>ul:nth-of-type(3){grid-column:3!important}
+html.safirRef332.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailBody238 #detailCostReview171>h4{color:#f7dfa9!important}
+}
