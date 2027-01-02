@@ -422,3 +422,162 @@ html.safirArt332.refArtHome332.safirHomeV1 #location52Consent:not([hidden]){posi
 html.safirArt332.refArtHome332[data-safir-theme218=dark].safirHomeV1 #location52Consent:not([hidden]){background:#2d251ef5!important;color:#ffeed1!important;border-color:#b78b50!important}
 html.safirArt332.refArtHome332.safirHomeV1 #location52Consent:not([hidden]) button{min-height:44px!important}
 }
+
+/* Desktop: extend the approved champagne/ivory identity down the home page. */
+@media(min-width:1280px){
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px!important;align-items:start}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>*{grid-column:1/-1}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>.home134-section:has(>#home134Makkah){grid-column:1!important;--cityScene334:url('/umrah-catalogue/web-r1/hero31/makkah-original.jpg')}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>.home134-section:has(>#home134Madina){grid-column:2!important;--cityScene334:url('/umrah-catalogue/web-r1/hero31/madina-original.jpg')}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>.home134-section:has(> :is(#home134Makkah,#home134Madina)){position:relative;isolation:isolate;border-radius:34px!important;padding:0 14px 18px!important;overflow:hidden!important;background:linear-gradient(#fff0d7,#fffaf1)!important;border:2px double #bd8b43!important;box-shadow:0 8px 20px #79531b20!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>.home134-section:has(> :is(#home134Makkah,#home134Madina)) .home134-head{position:relative;min-height:235px!important;margin:0 -14px 4px!important;padding:152px 22px 15px!important;display:grid!important;align-content:end;justify-content:stretch;background:linear-gradient(to bottom,transparent 20%,#fff2d400 40%,#fff3e5ed 85%,#fff3e5 100%),var(--cityScene334) center 48%/cover no-repeat!important;text-align:center!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>.home134-section:has(> :is(#home134Makkah,#home134Madina)) .home134-head h2{font-size:32px!important;line-height:1.35;margin:0}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf>.home134-section:has(> :is(#home134Makkah,#home134Madina)) .home134-head small{font-size:14px!important;text-align:center;color:#6d4d23!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf :is(#home134Makkah,#home134Madina){display:flex!important;gap:12px!important;align-items:stretch;scroll-snap-type:x mandatory}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf :is(#home134Makkah,#home134Madina) .home134-hotel{min-width:calc((100% - 12px)/2)!important;max-width:calc((100% - 12px)/2)!important;scroll-snap-align:start;flex:0 0 calc((100% - 12px)/2)!important;background:linear-gradient(135deg,#fff9f1,#fff1de)!important;border:1px solid #d8b680!important;border-radius:22px!important;box-shadow:0 3px 10px #8b601518!important;text-align:center!important;padding:9px!important;justify-content:center!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-hotel .home134-city{height:155px!important;background:transparent!important;border-radius:16px!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-hotel .home134-city:not(.home134-photo187){display:none!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-hotel:has(.home134-city:not(.home134-photo187)){justify-content:center!important;min-height:170px!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-hotel .home134-exact-photo187{object-fit:contain!important;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(#000 85%,transparent)!important;mask-composite:intersect!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-hotel-name194{font-size:19px!important;line-height:1.45!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-hotel-area194{font-size:14px!important;color:#725129!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-section:not(:has(> :is(#home134Makkah,#home134Madina))){background:radial-gradient(ellipse at top,#f3e1bd66,#fff8ecc9 72%)!important;border:1px solid #d7b67e55!important;border-radius:28px!important;box-shadow:none!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-head{text-align:center!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-head h2{font-size:29px!important;color:#2d241a!important}
+html.safirRef332:not([data-safir-theme218=dark]) #page .stories121Band{border:2px double #cea265!important;border-radius:32px!important;background:linear-gradient(140deg,#fff5e3,#f1dfc1)!important;box-shadow:0 5px 15px #93632917!important;padding:16px 18px!important}
+html.safirRef332:not([data-safir-theme218=dark]) #page .stories121Band .stories121Title{justify-content:center!important;text-align:center}
+html.safirRef332:not([data-safir-theme218=dark]) #page .stories121Band .stories121Tile{border-radius:22px!important;background:linear-gradient(#fffdf6,#faebd4)!important;border:1px solid #d5b27b!important;box-shadow:0 3px 8px #93632914}
+html.safirRef332:not([data-safir-theme218=dark]) #page .stories121Band .stories121Tile img{object-fit:contain!important}
+html.safirRef332:not([data-safir-theme218=dark]) #page #results .shopResultsHead110 h2{font-size:32px!important;display:flex!important;gap:12px!important;align-items:center!important;justify-content:center!important;text-align:center!important;color:#33281b!important}
+html.safirRef332:not([data-safir-theme218=dark]) #page #results .shopResultsHead110 h2:before,html.safirRef332:not([data-safir-theme218=dark]) #page #results .shopResultsHead110 h2:after{content:'❖';font-size:14px;color:#af8037;display:inline-block}
+html.safirRef332:not([data-safir-theme218=dark]) #page .safirEditorialTips219{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(270deg,#fff3e5 0%,#fff3e5 42%,#fff3e5a8 55%,transparent 82%),url('/umrah-catalogue/web-r1/hero31/madina-original.jpg') left center/auto 100% no-repeat,#fff3e5!important;border:1px solid #d6b57f!important;border-radius:32px!important;min-height:290px!important;padding:30px 36px!important}
+html.safirRef332:not([data-safir-theme218=dark]) #page .safirEditorialTips219>*{max-width:55%!important;margin-inline-start:0!important;margin-inline-end:auto!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-note:not([hidden]){position:relative;background:linear-gradient(270deg,#fff5e6 0%,#fff5e6 42%,#fff5e690 64%,transparent),url('/umrah-catalogue/web-r1/hero31/madina-original.jpg') left center/auto 100% no-repeat,#fff5e6!important;padding:30px 36px!important;min-height:265px!important;border:2px double #d3ac70!important;border-radius:34px!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-note:not([hidden])>*{max-width:50%!important}
+html.safirRef332 .webFooterR2{display:grid!important;grid-template-columns:1fr 1.4fr!important;align-items:start!important;gap:18px 30px!important;background:radial-gradient(circle at 50% 0,#53402e55,transparent 70%),repeating-linear-gradient(60deg,#fff0 0 12px,#ecbc7412 12px 13px,#fff0 13px 26px),linear-gradient(#302722,#211c18)!important;color:#fff0da!important;border:3px double #cba66e!important;border-radius:44px 44px 0 0!important;padding:26px 7vw 24px!important}
+html.safirRef332 .webFooterR2>div:first-child{display:grid!important;align-items:start;justify-items:start;text-align:right!important;gap:7px}
+html.safirRef332 .webFooterR2>div:first-child img{width:180px!important;height:auto!important;background:#fff4e1!important;border-radius:15px!important;padding:6px}
+html.safirRef332 .webFooterR2>div:first-child :is(b,small){color:#ffefda!important}
+html.safirRef332 .webFooterR2 .footerLinksR4{display:flex!important;flex-wrap:wrap!important;gap:9px!important;justify-content:center!important}
+html.safirRef332 .webFooterR2 .footerLinksR4 :is(button,a){border-radius:18px!important;color:#ffe2ae!important;background:#ffffff0b!important;border:1px solid #d3ac7755!important;padding:9px 13px!important;min-height:44px!important}
+html.safirRef332 .webFooterR2 :is(#status,#safirVisibleBuild169){grid-column:1/-1;color:#e3c99f!important}
+html.safirRef332 .webFooterR2 .refFooterContacts334{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center;border-top:1px solid #d3ad7568;border-bottom:1px solid #d3ad7568;padding:13px 0}
+html.safirRef332 .webFooterR2 .refFooterContacts334>strong{color:#f7d49c;font-size:18px}
+html.safirRef332 .webFooterR2 .refFooterContacts334 :is(a,span){direction:ltr;color:#ffebca;text-decoration:none;border:1px solid #d1a46555;border-radius:20px;min-height:44px;display:grid;place-items:center;padding:5px 11px;font-size:15px;font-weight:700}
+html.safirRef332 .webFooterR2 .refFooterContacts334 .refOwner334{background:linear-gradient(#f1cf92,#a87328)!important;color:#2f2314!important}
+}
+@media(min-width:1280px){
+html.safirRef332 .webFooterR2 .refFooterContacts334 :is(a,span){background:#392d23!important;color:#ffe8bd!important;border-color:#c9a36a77!important}
+html.safirRef332 .webFooterR2 .refFooterContacts334 .refOwner334{background:linear-gradient(#f1cf92,#a87328)!important;color:#2f2314!important}
+html.safirRef332:not([data-safir-theme218=dark]) #page .safirEditorialTips219{background:linear-gradient(90deg,transparent 0%,transparent 12%,#fff3e5b3 29%,#fff3e5 39%,#fff3e5 100%),url('/umrah-catalogue/web-r1/hero31/madina-original.jpg') left center/auto 100% no-repeat,#fff3e5!important}
+html.safirRef332:not([data-safir-theme218=dark]) #home134Shelf .home134-note:not([hidden]){background:linear-gradient(90deg,transparent 0%,transparent 12%,#fff5e6b3 29%,#fff5e6 39%,#fff5e6 100%),url('/umrah-catalogue/web-r1/hero31/madina-original.jpg') left center/auto 100% no-repeat,#fff5e6!important}
+}
+@media(max-width:1279px){.refFooterContacts334{display:none!important}}
+
+/* R334 candidate: preserve the approved artwork's elegant language in a much
+   shorter panoramic first screen, with real search and compact results controls. */
+@media(min-width:1280px){
+html.safirArt332.refArtHome332:not([data-safir-theme218=dark]) body:not(.darkType){background:linear-gradient(180deg,#fff2e2,#fcf2e3 780px,#f9efdf)!important}
+html.safirArt332.refArtHome332 body>.ayah49{height:44px!important;min-height:44px!important;max-height:60px!important;background:radial-gradient(circle at center,#ffffff12 1px,transparent 1px),repeating-linear-gradient(60deg,transparent 0 12px,#d2b68f15 12px 13px),#2d251f!important;background-size:20px 20px,24px 24px,auto!important;border-bottom:2px solid #b6843e!important;font-size:20px!important}
+html.safirArt332.refArtHome332.safirHomeV1 .webHeaderR2{background:linear-gradient(90deg,#fff3de,#fff8ed)!important;border-bottom:1px solid #d4a66b66!important}
+html.safirArt332.refArtHome332.safirHomeV1 .webHeaderInnerR2{min-height:72px!important;height:72px!important;width:94vw!important;max-width:1600px!important;padding-block:4px!important;gap:9px!important}
+html.safirArt332.refArtHome332 .webBrandR2>.refBrandFull332{width:168px!important;max-height:62px!important}
+html.safirArt332.refArtHome332.safirHomeV1 #page:has(>#v1Opening) #v1Opening.sf234Host{height:clamp(265px,22vw,350px)!important;min-height:0!important;background:transparent!important}
+html.safirArt332.refArtHome332.safirHomeV1 #v1Opening.sf234Host>.refHero332{background:url('/umrah-catalogue/web-r1/compact-hero334.webp') center center/100% auto no-repeat,#fff1e5!important;border:0!important;border-radius:0!important;position:relative!important;min-height:0!important}
+html.safirArt332.refArtHome332 #v1Opening .refHeroText332{inset:22px 3.6vw auto auto!important;width:36vw!important;max-width:650px!important}
+html.safirArt332.refArtHome332 #v1Opening .refHeroText332 h1{font-size:clamp(34px,3.6vw,60px)!important;line-height:1.25!important}
+html.safirArt332.refArtHome332 #v1Opening .refHeroText332 h2{font-size:clamp(26px,2.6vw,44px)!important}
+html.safirArt332.refArtHome332 .refGoldWave332{height:13px!important;margin:5px auto!important}
+html.safirArt332.refArtHome332 #v1Opening .refHeroText332 p{font-size:clamp(14px,1.03vw,17px)!important;line-height:1.5!important;margin:6px 0 0!important}
+html.safirArt332.refArtHome332 #v1Opening .sf234Frame{inset:auto 4vw 14px auto!important;width:34vw!important;max-width:620px!important;background:radial-gradient(ellipse,#fff3e8dc,transparent 72%)!important;padding:4px 9px!important}
+html.safirArt332.refArtHome332 #v1Opening .sf234Frame .sf234Copy{gap:7px!important}
+html.safirArt332.refArtHome332 #v1Opening .sf234Frame .sf234Phrase{font-size:15px!important}
+html.safirArt332.refArtHome332 #v1Opening .sf234Frame .sf234Actions button{min-height:38px!important}
+html.safirArt332.refArtHome332:not(.refScroll332) :is(#safirBootTrust279,.personal63-trust){top:auto!important;right:5vw!important;bottom:auto!important;position:static!important;width:auto!important;max-width:none!important;max-height:30px!important;margin:0!important;padding:4px!important;background:transparent!important}
+html.safirArt332.refArtHome332 .safirTopDate255{top:10px!important;inset-inline-end:8vw!important}
+html.safirArt332.refArtHome332.safirHomeV1 body #page>.webSearchWrapR2.searchReady234{height:auto!important;min-height:0!important;max-height:none!important;width:94vw!important;margin:0 auto!important;padding:9px 16px!important;isolation:isolate;position:relative!important}
+html.safirArt332.refArtHome332.safirHomeV1 body #page>.webSearchWrapR2.searchReady234:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(155deg,#fffaf3,#fff0d7);border:2px double #cca66d;border-radius:30px;box-shadow:0 5px 14px #82581918}
+html.safirArt332.refArtHome332 #search234{grid-template-columns:minmax(210px,1.35fr) minmax(0,3fr) minmax(130px,.8fr)!important;grid-template-rows:auto auto!important;gap:5px 8px!important;position:relative}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label{min-height:57px!important;gap:0!important}
+html.safirArt332.refArtHome332 #search234 .refFieldIcon332{width:23px!important;height:23px!important}
+html.safirArt332.refArtHome332 #search234 .searchLabel235{font-size:14px!important;line-height:1.25!important}
+html.safirArt332.refArtHome332 #search234 .searchChoice235{height:34px!important;min-height:34px!important;font-size:12px!important}
+html.safirArt332.refArtHome332 #search234>.searchButtons234 button[type=submit]{min-height:47px!important;font-size:19px!important}
+html.safirArt332.refArtHome332 #search234 #moreSearch234{grid-column:3!important;grid-row:2!important;transform:none!important;min-width:0!important;min-height:37px!important;width:100%!important}
+html.safirArt332.refArtHome332 #search234>.searchHelp234{position:static!important;grid-area:2/1/3/3!important;max-width:none!important;width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;background:transparent!important}
+html.safirArt332.refArtHome332 #search234>.searchHelp234 button{min-height:37px!important;height:37px!important;border-radius:20px!important;background:#f2e3c970!important;border:1px solid #d7b68155!important;font-size:14px!important;color:#79531e!important}
+html.safirArt332.refArtHome332 #search234>#advanced234:not([hidden]){grid-column:1/-1!important;grid-row:3!important}
+html.safirArt332.refArtHome332.safirHomeV1 #page>#serviceStrip139{width:94vw!important;margin:10px auto 0!important;padding:4px 11px!important;isolation:isolate}
+html.safirArt332.refArtHome332.safirHomeV1 #page>#serviceStrip139:before{content:'';position:absolute;inset:0 0 auto;height:78px;pointer-events:none;z-index:-1;background:linear-gradient(130deg,#fff7e9,#fffcf4);border:2px double #d2ad73;border-radius:32px;box-shadow:0 4px 11px #835c2312}
+html.safirArt332.refArtHome332 #serviceStrip139 .service139Rail{height:65px!important;min-height:65px!important;gap:4px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .service139Rail a{min-height:56px!important;padding:2px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .service139Rail a svg{width:25px!important;height:25px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .service139Rail a b{font-size:16px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255{margin:10px auto 4px!important;max-width:900px!important;gap:6px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>*{min-height:35px!important;height:auto!important;padding:5px 10px!important;background:#fff5e259!important;border:1px solid #d6b77b55!important;font-size:13px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255 small{font-size:11px!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2{display:grid!important;grid-template-columns:1.3fr 1fr!important;gap:7px 12px!important;width:94vw!important;max-width:1600px!important;margin:5px auto 12px!important;align-items:center!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2>.webSidebarR2{grid-column:1!important;grid-row:1!important;width:100%!important;min-width:0!important;display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;border:0!important;background:transparent!important;box-shadow:none!important;padding:4px 0!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2>.webSidebarR2 h2{font-size:15px!important;white-space:nowrap!important;margin:0!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2>.webSidebarR2 .shopChips110{display:flex!important;flex-wrap:wrap!important;gap:5px!important;margin:0!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2>.webSidebarR2 .shopChips110 button{min-height:38px!important;min-width:80px!important;padding:4px 10px!important;font-size:13px!important;border-radius:20px!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2>.webCatalogueR2{display:contents!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2 #shopDiscovery110{grid-column:2!important;grid-row:1!important;align-self:center!important;min-width:0!important;margin:0!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2 #shopDiscovery110:has(details[open]){grid-column:1/-1!important;grid-row:2!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2 #shopDiscovery110 details>summary{min-height:40px!important;padding:4px 12px!important}
+html.safirArt332.refArtHome332 #page>.webLayoutR2 #results{grid-column:1/-1!important;display:grid!important;grid-template-columns:1fr 1fr!important;align-items:start!important;gap:7px!important}
+html.safirArt332.refArtHome332 #results>*{grid-column:1/-1!important}
+html.safirArt332.refArtHome332 #results>.shopResultsHead110{grid-column:1!important;grid-row:1!important;align-self:center!important;min-height:0!important;padding:3px 8px!important;margin:0!important;background:transparent!important;border:0!important}
+html.safirArt332.refArtHome332 #results>.shopResultsHead110 h2{font-size:24px!important;margin:0!important}
+html.safirArt332.refArtHome332 #results>#resultsOptions219{grid-column:2!important;grid-row:1!important;margin:0!important}
+html.safirArt332.refArtHome332 #results>#resultsOptions219[open]{grid-column:1/-1!important;grid-row:2!important}
+html.safirArt332.refArtHome332 #results>#resultsOptions219>summary{min-height:40px!important;padding:6px 12px!important}
+html.safirArt332 #page .refCard332{padding-top:8px!important;padding-bottom:20px!important}
+html.safirArt332 #page .refCard332 .safirCardPhoto234{height:174px!important;min-height:174px!important;max-height:174px!important}
+html.safirArt332 #page .refCard332 .safirCardPhoto234.refPhotoFitted332 img{width:min(100%,calc(174px * var(--refPhotoRatio,1)))!important}
+html.safirArt332 #page .refCard332 .safirCardSummary234{padding:4px 6px!important;gap:3px!important}
+html.safirArt332 #page .refCard332 .safirCardSummary234 strong{font-size:18px!important}
+html.safirArt332 #page .refCard332 .v1CardBody{gap:3px!important;padding-block:3px!important}
+html.safirArt332 #page .refCard332 .v1CardBody .refPrices332{order:0!important;padding:4px 0!important;min-height:0!important;border-top:0!important;border-bottom:1px dashed #bd894d!important}
+html.safirArt332 #page .refCard332 .v1CardBody .refPrices332>div{padding:4px 1px!important;gap:1px!important}
+html.safirArt332 #page .refCard332 .v1CardBody .refPrices332 b{font-size:21px!important;font-weight:800!important}
+html.safirArt332 #page .refCard332 .v1CardBody .v1CardLodging{min-height:49px!important;gap:4px!important}
+html.safirArt332 #page .refCard332 .v1CardBody .shopCardHead110{min-height:44px!important;padding-block:2px!important}
+html.safirArt332 #page .refCard332 .safirTools235{padding:1px 4px!important}
+html.safirArt332 #page .refCard332 .safirCardActions235{padding:4px 2px!important}
+html.safirArt332.refArtHome332[data-safir-theme218=dark]:has(body.darkType) body.darkType{background:#25211e!important}
+html.safirArt332.refArtHome332[data-safir-theme218=dark].safirHomeV1 .webHeaderR2{background:#2e2722!important}
+html.safirArt332.refArtHome332[data-safir-theme218=dark].safirHomeV1 #v1Opening.sf234Host>.refHero332{background:linear-gradient(270deg,#211b18ec,#211b18b0 35%,transparent 66%),url('/umrah-catalogue/web-r1/compact-hero334.webp') center center/100% auto no-repeat,#2b251e!important}
+html.safirArt332.refArtHome332[data-safir-theme218=dark].safirHomeV1 body #page>.webSearchWrapR2.searchReady234:before,html.safirArt332.refArtHome332[data-safir-theme218=dark].safirHomeV1 #page>#serviceStrip139:before{background:#342b21!important}
+html.safirArt332.refArtHome332[data-safir-theme218=dark] #search234>.searchHelp234 button{background:#3a2e23!important;color:#ffe5b3!important}
+}
+@media(min-width:1280px){
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2{display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;gap:6px 12px!important}
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2>.webSidebarR2{display:flex!important;justify-content:flex-start!important;align-items:center!important;flex-wrap:nowrap!important;margin:0!important;padding:4px 8px!important;border:0!important;background:none!important}
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2>.webSidebarR2 .shopChips110{border:0!important;background:none!important;box-shadow:none!important;width:auto!important;padding:0!important}
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2 #shopDiscovery110{margin:0!important;width:100%!important}
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2 #results>.shopResultsHead110{margin:0!important;padding:3px 8px!important;min-height:42px!important;height:auto!important}
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2 #results>.shopResultsHead110 h2{font-size:23px!important;margin:0!important;line-height:1.4!important}
+html.safirArt332.refArtHome332.safirHomeV1 body.shopHome110 #viewport #page>.webLayoutR2 #results>#resultsOptions219{margin:0!important;padding:4px 8px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>*{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:44px!important;max-height:48px!important;padding:4px 10px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>* svg{width:18px!important;height:18px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>* small{font-size:11px!important}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label .refFieldIcon332{grid-area:1/1;justify-self:end}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label .searchLabel235{grid-area:1/2;justify-self:start}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label .searchChoice235{grid-area:2/1/3/3!important;width:100%!important;text-align:center!important}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label{min-height:60px!important;gap:2px 6px!important;padding:3px 5px!important}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234)>label .searchChoice235{min-height:44px!important;height:44px!important}
+html.safirArt332.refArtHome332 #search234>.searchFields234:not(#advanced234){padding:0!important;margin:0!important;min-height:0!important}
+html.safirArt332.refArtHome332 #search234 #moreSearch234{min-height:44px!important;height:44px!important}
+html.safirArt332.refArtHome332 #search234>.searchHelp234 button{height:44px!important;min-height:44px!important}
+html.safirArt332 #page .refCard332 .refPrices332::before,html.safirArt332 #page .refCard332 .refPrices332::after{display:none!important}
+html.safirArt332 #page .refCard332 .safirCardActions235 button{min-height:44px!important}
+html.safirRef332:not([data-safir-theme218=dark]) body #page .safirPricePanel294:not(.refOriginalPrice332){background:linear-gradient(140deg,#fff1d3,#e8c584 65%,#d4a35c)!important;border:1px solid #c18d46!important;box-shadow:0 5px 15px #96661d28!important;color:#332315!important}
+html.safirRef332:not([data-safir-theme218=dark]) body #page .safirPricePanel294:not(.refOriginalPrice332) :is(.safirPrice235,small){color:#432d14!important}
+html.safirRef332[data-safir-theme218=dark] body #page .safirPricePanel294:not(.refOriginalPrice332){background:linear-gradient(140deg,#57412b,#392a20)!important;border:1px solid #b99051!important}
+html.safirRef332[data-safir-theme218=dark] body #page .safirPricePanel294:not(.refOriginalPrice332) :is(.safirPrice235,small){color:#ffe1a7!important}
+}
+@media(min-width:1280px){
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>details[open]{display:block!important;max-height:none!important;min-height:44px!important}
+html.safirArt332.refArtHome332 #serviceStrip139 .v1ServicesTail255>details[open] summary{min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+}

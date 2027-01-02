@@ -1,0 +1,487 @@
+{
+  "release": 334,
+  "parent": "4337643073508a96f31d64fdb24bd259704fc748",
+  "scope": "Desktop site 1280px+, mobile preserves previous layout; universal duplicate preload correction. No change to customer data, payments, permissions or adviser.",
+  "requirements": {
+    "total": 267,
+    "tested": 61,
+    "partial": 129,
+    "not_implemented": 61,
+    "blocked": 16,
+    "new_tested": [
+      "SF-0263",
+      "SF-0264",
+      "SF-0265",
+      "SF-0267"
+    ],
+    "partial_id": "SF-0262",
+    "next": "SF-0266"
+  },
+  "rollback_sha256": "467f45a2510a7937dd2f4112a9e362e3ed56ce49ec0aefec22f2bd0b33720596",
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "tests": {
+    "compare-layout": [
+      {
+        "width": 1366,
+        "hero": 455,
+        "cardTop": 1470.9375,
+        "cardHeight": 729.765625,
+        "priceTop": 478.046875,
+        "overflow": 0,
+        "desktop": true,
+        "before": true,
+        "controlRequests": [
+          "site=r107",
+          "site=net258-edfd7813efe09609"
+        ],
+        "compactArtRequests": 0,
+        "errors": []
+      },
+      {
+        "width": 1366,
+        "hero": 300.515625,
+        "cardTop": 870.359375,
+        "cardHeight": 649.78125,
+        "priceTop": 292.28125,
+        "overflow": 0,
+        "desktop": true,
+        "before": false,
+        "controlRequests": [
+          "site=net258-edfd7813efe09609"
+        ],
+        "compactArtRequests": 1,
+        "errors": [],
+        "detailPrice": {
+          "text": "42,500 ج",
+          "bg": "linear-gradient(140deg, rgb(255, 241, 211), rgb(232, 197, 132) 65%, rgb(212, 163, 92))",
+          "color": "rgb(67, 45, 20)"
+        },
+        "hotelDedup": {
+          "a": [
+            "hotel:انجم مكه",
+            "hotel:سدره الاحسان",
+            "hotel:صفوه البيت 2",
+            "hotel:بدر الماسه",
+            "hotel:سدره العالمي",
+            "hotel:اعمار افاق السد"
+          ],
+          "unique": 6,
+          "hiddenFallback": true
+        },
+        "footerOwnerFirst": true
+      },
+      {
+        "width": 1536,
+        "hero": 511,
+        "cardTop": 1585.625,
+        "cardHeight": 727.34375,
+        "priceTop": 458.25,
+        "overflow": 0,
+        "desktop": true,
+        "before": true,
+        "controlRequests": [
+          "site=r107",
+          "site=net258-edfd7813efe09609"
+        ],
+        "compactArtRequests": 0,
+        "errors": []
+      },
+      {
+        "width": 1536,
+        "hero": 337.90625,
+        "cardTop": 910.796875,
+        "cardHeight": 641.09375,
+        "priceTop": 272.484375,
+        "overflow": 0,
+        "desktop": true,
+        "before": false,
+        "controlRequests": [
+          "site=net258-edfd7813efe09609"
+        ],
+        "compactArtRequests": 1,
+        "errors": [],
+        "detailPrice": {
+          "text": "42,500 ج",
+          "bg": "linear-gradient(140deg, rgb(255, 241, 211), rgb(232, 197, 132) 65%, rgb(212, 163, 92))",
+          "color": "rgb(67, 45, 20)"
+        },
+        "hotelDedup": {
+          "a": [
+            "hotel:انجم مكه",
+            "hotel:سدره الاحسان",
+            "hotel:صفوه البيت 2",
+            "hotel:بدر الماسه",
+            "hotel:سدره العالمي",
+            "hotel:اعمار افاق السد"
+          ],
+          "unique": 6,
+          "hiddenFallback": true
+        },
+        "footerOwnerFirst": true
+      },
+      {
+        "width": 390,
+        "hero": 420.546875,
+        "cardTop": 1685.1875,
+        "cardHeight": 509.859375,
+        "priceTop": 172.609375,
+        "overflow": 0,
+        "desktop": false,
+        "before": true,
+        "controlRequests": [
+          "site=r107",
+          "site=net258-edfd7813efe09609"
+        ],
+        "compactArtRequests": 0,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "hero": 420.546875,
+        "cardTop": 1685.1875,
+        "cardHeight": 509.859375,
+        "priceTop": 172.609375,
+        "overflow": 0,
+        "desktop": false,
+        "before": false,
+        "controlRequests": [
+          "site=net258-edfd7813efe09609"
+        ],
+        "compactArtRequests": 0,
+        "errors": []
+      }
+    ],
+    "consent": [
+      {
+        "width": 1366,
+        "consent": "fixed",
+        "heroTop": 141.5,
+        "searchTop": 451.015625,
+        "heroTextBottom": 326.203125,
+        "featureTop": 358.015625,
+        "overflow": 0,
+        "after": {
+          "heroTop": 141.5,
+          "searchTop": 451.015625
+        },
+        "dismissed": true
+      },
+      {
+        "width": 1536,
+        "consent": "fixed",
+        "heroTop": 141.5,
+        "searchTop": 488.40625,
+        "heroTextBottom": 342.25,
+        "featureTop": 431.90625,
+        "overflow": 0,
+        "after": {
+          "heroTop": 141.5,
+          "searchTop": 488.40625
+        },
+        "dismissed": true
+      }
+    ],
+    "integrated": [
+      {
+        "viewport": 1536,
+        "pageWidth": 1536,
+        "hero": {
+          "x": 0,
+          "y": 141.5,
+          "width": 1536,
+          "height": 337.90625,
+          "top": 141.5,
+          "right": 1536,
+          "bottom": 479.40625,
+          "left": 0
+        },
+        "search": {
+          "x": 66.09375,
+          "y": 488.40625,
+          "width": 1403.828125,
+          "height": 133.390625,
+          "top": 488.40625,
+          "right": 1469.921875,
+          "bottom": 621.796875,
+          "left": 66.09375
+        },
+        "services": {
+          "x": 46.09375,
+          "y": 636.796875,
+          "width": 1443.828125,
+          "height": 145,
+          "top": 636.796875,
+          "right": 1489.921875,
+          "bottom": 781.796875,
+          "left": 46.09375
+        },
+        "actions": [
+          [
+            "دوّر",
+            65,
+            48
+          ],
+          [
+            "كل المحافظات",
+            151.6875,
+            44
+          ],
+          [
+            "أي مدة",
+            151.6875,
+            44
+          ],
+          [
+            "أي مطار",
+            151.6875,
+            44
+          ],
+          [
+            "أي وقت",
+            151.6875,
+            44
+          ],
+          [
+            "أي سعر",
+            151.6875,
+            44
+          ],
+          [
+            "دوّرلي",
+            215.578125,
+            48
+          ],
+          [
+            "بحث أوسع⌄",
+            215.578125,
+            44
+          ],
+          [
+            "صمّم عمرتك",
+            389.40625,
+            44
+          ],
+          [
+            "مستشار العمرة",
+            389.40625,
+            44
+          ],
+          [
+            "مؤشر الأسعار",
+            389.421875,
+            44
+          ]
+        ],
+        "cards": 12,
+        "search368": true,
+        "favCompare": true,
+        "errors": []
+      },
+      {
+        "viewport": 1366,
+        "pageWidth": 1366,
+        "hero": {
+          "x": 0,
+          "y": 141.5,
+          "width": 1366,
+          "height": 300.515625,
+          "top": 141.5,
+          "right": 1366,
+          "bottom": 442.015625,
+          "left": 0
+        },
+        "search": {
+          "x": 60.984375,
+          "y": 451.015625,
+          "width": 1244.03125,
+          "height": 130.34375,
+          "top": 451.015625,
+          "right": 1305.015625,
+          "bottom": 581.359375,
+          "left": 60.984375
+        },
+        "services": {
+          "x": 40.984375,
+          "y": 596.359375,
+          "width": 1284.03125,
+          "height": 145,
+          "top": 596.359375,
+          "right": 1325.015625,
+          "bottom": 741.359375,
+          "left": 40.984375
+        },
+        "actions": [
+          [
+            "دوّر",
+            65,
+            48
+          ],
+          [
+            "كل المحافظات",
+            133.0625,
+            44
+          ],
+          [
+            "أي مدة",
+            133.078125,
+            44
+          ],
+          [
+            "أي مطار",
+            133.0625,
+            44
+          ],
+          [
+            "أي وقت",
+            133.078125,
+            44
+          ],
+          [
+            "أي سعر",
+            133.0625,
+            44
+          ],
+          [
+            "دوّرلي",
+            190.765625,
+            48
+          ],
+          [
+            "بحث أوسع⌄",
+            190.765625,
+            44
+          ],
+          [
+            "صمّم عمرتك",
+            344.421875,
+            44
+          ],
+          [
+            "مستشار العمرة",
+            344.421875,
+            44
+          ],
+          [
+            "مؤشر الأسعار",
+            344.421875,
+            44
+          ]
+        ],
+        "cards": 12,
+        "search368": true,
+        "favCompare": true,
+        "errors": []
+      }
+    ],
+    "live-asset-baseline": [
+      {
+        "file": "index.html",
+        "status": 200,
+        "ttfb_ms": 2157,
+        "total_ms": 2274,
+        "wire_bytes": 138892,
+        "encoding": "gzip"
+      },
+      {
+        "file": "data.js?site=jan16r200",
+        "status": 200,
+        "ttfb_ms": 1887,
+        "total_ms": 1935,
+        "wire_bytes": 36454,
+        "encoding": "gzip"
+      },
+      {
+        "file": "flow128.js?site=compare306-df23d1a18c60",
+        "status": 200,
+        "ttfb_ms": 1894,
+        "total_ms": 1935,
+        "wire_bytes": 75730,
+        "encoding": "gzip"
+      },
+      {
+        "file": "perf251-advisor.js?site=perf251-9db3aa2e375abcac",
+        "status": 200,
+        "ttfb_ms": 1866,
+        "total_ms": 1912,
+        "wire_bytes": 36409,
+        "encoding": "gzip"
+      },
+      {
+        "file": "desktop-ticket332.js",
+        "status": 200,
+        "ttfb_ms": 1646,
+        "total_ms": 1647,
+        "wire_bytes": 5794,
+        "encoding": "gzip"
+      },
+      {
+        "file": "desktop-ticket332.css",
+        "status": 200,
+        "ttfb_ms": 1702,
+        "total_ms": 1741,
+        "wire_bytes": 11181,
+        "encoding": "gzip"
+      },
+      {
+        "file": "hero-decor332.webp",
+        "status": 200,
+        "ttfb_ms": 1715,
+        "total_ms": 1832,
+        "wire_bytes": 399402,
+        "encoding": "identity"
+      },
+      {
+        "file": "ui.js?site=perf256-af3a853ffdf4f708",
+        "status": 200,
+        "ttfb_ms": 1338,
+        "total_ms": 1384,
+        "wire_bytes": 46846,
+        "encoding": "gzip"
+      },
+      {
+        "file": "views.js?site=minor328-a99c48bb98ea",
+        "status": 200,
+        "ttfb_ms": 1752,
+        "total_ms": 1795,
+        "wire_bytes": 22972,
+        "encoding": "gzip"
+      }
+    ],
+    "theme-edges": [
+      {
+        "width": 1280,
+        "overflow": 0,
+        "overlay": true,
+        "darkOverflow": 0,
+        "dark": {
+          "body": "shopHome110 darkType"
+        },
+        "errors": []
+      },
+      {
+        "width": 1920,
+        "overflow": 0,
+        "overlay": true,
+        "darkOverflow": 0,
+        "dark": {
+          "body": "shopHome110 darkType"
+        },
+        "errors": []
+      }
+    ],
+    "regression": {
+      "exit_code": 0,
+      "groups": [
+        "cards",
+        "rooms",
+        "search",
+        "domestic",
+        "share",
+        "reload",
+        "compare"
+      ],
+      "evidence": "Running cards\n390 comment route OK alex415_101_0\n390 278 369 bad 0 []\n390 332 369 bad 0 []\n390 362 369 bad 0 []\n390 375 369 bad 0 []\n390 PASS []\n1440 comment route OK alex415_101_0\n1440 278 369 bad 0 []\n1440 332 369 bad 0 []\n1440 362 369 bad 0 []\n1440 375 369 bad 0 []\n1440 PASS []\nRunning rooms\n390 room inherited valid, 2 double /3 triple totals exact\n390 group budget preserved after room facet removal and open trip hamsa2244_116_0\n390 5 adult installment exact, known child 33,500, unknown infant withheld, fifth unavailable fixture correct\n390 errors []\n1440 room inherited valid, 2 double /3 triple totals exact\n1440 group budget preserved after room facet removal and open trip hamsa2244_116_0\n1440 5 adult installment exact, known child 33,500, unknown infant withheld, fifth unavailable fixture correct\n1440 errors []\nRunning search\n390 budget {'expected': ['moon23a', 'alex415_101_1', 'rts2112_105_2', 'classy1183_r8_feb22'], 'strict': [], 'alt': ['alex415_101_1', 'classy1183_r8_feb22', 'rts2112_105_2', 'moon23a'], 'sections': [{'text': 'رحلات سعرها المعلن في حدود فلوسك (4)', 'n': 4}], 'results': 'رحلات بسعر معلن في حدود فلوسك (4)\\nالسعر النهائي محتاج تأكيد\\nرتّب الرحلات على مزاجك\\nبرامج حالية · رباعي · كل العروض\\nلقينالك 4 رحلات سعرها المعلن في حدود فلوسك 🎉\\n\\nمحتاجين بس نأكد التكلفة النهائية مع الشركة؛ ممكن تزيد عن ميزانيتك.\\n\\nرحلات سعرها المعلن في حدود فلوسك (4)\\n\\nالأسعار المعلنة في حدود اختيارك. محتاجين نأكد التكلفة النهائية مع الشركة، وممكن تزيد عن الميزانية.\\n\\nمحتاجين نأكد السعر والخدمات المشمولة مع الشركة\\nباقي 23 يومًا\\nعمرة شعبان\\nمنازل العين\\n٢٥ يناير ٢٠٢٧\\n10 أيام\\nالسفر من القاهرة\\n37,500 ج\\n'}\n390 advisor parsed {'criteria': {'service': 'umrah', 'origin': 'برج العرب', 'season': 'رمضان', 'basis': 'total', 'adults': 2, 'priority': 'near', 'budget': 120000}, 'issues': [], 'complete': True, 'found': ['service', 'origin', 'season', 'basis', 'adults', 'priority', 'budget']} UI فهمنا طلبك صح؟\nالخدمة: العمرة\nالانطلاق: برج العرب\nالموسم: رمضان\nالميزانية: إجمالي الأسرة\nعدد الأشخاص: 2\nأهم حاجة عندك: فندق قريب من الحرم\nحد الميزانية بالجنيه: 120000\nلو ما اخترتش غرفة، هنبدأ بـ ثنائي، وتقدر تعدّلها.\nتمام، ورّيني الاختيارات\n390 new structured fixture {'f': {'n': 46000, 'adult': 92000, 'child': [34000], 'infant': [19000], 'ck': 1, 'ik': 1, 'childTotal': 34000, 'infantTotal': 19000, 'pending': 0, 'total': 145000, 'minor': 53000, 'partial': True, 'variable': False}, 't': {'total': 92000, 'down': 46000, 'left': 46000, 'months': 10, 'regular': 4600, 'last': 4600, 'advertised': True}, 'stale': {'n': 46000, 'adult': 92000, 'child': [None], 'infant': [None], 'ck': 0, 'ik': 0, 'childTotal': 0, 'infantTotal': 0, 'pending': 2, 'total': None, 'minor': 0, 'partial': True, 'variable': False}}\n390 PASS budget results, number, advisor, dynamic verified child/infant/installment, errors []\n1440 budget {'expected': ['moon23a', 'alex415_101_1', 'rts2112_105_2', 'classy1183_r8_feb22'], 'strict': [], 'alt': ['alex415_101_1', 'classy1183_r8_feb22', 'rts2112_105_2', 'moon23a'], 'sections': [{'text': 'رحلات سعرها المعلن في حدود فلوسك (4)', 'n': 4}], 'results': 'رحلات بسعر معلن في حدود فلوسك\\n(4)\\nالسعر النهائي محتاج تأكيد\\nرتّب الرحلات على مزاجك\\nبرامج حالية · رباعي · كل العروض\\nلقينالك 4 رحلات سعرها المعلن في حدود فلوسك 🎉\\n\\nمحتاجين بس نأكد التكلفة النهائية مع الشركة؛ ممكن تزيد عن ميزانيتك.\\n\\nرحلات سعرها المعلن في حدود فلوسك (4)\\n\\nالأسعار المعلنة في حدود اختيارك. محتاجين نأكد التكلفة النهائية مع الشركة، وممكن تزيد عن الميزانية.\\n\\nمحتاجين نأكد السعر والخدمات المشمولة مع الشركة\\nصورة توضيحية\\nرقم البرنامج: 369\\nباقي 23 يومًا\\nعمرة شعبان\\n٢٥ يناير ٢٠٢٧\\n10 أيام\\nالسفر م'}\n1440 advisor parsed {'criteria': {'service': 'umrah', 'origin': 'برج العرب', 'season': 'رمضان', 'basis': 'total', 'adults': 2, 'priority': 'near', 'budget': 120000}, 'issues': [], 'complete': True, 'found': ['service', 'origin', 'season', 'basis', 'adults', 'priority', 'budget']} UI فهمنا طلبك صح؟\nالخدمة: العمرة\nالانطلاق: برج العرب\nالموسم: رمضان\nالميزانية: إجمالي الأسرة\nعدد الأشخاص: 2\nأهم حاجة عندك: فندق قريب من الحرم\nحد الميزانية بالجنيه: 120000\nلو ما اخترتش غرفة، هنبدأ بـ ثنائي، وتقدر تعدّلها.\nتمام، ورّيني الاختيارات\n1440 new structured fixture {'f': {'n': 46000, 'adult': 92000, 'child': [34000], 'infant': [19000], 'ck': 1, 'ik': 1, 'childTotal': 34000, 'infantTotal': 19000, 'pending': 0, 'total': 145000, 'minor': 53000, 'partial': True, 'variable': False}, 't': {'total': 92000, 'down': 46000, 'left': 46000, 'months': 10, 'regular': 4600, 'last': 4600, 'advertised': True}, 'stale': {'n': 46000, 'adult': 92000, 'child': [None], 'infant': [None], 'ck': 0, 'ik': 0, 'childTotal': 0, 'infantTotal': 0, 'pending': 2, 'total': None, 'minor': 0, 'partial': True, 'variable': False}}\n1440 PASS budget results, number, advisor, dynamic verified child/infant/installment, errors []\nRunning domestic\n390 Siwa review {'filter': 'triple', 'room': 'triple', 'adults': '3', 'trip': 'dom-kadmar1247-siwa-shali-20270125', 'result': '3 بالغين × 7,750 ج.م = 23,250 ج.م للبالغين فقط، ثلاثي | إجمالي الأسرة غير مؤكد ولا نحسبه قبل تأكيد الإشغال والتكاليف.', 'request': False, 'visible': ['dom-kadmar1247-siwa-shali-20270125']}\n390 phone validator [['1234567', ''], ['+0000000', ''], ['01012345678', '+201012345678'], ['٠١٠١٢٣٤٥٦٧٨', '+201012345678'], ['abc', ''], ['+447911123456', '+447911123456']]\n390 PASS exact domestic reviewer case, 4 labels, comment/fav/compare, phone normalization, errors [] [{'id': 'dom-kadmar1247-siwa-shali-20270125', 'overlap': False, 'left': False, 'right': False, 'overflow': 0}]\n1440 Siwa review {'filter': 'triple', 'room': 'triple', 'adults': '3', 'trip': 'dom-kadmar1247-siwa-shali-20270125', 'result': '3 بالغين × 7,750 ج.م = 23,250 ج.م للبالغين فقط، ثلاثي | إجمالي الأسرة غير مؤكد ولا نحسبه قبل تأكيد الإشغال والتكاليف.', 'request': False, 'visible': ['dom-kadmar1247-siwa-shali-20270125']}\n1440 phone validator [['1234567', ''], ['+0000000', ''], ['01012345678', '+201012345678'], ['٠١٠١٢٣٤٥٦٧٨', '+201012345678'], ['abc', ''], ['+447911123456', '+447911123456']]\n1440 PASS exact domestic reviewer case, 4 labels, comment/fav/compare, phone normalization, errors [] [{'id': 'dom-kadmar1247-siwa-shali-20270125', 'overlap': False, 'left': False, 'right': False, 'overflow': 0}]\nRunning share\nphoto [1440, 1872] caption برنامج عمرة يناير بالتقسيط\nالسفر: 21 يناير 2027 · 13 يومًا\nأصل المقام · سفير الحرمين (التسويق والمتابعة)\nرقم البرنامج: 567\nمكة حسب الإعلان: سنود الريان\nالمدينة حسب الإعلان: جوهرة الرشيد\nسعر الفرد المعلن: رباعي 45,000 ج | ثلاثي 51,000 ج | ثنائي 55,000 ج\nالتقسيط متاح وفق شروط الإعلان.\nالسعر للخدمات المعلنة\nتفاصيل العرض في الرابط.\n\n01150337383  |  01155011636  |  01200207235  |  01040558052\n01200208245  |  01206858005  |  01121024354\n\nhttps://safiralharamain.com/p/SF-GYPY1YAX2C/\nSHARE {'text': 'برنامج عمرة يناير بالتقسيط\\nالسفر: 21 يناير 2027 · 13 يومًا\\nأصل المقام · سفير الحرمين (التسويق والمتابعة)\\nرقم البرنامج: 567\\nمكة حسب الإعلان: سنود الريان\\nالمدينة حسب الإعلان: جوهرة الرشيد\\nسعر الفرد المعلن: رباعي 45,000 ج | ثلاثي 51,000 ج | ثنائي 55,000 ج\\nالتقسيط متاح وفق شروط الإعلان.\\nالسعر للخدمات المعلنة\\nتفاصيل العرض في الرابط.\\n\\n01150337383  |  01155011636  |  01200207235  |  01040558052\\n01200208245  |  01206858005  |  01121024354\\n\\nhttps://safiralharamain.com/p/SF-GYPY1YAX2C/', 'title': 'برنامج عمرة يناير بالتقسيط | 21 يناير 2027', 'files': [{'name': 'Safir-asl1448_13_jan21-info.jpg', 'type': 'image/jpeg', 'size': 345484}]}\nRunning reload\nbuilds {'schema': 1, 'revision': '91e3a013ba77d76c6c92c8cb2ba038cea8554d2001e2350d9802b554387c7852', 'build': 333} {'schema': 1, 'revision': 'c81327b702cadd37d921e5cded7a959aec1708139243ba50242fa0133fdfba7b', 'build': 334}\nafter update {'group': {'count': 2, 'room': 2, 'total': '120000', 'limit': '60000'}, 'room': 2, 'limit': '60000', 'month': '8', 'hotel': 'hotel:افاق السد', 'madina': 'madina:اركان المنار', 'scroll': 498, 'build': '334'} navs 2\nRunning compare\nafter immediate reload 390 https://safiralharamain.com/umrah-catalogue/web-r1/?compare=hamsa2244_116_0%2Casl1448_01%2Casl1448_02%2Casl1448_04&room=0&adults=5&localcompare=1 {'active': 'summary', 'pair': ['hamsa2244_116_0', 'asl1448_01', 'asl1448_02', 'asl1448_04'], 'group180': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'room': 0, 'limit': '60000', 'compareCount': 5, 'shared': False, 'history': {'safirBack65': {'v': 1, 'i': 2, 'r': 'summary', 'at': 1798862529977, 'y': 2335, 'z': 0, 'detail': '', 'prev': 'home', 'firm': '', 'lastFirm': 'companies', 'hub': '', 'catalog': 'home', 'month234': '', 'hotel234': '', 'madina234': '', 'q': '', 'chip': 'الكل', 'payment154': 'all', 'room': 0, 'limit': '60000', 'area': '', 'airport': '', 'region': '', 'sort': 'default', 'dateFrom': '', 'dateTo': '', 'durationMin': '', 'durationMax': '', 'searchCompany': '', 'shop': 1, 'cost82': 'all', 'priceDays95': 15, 'compareCount122': 5, 'compareGroup295': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'adults': 4}}}\n390 PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation\nafter immediate reload 1440 https://safiralharamain.com/umrah-catalogue/web-r1/?compare=hamsa2244_116_0%2Casl1448_01%2Casl1448_02%2Casl1448_04&room=0&adults=5&localcompare=1 {'active': 'summary', 'pair': ['hamsa2244_116_0', 'asl1448_01', 'asl1448_02', 'asl1448_04'], 'group180': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'room': 0, 'limit': '60000', 'compareCount': 5, 'shared': False, 'history': {'safirBack65': {'v': 1, 'i': 2, 'r': 'summary', 'at': 1798862592091, 'y': 1527, 'z': 0, 'detail': '', 'prev': 'home', 'firm': '', 'lastFirm': 'companies', 'hub': '', 'catalog': 'home', 'month234': '', 'hotel234': '', 'madina234': '', 'q': '', 'chip': 'الكل', 'payment154': 'all', 'room': 0, 'limit': '60000', 'area': '', 'airport': '', 'region': '', 'sort': 'default', 'dateFrom': '', 'dateTo': '', 'durationMin': '', 'durationMax': '', 'searchCompany': '', 'shop': 1, 'cost82': 'all', 'priceDays95': 15, 'compareCount122': 5, 'compareGroup295': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'adults': 4}}}\n1440 PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation\n"
+    }
+  },
+  "limitations": "Browser fixture regression; public pre-change HTTP timings are not Core Web Vitals. Android real device and full detail redesign remain open."
+}

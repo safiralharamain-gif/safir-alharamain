@@ -89,7 +89,7 @@ function hotelCard(o,k,city){
  else fallback();
  b.append(pic,E('strong','home134-hotel-name194',name),E('small','home134-hotel-area194',area));return b
 }
-function distinct(rows,k){let seen=new Set,withPhoto=[],others=[];for(const o of rows){let x=clean(o[k]);if(x.length<3||/غير معلن|بدون مبيت|غير محدد|لم يعلن|لم يُعلن|المنطقة المركزية|مجموعة|أو ما يماثله/u.test(x)||seen.has(x))continue;seen.add(x);(hotelPhotoForHome187(o,k)?withPhoto:others).push(o)}return [...withPhoto,...others].slice(0,6)}
+function distinct(rows,k){let seen=new Set,withPhoto=[],others=[];for(const o of rows){let x=clean(o[k]);if(x.length<3||/غير معلن|بدون مبيت|غير محدد|لم يعلن|لم يُعلن|المنطقة المركزية|مجموعة|أو ما يماثله/u.test(x))continue;const identity=hotelIdentityForHome194(o,k)?.identity,unique=identity?'id:'+identity:'name:'+x;if(seen.has(unique))continue;seen.add(unique);(hotelPhotoForHome187(o,k)?withPhoto:others).push(o)}return [...withPhoto,...others].slice(0,6)}
 let shelfTarget256=null,shelfOpened256=false;const shelfReady256=new WeakSet();
 const shelfObserver256=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting&&e.target.isConnected){shelfObserver256.unobserve(e.target);shelfReady256.add(e.target);queue()}},{rootMargin:'550px 0px'}):null;
 function readyShelf256(target){

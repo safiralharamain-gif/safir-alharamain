@@ -25,11 +25,11 @@ const head=()=>{const h=Q('.webHeaderInnerR2');if(!h||Q('.refHeaderActions332',h
  for(const [key,label] of [['compare','المقارنة'],['fav','المفضلة']]){const a=D.createElement('button');a.type='button';a.setAttribute('aria-label',label);a.title=label;a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[key]+'"/></svg>';a.onclick=()=>go(key);dest.append(a)}
  Q('.appearanceHead122',h)?.before(dest);
 };
-const layout=()=>{const page=Q('#page:has(>#v1Opening)');if(!page)return;imp(page,'grid-template-columns','minmax(0,1fr)');imp(page,'align-items','start');for(const e of [Q(':scope > .webSearchWrapR2',page),Q(':scope > #serviceStrip139',page)]){imp(e,'grid-column','1 / -1');imp(e,'grid-row','auto');imp(e,'width',D.documentElement.classList.contains('safirArt332')?(e.id==='serviceStrip139'?'89vw':'86vw'):'100%')}imp(Q('#serviceStrip139 .service139Rail'),'grid-template-columns','repeat(8,minmax(0,1fr))')};
+const layout=()=>{const page=Q('#page:has(>#v1Opening)');if(!page)return;imp(page,'grid-template-columns','minmax(0,1fr)');imp(page,'align-items','start');for(const e of [Q(':scope > .webSearchWrapR2',page),Q(':scope > #serviceStrip139',page)]){imp(e,'grid-column','1 / -1');imp(e,'grid-row','auto');imp(e,'width',D.documentElement.classList.contains('safirArt332')?'94vw':'100%')}imp(Q('#serviceStrip139 .service139Rail'),'grid-template-columns','repeat(8,minmax(0,1fr))')};
 const fieldArt=()=>{const form=Q('#search234');if(!form)return;
  const fields=Q(':scope > .searchFields234',form);if(!fields)return;imp(fields,'grid-template-columns','repeat(5,minmax(0,1fr))');
  const paths={governorate234:'M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Zm0-9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',duration234:'M4 5h16v16H4zM4 9h16M8 3v4m8-4v4m-7 8 2 2 4-5',airport234:'M21 3 3 10l7 3 3 7z',season234:'M4 5h16v16H4zM4 9h16M8 3v4m8-4v4m-7 8h6',budget234:'M4 7c0-2 16-2 16 0s-16 2-16 0Zm0 0v10c0 3 16 3 16 0V7M4 12c0 3 16 3 16 0'};
- fields.querySelectorAll('label').forEach((l,i)=>{if(l.hidden)return;imp(l,'display','flex');imp(l,'flex-direction','column');imp(l,'align-items','center');imp(l,'justify-content','center');if(Q('.refFieldIcon332',l))return;const key=Q('select',l)?.id,icon=paths[key]||Object.values(paths)[i%5];const label=Q('.searchLabel235',l);if(label){label.title=label.textContent;label.textContent=['المحافظة','المدة','المطار','الموعد','الميزانية'][i]||label.textContent;imp(label,'position','static');imp(label,'transform','none');imp(label,'width','auto')}let svg=D.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.classList.add('refFieldIcon332');svg.setAttribute('aria-hidden','true');svg.innerHTML='<path d="'+icon+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';l.prepend(svg)});
+ fields.querySelectorAll('label').forEach((l,i)=>{if(l.hidden)return;imp(l,'display','grid');imp(l,'grid-template-columns','24px minmax(0,1fr)');imp(l,'grid-template-rows','auto auto');imp(l,'align-items','center');imp(l,'justify-content','center');if(Q('.refFieldIcon332',l))return;const key=Q('select',l)?.id,icon=paths[key]||Object.values(paths)[i%5];const label=Q('.searchLabel235',l);if(label){label.title=label.textContent;label.textContent=['المحافظة','المدة','المطار','الموعد','الميزانية'][i]||label.textContent;imp(label,'position','static');imp(label,'transform','none');imp(label,'width','auto')}let svg=D.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 24 24');svg.classList.add('refFieldIcon332');svg.setAttribute('aria-hidden','true');svg.innerHTML='<path d="'+icon+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>';l.prepend(svg)});
 };
 const cards=()=>{for(const card of D.querySelectorAll('#results .safirCard235:not(.safirDetailArt237),.discoverRail101 .safirCard235:not(.safirDetailArt237)')){
  if(card.classList.contains('refCard332'))continue;
@@ -61,10 +61,10 @@ function refresh(){
  const set=(n,k,v)=>{if(n&&n.style.getPropertyValue(k)!==v)n.style.setProperty(k,v,'important')};
  const search=D.querySelector('#page>.webSearchWrapR2'),services=D.querySelector('#page>#serviceStrip139');
  const expanded=Boolean(search?.querySelector('#advanced234:not([hidden])'));const themeDark=D.body.classList.contains('darkType')||root.dataset.safirTheme218==='dark';
- set(search,'width','86vw');set(search,'margin-inline','auto');
+ set(search,'width','94vw');set(search,'margin-inline','auto');
  set(search,'background',themeDark?'#292520ec':expanded?'linear-gradient(145deg,#fffbf6,#faeedb)':'transparent');set(search,'border',expanded?'1px solid #e2c397':'0');set(search,'box-shadow','none');
 
- set(services,'width','89vw');set(services,'margin-inline','auto');set(services,'margin-top','1.15vw');set(services,'background',themeDark?'#292520ec':expanded?'linear-gradient(140deg,#fffaf0,#f6e7d3)':'transparent');set(services,'border',expanded?'1px solid #d9ba8c':'0');set(services,'box-shadow','none');
+ set(services,'width','94vw');set(services,'margin-inline','auto');set(services,'margin-top','7px');set(services,'background',themeDark?'#292520ec':expanded?'linear-gradient(140deg,#fffaf0,#f6e7d3)':'transparent');set(services,'border',expanded?'1px solid #d9ba8c':'0');set(services,'box-shadow','none');
  const nav=services?.querySelector('.service139Rail');set(nav,'background','transparent');set(nav,'background-color','transparent');set(nav,'box-shadow','none');set(nav,'border','0');
  const iconPaths=['M3 8l9-5 9 5v11l-9 3-9-3zM3 8l9 4 9-4M12 12v10M3 12l9 4 9-4','M2 20l10-16 10 16H2m10-16V20m-7 0 7-10 7 10','M4 18c0-2 2-3 4-3s3-4 5-4m-3-2c0-2 2-4 4-4s4 2 4 4c0 3-4 6-4 6s-4-3-4-6zm4 0h.01M4 18h.01','M3 20V5h8v15m0-12h10v12M2 20h20M6 8h2m-2 4h2m6 0h4m-4 4h4','M21 3 3 10l7 3 3 7z','M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12H4zM4 11h16M7 19v2m10-2v2M7 16h1m8 0h1','M6 3h12v18H6zM9 8h6m-6 3h6m-3 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z','M4 8h16l1 13H3zM8 8V5a4 4 0 0 1 8 0v3'];
  for(const [i,a] of [...nav?.querySelectorAll('a')||[]].entries()){set(a,'background','transparent');set(a,'background-color','transparent');if(a.dataset.refIcon332)continue;a.dataset.refIcon332='1';const old=a.querySelector('b');if(i===2&&old){a.setAttribute('aria-label',old.textContent);old.textContent='الرحلات'}const svg=a.querySelector('svg');if(svg&&iconPaths[i]){svg.innerHTML='<path d="'+iconPaths[i]+'" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>'}}
@@ -81,4 +81,16 @@ function refresh(){
 
 }
 refresh();new MutationObserver(()=>requestAnimationFrame(refresh)).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});new MutationObserver(()=>requestAnimationFrame(refresh)).observe(root,{attributes:true,attributeFilter:['data-safir-theme218']});addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh,{passive:true});
+})();
+
+/* Presentation-only: use the approved public contact registry and existing cards, no data mutations. */
+(()=>{'use strict';if(!matchMedia('(min-width:1280px)').matches)return;const D=document;
+function apply(){
+ const f=D.querySelector('.webFooterR2'),contacts=window.SafirBusinessContacts168;
+ if(f&&contacts&&!f.querySelector('.refFooterContacts334')){
+  const row=D.createElement('div');row.className='refFooterContacts334';const title=D.createElement('strong');title.textContent='فريق سفير معاك';row.append(title);
+  for(const c of contacts.list){const a=D.createElement(contacts.canDial(c.international)?'a':'span');a.textContent=c.phone;a.setAttribute('aria-label',c.label+' '+c.phone);if(a.tagName==='A')a.href='tel:'+c.international;if(c.id==='ahmed')a.classList.add('refOwner334');row.append(a)}f.append(row)
+ }
+}
+apply();new MutationObserver(apply).observe(D.body,{subtree:true,childList:true});
 })();
