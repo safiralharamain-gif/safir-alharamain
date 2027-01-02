@@ -1,0 +1,1074 @@
+{
+  "release": 346,
+  "parent": "04ed6564e242b7cea988cc48a226175c6d0aefd9",
+  "requirement": "SF-0328",
+  "scope": "public web route transitions and comparison. Real device Android remains separate. No finance, permission, data or APK changes.",
+  "counts": {
+    "E": 100,
+    "P": 142,
+    "N": 74,
+    "B": 17,
+    "R": 0,
+    "open": 233,
+    "total": 333
+  },
+  "baseline": {
+    "homeCompare": {
+      "390": {
+        "motionReduced": false,
+        "before": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "select": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 6,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "change": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 6,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "0.92"
+        },
+        "firstFrame": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 6,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "0.92"
+        },
+        "after200": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 6,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "0.92"
+        },
+        "settled": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        }
+      },
+      "1440": {
+        "motionReduced": false,
+        "before": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "select": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 1,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "change": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 1,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "0.92"
+        },
+        "firstFrame": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 1,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "0.92"
+        },
+        "after200": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 1,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "0.92"
+        },
+        "settled": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        }
+      }
+    },
+    "compareSummary": {
+      "390": {
+        "before": {
+          "route": "compare",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": false,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "change": {
+          "route": "summary",
+          "ghost": 1,
+          "ghostBlocks": 4,
+          "flow": true,
+          "fly": 0,
+          "fx": 1,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        },
+        "firstFrame": {
+          "route": "summary",
+          "ghost": 1,
+          "ghostBlocks": 4,
+          "flow": true,
+          "fly": 0,
+          "fx": 1,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        },
+        "after220": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 1,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "0.92",
+          "transform": "none"
+        },
+        "settled": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        }
+      },
+      "1440": {
+        "before": {
+          "route": "compare",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": false,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "change": {
+          "route": "summary",
+          "ghost": 1,
+          "ghostBlocks": 3,
+          "flow": true,
+          "fly": 0,
+          "fx": 1,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        },
+        "firstFrame": {
+          "route": "summary",
+          "ghost": 1,
+          "ghostBlocks": 3,
+          "flow": true,
+          "fly": 0,
+          "fx": 1,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        },
+        "after220": {
+          "route": "summary",
+          "ghost": 1,
+          "ghostBlocks": 3,
+          "flow": true,
+          "fly": 0,
+          "fx": 1,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        },
+        "settled": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        }
+      }
+    },
+    "history": {
+      "390 no-preference": [
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 1,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "home",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 1,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 1,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        }
+      ],
+      "1440 no-preference": [
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 2,
+          "opacity": "0.988256",
+          "transform": "matrix(1, 0, 0, 1, 1.32119, 0)"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "home",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 1,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 1,
+          "opacity": "0.92",
+          "transform": "matrix(1, 0, 0, 1, 18, 0)"
+        }
+      ],
+      "390 reduce": [
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "home",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        }
+      ]
+    }
+  },
+  "candidate": {
+    "homeCompare": {
+      "390": {
+        "motionReduced": false,
+        "before": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "select": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 6,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "change": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        },
+        "firstFrame": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        },
+        "after200": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        },
+        "settled": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        }
+      },
+      "1440": {
+        "motionReduced": false,
+        "before": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "select": {
+          "route": "home",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 1,
+          "homeGrid": true,
+          "compareGrid": false,
+          "opacity": "1"
+        },
+        "change": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        },
+        "firstFrame": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        },
+        "after200": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": true,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        },
+        "settled": {
+          "route": "compare",
+          "ghost": 0,
+          "flow": false,
+          "installed": true,
+          "fly": 0,
+          "fx": 0,
+          "homeGrid": false,
+          "compareGrid": true,
+          "opacity": "1"
+        }
+      }
+    },
+    "compareSummary": {
+      "390": {
+        "before": {
+          "route": "compare",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": false,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "change": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "firstFrame": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "after220": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "settled": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        }
+      },
+      "1440": {
+        "before": {
+          "route": "compare",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": false,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "change": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "firstFrame": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "after220": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "settled": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        }
+      }
+    },
+    "darkCompareSummary": {
+      "390": {
+        "before": {
+          "route": "compare",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": false,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "change": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "firstFrame": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "after220": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "settled": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        }
+      },
+      "1440": {
+        "before": {
+          "route": "compare",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": false,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "change": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "firstFrame": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "after220": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": true,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        },
+        "settled": {
+          "route": "summary",
+          "ghost": 0,
+          "ghostBlocks": 0,
+          "flow": false,
+          "fly": 0,
+          "fx": 0,
+          "table": true,
+          "compareGrid": true,
+          "opacity": "1",
+          "transform": "none"
+        }
+      }
+    },
+    "history": {
+      "390 no-preference": [
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "home",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "1440 no-preference": [
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "home",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        }
+      ],
+      "390 reduce": [
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "home",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "route": "summary",
+          "ids": [
+            "alex415_101_0",
+            "asl1448_13_jan21"
+          ],
+          "ghost": 0,
+          "opacity": "1",
+          "transform": "none"
+        }
+      ]
+    }
+  },
+  "rootCause": "Old DOM snapshot/translation/fade and lingering previous-route motion125 effects; webnav37 separate page fade on navigation.",
+  "fix": "Cancel previous-route fly/pop/ripple/ghosts before/after actual route change; keep local card selection feedback, existing nav marker, same-route filter close animation, current page geometry/opacity unchanged.",
+  "historyNote": "Both versions restore repeated summary history entries before home; existing route semantics preserved rather than silently changing Back navigation. Compare pair and route sequence parity verified.",
+  "visuals": [
+    "dark-summary-390.png",
+    "dark-summary-1440.png"
+  ],
+  "rollback": {
+    "library_id": "libfile_1b199dc69638819190071d4a92ae413a",
+    "sha256": "c92e80b2ef72722c6f1c3f52875f8fa0b6afa16b3f281c482031751f3b1b76d5",
+    "validated": true
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "startup": "37 separate scripts, 5 groups, data unchanged; four node syntax checks",
+  "regression": {
+    "compare": "390/1440: 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, refresh, shared isolation",
+    "cards": "390/1440 × 4 card widths × 369 offers = 2952; no overflow; favourite, compare, same-page comments; no write",
+    "rooms": "390/1440: 2 double and 3 triple, group budget after facet removal, 5 adult installment 225000, child 33500, unknown infant withheld, fifth unavailable",
+    "share": "one generated JPEG 367857 bytes, exact caption and direct link; stubbed navigator.share, no external message",
+    "smoke": "390/1440 R346 homepage, 368 program alias and 42500 price, hajj/travel hydrated single trust"
+  }
+}

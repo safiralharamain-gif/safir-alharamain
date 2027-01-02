@@ -170,7 +170,7 @@ let homeTab='home',paintPending=false,routeMotion=null;
 const moving=()=>!D.hidden&&!mq.matches&&!(typeof webMotionReduced32==='function'&&webMotionReduced32());
 window.safirCurrentSection218=()=>homeTab;
 window.safirSectionMark218=name=>{if(name==='home'||name==='programs')homeTab=name;window.SafirBrand234Route?.(name);schedule()};
-window.safirSectionTransition218=(from,to)=>{if(from===to)return;try{routeMotion?.cancel()}catch(_){}schedule();const page=D.getElementById('page');if(!page||!moving()||!page.animate)return;try{routeMotion=page.animate([{opacity:.92},{opacity:1}],{duration:180,easing:'ease-out'})}catch(_){}};
+window.safirSectionTransition218=(from,to)=>{if(from===to)return;try{routeMotion?.cancel()}catch(_){}window.SafirRouteFX346?.();schedule()};
 function positionMark(host,target,side){
  if(!host)return;if(!target){host.classList.remove('sectionMarkHost218');return}
  const hb=host.getBoundingClientRect(),r=target.getBoundingClientRect();if(!r.width||!r.height){host.classList.remove('sectionMarkHost218');return}
