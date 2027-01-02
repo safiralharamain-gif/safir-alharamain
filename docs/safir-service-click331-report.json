@@ -1,0 +1,859 @@
+{
+  "release": 331,
+  "parent": "2fbb3686d9b33d4dc9dcede05b44b76848658b6e",
+  "scope": "49 public service/archive share dialogs, 52 HTML pin/id only, no original content or prices, no real external action, 55 fixture cases, approved source hashes only. Separate domestic/hotel/guide share handlers remain pending.",
+  "before": [
+    {
+      "width": 1366,
+      "page": "hajj.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 275404
+    },
+    {
+      "width": 1366,
+      "page": "travel.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 233291
+    },
+    {
+      "width": 1366,
+      "page": "hotels.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 349169
+    },
+    {
+      "width": 1366,
+      "page": "store.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 133327
+    },
+    {
+      "width": 1366,
+      "page": "trip-legacy-51.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 2,
+      "jpeg": 165592
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 2,
+      "jpeg": 194034
+    },
+    {
+      "width": 1440,
+      "page": "hajj.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 275404
+    },
+    {
+      "width": 1440,
+      "page": "travel.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 233291
+    },
+    {
+      "width": 1440,
+      "page": "hotels.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 349169
+    },
+    {
+      "width": 1440,
+      "page": "store.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 1,
+      "jpeg": 133327
+    },
+    {
+      "width": 1440,
+      "page": "trip-legacy-51.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 2,
+      "jpeg": 165592
+    },
+    {
+      "width": 1440,
+      "page": "trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "shareCalls": 2,
+      "copyCalls": 2,
+      "shareDisabled": false,
+      "copyDisabled": false,
+      "moduleRequests": 2,
+      "jpeg": 194034
+    }
+  ],
+  "after": [
+    {
+      "width": 1366,
+      "page": "about.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 194369
+    },
+    {
+      "width": 1366,
+      "page": "advertise.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202460
+    },
+    {
+      "width": 1366,
+      "page": "affiliate.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 237147
+    },
+    {
+      "width": 1366,
+      "page": "archive.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 255523
+    },
+    {
+      "width": 1366,
+      "page": "barcode.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 216028
+    },
+    {
+      "width": 1366,
+      "page": "blog.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 236478
+    },
+    {
+      "width": 1366,
+      "page": "booking-conditions.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 321367
+    },
+    {
+      "width": 1366,
+      "page": "contact.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 197240
+    },
+    {
+      "width": 1366,
+      "page": "faq.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 346466
+    },
+    {
+      "width": 1366,
+      "page": "flights.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 268584
+    },
+    {
+      "width": 1366,
+      "page": "gallery.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 277725
+    },
+    {
+      "width": 1366,
+      "page": "gift.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 334664
+    },
+    {
+      "width": 1366,
+      "page": "guides.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 326327
+    },
+    {
+      "width": 1366,
+      "page": "hajj.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 275404
+    },
+    {
+      "width": 1366,
+      "page": "haramain-guide.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 272002
+    },
+    {
+      "width": 1366,
+      "page": "hotels.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 349169
+    },
+    {
+      "width": 1366,
+      "page": "how-we-work.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 201083
+    },
+    {
+      "width": 1366,
+      "page": "index.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 321046
+    },
+    {
+      "width": 1366,
+      "page": "privacy.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 124853
+    },
+    {
+      "width": 1366,
+      "page": "stay-preview.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 203101
+    },
+    {
+      "width": 1366,
+      "page": "store.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 133327
+    },
+    {
+      "width": 1366,
+      "page": "transport.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 219580
+    },
+    {
+      "width": 1366,
+      "page": "travel.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 233291
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-7T95JxWMAzZOSHdAVycY.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202139
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-9vrHOgxtnndo4G2IPRxn.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202110
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-FAUnfkagePaZEK84gPyQ.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 199769
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-Irt3pUbiHqSWpQpeNwPh.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202024
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-OS3VtRED1BGHrj1DUQoa.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 201686
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-Pa2P4hJ4ayO5CVClPgKp.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 193942
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-RKOznlPTK2OAMZ5qkh9F.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 160180
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-SDCioIKeodJvyCsbbajf.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 194203
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-UOQGCKKqMfkuJG2iyEi1.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 194193
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-WeoJCTQueK8IpyzUeYHr.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202671
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-X6ukMnwcyZNfsK53z10W.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202348
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-YP4VgzapMi88i5k8XrD1.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 200862
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-fmIlxXeqcxGKqQb7uzCR.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 165482
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-ihsodLsxRvsOz2nobxsz.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 202024
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-nC56R65jbkoxVA8IDKNn.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 192506
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 194034
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-trebbtcwQgd6mRb0jZii.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 200660
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-wtTR0lgltuBwGkS9Yb6w.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 170469
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-xJNu45QjFemdv46Sh3U3.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 201956
+    },
+    {
+      "width": 1366,
+      "page": "trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 181568
+    },
+    {
+      "width": 1366,
+      "page": "trip-legacy-51.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 165592
+    },
+    {
+      "width": 1366,
+      "page": "trip-legacy-52.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 199442
+    },
+    {
+      "width": 1366,
+      "page": "trip-legacy-53.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 219494
+    },
+    {
+      "width": 1366,
+      "page": "trip-legacy-54.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 194125
+    },
+    {
+      "width": 1366,
+      "page": "video.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 343071
+    },
+    {
+      "width": 1366,
+      "page": "visa.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 287104
+    },
+    {
+      "width": 1440,
+      "page": "hajj.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 275404
+    },
+    {
+      "width": 1440,
+      "page": "travel.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 233291
+    },
+    {
+      "width": 1440,
+      "page": "hotels.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 349169
+    },
+    {
+      "width": 1440,
+      "page": "store.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 133327
+    },
+    {
+      "width": 1440,
+      "page": "trip-legacy-51.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 165592
+    },
+    {
+      "width": 1440,
+      "page": "trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "shareCalls": 1,
+      "copyCalls": 1,
+      "shareDisabled": true,
+      "copyDisabled": true,
+      "moduleRequests": 1,
+      "jpeg": 194034
+    }
+  ],
+  "service_inquiry_regression": [
+    {
+      "width": 1366,
+      "service": "hajj",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "flights",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "transport",
+      "entries": 5,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "visa",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "umrah-enquiry",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "hotels",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "barcode",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "advertise",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "affiliate",
+      "entries": 1,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "gift",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1366,
+      "service": "travel",
+      "entries": 8,
+      "status": "PASS",
+      "domesticFamily": true
+    },
+    {
+      "width": 1366,
+      "service": "contact",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "hajj",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "flights",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "transport",
+      "entries": 5,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "visa",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "umrah-enquiry",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "hotels",
+      "entries": 4,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "barcode",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "advertise",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "affiliate",
+      "entries": 1,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "gift",
+      "entries": 2,
+      "status": "PASS",
+      "domesticFamily": false
+    },
+    {
+      "width": 1440,
+      "service": "travel",
+      "entries": 8,
+      "status": "PASS",
+      "domesticFamily": true
+    },
+    {
+      "width": 1440,
+      "service": "contact",
+      "entries": 3,
+      "status": "PASS",
+      "domesticFamily": false
+    }
+  ],
+  "regression_passed": [
+    "cards",
+    "rooms",
+    "search",
+    "domestic",
+    "share",
+    "reload",
+    "compare"
+  ],
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2"
+}
