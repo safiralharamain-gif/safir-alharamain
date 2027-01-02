@@ -7,10 +7,32 @@ function discoveryRandomOrder187(rows,salt='featured'){
  const rank=id=>{let h=(2166136261^discoverySeed187)>>>0;for(const ch of salt+'|'+String(id)){h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0}h=Math.imul(h^(h>>>16),0x7feb352d)>>>0;h=Math.imul(h^(h>>>15),0x846ca68b)>>>0;return (h^(h>>>16))>>>0};
  const seen=new Set();return rows.filter(o=>o?.id&&!seen.has(o.id)&&seen.add(o.id)).map(o=>({o,rank:rank(o.id)})).sort((a,b)=>a.rank-b.rank||String(a.o.id).localeCompare(String(b.o.id))).map(x=>x.o)
 }
+/* R347: preserve the first rotation over every represented company, then
+   distribute the larger inventories over the remaining mixed batches so
+   smaller companies do not all disappear from later pages. Keep the seeded
+   order within each company. First occurrences precede repeats in each batch.
+   Ranked modes and actual customer search order never use this scheduler. */
 function discoveryMixed187(rows){
- const ordered=discoveryRandomOrder187(rows),chosen=[],companies=new Set(),ids=new Set();
- for(const o of ordered){const key=String(o.license||companyName(o)).trim();if(companies.has(key))continue;companies.add(key);ids.add(o.id);chosen.push(o);}
- for(const o of ordered){if(ids.has(o.id))continue;ids.add(o.id);chosen.push(o);}
+ const ordered=discoveryRandomOrder187(rows),chosen=[],groups=new Map();
+ for(let i=0;i<ordered.length;i++){const offer=ordered[i],key=String(offer.license||companyName(offer)).trim();if(!groups.has(key))groups.set(key,{key,queue:[],next:0});groups.get(key).queue.push({offer,rank:i});}
+ const buckets=[...groups.values()],remaining=g=>g.queue.length-g.next,nextRank=g=>g.queue[g.next].rank;
+ let left=ordered.length;
+ while(left){
+  const first=[],repeat=[],used=new Map(),pages=Math.ceil(left/discoveryBatch205);
+  for(let slot=0;slot<discoveryBatch205&&left;slot++){
+   const available=buckets.filter(g=>remaining(g)>0),unseen=available.filter(g=>!g.next);
+   let eligible=unseen;
+   if(!eligible.length){
+    const count=g=>used.get(g.key)||0,quota=available.filter(g=>remaining(g)>pages&&count(g)<Math.ceil((remaining(g)+count(g))/pages));
+    const once=available.filter(g=>!count(g));
+    eligible=quota.length?quota:once.length?once:available;
+    eligible.sort((a,b)=>remaining(b)-remaining(a)||nextRank(a)-nextRank(b));
+   }else eligible.sort((a,b)=>nextRank(a)-nextRank(b));
+   const g=eligible[0],offer=g.queue[g.next++].offer,count=used.get(g.key)||0;
+   (count?repeat:first).push(offer);used.set(g.key,count+1);left--;
+  }
+  chosen.push(...first,...repeat);
+ }
  return chosen
 }
 function discoverRows101(mode=discoveryMode101){
