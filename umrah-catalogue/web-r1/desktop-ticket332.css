@@ -1029,3 +1029,11 @@ html.safirArt332 body.motionHidden119 .livingIcon336,html.safirArt332 body.motio
 html.safirArt332 .livingIcon336,html.safirArt332 .livingIcon336 *{animation:none!important;transition:none!important}
 }
 }
+
+/* R350: starts-from is one shared heading above the three advertised room
+   amounts; room cells use identical geometry, with no invented amounts. */
+html.safirArt332.safirHomeV1 body #page .refCard332 .v1CardBody .refUniformPrice350>div{
+ min-height:54px!important;box-sizing:border-box!important;grid-template-rows:18px 26px!important;align-content:center!important;
+}
+html.safirArt332.safirHomeV1 body #page .refCard332 .v1CardBody .refUniformPrice350 b.refPriceUnknown350{font-size:12px!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important}
+html.safirArt332.safirHomeV1 body #page .refCard332 .v1CardBody .refUniformPrice350 .refPriceHeading332{white-space:nowrap!important;line-height:1.5!important}

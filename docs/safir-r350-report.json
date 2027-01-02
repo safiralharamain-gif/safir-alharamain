@@ -1,0 +1,886 @@
+{
+  "release": 350,
+  "parent": "3074abeea5738dd55dd87037f5a9756b95206def",
+  "requirement": "SF-0315",
+  "scope": "Public umrah catalogue price box geometry, fixed/starting/unknown values unchanged. Current R343 detail layout preserved. No data, discounts, finance, permissions, APK changes.",
+  "baseline": {
+    "320 الراشد": {
+      "count": 4,
+      "heights": [
+        53.4,
+        57
+      ],
+      "starting": [
+        53.4
+      ],
+      "other": [
+        53.4,
+        57
+      ]
+    },
+    "320 معالم": {
+      "count": 3,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": []
+    },
+    "320 الكستورز": {
+      "count": 5,
+      "heights": [
+        53.4,
+        57
+      ],
+      "starting": [],
+      "other": [
+        53.4,
+        57
+      ]
+    },
+    "390 الراشد": {
+      "count": 4,
+      "heights": [
+        35.2,
+        38.8,
+        53.4
+      ],
+      "starting": [
+        53.4
+      ],
+      "other": [
+        35.2,
+        38.8
+      ]
+    },
+    "390 معالم": {
+      "count": 3,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": []
+    },
+    "390 الكستورز": {
+      "count": 5,
+      "heights": [
+        35.2,
+        38.8
+      ],
+      "starting": [],
+      "other": [
+        35.2,
+        38.8
+      ]
+    },
+    "768 الراشد": {
+      "count": 4,
+      "heights": [
+        35.2,
+        38.8,
+        53.4
+      ],
+      "starting": [
+        53.4
+      ],
+      "other": [
+        35.2,
+        38.8
+      ]
+    },
+    "768 معالم": {
+      "count": 3,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": []
+    },
+    "768 الكستورز": {
+      "count": 5,
+      "heights": [
+        35.2,
+        38.8
+      ],
+      "starting": [],
+      "other": [
+        35.2,
+        38.8
+      ]
+    },
+    "1280 الراشد": {
+      "count": 4,
+      "heights": [
+        84,
+        133.1
+      ],
+      "starting": [
+        133.1
+      ],
+      "other": [
+        84
+      ]
+    },
+    "1280 معالم": {
+      "count": 3,
+      "heights": [
+        133.1
+      ],
+      "starting": [
+        133.1
+      ],
+      "other": []
+    },
+    "1280 الكستورز": {
+      "count": 5,
+      "heights": [
+        84
+      ],
+      "starting": [],
+      "other": [
+        84
+      ]
+    },
+    "1440 الراشد": {
+      "count": 4,
+      "heights": [
+        87.4,
+        107.9
+      ],
+      "starting": [
+        107.9
+      ],
+      "other": [
+        87.4
+      ]
+    },
+    "1440 معالم": {
+      "count": 3,
+      "heights": [
+        107.9
+      ],
+      "starting": [
+        107.9
+      ],
+      "other": []
+    },
+    "1440 الكستورز": {
+      "count": 5,
+      "heights": [
+        87.4
+      ],
+      "starting": [],
+      "other": [
+        87.4
+      ]
+    }
+  },
+  "after": {
+    "320 الراشد": {
+      "count": 4,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": [
+        57
+      ]
+    },
+    "320 معالم": {
+      "count": 3,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": []
+    },
+    "320 الكستورز": {
+      "count": 5,
+      "heights": [
+        57
+      ],
+      "starting": [],
+      "other": [
+        57
+      ]
+    },
+    "390 الراشد": {
+      "count": 4,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": [
+        57
+      ]
+    },
+    "390 معالم": {
+      "count": 3,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": []
+    },
+    "390 الكستورز": {
+      "count": 5,
+      "heights": [
+        57
+      ],
+      "starting": [],
+      "other": [
+        57
+      ]
+    },
+    "768 الراشد": {
+      "count": 4,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": [
+        57
+      ]
+    },
+    "768 معالم": {
+      "count": 3,
+      "heights": [
+        57
+      ],
+      "starting": [
+        57
+      ],
+      "other": []
+    },
+    "768 الكستورز": {
+      "count": 5,
+      "heights": [
+        57
+      ],
+      "starting": [],
+      "other": [
+        57
+      ]
+    },
+    "1280 الراشد": {
+      "count": 4,
+      "heights": [
+        85
+      ],
+      "starting": [
+        85
+      ],
+      "other": [
+        85
+      ]
+    },
+    "1280 معالم": {
+      "count": 3,
+      "heights": [
+        85
+      ],
+      "starting": [
+        85
+      ],
+      "other": []
+    },
+    "1280 الكستورز": {
+      "count": 5,
+      "heights": [
+        85
+      ],
+      "starting": [],
+      "other": [
+        85
+      ]
+    },
+    "1440 الراشد": {
+      "count": 4,
+      "heights": [
+        85
+      ],
+      "starting": [
+        85
+      ],
+      "other": [
+        85
+      ]
+    },
+    "1440 معالم": {
+      "count": 3,
+      "heights": [
+        85
+      ],
+      "starting": [
+        85
+      ],
+      "other": []
+    },
+    "1440 الكستورز": {
+      "count": 5,
+      "heights": [
+        85
+      ],
+      "starting": [],
+      "other": [
+        85
+      ]
+    }
+  },
+  "allActual": {
+    "390 light": {
+      "total": 369,
+      "roomPrices": 369,
+      "types": {
+        "start": 16,
+        "exact": 353,
+        "unknown": 0
+      },
+      "groups": {
+        "343": {
+          "57": 289
+        },
+        "345": {
+          "57": 80
+        }
+      },
+      "bad": [],
+      "badTotal": 0
+    },
+    "1440 light": {
+      "total": 369,
+      "roomPrices": 1107,
+      "types": {
+        "start": 46,
+        "exact": 1054,
+        "unknown": 7
+      },
+      "groups": {
+        "312": {
+          "85": 369
+        }
+      },
+      "bad": [],
+      "badTotal": 0
+    },
+    "360 dark": {
+      "total": 369,
+      "roomPrices": 369,
+      "types": {
+        "start": 16,
+        "exact": 353,
+        "unknown": 0
+      },
+      "groups": {
+        "313": {
+          "57": 289
+        },
+        "315": {
+          "57": 80
+        }
+      },
+      "bad": [],
+      "badTotal": 0
+    },
+    "1280 dark": {
+      "total": 369,
+      "roomPrices": 1107,
+      "types": {
+        "start": 46,
+        "exact": 1054,
+        "unknown": 7
+      },
+      "groups": {
+        "274": {
+          "85": 369
+        }
+      },
+      "bad": [],
+      "badTotal": 0
+    }
+  },
+  "edgeCases": {
+    "320 PASS": [
+      {
+        "id": "hawai101_1",
+        "r": 2,
+        "expected": "254,200 ج",
+        "actual": "254,200 ج",
+        "shown": "254,200 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "marble2444_106_0",
+        "r": 1,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "marble2444_106_0",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "offer1219_109_10",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "offer2184_111_90",
+        "r": 0,
+        "expected": "255,000 ج",
+        "actual": "255,000 ج",
+        "shown": "255,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "offer2184_111_90",
+        "r": 1,
+        "expected": "290,000 ج",
+        "actual": "290,000 ج",
+        "shown": "290,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "offer2184_111_90",
+        "r": 2,
+        "expected": "355,000 ج",
+        "actual": "355,000 ج",
+        "shown": "355,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "offer2184_111_91",
+        "r": 1,
+        "expected": "220,000 ج",
+        "actual": "220,000 ج",
+        "shown": "220,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "offer2184_111_91",
+        "r": 2,
+        "expected": "265,000 ج",
+        "actual": "265,000 ج",
+        "shown": "265,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "hamsa2244_116_0",
+        "r": 1,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "hamsa2244_116_0",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "royalty651_117_20270225_0",
+        "r": 2,
+        "expected": "215,000 ج",
+        "actual": "215,000 ج",
+        "shown": "215,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "classy1183_r8_feb22",
+        "r": 1,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "classy1183_r8_feb22",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "mahmoud999_r49_415",
+        "r": 2,
+        "expected": "233,000 ج",
+        "actual": "233,000 ج",
+        "shown": "233,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "mahmoud999_r49_413",
+        "r": 2,
+        "expected": "201,500 ج",
+        "actual": "201,500 ج",
+        "shown": "201,500 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "manasek1894_20270228_anjum",
+        "r": 1,
+        "expected": "يبدأ من 211,000 ج",
+        "actual": "يبدأ من 211,000 ج",
+        "shown": "يبدأ من 211,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      },
+      {
+        "id": "manasek1894_20270228_anjum",
+        "r": 2,
+        "expected": "يبدأ من 251,900 ج",
+        "actual": "يبدأ من 251,900 ج",
+        "shown": "يبدأ من 251,900 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "19px"
+      }
+    ],
+    "390 PASS": [
+      {
+        "id": "hawai101_1",
+        "r": 2,
+        "expected": "254,200 ج",
+        "actual": "254,200 ج",
+        "shown": "254,200 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "marble2444_106_0",
+        "r": 1,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "marble2444_106_0",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "offer1219_109_10",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "offer2184_111_90",
+        "r": 0,
+        "expected": "255,000 ج",
+        "actual": "255,000 ج",
+        "shown": "255,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "offer2184_111_90",
+        "r": 1,
+        "expected": "290,000 ج",
+        "actual": "290,000 ج",
+        "shown": "290,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "offer2184_111_90",
+        "r": 2,
+        "expected": "355,000 ج",
+        "actual": "355,000 ج",
+        "shown": "355,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "offer2184_111_91",
+        "r": 1,
+        "expected": "220,000 ج",
+        "actual": "220,000 ج",
+        "shown": "220,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "offer2184_111_91",
+        "r": 2,
+        "expected": "265,000 ج",
+        "actual": "265,000 ج",
+        "shown": "265,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "hamsa2244_116_0",
+        "r": 1,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "hamsa2244_116_0",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "royalty651_117_20270225_0",
+        "r": 2,
+        "expected": "215,000 ج",
+        "actual": "215,000 ج",
+        "shown": "215,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "classy1183_r8_feb22",
+        "r": 1,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "classy1183_r8_feb22",
+        "r": 2,
+        "expected": "السعر عند الطلب",
+        "actual": "السعر عند الطلب",
+        "shown": "السعر عند الطلب",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "17px"
+      },
+      {
+        "id": "mahmoud999_r49_415",
+        "r": 2,
+        "expected": "233,000 ج",
+        "actual": "233,000 ج",
+        "shown": "233,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "mahmoud999_r49_413",
+        "r": 2,
+        "expected": "201,500 ج",
+        "actual": "201,500 ج",
+        "shown": "201,500 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "manasek1894_20270228_anjum",
+        "r": 1,
+        "expected": "يبدأ من 211,000 ج",
+        "actual": "يبدأ من 211,000 ج",
+        "shown": "يبدأ من 211,000 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      },
+      {
+        "id": "manasek1894_20270228_anjum",
+        "r": 2,
+        "expected": "يبدأ من 251,900 ج",
+        "actual": "يبدأ من 251,900 ج",
+        "shown": "يبدأ من 251,900 ج",
+        "height": 57,
+        "bOverflow": 0,
+        "aOverflow": 0,
+        "color": "rgb(244, 219, 167)",
+        "size": "21px"
+      }
+    ]
+  },
+  "visuals": [
+    "price-390-light-exact.png",
+    "price-390-light-starting.png",
+    "price-1440-dark-exact.png",
+    "price-1440-dark-starting.png"
+  ],
+  "fix": "Keep priceDisplay106 as only source; compact mobile prefix on separate line with identical height and visible gold number. Desktop shared heading starts-from plus exact numeric room values and separate unknown labels. Visual QA caught generic summary-span color override and fixed inherited font and contrast; mobile panel tested contrast >=4.5 and number size>=19.",
+  "canonicalSync": "Preserved existing live R343 detail grouping when resyncing canonical cards234.js; original bundle included layout that source lacked. Home source+pack metadata hashes refreshed, actual home JS bytes unchanged. All exact JS pack and startup checks pass.",
+  "regression": {
+    "cards": "2952 geometry checks final CSS, 390/1440 favourite, compare, same-page comments",
+    "rooms": "2 sizes, verified double/triple/group budget, 5 adult installment, children/infant/fifth-bed",
+    "compare": "2 sizes, 4-program replacement, invalid room, refresh and shared isolation",
+    "share": "actual JPEG/caption/direct link stub no send",
+    "smoke": "R350 390/1440 homepage 368 and hajj/travel R345 hero and trust"
+  },
+  "counts": {
+    "E": 104,
+    "P": 141,
+    "N": 71,
+    "B": 17,
+    "R": 0,
+    "total": 333,
+    "open": 229
+  },
+  "rollback": {
+    "library_id": "libfile_d3015d0a3d5881919c89f0366f79eec2",
+    "sha256": "8286f3d7949cfadec57d17bdc4b1c484898a10794b458b2ee73b058ee9fb7c6d",
+    "validated": true
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2"
+}

@@ -67,7 +67,7 @@
     },
     {
       "pack": "perf251-home.js",
-      "sha256": "59d66a121fcbdb9e818da3e10f1ac8bf8bf14ef070dd293f8c1c266d5d4a3f33",
+      "sha256": "2b9d4ad2f2cf3f9eed07056b02c1fed9aa3f4f27b8e87a1c453b6ed3c93fea8b",
       "defer": false,
       "sources": [
         {
@@ -76,7 +76,7 @@
         },
         {
           "path": "section-nav206.js",
-          "sha256": "d3002c612284b6d5f15112e046f21ad363f8c5d99ee32835fa06cf27643c30ed"
+          "sha256": "eeea67d8477aa93790d9058303e7e557251573501d888db13864da7a6a520ab7"
         },
         {
           "path": "homepage-v1.js",
@@ -105,7 +105,7 @@
     },
     {
       "pack": "perf251-card-layout.js",
-      "sha256": "a3d0432ac5ddd1d30c814db3c2d00072c97c6f71514fc3cd39f2e8df278d97d8",
+      "sha256": "44307d4ffde1ca5661136ef55b44ef4f71c228076477735ecdc4b451c2ecf181",
       "defer": true,
       "sources": [
         {
@@ -114,7 +114,7 @@
         },
         {
           "path": "cards234.js",
-          "sha256": "e213a256ec77ae168ee544c9a4d94a3404fa0394af29006c4d75fde7ffbd5955"
+          "sha256": "be51f567165aa11bc923ea50eea2f57119fe9d8a7ad327c706e7679a506e13a0"
         },
         {
           "path": "layout238.js",

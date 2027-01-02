@@ -102,3 +102,21 @@ html.safirPolish342[data-icon-motion342=off] body .livingIcon336,html.safirPolis
  html.safirPolish342.safirArt332.safirHomeV1 body #page .refCard332.safirCard235.safirCompact340 .safirCardSummary234 :is(.safirDate235,.safirDuration238,.safirAirport272){font-size:13px!important;line-height:1.4!important}
  html.safirPolish342.safirArt332.safirHomeV1 body #page .refCard332.safirCard235.safirCompact340 .safirCardSummary234 :is(.safirDate235,.safirDuration238,.safirAirport272)>.livingIcon336{width:20px!important;height:20px!important;min-width:20px!important}
 }
+
+/* R350: retain the exact selected-room price and basis with one stable block.
+   "يبدأ من" remains visible but never displaces the numeric amount horizontally. */
+html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350:not(.refOriginalPrice332){
+ display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)!important;align-content:center!important;align-items:center!important;justify-items:stretch!important;
+ gap:5px!important;padding:5px 6px!important;min-height:57px!important;box-sizing:border-box!important;height:auto!important;max-height:none!important;
+}
+html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirUnifiedPrice350>.safirPrice235{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;min-width:0!important;font-size:24px!important;line-height:1.2!important;white-space:normal!important}
+html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirUnifiedPrice350>.safirPrice235[data-price-wide350]{font-size:21px!important}
+html.safirHomeV1.safirPolish342 body #page .safirUnifiedPrice350 .safirPricePrefix350{display:block!important;line-height:1.15!important;font-size:12px!important;font-weight:700!important}
+html.safirHomeV1.safirPolish342 body #page .safirUnifiedPrice350 .safirPriceAmount350{display:block!important;line-height:1.2!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+html.safirHomeV1.safirPolish342 body #page .safirUnifiedPrice350[data-price-kind350=unknown] .safirPriceAmount350{white-space:normal!important;font-size:17px!important}
+html.safirHomeV1.safirPolish342 body #page .safirUnifiedPrice350>small{font-size:12px!important;line-height:1.35!important;white-space:normal!important;min-width:0!important}
+@media(max-width:360px){html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirUnifiedPrice350>.safirPrice235{font-size:21px!important}html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirUnifiedPrice350>.safirPrice235[data-price-wide350]{font-size:19px!important}}
+/* Inherit the price-panel foreground and number scale, not generic summary-span ink. */
+html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350>.safirPrice235>.safirPriceAmount350{color:#f4dba7!important;font-size:inherit!important;font-weight:900!important;text-shadow:none!important}
+html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350>.safirPrice235>.safirPricePrefix350{color:#f4dba7!important;font-size:12px!important;text-shadow:none!important}
+html.safirHomeV1.safirPolish342 body #page .safirCard235:not(.safirDetailArt237) .safirCardSummary234>.safirUnifiedPrice350[data-price-kind350=unknown]>.safirPrice235>.safirPriceAmount350{font-size:17px!important}
