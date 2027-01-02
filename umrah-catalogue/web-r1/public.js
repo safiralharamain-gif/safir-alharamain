@@ -56,8 +56,24 @@ function companyVerified115(name,license){const id=String(license||'');if(!/^\d{
 // Owner-confirmed publisher identity, not a tourism license or a program approval.
 const ownBrandIds116=new Set(["asl1448_01","asl1448_02","asl1448_03","asl1448_04","asl1448_05","asl1448_06","asl1448_07","asl1448_08","asl1448_09","asl1448_10","asl1448_11","asl1448_12","asl1448_13_jan21","asl1448_14_jan16"]);
 function companyOwnBrand116(name,license,programId){return name===aslBrand105&&!String(license||'')&&(programId===undefined||ownBrandIds116.has(programId))}
-function companyBadgeText115(name,license,programId){return companyVerified115(name,license)?'تم التحقق من بيانات الترخيص':companyOwnBrand116(name,license,programId)?'هوية أصل المقام – سفير الحرمين مؤكدة':'لم يتم التحقق من بيانات الترخيص'}
-function companyBadge115(name,license,programId){const licensed=companyVerified115(name,license),owned=companyOwnBrand116(name,license,programId),label=companyBadgeText115(name,license,programId);return '<span class="licenseCheck115 '+(licensed||owned?'licenseBlue115':'licenseGrey115')+(owned?' brandIdentity116':'')+'" role="img" aria-label="'+esc(label)+'" title="'+esc(label)+'"><span aria-hidden="true">✓</span></span>'}
+// R349: these are three different kinds of public information. Registry
+// identity is not proof of a current contract, current licence, or a seat.
+function companyBadgeKind349(name,license,programId){return companyVerified115(name,license)?'registry':companyOwnBrand116(name,license,programId)?'marketing':'unknown'}
+function companyBadgeText115(name,license,programId){const kind=companyBadgeKind349(name,license,programId);return kind==='registry'?'تمت مراجعة بيانات الترخيص':kind==='marketing'?'هوية سفير: جهة التسويق والمتابعة':'بيانات الترخيص لم يتم التحقق منها'}
+function companyBadgeGlyph349(kind,label,decorative=false){
+ const cls=kind==='registry'?'licenseBlue115':kind==='marketing'?'licenseGold349 brandIdentity116':'licenseGrey115',glyph=kind==='registry'?'✓':kind==='marketing'?'◆':'؟';
+ return '<span class="licenseCheck115 '+cls+'" data-company-badge349="'+kind+'" '+(decorative?'aria-hidden="true"':'role="img" aria-label="'+esc(label)+'" title="'+esc(label)+'"')+'><span aria-hidden="true">'+glyph+'</span></span>'
+}
+function companyBadge115(name,license,programId){return companyBadgeGlyph349(companyBadgeKind349(name,license,programId),companyBadgeText115(name,license,programId)+'؛ مش تأكيد تعاقد أو حجز')}
 function tripBadge115(o){return companyBadge115(o?.company,o?.license,o?.id||'')}
 function firmBadge115(name){return companyBadge115(name,companyLicense(name))}
-function companyBadgeScope115(){return '<small class="licenseScope115">العلامة تخص بيانات الترخيص فقط، ولا تؤكد سريان الترخيص أو اعتماد الرحلة أو توفر الحجز.</small>'}
+function companyBadgeScope115(){return '<small class="licenseScope115">العلامة بتخص مراجعة بيانات الترخيص بس، مش تأكيد إن الترخيص ساري أو إن فيه تعاقد أو مكان متاح.</small>'}
+function companyBadgeLegend349(collapsed=false){
+ const items=[['registry','بيانات الترخيص اتراجعت'],['marketing','هوية جهة التسويق: سفير'],['unknown','بيانات الترخيص لسه مش متحقَّق منها']];
+ const body='<div class="trustLegend349" aria-label="معنى علامات الشركات">'+items.map(([kind,label])=>'<span>'+companyBadgeGlyph349(kind,label,true)+' '+esc(label)+'</span>').join('')+'<small>العلامات مش تأكيد تعاقد أو حجز.</small></div>';
+ return collapsed?'<details class="trustLegendDetails349"><summary>معنى علامات الشركات</summary>'+body+'</details>':body
+}
+function companyTrust349(name,license,programId,trip=false){
+ const kind=companyBadgeKind349(name,license,programId),identity=kind==='registry'?'بيانات الترخيص اتراجعت':kind==='marketing'?'هوية سفير للتسويق والمتابعة، مش ترخيص شركة سياحة':'بيانات الترخيص لسه مش متحقَّق منها هنا';
+ return '<dl class="companyTrust349" aria-label="الترخيص والتعاقد والتوافر"><div data-trust349="license"><dt>الترخيص والهوية</dt><dd>'+companyBadgeGlyph349(kind,identity,true)+' '+esc(identity)+'</dd></div><div data-trust349="contract"><dt>التعاقد مع سفير</dt><dd>تفاصيل التعاقد مش معروضة هنا</dd></div><div data-trust349="availability"><dt>توافر الحجز</dt><dd>'+(trip?'اسألنا عن الأماكن قبل الحجز':'اسألنا عن توافر كل برنامج')+'</dd></div></dl>'
+}
