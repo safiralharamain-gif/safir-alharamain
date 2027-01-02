@@ -1,0 +1,185 @@
+{
+  "release": 355,
+  "parent": "1c07ab7626384fb00141acae6b2cd06ab434b107",
+  "ids": [
+    "SF-0114",
+    "SF-0119",
+    "SF-0262",
+    "SF-0323",
+    "SF-0324"
+  ],
+  "status": "tested candidate; live verification pending",
+  "total": 333,
+  "counts": {
+    "E": 111,
+    "U": 0,
+    "P": 142,
+    "N": 61,
+    "B": 19,
+    "R": 0
+  },
+  "open": 222,
+  "method": "Chromium local real browser, public checkout bytes and read-only blank control fixture; route fulfillment bypasses actual network so latency numbers are lab samples, not real connection/field CWV. CPU 4x for two mobile paths. Browser public HTTPS and local mapped HTTPS failed due transport restrictions; therefore no field claim. Timing variable and tests ran concurrently; compare transfer payload exactly and do not assert overall LCP/INP/CLS target met. CLS calculated maximum session window; sampled interaction not INP.",
+  "before_after": [
+    {
+      "before": true,
+      "viewport": 1440,
+      "cpu_throttle_4x": false,
+      "path": "",
+      "lcp_ms": 2356,
+      "cls_max_session": 1.1814,
+      "sample_interaction_ms": 992,
+      "transfer_bytes_fixture": 6859834,
+      "artwork_prefetch_bytes": 453530,
+      "original_hero_image_bytes": 719412,
+      "elements": 3902,
+      "images": 64
+    },
+    {
+      "before": false,
+      "viewport": 1440,
+      "cpu_throttle_4x": false,
+      "path": "",
+      "lcp_ms": 4132,
+      "cls_max_session": 1.1579,
+      "sample_interaction_ms": 1056,
+      "transfer_bytes_fixture": 5595588,
+      "artwork_prefetch_bytes": 0,
+      "original_hero_image_bytes": 417757,
+      "elements": 3902,
+      "images": 65
+    },
+    {
+      "before": true,
+      "viewport": 390,
+      "cpu_throttle_4x": false,
+      "path": "",
+      "lcp_ms": 3712,
+      "cls_max_session": 0.2646,
+      "sample_interaction_ms": 1280,
+      "transfer_bytes_fixture": 5240512,
+      "artwork_prefetch_bytes": 453530,
+      "original_hero_image_bytes": 0,
+      "elements": 2081,
+      "images": 46
+    },
+    {
+      "before": false,
+      "viewport": 390,
+      "cpu_throttle_4x": false,
+      "path": "",
+      "lcp_ms": 2332,
+      "cls_max_session": 0.3258,
+      "sample_interaction_ms": 1128,
+      "transfer_bytes_fixture": 4277921,
+      "artwork_prefetch_bytes": 0,
+      "original_hero_image_bytes": 0,
+      "elements": 2078,
+      "images": 46
+    },
+    {
+      "before": true,
+      "viewport": 390,
+      "cpu_throttle_4x": true,
+      "path": "",
+      "lcp_ms": 9616,
+      "cls_max_session": 0.2303,
+      "sample_interaction_ms": 1968,
+      "transfer_bytes_fixture": 5232104,
+      "artwork_prefetch_bytes": 743953,
+      "original_hero_image_bytes": 0,
+      "elements": 2081,
+      "images": 46
+    },
+    {
+      "before": false,
+      "viewport": 390,
+      "cpu_throttle_4x": true,
+      "path": "",
+      "lcp_ms": 15252,
+      "cls_max_session": 0.0977,
+      "sample_interaction_ms": 6432,
+      "transfer_bytes_fixture": 3979090,
+      "artwork_prefetch_bytes": 0,
+      "original_hero_image_bytes": 0,
+      "elements": 2078,
+      "images": 46
+    },
+    {
+      "before": true,
+      "viewport": 390,
+      "cpu_throttle_4x": true,
+      "path": "?trip=alex415_101_0",
+      "lcp_ms": 13596,
+      "cls_max_session": 0.1832,
+      "sample_interaction_ms": null,
+      "transfer_bytes_fixture": 5241327,
+      "artwork_prefetch_bytes": 758543,
+      "original_hero_image_bytes": 0,
+      "elements": 1330,
+      "images": 17
+    },
+    {
+      "before": false,
+      "viewport": 390,
+      "cpu_throttle_4x": true,
+      "path": "?trip=alex415_101_0",
+      "lcp_ms": 8144,
+      "cls_max_session": 0.0929,
+      "sample_interaction_ms": null,
+      "transfer_bytes_fixture": 3973723,
+      "artwork_prefetch_bytes": 0,
+      "original_hero_image_bytes": 0,
+      "elements": 1326,
+      "images": 17
+    }
+  ],
+  "exact_artwork": {
+    "all18": true,
+    "groups": 4,
+    "no_preload_3_views": true,
+    "cache_reuse": true
+  },
+  "visual_desktop": "both themes retain existing compact hero; lazy old source not all old hero requests removed",
+  "build_guard": "R354 marker354/main353 generated stale banner; main355/marker355 test none; mismatch preflight rejected",
+  "regression": "cards 2952 geometry, rooms, search, compare, domestic, share, release selection restore; no writes",
+  "company_portal": {
+    "public_html_sha256": "aabf6848ecc8194783b7b5e558455539f9f54705f7e964fbe9f85193a0afd1e1",
+    "public_script_sha256": "f2aadca9a6e95f53a555f0904e7f4a624accbe1a3946b0fe7e471e13fa7a09fa",
+    "correction": "blocked private storage & server scope and hosting path",
+    "reports": "blocked authorized per-company aggregates and hosting path"
+  },
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "next": "address measured layout shifts and long tasks; adviser last",
+  "repeat_weak_home": [
+    {
+      "before": true,
+      "lcp_ms": 13988,
+      "transfer_bytes_fixture": 5246694,
+      "sample_interaction_ms": 4696,
+      "prefetch_bytes": 758543
+    },
+    {
+      "before": false,
+      "lcp_ms": 9588,
+      "transfer_bytes_fixture": 3979090,
+      "sample_interaction_ms": 3920,
+      "prefetch_bytes": 0
+    },
+    {
+      "before": false,
+      "lcp_ms": 16560,
+      "transfer_bytes_fixture": 3979090,
+      "sample_interaction_ms": 3784,
+      "prefetch_bytes": 0
+    },
+    {
+      "before": true,
+      "lcp_ms": 8352,
+      "transfer_bytes_fixture": 5246694,
+      "sample_interaction_ms": 3368,
+      "prefetch_bytes": 758543
+    }
+  ],
+  "observation": "Repeat weak CPU baseline/candidate in both orders: transfer reduction consistently ~1.27 MB on this fixture, timing differs widely even with identical input. LCP not reliably improved; publish narrowly tested transfer reduction and version alignment, not claim overall speed objective."
+}

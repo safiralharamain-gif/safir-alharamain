@@ -13,6 +13,10 @@ def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
  ap=argparse.ArgumentParser();g=ap.add_mutually_exclusive_group(required=True);g.add_argument('--check',action='store_true');g.add_argument('--sync',action='store_true');ap.add_argument('--web-root',type=Path,default=BASE/'umrah-catalogue'/'web-r1')
  a=ap.parse_args();root=a.web_root;manifest_path=BASE/'tools'/'safir-startup239-map.json';m=json.loads(manifest_path.read_text());p=root/'index.html';original=p.read_bytes();s=original.decode();out={};seen=set()
+ if a.check:
+  version=re.search(r'<meta name="safir-site-build" content="(\d+)">',s)
+  release=json.loads((root/'site-live.json').read_text())
+  assert version and int(version[1])==release['build'], 'Main document build differs from global site-live.json: bump the main HTML even for guide/service-only releases'
  for js in m['scripts']:
   url=js['src'];name=url.split('?')[0];assert re.fullmatch(r'[\w.-]+\.js',name) and name!='data.js',name
   b=(root/name).read_bytes();assert b'</script' not in b.lower() and all(x not in b for x in [b'document.currentScript',b'document.scripts',b'document.write']),name
