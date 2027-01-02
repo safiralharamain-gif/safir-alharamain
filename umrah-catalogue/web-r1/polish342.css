@@ -135,3 +135,37 @@ html.safirHomeV1.safirPolish342[data-safir-theme218=dark] #page>.webSearchWrapR2
 html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickHead352{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;flex:0 0 auto}
 html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickHint352{display:none;color:inherit;opacity:.9;font-size:11px;font-weight:500}
 @media(max-width:767px){html.safirHomeV1.safirPolish342 #page>.webSearchWrapR2>.searchQuick352 .searchQuickHint352{display:block}}
+
+/* R353: preserve the coloured living icons and active selections. Secondary
+   controls get a quieter ivory/charcoal surface, not the same gold treatment
+   as primary actions or the price. The two inquiry entry points agree. */
+html.safirHomeV1.safirPolish342 body #page :is(.safirCard235,.safirDetailArt237) .safirCardAction220:not([aria-pressed="true"]){
+ background:#fffdf8!important;border:1px solid #dfd5c5!important;box-shadow:0 1px 3px #202b2b14!important;color:#202b2b!important;
+}
+html.safirHomeV1.safirPolish342 body #page :is(.safirCard235,.safirDetailArt237) .safirCardAction220:not([aria-pressed="true"]) .safirCardLabel292{color:#202b2b!important}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] body #page :is(.safirCard235,.safirDetailArt237) .safirCardAction220:not([aria-pressed="true"]){background:#303a3d!important;border-color:#657076!important;box-shadow:0 1px 3px #0003!important;color:#f3e8d4!important}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] body #page :is(.safirCard235,.safirDetailArt237) .safirCardAction220:not([aria-pressed="true"]) .safirCardLabel292{color:#f3e8d4!important}
+html.safirHomeV1.safirPolish342 body #page #search234 :is(#moreSearch234,.searchHelp234 button){background:#fffdf8!important;color:#51432f!important;border-color:#dfd5c5!important;box-shadow:0 1px 3px #202b2b12!important}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] body #page #search234 :is(#moreSearch234,.searchHelp234 button){background:#303a3d!important;color:#efe3ca!important;border-color:#657076!important;box-shadow:0 1px 3px #0003!important}
+html.safirHomeV1.safirPolish342 body #page #search234>h2{color:#202b2b!important}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] body #page #search234>h2{color:#fff0d7!important}
+html.safirHomeV1.safirPolish342 body[data-view="details"] #page button.bookRed113{background:#1f3554!important;color:#fff9ef!important;border-color:#1b2e49!important;animation:safirNavyGlow353 6.4s ease-in-out infinite!important}
+@keyframes safirNavyGlow353{0%,75%,100%{box-shadow:0 2px 5px #152b4320}86%{box-shadow:0 0 0 3px #1f355424}}
+html.safirHomeV1.safirPolish342 body[data-view="details"] #page button.trip72Inquiry{background:#fffdf8!important;color:#1f3554!important;border-color:#1f3554!important;box-shadow:none!important}
+html.safirHomeV1.safirPolish342[data-safir-theme218=dark] body[data-view="details"] #page button.trip72Inquiry{background:#303a3d!important;color:#efe3ca!important;border-color:#bba57b!important;box-shadow:none!important}
+@media(prefers-reduced-motion:reduce){html.safirHomeV1.safirPolish342 body[data-view="details"] #page button.bookRed113{animation:none!important}}
+/* Match the desktop ticket's original high-specificity frame rules without
+   touching its colored icons, selected states, or dimensions. */
+html.safirRef332.safirHomeV1.safirPolish342 body #page :is(.refCard332.safirCard235,.safirDetailArt237) .safirTools235 button.safirCardAction220:not([aria-pressed="true"]),
+html.safirRef332.safirHomeV1.safirPolish342 body[data-view="details"] #page .safirDetailArt237 .safirTools235 button.safirCardAction220:not([aria-pressed="true"]){background:#fffdf8!important;border:1px solid #dfd5c5!important;box-shadow:0 1px 3px #202b2b14!important;color:#202b2b!important}
+html.safirRef332.safirHomeV1.safirPolish342[data-safir-theme218=dark] body #page :is(.refCard332.safirCard235,.safirDetailArt237) .safirTools235 button.safirCardAction220:not([aria-pressed="true"]),
+html.safirRef332.safirHomeV1.safirPolish342[data-safir-theme218=dark] body[data-view="details"] #page .safirDetailArt237 .safirTools235 button.safirCardAction220:not([aria-pressed="true"]){background:#303a3d!important;border-color:#657076!important;box-shadow:0 1px 3px #0003!important;color:#f3e8d4!important}
+html.safirHomeV1.safirPolish342 body[data-view="details"] #page button.bookRed113{box-shadow:0 2px 5px #152b4320!important}
+/* Keep short action labels as whole words at narrow tablet/desktop widths. */
+html.safirHomeV1.safirPolish342 body #page :is(.safirCard235,.safirDetailArt237) .safirCardAction220 .safirCardLabel292{white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;min-width:max-content!important}
+/* On narrow desktop tickets keep the requested label below its living icon,
+   not squeezed against the icon in the same single-line cell. */
+html.safirRef332.safirHomeV1.safirPolish342 body #page .refCard332.safirCard235 .safirTools235 button.safirCardAction220{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;min-height:49px!important;height:auto!important;padding:3px 2px!important;line-height:1.25!important
+}
+@media(min-width:1280px) and (max-width:1365px){html.safirRef332.safirHomeV1.safirPolish342 body[data-view="details"] #page .safirDetailArt237 .safirTools235 button.safirCardAction220{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;min-height:49px!important;height:auto!important;padding:3px 2px!important}}

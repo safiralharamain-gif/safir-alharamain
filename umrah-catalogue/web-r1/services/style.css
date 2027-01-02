@@ -67,3 +67,19 @@ h2{font-size:29px;margin:32px 0 15px}h3{font-size:22px;margin:0 0 6px}p{margin:0
 .serviceGuideStep222{grid-column:1/-1;min-width:0;margin:10px 0 0;padding:7px 0;border-bottom:1px solid var(--line,#e0e5e0);font-size:18px;line-height:1.6;color:inherit}
 .serviceReviewTitle222{margin-top:18px}
 .servicePhoto127 .serviceEdit222{min-height:44px;max-width:100%;white-space:normal;margin-bottom:10px}
+
+/* R353 — constructive enquiry/review actions follow Safir's navy inquiry
+   identity. Red remains available for genuine destructive/error controls.
+   Scope covers existing forms, request links and self-send WhatsApp links. */
+html body main :is(button.btn.red[type="submit"],a.btn.red[href="#request"],a.btn.red[href="travel.html#request"],a.btn.red[href="travel.html#trips"],a.btn.red#send-wa,a.btn.red#storeWA,a.btn.red#quick-wa183,a.btn.red[href^="https://wa.me/"]){
+ background:#1f3554!important;color:#fff9ef!important;border-color:#1b2e49!important;box-shadow:0 2px 5px #152b4320!important;
+}
+html.darkType body main :is(button.btn.red[type="submit"],a.btn.red[href="#request"],a.btn.red[href="travel.html#request"],a.btn.red[href="travel.html#trips"],a.btn.red#send-wa,a.btn.red#storeWA,a.btn.red#quick-wa183,a.btn.red[href^="https://wa.me/"]){
+ background:#1f3554!important;color:#fff9ef!important;border-color:#c5a46c!important;box-shadow:0 2px 5px #0003!important;
+}
+html body main :is(button.btn.red[type="submit"],a.btn.red[href="#request"],a.btn.red[href="travel.html#request"],a.btn.red[href="travel.html#trips"],a.btn.red#send-wa,a.btn.red#storeWA,a.btn.red#quick-wa183,a.btn.red[href^="https://wa.me/"]):focus-visible{outline:2px solid #c2a46c!important;outline-offset:3px}
+
+/* The store inquiry link is inside the existing cart dialog, outside main. */
+html body a.btn.red#storeWA{background:#1f3554!important;color:#fff9ef!important;border-color:#1b2e49!important;box-shadow:0 2px 5px #152b4320!important}
+html.darkType body a.btn.red#storeWA{background:#1f3554!important;color:#fff9ef!important;border-color:#c5a46c!important;box-shadow:0 2px 5px #0003!important}
+html body a.btn.red#storeWA:focus-visible{outline:2px solid #c2a46c!important;outline-offset:3px}

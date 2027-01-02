@@ -1,0 +1,490 @@
+{
+  "release": 353,
+  "parent": "dffc05092b1867582c22b22465209a662520da95",
+  "requirements": [
+    "SF-0313 (partial)",
+    "SF-0028 (partial)",
+    "SF-0294 (regression verified and corrected)"
+  ],
+  "scope": "Public site visual hierarchy. Constructive inquiry/review buttons and WhatsApp/request links in affected services changed red→navy; neutral secondary icon frames and search actions; labels readable; primary search remains gold; no source data, form text/action, contracts, permissions, finance, APK or actual sends changed. Broad full-site visual hierarchy remains partial.",
+  "baseline": "5 sampled core service review CTAs red rgb180,35,43 at mobile/desktop; main duplicate detail inquiry gold gradient/maroon shadow while user requires navy; desktop secondary icon tools gold gradient+strong gold border/shadow. Contact dynamic WhatsApp and store dialog also constructive red.",
+  "fix": "Scoped CSS for only non-destructive submit/request/WhatsApp actions; 54 static actions in 38 existing HTML pages plus 7 dynamic contact WhatsApp anchors. HTML only style cache pin and build changed. Secondary tools neutral ivory/charcoal; maintain active state and multicolor icons; navy inquiry, secondary WhatsApp outline, primary search gold. Prevent label wrapping and stack under icon on desktop cards/narrow details; keep reduced-motion respect.",
+  "serviceCases": {
+    "390 light": {
+      "pages": 38,
+      "actions": 61,
+      "matched": true
+    },
+    "390 dark": {
+      "pages": 38,
+      "actions": 61,
+      "matched": true
+    },
+    "1440 light": {
+      "pages": 16,
+      "actions": 39,
+      "matched": true
+    },
+    "320 dark": {
+      "pages": 16,
+      "actions": 39,
+      "matched": true
+    }
+  },
+  "mainCases": {
+    "390 light": {
+      "home": {
+        "primary": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "linear-gradient(135deg, rgb(180, 139, 73), rgb(153, 116, 61))",
+          "shadow": "none",
+          "height": 46
+        },
+        "secondary": {
+          "bg": "rgb(255, 253, 248)",
+          "color": "rgb(81, 67, 47)",
+          "gradient": "none",
+          "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+          "height": 46
+        },
+        "help": [
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(81, 67, 47)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+            "height": 46
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(81, 67, 47)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+            "height": 46
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(81, 67, 47)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+            "height": 46
+          }
+        ],
+        "quick": 6
+      },
+      "detail": {
+        "primary": {
+          "bg": "rgb(21, 43, 67)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 48,
+          "animation": "none"
+        },
+        "inquiry": {
+          "bg": "rgb(31, 53, 84)",
+          "color": "rgb(255, 249, 239)",
+          "gradient": "none",
+          "shadow": "rgba(21, 43, 67, 0.125) 0px 2px 5px 0px",
+          "height": 46,
+          "animation": "none"
+        },
+        "whats": {
+          "bg": "rgb(255, 253, 248)",
+          "color": "rgb(31, 53, 84)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 44,
+          "animation": "none"
+        },
+        "tools": [
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          }
+        ],
+        "price": "42,500 ج"
+      }
+    },
+    "1440 light": {
+      "home": {
+        "primary": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "linear-gradient(175deg, rgb(249, 218, 150), rgb(193, 139, 56) 55%, rgb(150, 96, 33))",
+          "shadow": "rgba(133, 86, 29, 0.13) 0px 4px 12px 0px",
+          "height": 48
+        },
+        "secondary": {
+          "bg": "rgb(255, 253, 248)",
+          "color": "rgb(81, 67, 47)",
+          "gradient": "none",
+          "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+          "height": 44
+        },
+        "help": [
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(81, 67, 47)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+            "height": 44
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(81, 67, 47)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+            "height": 44
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(81, 67, 47)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.07) 0px 1px 3px 0px",
+            "height": 44
+          }
+        ],
+        "quick": 6
+      },
+      "detail": {
+        "primary": {
+          "bg": "rgb(21, 43, 67)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 48,
+          "animation": "none"
+        },
+        "inquiry": {
+          "bg": "rgb(31, 53, 84)",
+          "color": "rgb(255, 249, 239)",
+          "gradient": "none",
+          "shadow": "rgba(21, 43, 67, 0.125) 0px 2px 5px 0px",
+          "height": 46,
+          "animation": "none"
+        },
+        "whats": {
+          "bg": "rgb(255, 253, 248)",
+          "color": "rgb(31, 53, 84)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 44,
+          "animation": "none"
+        },
+        "tools": [
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(255, 253, 248)",
+            "color": "rgb(32, 43, 43)",
+            "gradient": "none",
+            "shadow": "rgba(32, 43, 43, 0.08) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          }
+        ],
+        "price": "42,500 ج"
+      }
+    },
+    "390 dark": {
+      "home": {
+        "primary": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "linear-gradient(135deg, rgb(180, 139, 73), rgb(153, 116, 61))",
+          "shadow": "none",
+          "height": 46
+        },
+        "secondary": {
+          "bg": "rgb(48, 58, 61)",
+          "color": "rgb(239, 227, 202)",
+          "gradient": "none",
+          "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+          "height": 46
+        },
+        "help": [
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(239, 227, 202)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 46
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(239, 227, 202)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 46
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(239, 227, 202)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 46
+          }
+        ],
+        "quick": 6
+      },
+      "detail": {
+        "primary": {
+          "bg": "rgb(21, 43, 67)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 48,
+          "animation": "none"
+        },
+        "inquiry": {
+          "bg": "rgb(31, 53, 84)",
+          "color": "rgb(255, 249, 239)",
+          "gradient": "none",
+          "shadow": "rgba(21, 43, 67, 0.125) 0px 2px 5px 0px",
+          "height": 46,
+          "animation": "none"
+        },
+        "whats": {
+          "bg": "rgb(48, 58, 61)",
+          "color": "rgb(239, 227, 202)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 44,
+          "animation": "none"
+        },
+        "tools": [
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          }
+        ],
+        "price": "42,500 ج"
+      }
+    },
+    "1440 dark": {
+      "home": {
+        "primary": {
+          "bg": "rgba(0, 0, 0, 0)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "linear-gradient(175deg, rgb(249, 218, 150), rgb(193, 139, 56) 55%, rgb(150, 96, 33))",
+          "shadow": "rgba(133, 86, 29, 0.13) 0px 4px 12px 0px",
+          "height": 48
+        },
+        "secondary": {
+          "bg": "rgb(48, 58, 61)",
+          "color": "rgb(239, 227, 202)",
+          "gradient": "none",
+          "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+          "height": 44
+        },
+        "help": [
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(239, 227, 202)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(239, 227, 202)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(239, 227, 202)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44
+          }
+        ],
+        "quick": 6
+      },
+      "detail": {
+        "primary": {
+          "bg": "rgb(21, 43, 67)",
+          "color": "rgb(255, 255, 255)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 48,
+          "animation": "none"
+        },
+        "inquiry": {
+          "bg": "rgb(31, 53, 84)",
+          "color": "rgb(255, 249, 239)",
+          "gradient": "none",
+          "shadow": "rgba(21, 43, 67, 0.125) 0px 2px 5px 0px",
+          "height": 46,
+          "animation": "none"
+        },
+        "whats": {
+          "bg": "rgb(48, 58, 61)",
+          "color": "rgb(239, 227, 202)",
+          "gradient": "none",
+          "shadow": "none",
+          "height": 44,
+          "animation": "none"
+        },
+        "tools": [
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          },
+          {
+            "bg": "rgb(48, 58, 61)",
+            "color": "rgb(243, 232, 212)",
+            "gradient": "none",
+            "shadow": "rgba(0, 0, 0, 0.2) 0px 1px 3px 0px",
+            "height": 44,
+            "animation": "none"
+          }
+        ],
+        "price": "42,500 ج"
+      }
+    }
+  },
+  "labels": [
+    "320 light PASS labels 24 4",
+    "390 dark PASS labels 24 4",
+    "1280 light PASS labels 48 4",
+    "1440 dark PASS labels 48 4"
+  ],
+  "forms": [
+    "390 light hajj.html PASS preview generated; not sent",
+    "390 light transport.html PASS preview generated; not sent",
+    "390 light visa.html PASS preview generated; not sent",
+    "1440 dark hajj.html PASS preview generated; not sent",
+    "1440 dark transport.html PASS preview generated; not sent",
+    "1440 dark visa.html PASS preview generated; not sent"
+  ],
+  "visuals": [
+    "tools-1440-light.png",
+    "tools-1440-dark.png",
+    "hajj-390-light.png",
+    "hajj-1440-light.png"
+  ],
+  "counts": {
+    "E": 111,
+    "P": 140,
+    "N": 65,
+    "B": 17,
+    "R": 0,
+    "total": 333,
+    "open": 222
+  },
+  "rollback": {
+    "library_id": "libfile_00f81793e4fc8191a56471cdb841a4ca",
+    "sha256": "20971d155fcf9c2ffa1691e9f4b4d1db6f195e362c89d83adddfd61e0690ee59",
+    "validated": true
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "regression": {
+    "cards": "2952 card geometry after final label stacking and nowrap change",
+    "domestic": "390/1440 exact reviewer case, four labels, comment/favorite/compare, phone normalization, no errors",
+    "share": "stub generated JPEG caption no external send",
+    "smoke": "390/1440 R353 homepage 368 quad exact and R353 hajj/travel with original R345 pre-render/hydrate"
+  },
+  "sourceParity": "38 HTML pages differ only by stylesheet version and build metadata; forms/hrefs/text exact; common CSS visual only."
+}
