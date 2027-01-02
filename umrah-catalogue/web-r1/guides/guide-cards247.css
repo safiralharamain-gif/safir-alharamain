@@ -7,7 +7,7 @@
 #current-list .safirGuideTrip247[data-tone247="4"]{--tone:#f8f5fb;--tone-line:#ddd4e6}
 .guideTripArt247{position:relative;isolation:isolate;display:flex;min-height:205px;align-items:stretch;background:var(--tone,#f7f3ea);color:#1f2b2b;overflow:hidden;border-bottom:1px solid #e7dcc8}
 #current-list .guideTripPhoto247{position:absolute;inset:0 auto 0 0;width:59%;margin:0;background:var(--tone,#f7f3ea);overflow:hidden;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 39% 53%,#5c462c15 30%,var(--tone,#f7f3ea) 76%)}
-.guideTripPhoto247 img{display:block;width:auto;height:auto;object-fit:contain;object-position:center;max-height:100%;max-width:100%;mask-image:url(guide-cloud254.svg);-webkit-mask-image:url(guide-cloud254.svg);mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
+.guideTripPhoto247 img{display:block;width:auto;height:auto;object-fit:contain;object-position:center;max-height:100%;max-width:100%;mask-image:url(guide-cloud318.svg);-webkit-mask-image:url(guide-cloud318.svg);mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat}
 .guideTripPhoto247:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 72%,var(--tone,#f7f3ea) 100%)}
 .guideTripSummary247{width:55%;position:relative;z-index:1;padding:12px 11px 42px 1px;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;line-height:1.4;pointer-events:none}
 .guideTripSummary247 h3{font-size:clamp(15px,2vw,19px);margin:0;font-weight:700;overflow-wrap:anywhere;line-height:1.3;color:#1f2b2b}

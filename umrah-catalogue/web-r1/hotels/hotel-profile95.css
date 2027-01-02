@@ -88,3 +88,23 @@
 :is(.darkType,[data-theme="dark"]) .hotelTripActions316>.hotelInquiry122>summary{background:#353d3b;color:#f7f2e9}
 
 html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .program-card .hotelTripActions316>a.trip-link{background:#e2c594!important;color:#202b2b!important;border-color:#e2c594!important}
+
+/* R318: linked programme cards only. No changes to the deferred hotel adviser or hotel media. */
+.hotelTripArt318{--art318:#fcfaf5;--ink318:#202b2b;--edge318:#ded1b4;background:var(--art318)!important;border-color:var(--edge318)!important;grid-template-columns:55% 45%!important;min-height:226px!important;color:var(--ink318)!important}
+.hotelTripArt318[data-tone318="1"]{--art318:#f5f8f5}.hotelTripArt318[data-tone318="2"]{--art318:#f5f7fa}.hotelTripArt318[data-tone318="3"]{--art318:#fbf6f6}.hotelTripArt318[data-tone318="4"]{--art318:#f8f5fb}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) .hotelTripArt318{--art318:#2d2b25;--ink318:#f7f2e9;--edge318:#65746e}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) .hotelTripArt318[data-tone318="1"]{--art318:#26312b}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) .hotelTripArt318[data-tone318="2"]{--art318:#26303a}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) .hotelTripArt318[data-tone318="3"]{--art318:#32282d}
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) .hotelTripArt318[data-tone318="4"]{--art318:#2d2935}
+.hotelTripArt318 .hotelTripImage235{object-fit:contain!important;object-position:center!important;mask-image:url("../guides/guide-cloud318.svg")!important;-webkit-mask-image:url("../guides/guide-cloud318.svg")!important;mask-size:100% 100%!important;-webkit-mask-size:100% 100%!important}
+.hotelTripArt318 .hotelTripText235 :is(.hotelTripTitle235,.hotelTripHotel318,.hotelTripDate235,.hotelTripDays235){color:var(--ink318)!important;overflow-wrap:anywhere}
+.hotelTripArt318 .hotelTripTitle235{margin:0!important;font-size:17px!important;line-height:1.35!important}
+.hotelTripHotel318{display:block;font-weight:700;font-size:13px;line-height:1.35}
+.hotelTripPricePanel318{display:grid;gap:3px;margin:3px 0 0;padding:6px 3px;border:1px solid #b48c4a;border-radius:10px;background:#202b2b;color:#fff;text-align:center;min-width:0}
+.hotelTripArt318 .hotelTripText235 .hotelTripPricePanel318 .hotelTripPrice235{font-size:24px!important;color:#e2c594!important;line-height:1.15}
+.hotelTripArt318 .hotelTripText235 .hotelTripPricePanel318 .hotelTripBasis235{font-size:11px!important;color:#fff!important;line-height:1.35}
+.hotelProgramNumber318{display:block;text-align:center;font-size:12px;color:var(--muted);margin:0 0 4px}
+
+.hotelTripArt318>.hotelTripPhoto318{position:absolute;inset:0 auto 0 0;width:59%;height:100%;display:flex;align-items:center;justify-content:center;z-index:-1;overflow:hidden}
+.hotelTripArt318 .hotelTripPhoto318>.hotelTripImage235{position:static!important;inset:auto!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;z-index:auto!important;object-fit:contain!important}

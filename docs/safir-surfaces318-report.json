@@ -1,0 +1,55 @@
+{
+  "build": 318,
+  "baseline": 317,
+  "ordinaryHotelProfileAudit": {
+    "profiles": 134,
+    "cards": 730,
+    "uniquePrograms": 368,
+    "empty": 22,
+    "failures": []
+  },
+  "beforeDuplicatesPerCombo": 17,
+  "afterDuplicatesPerCombo": 0,
+  "hotelProfileLayoutCombinations": 4,
+  "featuredRails": {
+    "discoverRail101": {
+      "count": 12,
+      "bad": []
+    },
+    "home134Lowest": {
+      "count": 1,
+      "bad": []
+    },
+    "home134Newest": {
+      "count": 6,
+      "bad": []
+    },
+    "home134Install": {
+      "count": 4,
+      "bad": []
+    }
+  },
+  "archiveCount": 24,
+  "archiveMissingImage": 1,
+  "fade": {
+    "combos": 6,
+    "aspectRatios": [
+      "portrait",
+      "landscape",
+      "square"
+    ],
+    "surfaces": [
+      "catalogue/detail-shared",
+      "guide",
+      "domestic",
+      "archive",
+      "hotel"
+    ],
+    "oldRightAlpha": 214,
+    "newRightAlpha": 114,
+    "centerAlpha": 255,
+    "sourcePhotosEdited": 0
+  },
+  "ownerInquiryCases": 6,
+  "scope": "Public card presentation only. No programme records/prices, hotel media or adviser logic changed. Native-device and static/share artwork not covered by this release."
+}
