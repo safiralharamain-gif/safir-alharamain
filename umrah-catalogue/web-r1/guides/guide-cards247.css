@@ -62,3 +62,10 @@ html.safirServiceTheme207 body #current-list .safirGuideTrip247[data-tone247],ht
 
 #current-list .guideTripShare247{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
 #current-list .guideShareLabel311{font:700 10px/1.05 Shamel,Arial,sans-serif;color:inherit}
+
+/* R316: two equally sized actions, same existing site booking preview. */
+.guideTripActions316{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0}
+#current-list .guideTripActions316 .guideTripOpen247{display:flex;align-items:center;justify-content:center;min-height:44px;padding:5px 2px;min-width:0;white-space:normal;background:#202b2b;color:#fff;border:1px solid #202b2b;font-weight:700}
+#current-list .guideTripActions316 .guideTripAsk316{background:#fffdfa;color:#795b2c;border-color:#b48c4a}
+:is(.darkType,[data-theme="dark"]) #current-list .guideTripActions316 .guideTripOpen247{background:#e2c594;color:#202b2b;border-color:#e2c594}
+:is(.darkType,[data-theme="dark"]) #current-list .guideTripActions316 .guideTripAsk316{background:#353d3b;color:#f7f2e9;border-color:#b48c4a}

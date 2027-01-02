@@ -68,7 +68,7 @@ function render({o,v,firm,root,date,fresh,valid,stale,changed,allowImage,revisio
  if(changed)body.append(node('small','فيه تحديث في بيانات العرض'));
  body.append(node('small',caution.join(' · '),'guideTripCaution247'));
  const note=node('details',null,'guideTripSource247');note.append(node('summary','مصدر الإعلان'),node('p',(v.source||'الكتالوج العام')+(v.verified?' · تاريخ مراجعة المصدر: '+v.verified:'')),node('p','ده تاريخ مراجعة الإعلان، مش تأكيد حجز المقعد. الصورة توضيحية للعمرة.'));body.append(note);
- const link=node('a','باقي تفاصيل الرحلة والاستفسار','guideTripOpen247');link.href=target.href;link.addEventListener('click',guard);body.append(link);
+ const pair=node('div',null,'guideTripActions316'),link=node('a','باقي التفاصيل','guideTripOpen247'),ask=node('a','استفسر','guideTripOpen247 guideTripAsk316'),inquiry=new URL(target.href);inquiry.searchParams.set('room','0');inquiry.searchParams.set('ask','1');link.href=target.href;ask.href=inquiry.href;ask.setAttribute('aria-label','استفسر عن الرحلة');for(const a of [link,ask])a.addEventListener('click',guard);pair.append(link,ask);body.append(pair);
  const feedback=node('small',null,'guideTripFeedback247');feedback.setAttribute('role','status');body.append(feedback);a.append(body);return a;
 }
 W.SafirGuideCards247=Object.freeze({render,photo});

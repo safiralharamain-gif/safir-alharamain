@@ -1,0 +1,39 @@
+{
+  "build": 316,
+  "baseline": 315,
+  "combinationsBefore": 30,
+  "combinationsAfter": 30,
+  "minimumCTAPixels": [
+    116.5,
+    44
+  ],
+  "routes": {
+    "catalogue": 6,
+    "domestic": 6,
+    "hotel": 6,
+    "umrah-from-cairo": 6,
+    "hamsa-half-year-qasr-alolayan": 1,
+    "umrah-15-days": 1,
+    "umrah-from-alexandria": 1,
+    "umrah-installments": 1,
+    "umrah-ramadan": 1,
+    "umrah-shaaban": 1
+  },
+  "beforeIssues": [
+    "guides had combined detail/inquiry link",
+    "hotel profile program detail and inquiry were stacked",
+    "fallback showed quick glance and vertically separated CTAs"
+  ],
+  "guideDirectPreviewCases": 12,
+  "additionalHotelProfiles": 4,
+  "invalidOrNoAskCases": 12,
+  "validExplicitPreviewCases": 2,
+  "fallbackCases": 2,
+  "pins": {
+    "hotels": 135,
+    "guides": 7
+  },
+  "visualCheck": "390px day/night, dark primary override fixed",
+  "regression": "Seven existing scenarios; guide sharing exact image + text tested separately",
+  "scope": "Local browser with exact checkout data; no sends, reservations, private reads, or real Android device."
+}

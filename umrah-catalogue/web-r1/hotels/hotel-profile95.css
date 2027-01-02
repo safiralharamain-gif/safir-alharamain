@@ -74,3 +74,17 @@
 .hotelTripTitle235{font-size:17px!important;font-weight:700!important;line-height:1.3!important}
 .hotelTripPrice235{font-size:24px!important;color:#795b2c!important}
 .hotelTripBasis235{font-size:11px!important;color:#3f423b!important}
+
+/* R316: hotel programme CTA row; expanding the native inquiry gets full card width. */
+.hotelTripActions316{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;align-items:stretch;margin-top:auto;min-width:0}
+.program-card .hotelTripActions316>.trip-link{margin:0!important;min-width:0;min-height:44px;padding:5px 2px;background:#202b2b;color:#fff;border:1px solid #202b2b;font:700 13px/1.35 Shamel,Arial,sans-serif}
+.hotelTripActions316>.hotelInquiry122{min-width:0;margin:0;padding:0;border:0}
+.hotelTripActions316>.hotelInquiry122>summary{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:5px 2px;border:1px solid #b48c4a;border-radius:11px;color:#795b2c;background:#fffdfa;list-style:none;text-align:center;font:700 13px/1.35 Shamel,Arial,sans-serif}
+.hotelTripActions316>.hotelInquiry122>summary::-webkit-details-marker{display:none}
+.hotelTripActions316>.hotelInquiry122>summary:focus-visible{outline:3px solid #795b2c;outline-offset:2px}
+.hotelTripActions316.hotelInquiryOpen316>.hotelInquiry122{grid-column:1/-1}
+.hotelTripActions316.hotelInquiryOpen316>.trip-link{grid-column:1/-1}
+:is(.darkType,[data-theme="dark"]) .program-card .hotelTripActions316>.trip-link{background:#e2c594;color:#202b2b;border-color:#e2c594}
+:is(.darkType,[data-theme="dark"]) .hotelTripActions316>.hotelInquiry122>summary{background:#353d3b;color:#f7f2e9}
+
+html:is(.darkType,[data-safir-theme218=dark],:has(body.darkType)) body .program-card .hotelTripActions316>a.trip-link{background:#e2c594!important;color:#202b2b!important;border-color:#e2c594!important}

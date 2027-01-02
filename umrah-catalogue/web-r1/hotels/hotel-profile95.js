@@ -372,7 +372,7 @@ function hotelContacts180(){
  return businessLoading180;
 }
 function hotelInquiry122(o,r,m,url,firm){
- const details=el('details','hotelInquiry122'),summary=el('summary','','اسأل عن تفاصيل الفندق');details.append(summary);
+ const details=el('details','hotelInquiry122'),summary=el('summary','','استفسر');summary.setAttribute('aria-label','استفسر عن الفندق للبرنامج');details.append(summary);
  details.addEventListener('toggle',()=>{if(!details.open||details.querySelector('textarea'))return;
   if(!live()||Number($('room').value)!==r){details.append(el('p','notice','حدّث البرنامج واختيار التسكين قبل تجهيز الاستفسار.'));return}
   const title=safe(m?.label)||safe(D.querySelector('h1')?.textContent)||'الفندق',draft=el('textarea','hotelInquiryDraft122');draft.readOnly=true;draft.rows=8;draft.setAttribute('aria-label','مسودة استفسار الفندق');
@@ -405,7 +405,7 @@ function render(){
  const art235=hotelTripArt235(o,r,price);if(art235)card.prepend(art235);else{const v=el('div','price',price);if(price!=='السعر عند الطلب')v.append(el('small','',' / للفرد'));card.append(v);}
  const warning=note(o);if(warning)card.append(el('p','caution',warning));if(ambiguousHotel(m)&&!m.conditional)card.append(el('p','caution','الاسم في إعلان الرحلة مختلف قليلًا؛ تأكد من أنه الفندق نفسه قبل الحجز.'));if(m?.conditional||[o.hotel,o.madina].some(s=>/\s(?:أو|او)\s|\/|ما يماثله|راجع التسكين/.test(String(s||''))))card.append(el('p','caution','الفندق مذكور ضمن بدائل الإقامة؛ التسكين النهائي حسب تأكيد الشركة.'));
  card.append(el('p','terms',o.installments===true?'تقسيط معلن؛ الشروط حسب التأكيد.':'تقسيط غير معلن'));
- const a=el('a','trip-link','تفاصيل الرحلة');const url=new URL(ROOT);url.searchParams.set('trip',o.id);url.searchParams.set('room',String(r));a.href=url.href;const inquiry=hotelInquiry122(o,r,m,url,firm.label);card.append(a,inquiry);frag.append(card)}
+ const a=el('a','trip-link','باقي التفاصيل');const url=new URL(ROOT);url.searchParams.set('trip',o.id);url.searchParams.set('room',String(r));a.href=url.href;const inquiry=hotelInquiry122(o,r,m,url,firm.label),actions=el('div','hotelTripActions316');inquiry.addEventListener('toggle',()=>actions.classList.toggle('hotelInquiryOpen316',inquiry.open));actions.append(a,inquiry);card.append(actions);frag.append(card)}
  if(!list.length)frag.append(el('p','notice','لا توجد برامج مطابقة للاختيارات دي حاليًا. جرّب تغيير الشركة أو نوع السعر.'));
  $('list').replaceChildren(frag);
  if(focused&&!contextOpened185){const inquiry=$('list').querySelector('[data-trip-context185="1"] .hotelInquiry122');if(inquiry){contextOpened185=true;inquiry.open=true}}
