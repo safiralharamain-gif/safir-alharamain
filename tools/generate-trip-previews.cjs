@@ -98,19 +98,30 @@ function legacyPreviewPage(o,old,current){
  if(!next.includes('content="'+legacy+'"')||!next.includes('href="'+legacy+'"')||!next.includes(script[1])||!next.includes('name="robots" content="noindex,follow"'))throw Error('Legacy generation failed '+o.id);
  return next;
 }
+// New programme IDs also need the long public link used by the existing
+// share fallback. Reuse the reviewed legacy redirect and metadata policy,
+// never create a second routing implementation or overwrite prior pages.
+function missingLegacyPage(root,o,current,fs,path){
+ if(!o||!ID.test(o.id))throw Error('Invalid missing legacy programme');
+ const templateId='alex415_101_0',template=path.resolve(root,'umrah-catalogue/web-r1/trip/'+templateId+'/index.html');
+ if(!fs.existsSync(template))return null;
+ const old=fs.readFileSync(template,'utf8');
+ if(!old.includes('name="safir-preview-id" content="'+templateId+'"'))throw Error('Legacy template identity mismatch');
+ return legacyPreviewPage(o,old.split(templateId).join(o.id),current);
+}
 function appendLegacyPages(root,feed,out,fs,path){
  let count=0;
  for(const o of feed.offers){
   const entry=out.map[o.id];if(!entry)continue;
   const name='umrah-catalogue/web-r1/trip/'+o.id+'/index.html',dest=path.resolve(root,name);
-  if(!fs.existsSync(dest))continue;
   const current=out.pages['p/'+entry[0]+'/index.html'];
-  out.pages[name]=legacyPreviewPage(o,fs.readFileSync(dest,'utf8'),current);count++;
+  const page=fs.existsSync(dest)?legacyPreviewPage(o,fs.readFileSync(dest,'utf8'),current):missingLegacyPage(root,o,current,fs,path);
+  if(page){out.pages[name]=page;count++;}
  }
  return count;
 }
 function parseFeed(input){if(input.trimStart().startsWith('{'))return JSON.parse(input);const first=input.match(/^const bundledFeed=(.+?);\s*(?:\r?\n|$)/);if(!first)throw Error('Expected JSON public feed or the exact bundledFeed data.js declaration');return JSON.parse(first[1])}
-if(typeof module!=='undefined')module.exports={generate,parseFeed,identityPin,pricePin,shortRef,metadata,legacyPreviewPage,appendLegacyPages};
+if(typeof module!=='undefined')module.exports={generate,parseFeed,identityPin,pricePin,shortRef,metadata,legacyPreviewPage,missingLegacyPage,appendLegacyPages};
 if(typeof require==='function'&&require.main===module){
  const fs=require('node:fs'),path=require('node:path'),args=process.argv.slice(2),value=k=>args[args.indexOf(k)+1];
  if(!args.includes('--feed')||!args.includes('--root'))throw Error('Use node tools/generate-trip-previews.cjs --feed <public-data.js-or-verified-public-feed.json> --root <repo> [--write]');
