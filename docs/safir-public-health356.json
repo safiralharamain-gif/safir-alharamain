@@ -1,0 +1,583 @@
+{
+  "schema": 1,
+  "build": 356,
+  "revision": "279a17f7880555019716caa233b1e6cc2ce216f40610f88374fe37a21fefe7a2",
+  "checked_utc": "2027-01-02T10:10:23.281424+00:00",
+  "scope": "public checkout; external resources excluded; no user data, real account or network writes; browser metrics local fixture samples only",
+  "static": {
+    "html_documents": 1042,
+    "css_files": 95,
+    "links": 5407,
+    "assets": 8793,
+    "css_assets": 46,
+    "versions": {
+      "244": 1,
+      "303": 1,
+      "312": 2,
+      "319": 10,
+      "321": 19,
+      "323": 150,
+      "333": 1,
+      "353": 37,
+      "354": 9,
+      "356": 1
+    }
+  },
+  "browser_samples": [
+    {
+      "path": "/umrah-catalogue/web-r1/",
+      "viewport": 390,
+      "lcp_ms": 2600,
+      "cls": 0.2344,
+      "elements": 2078,
+      "images": 46,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/ [sample-trip]",
+      "viewport": 390,
+      "lcp_ms": 2200,
+      "cls": 0.2311,
+      "elements": 1326,
+      "images": 17,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/guides/",
+      "viewport": 390,
+      "lcp_ms": 280,
+      "cls": 0.0502,
+      "elements": 215,
+      "images": 1,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/guides/umrah-installments/",
+      "viewport": 390,
+      "lcp_ms": 236,
+      "cls": 0.0121,
+      "elements": 333,
+      "images": 5,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/hotels/",
+      "viewport": 390,
+      "lcp_ms": 444,
+      "cls": 0.0187,
+      "elements": 2817,
+      "images": 141,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/hajj.html",
+      "viewport": 390,
+      "lcp_ms": 220,
+      "cls": 0.176,
+      "elements": 413,
+      "images": 4,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/travel.html",
+      "viewport": 390,
+      "lcp_ms": 708,
+      "cls": 0.3886,
+      "elements": 3304,
+      "images": 52,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/store.html",
+      "viewport": 390,
+      "lcp_ms": 380,
+      "cls": 1.0258,
+      "elements": 841,
+      "images": 2,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/flights.html",
+      "viewport": 390,
+      "lcp_ms": 464,
+      "cls": 0.3922,
+      "elements": 412,
+      "images": 4,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/transport.html",
+      "viewport": 390,
+      "lcp_ms": 552,
+      "cls": 0.4656,
+      "elements": 413,
+      "images": 7,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/contact.html",
+      "viewport": 390,
+      "lcp_ms": 256,
+      "cls": 0.6129,
+      "elements": 348,
+      "images": 16,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/company-login.html",
+      "viewport": 390,
+      "lcp_ms": 256,
+      "cls": 0.411,
+      "elements": 207,
+      "images": 1,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/affiliate.html",
+      "viewport": 390,
+      "lcp_ms": 288,
+      "cls": 0.4625,
+      "elements": 367,
+      "images": 2,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/",
+      "viewport": 1440,
+      "lcp_ms": 2836,
+      "cls": 0.7586,
+      "elements": 3902,
+      "images": 65,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/ [sample-trip]",
+      "viewport": 1440,
+      "lcp_ms": 2012,
+      "cls": 0.59,
+      "elements": 1357,
+      "images": 18,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/guides/",
+      "viewport": 1440,
+      "lcp_ms": 316,
+      "cls": 0.0124,
+      "elements": 215,
+      "images": 1,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/guides/umrah-installments/",
+      "viewport": 1440,
+      "lcp_ms": 280,
+      "cls": 0.0131,
+      "elements": 333,
+      "images": 5,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/hotels/",
+      "viewport": 1440,
+      "lcp_ms": 392,
+      "cls": 0.04,
+      "elements": 2817,
+      "images": 141,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/hajj.html",
+      "viewport": 1440,
+      "lcp_ms": 880,
+      "cls": 0.065,
+      "elements": 413,
+      "images": 4,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/travel.html",
+      "viewport": 1440,
+      "lcp_ms": 1736,
+      "cls": 0.1933,
+      "elements": 3327,
+      "images": 55,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/store.html",
+      "viewport": 1440,
+      "lcp_ms": 704,
+      "cls": 0.6271,
+      "elements": 844,
+      "images": 2,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/flights.html",
+      "viewport": 1440,
+      "lcp_ms": 456,
+      "cls": 0.1456,
+      "elements": 412,
+      "images": 4,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/transport.html",
+      "viewport": 1440,
+      "lcp_ms": 444,
+      "cls": 0.1622,
+      "elements": 413,
+      "images": 7,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/contact.html",
+      "viewport": 1440,
+      "lcp_ms": 232,
+      "cls": 0.5131,
+      "elements": 348,
+      "images": 16,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/company-login.html",
+      "viewport": 1440,
+      "lcp_ms": 224,
+      "cls": 0.141,
+      "elements": 207,
+      "images": 1,
+      "startup": "ok"
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/affiliate.html",
+      "viewport": 1440,
+      "lcp_ms": 340,
+      "cls": 0.1789,
+      "elements": 367,
+      "images": 2,
+      "startup": "ok"
+    }
+  ],
+  "live_samples": [
+    {
+      "path": "/umrah-catalogue/web-r1/",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 508133,
+      "elapsed_ms": 1777
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/site-live.json",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 103,
+      "elapsed_ms": 1573
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/data.js",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 539017,
+      "elapsed_ms": 1576
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/guides/",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 19018,
+      "elapsed_ms": 1769
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/guides/umrah-installments/",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 14262,
+      "elapsed_ms": 2182
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/hotels/",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 276585,
+      "elapsed_ms": 2179
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/hajj.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 13886,
+      "elapsed_ms": 1944
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/travel.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 205547,
+      "elapsed_ms": 2110
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/store.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 10586,
+      "elapsed_ms": 2202
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/flights.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 13117,
+      "elapsed_ms": 2112
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/transport.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 13423,
+      "elapsed_ms": 2146
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/contact.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 12857,
+      "elapsed_ms": 2026
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/company-login.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 7558,
+      "elapsed_ms": 2057
+    },
+    {
+      "path": "/umrah-catalogue/web-r1/services/affiliate.html",
+      "status": 200,
+      "exact_local": true,
+      "bytes": 14608,
+      "elapsed_ms": 2068
+    }
+  ],
+  "issues": [
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/ @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/ @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/ [sample-trip] @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/ [sample-trip]"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/ [sample-trip] @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/ [sample-trip]"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/affiliate.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/affiliate.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/affiliate.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/affiliate.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/company-login.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/company-login.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/company-login.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/company-login.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/contact.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/contact.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/contact.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/contact.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/flights.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/flights.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/flights.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/flights.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/hajj.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/hajj.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/store.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/store.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/store.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/store.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/transport.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/transport.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/transport.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/transport.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/travel.html @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/travel.html"
+      ]
+    },
+    {
+      "kind": "lab_cls_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/services/travel.html @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/services/travel.html"
+      ]
+    },
+    {
+      "kind": "lab_lcp_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/ @1440",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/"
+      ]
+    },
+    {
+      "kind": "lab_lcp_over_budget",
+      "severity": "lab_warning",
+      "target": "/umrah-catalogue/web-r1/ @390",
+      "occurrences": 1,
+      "consecutive_checks": 1,
+      "source_pages": [
+        "/umrah-catalogue/web-r1/"
+      ]
+    }
+  ],
+  "live_checked_utc": "2027-01-02T10:10:39.874127+00:00",
+  "summary": {
+    "static_missing": 0,
+    "browser_errors": 0,
+    "live_exact": 14,
+    "lab_warning_count": 21,
+    "admin_integration": "not deployed; private role-scoped admin hosting remains blocked",
+    "how_to_run": "python tools/safir-public-health357.py --out /tmp/safir-health.json --chrome /path/to/chromium; optional --live and --previous /path/to/prior.json. No status claims regarding third-party embeds or actual member accounts."
+  }
+}
