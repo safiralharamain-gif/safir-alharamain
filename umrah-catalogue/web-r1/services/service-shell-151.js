@@ -78,7 +78,7 @@
   }
   // Native mode already hides the web header navigation and owns its bottom bar.
   // Place the switch outside the header so both web and app can use it.
-  const first=document.querySelector('main.wrap > .sf234Frame[data-initial345]');(first&&!document.documentElement.classList.contains('safirService43')?first:header).after(switcher);
+  const first=document.querySelector('main.wrap > .sf234Frame[data-initial345],main.wrap > section.hero[data-initial358]');(first&&!document.documentElement.classList.contains('safirService43')?first:header).after(switcher);
 })();
 
 /* R190: unified selection shortcuts, without merging incompatible service data.
@@ -142,7 +142,7 @@
     strip.append(group)
   }
   const note=D.createElement('span');note.className='safirSelectionNote190';note.textContent='كل نوع له مقارنة مستقلة؛ اطلع على اختياراتك المحفوظة.';strip.append(note);
-  const first=D.querySelector('main.wrap > .sf234Frame[data-initial345]');(first&&!D.documentElement.classList.contains('safirService43')?first:(service||main)).after(strip);
+  const first=D.querySelector('main.wrap > .sf234Frame[data-initial345],main.wrap > section.hero[data-initial358]');(first&&!D.documentElement.classList.contains('safirService43')?first:(service||main)).after(strip);
   function update(){
     const c=counts();
     for(const {a,b,type,mode,label,labelText} of links){

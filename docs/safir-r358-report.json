@@ -1,0 +1,585 @@
+{
+  "release": 358,
+  "parent": "af30828ccaeb45eb5e77ab04e8e985eba9916a45",
+  "status": "tested candidate; pending live verification",
+  "ids": [
+    "SF-0104",
+    "SF-0119",
+    "SF-0327"
+  ],
+  "total": 333,
+  "counts": {
+    "E": 112,
+    "U": 0,
+    "P": 143,
+    "N": 59,
+    "B": 19,
+    "R": 0
+  },
+  "open": 221,
+  "change": "Exact existing first-frame markup for transport/flights, contact original hero and image, static trust, pre-apply existing parity CSS, move secondary nav below hero on marked web pages only. No service data or prices changed.",
+  "paired_cases": [
+    {
+      "service": "transport",
+      "width": 320,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.528,
+      "cls_after": 0.2546,
+      "hero_geometry_before": [
+        14,
+        198.46875,
+        292,
+        302.390625
+      ],
+      "hero_geometry_after": [
+        14,
+        133.28125,
+        292,
+        302.390625
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "transport",
+      "width": 390,
+      "dark": true,
+      "native_simulated": false,
+      "cls_before": 0.4229,
+      "cls_after": 0.1703,
+      "hero_geometry_before": [
+        14,
+        200.46875,
+        362,
+        341.546875
+      ],
+      "hero_geometry_after": [
+        14,
+        135.28125,
+        362,
+        341.546875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "transport",
+      "width": 768,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.3454,
+      "cls_after": 0.1835,
+      "hero_geometry_before": [
+        24,
+        180.140625,
+        720,
+        243.59375
+      ],
+      "hero_geometry_after": [
+        24,
+        128.140625,
+        720,
+        243.59375
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "transport",
+      "width": 1440,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.1625,
+      "cls_after": 0.0736,
+      "hero_geometry_before": [
+        130,
+        196.140625,
+        1180,
+        308.59375
+      ],
+      "hero_geometry_after": [
+        130,
+        144.140625,
+        1180,
+        308.59375
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "transport",
+      "width": 390,
+      "dark": false,
+      "native_simulated": true,
+      "cls_before": 0.3218,
+      "cls_after": 0.3906,
+      "hero_geometry_before": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ],
+      "hero_geometry_after": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "flights",
+      "width": 320,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.4731,
+      "cls_after": 0.2608,
+      "hero_geometry_before": [
+        14,
+        198.46875,
+        292,
+        302.390625
+      ],
+      "hero_geometry_after": [
+        14,
+        133.28125,
+        292,
+        302.390625
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "flights",
+      "width": 390,
+      "dark": true,
+      "native_simulated": false,
+      "cls_before": 0.5131,
+      "cls_after": 0.1762,
+      "hero_geometry_before": [
+        14,
+        200.46875,
+        362,
+        341.546875
+      ],
+      "hero_geometry_after": [
+        14,
+        135.28125,
+        362,
+        341.546875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "flights",
+      "width": 768,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.3477,
+      "cls_after": 0.1944,
+      "hero_geometry_before": [
+        24,
+        180.140625,
+        720,
+        243.59375
+      ],
+      "hero_geometry_after": [
+        24,
+        128.140625,
+        720,
+        243.59375
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "flights",
+      "width": 1440,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.1499,
+      "cls_after": 0.0755,
+      "hero_geometry_before": [
+        130,
+        196.140625,
+        1180,
+        308.59375
+      ],
+      "hero_geometry_after": [
+        130,
+        144.140625,
+        1180,
+        308.59375
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "flights",
+      "width": 390,
+      "dark": false,
+      "native_simulated": true,
+      "cls_before": 0.3168,
+      "cls_after": 0.4412,
+      "hero_geometry_before": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ],
+      "hero_geometry_after": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 2,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "contact",
+      "width": 320,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 1.2319,
+      "cls_after": 0.4202,
+      "hero_geometry_before": [
+        14,
+        198.46875,
+        292,
+        378.875
+      ],
+      "hero_geometry_after": [
+        14,
+        133.28125,
+        292,
+        378.875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 14,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "contact",
+      "width": 390,
+      "dark": true,
+      "native_simulated": false,
+      "cls_before": 0.6442,
+      "cls_after": 0.2684,
+      "hero_geometry_before": [
+        14,
+        200.46875,
+        362,
+        293.875
+      ],
+      "hero_geometry_after": [
+        14,
+        135.28125,
+        362,
+        293.875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 14,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "contact",
+      "width": 768,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 1.1128,
+      "cls_after": 0.6275,
+      "hero_geometry_before": [
+        24,
+        180.140625,
+        720,
+        220.71875
+      ],
+      "hero_geometry_after": [
+        24,
+        128.140625,
+        720,
+        220.71875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 14,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "contact",
+      "width": 1440,
+      "dark": false,
+      "native_simulated": false,
+      "cls_before": 0.4725,
+      "cls_after": 0.2447,
+      "hero_geometry_before": [
+        130,
+        196.140625,
+        1180,
+        296
+      ],
+      "hero_geometry_after": [
+        130,
+        144.140625,
+        1180,
+        296
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 14,
+      "navigation_links_exact": 15
+    },
+    {
+      "service": "contact",
+      "width": 390,
+      "dark": false,
+      "native_simulated": true,
+      "cls_before": 1.1576,
+      "cls_after": 1.0882,
+      "hero_geometry_before": [
+        14,
+        259.46875,
+        362,
+        293.875
+      ],
+      "hero_geometry_after": [
+        14,
+        259.46875,
+        362,
+        293.875
+      ],
+      "form_fields_exact": true,
+      "contact_links_exact": 11,
+      "navigation_links_exact": 15
+    }
+  ],
+  "early_cases": [
+    {
+      "service": "transport",
+      "width": 320,
+      "dark": false,
+      "early_geometry": [
+        14,
+        133.28125,
+        292,
+        302.390625
+      ],
+      "hydrated_geometry": [
+        14,
+        133.28125,
+        292,
+        302.390625
+      ]
+    },
+    {
+      "service": "transport",
+      "width": 390,
+      "dark": true,
+      "early_geometry": [
+        14,
+        135.28125,
+        362,
+        341.546875
+      ],
+      "hydrated_geometry": [
+        14,
+        135.28125,
+        362,
+        341.546875
+      ]
+    },
+    {
+      "service": "transport",
+      "width": 768,
+      "dark": false,
+      "early_geometry": [
+        24,
+        128.140625,
+        720,
+        243.59375
+      ],
+      "hydrated_geometry": [
+        24,
+        128.140625,
+        720,
+        243.59375
+      ]
+    },
+    {
+      "service": "transport",
+      "width": 1440,
+      "dark": false,
+      "early_geometry": [
+        130,
+        144.140625,
+        1180,
+        308.59375
+      ],
+      "hydrated_geometry": [
+        130,
+        144.140625,
+        1180,
+        308.59375
+      ]
+    },
+    {
+      "service": "flights",
+      "width": 320,
+      "dark": false,
+      "early_geometry": [
+        14,
+        133.28125,
+        292,
+        302.390625
+      ],
+      "hydrated_geometry": [
+        14,
+        133.28125,
+        292,
+        302.390625
+      ]
+    },
+    {
+      "service": "flights",
+      "width": 390,
+      "dark": true,
+      "early_geometry": [
+        14,
+        135.28125,
+        362,
+        341.546875
+      ],
+      "hydrated_geometry": [
+        14,
+        135.28125,
+        362,
+        341.546875
+      ]
+    },
+    {
+      "service": "flights",
+      "width": 768,
+      "dark": false,
+      "early_geometry": [
+        24,
+        128.140625,
+        720,
+        243.59375
+      ],
+      "hydrated_geometry": [
+        24,
+        128.140625,
+        720,
+        243.59375
+      ]
+    },
+    {
+      "service": "flights",
+      "width": 1440,
+      "dark": false,
+      "early_geometry": [
+        130,
+        144.140625,
+        1180,
+        308.59375
+      ],
+      "hydrated_geometry": [
+        130,
+        144.140625,
+        1180,
+        308.59375
+      ]
+    }
+  ],
+  "native_repeat_flights": [
+    {
+      "before": true,
+      "cls": 0.4203,
+      "geometry": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ]
+    },
+    {
+      "before": false,
+      "cls": 0.4303,
+      "geometry": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ]
+    },
+    {
+      "before": false,
+      "cls": 0.4437,
+      "geometry": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ]
+    },
+    {
+      "before": true,
+      "cls": 0.4208,
+      "geometry": [
+        14,
+        259.46875,
+        362,
+        341.546875
+      ]
+    }
+  ],
+  "packing_existing": [
+    {
+      "w": 390,
+      "dark": false,
+      "links": [
+        "t03",
+        "i01",
+        "i02",
+        "i03",
+        "t02",
+        "i04"
+      ],
+      "items": 12,
+      "cart": "0",
+      "duplicate_rejected": true
+    },
+    {
+      "w": 1440,
+      "dark": true,
+      "links": [
+        "t03",
+        "i01",
+        "i02",
+        "i03",
+        "t02",
+        "i04"
+      ],
+      "items": 12,
+      "cart": "0",
+      "duplicate_rejected": true
+    }
+  ],
+  "form_and_share_actions": "390 dark and 1440 light for all 3 services; form preview generated, no submit/send; existing 1600×840 share preview successfully closed; flight one-way/return tested; exact form fields/options, contact links and nav before/after",
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "limitations": "Local fixture only. Native UA geometry/form/nav retained, synthetic CLS shifts vary; no physical Android or field CWV guarantee. Advisor deferred.",
+  "regression": "cards, rooms, search, compare, domestic, share, release restore",
+  "next": "public catalogue safe read-only SF-0132 or remaining service layout; adviser last"
+}
