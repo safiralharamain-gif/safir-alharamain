@@ -2,7 +2,7 @@
 const ROOT=new URL('../../../',import.meta.url), SNAP=new URL('catalogue.json',import.meta.url);
 const DATA=new URL('data.js',ROOT), LEDGER=new URL('program-number-ledger206.js',ROOT);
 const CONTROL=new URL('https://firestore.googleapis.com/v1/projects/safir-accounts/databases/(default)/documents/controlManifest/current');
-const SNAP_SHA='bb874b09b4924a813ce8993fabd86c95608e6ccdb802fe2664be42991ba78811';
+const SNAP_SHA='e76ae4c472bdc60c50b737701e6398a3e2d519cfc390a81f4efe5af8b7a75bed';
 const MAX=2_000_000, ID=/^[A-Za-z0-9_-]{1,120}$/, SHA=/^[a-f0-9]{64}$/, DAY=/^\d{4}-\d{2}-\d{2}$/;
 const fail=()=>{throw new Error('SAFIR_CATALOGUE_NOT_CURRENT')};
 function exact(o,keys){return o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length===keys.length&&keys.every(k=>Object.hasOwn(o,k))}

@@ -7,7 +7,7 @@ silent stale copies. Never inline data.js, modules, async/defer scripts, credent
 or code that uses script src/currentScript/document.write.
 """
 from pathlib import Path
-import argparse, hashlib, json, re, sys
+import argparse, hashlib, json, re, sys, subprocess
 BASE=Path(__file__).resolve().parents[1]
 def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
@@ -17,6 +17,7 @@ def main():
   version=re.search(r'<meta name="safir-site-build" content="(\d+)">',s)
   release=json.loads((root/'site-live.json').read_text())
   assert version and int(version[1])==release['build'], 'Main document build differs from global site-live.json: bump the main HTML even for guide/service-only releases'
+  subprocess.run(['node',str(BASE/'tools/safir-historical-prices360.cjs'),'--check'],check=True,stdout=subprocess.DEVNULL)
   snapshot=root/'api/v1/umrah/catalogue.json'
   if snapshot.is_file():
    pub=json.loads(snapshot.read_text())

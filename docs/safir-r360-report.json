@@ -1,0 +1,151 @@
+{
+  "release": 360,
+  "parent": "964387683efa18e7a8f53fa58c16eda1e0d62756",
+  "requirements": {
+    "total": 333,
+    "E": 112,
+    "P": 145,
+    "N": 57,
+    "B": 19,
+    "R": 0,
+    "moved": [
+      "SF-0131 N→P"
+    ]
+  },
+  "historical": {
+    "signedSnapshots": 4,
+    "sourceRecords": [
+      396,
+      396,
+      396,
+      396
+    ],
+    "issuedAtUTC": [
+      "2026-12-29T20:50:21.987Z",
+      "2026-12-30T04:54:09.051Z",
+      "2026-12-30T14:37:12.631Z",
+      "2026-12-30T23:36:08.147Z"
+    ],
+    "verifiedSignatureAndDigest": true,
+    "whole": {
+      "matched": 368,
+      "sameTerms": 368,
+      "knownRoomPairs": 1097,
+      "changedRoomPairs": 0,
+      "strictRoomPairs": 0,
+      "homogeneousGroups": 0
+    },
+    "intervals": [
+      {
+        "from": 1,
+        "to": 2,
+        "knownRoomPairs": 1133,
+        "changed": 0
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "knownRoomPairs": 1133,
+        "changed": 0
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "knownRoomPairs": 1097,
+        "changed": 0
+      }
+    ]
+  },
+  "tests": {
+    "sourceAndAggregation": 17,
+    "ui": [
+      {
+        "width": 320,
+        "dark": false,
+        "historyFacts": true,
+        "existingChart": true,
+        "navigation": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "dark": false,
+        "historyFacts": true,
+        "existingChart": true,
+        "navigation": true,
+        "errors": []
+      },
+      {
+        "width": 390,
+        "dark": true,
+        "historyFacts": true,
+        "existingChart": true,
+        "navigation": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "dark": false,
+        "historyFacts": true,
+        "existingChart": true,
+        "navigation": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "dark": true,
+        "historyFacts": true,
+        "existingChart": true,
+        "navigation": true,
+        "errors": []
+      }
+    ],
+    "publicApi": [
+      "normal320",
+      "normal390",
+      "normal1440",
+      "changed",
+      "race",
+      "offline",
+      "badData",
+      "badLedger",
+      "tampered",
+      "expired",
+      "downloadRace"
+    ],
+    "allPass": true,
+    "regression": {
+      "exitCode": 0,
+      "scenarios": [
+        "cards",
+        "rooms",
+        "search",
+        "compare",
+        "domestic",
+        "share",
+        "reload"
+      ],
+      "cards": 2952
+    },
+    "static": {
+      "html": 1043,
+      "css": 97,
+      "links": 5416,
+      "assets": 8804,
+      "cssAssets": 47,
+      "issues": 0
+    },
+    "startupGuard": true,
+    "packGuard": true,
+    "unchangedPublicPrograms": 369,
+    "installment": 4,
+    "unchangedDataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2"
+  },
+  "rollback": {
+    "library": "libfile_b80fe7e7e7108191ad7528055e2d65f6",
+    "sha256": "ac918978cdd6898e626121a6ba48339039fc6bb682169c92d37fcb9eedfa1ad7",
+    "restoreFiles": 9,
+    "removeFiles": 5
+  },
+  "limitations": "No continuously scheduled snapshots; strict sample absent; no physical Android test, actual booking, customer data write, financial/roles changes or adviser changes."
+}
