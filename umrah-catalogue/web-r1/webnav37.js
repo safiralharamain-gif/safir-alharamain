@@ -131,7 +131,7 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
 /* R77: titles follow the current public view; do not touch URL or OG metadata. */
 (()=>{'use strict';
  const HOME='سفير | برامج العمرة والخدمات السياحية',BRAND=' | سفير الحرمين',ROOT='https://safiralharamain.com/umrah-catalogue/web-r1/';
- const headKeys=['og:title','og:description','og:url','og:image','og:image:type','og:image:width','og:image:height','og:image:alt','twitter:title','twitter:description','twitter:image'];
+ const headKeys=['description','og:title','og:description','og:url','og:image','og:image:type','og:image:width','og:image:height','og:image:alt','twitter:title','twitter:description','twitter:image'];
  const attr=k=>k.startsWith('og:')?'property':'name',find=k=>document.querySelector('meta['+attr(k)+'="'+k+'"]'),orig=Object.fromEntries(headKeys.map(k=>[k,find(k)?.content??null]));
  const canon=document.querySelector('link[rel="canonical"]'),homeCanonical=canon?.href||ROOT;
  function set(k,v){let el=find(k);if(v==null){el?.remove();return}if(!el){el=document.createElement('meta');el.setAttribute(attr(k),k);document.head.append(el)}if(el.content!==v)el.content=v}
@@ -144,7 +144,7 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
   const pinned=window.SafirTripPreview204?.image?.(o),photo=window.SafirStableTripPhoto235?.(o),valid=typeof photo==='string'&&/^card-photos234\/\d{3}\.webp$/.test(photo);
   const hd=valid&&window.SafirCardPhotoHD253?.[photo],candidate=typeof hd==='string'&&/^card-photos253-hd\/\d{3}\.webp$/.test(hd)?hd:photo;
   const image=pinned||(valid?ROOT+candidate:orig['og:image']),type=pinned||!valid?'image/jpeg':'image/webp';
-  const values={'og:title':t,'og:description':desc,'og:url':window.SafirTripPreview204?.url?.(o)||url,'og:image':image,'og:image:type':type,'og:image:width':type==='image/jpeg'?'1200':null,'og:image:height':type==='image/jpeg'?'630':null,'og:image:alt':'عمرة مع سفير الحرمين','twitter:title':t,'twitter:description':desc,'twitter:image':image};
+  const values={'description':desc,'og:title':t,'og:description':desc,'og:url':window.SafirTripPreview204?.url?.(o)||url,'og:image':image,'og:image:type':type,'og:image:width':type==='image/jpeg'?'1200':null,'og:image:height':type==='image/jpeg'?'630':null,'og:image:alt':'عمرة مع سفير الحرمين','twitter:title':t,'twitter:description':desc,'twitter:image':image};
   for(const k of headKeys)set(k,values[k]??null)
  }
  function title(){if(typeof active==='undefined')return;let t=HOME;
