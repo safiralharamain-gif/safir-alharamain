@@ -404,7 +404,7 @@ window.drawBooking112=function(){
  function show(el){el.hidden=false;el.style.removeProperty('display')}
  function invalidate(){bookingClearReview126(b);preview.value='';hide(preview);hide(ready);ready.removeAttribute('href');hide(textOnly);textOnly.removeAttribute('href');hide(copy);hide(photo);photo.textContent='أعد تجهيز صورة الاستفسار';show(review)}
  function fieldId(el){return (el.dataset.field66||el.dataset.family81)+':'+(el.dataset.index81||'')}
- function errors(){return Object.values(x.bad)}
+ function errors(){return Object.values(x.bad).concat(trip81AgeIssue330(x.s)?[{msg:trip81AgeIssue330(x.s)}]:[])}
  function syncBackground(){b.selection=trip81Commit(o,x.s);b.room=x.s.r;if(active==='details'&&detail===o.id){const block=document.querySelector('#page .trip72Panel');if(block)block.outerHTML=trip72Panel(o);trip72RefreshThumb114(o,x.s);if(typeof share69Prepare==='function')share69Prepare();window.SafirDetail122?.refresh(o,x.s)}bookingRefreshFamily126(o,b,errors().length>0);if(!errors().length)bookingWarmImage274(b)}
  function edit(e){const el=e.target,key=el.dataset.field66||el.dataset.family81;if(!key)return;invalidate();const before=x.s,fid=fieldId(el),res=trip81Field(x.s,key,key==='fifth'?el.checked:el.value,Number(el.dataset.index81),!!el.validity?.badInput);
  if(res.msg){x.bad[fid]={msg:res.msg,val:el.value};trip81Error126(el,res.msg);status.textContent='';bookingRefreshFamily126(o,b,true);return}
@@ -420,7 +420,7 @@ window.drawBooking112=function(){
  review.addEventListener('click',()=>{if(window.SafirControl81&&!window.SafirControl81.fresh()){status.textContent=window.SafirControl81.staleNote();return}invalidate();if(errors().length){status.textContent='';panel.querySelector('[data-family-edit186]').open=true;trip81FocusError126(panel);return}if(!b.number){status.textContent='اختار رقم واتساب من فريقنا.';return}const now=activeBooking112(b.id);if(!now||b.snapshot!==snapshot115(now)){status.textContent='العرض اتغير؛ افتح تفاصيله من جديد.';return}const content=draft(b,now,x);if(content.length>3500){status.textContent='الرسالة طويلة؛ تواصل مع المكتب بالاتصال.';return}syncBackground();x.reviewed=content;bookingMarkReviewed126(b,content);preview.value=content;show(preview);trip81ResizePreview126(preview);status.textContent='بنجهّز الصورة والرسالة مع بعض. راجعهم وابعتهم بنفسك.';if(!bookingCanonicalWA126(b,content)){status.textContent='راجع العرض الحالي.';return}bookingTextAction186(b,textOnly,content);textOnly.textContent='افتح واتساب بالنص فقط لو لزم';show(photo);hide(review);bookingPhoto126(b,content,panel,status,ready,copy,photo,preview)});
  photo.addEventListener('click',()=>{const now=activeBooking112(b.id);if(!now||errors().length||!x.reviewed||draft(b,now,x)!==x.reviewed||!bookingCanonicalWA126(b,x.reviewed)){status.textContent='راجع الرسالة الأول.';return}bookingPhoto126(b,x.reviewed,panel,status,ready,copy,photo,preview)})
 };
-window.launchBooking112=function(){const b=booking112,x=b?.review66;if(!x||b.channel!=='wa')return launch();const o=activeBooking112(b.id);if(!o||!x.reviewed||Object.keys(x.bad).length||draft(b,o,x)!==x.reviewed)return notice('راجع الرسالة الأول.');return launch()};
+window.launchBooking112=function(){const b=booking112,x=b?.review66;if(!x||b.channel!=='wa')return launch();const o=activeBooking112(b.id);if(!o||!x.reviewed||Object.keys(x.bad).length||trip81AgeIssue330(x.s)||draft(b,o,x)!==x.reviewed)return notice('راجع الرسالة الأول.');return launch()};
 })();
 
 ;
