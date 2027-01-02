@@ -410,7 +410,7 @@ html.safirHomeV1 #serviceStrip139 .v1OtherServices summary{min-height:44px!impor
 .boot235Grid a{display:flex!important;position:relative;flex-direction:column;justify-content:center;align-items:center;gap:8px;min-height:100px;min-width:0;padding:8px 5px;text-decoration:none!important;color:#282c29!important;border:1px solid #d7c3a4;border-radius:15px;background:#fffefa;box-shadow:0 3px 12px #795b2c0d;font-size:14px;line-height:1.45;overflow-wrap:anywhere;transition:transform .2s ease,border-color .2s ease,background .2s ease}
 .boot235Grid a:hover{transform:translateY(-3px);border-color:#b48c4a;background:#fff8e8}
 .boot235Grid a:focus-visible{outline:3px solid #795b2c;outline-offset:3px}
-.boot235Grid svg{width:36px;height:36px;flex:none;color:#9b763c}
+.boot235Grid svg{width:44px;height:44px;flex:none;color:#9b763c}
 .boot235Grid b{color:inherit;font:inherit;font-weight:750}
 .boot235Progress{height:4px;max-width:220px;margin:18px auto 8px;background:#e8dac1;border-radius:8px;overflow:hidden}
 .boot235Progress:after{content:"";height:100%;width:45%;display:block;border-radius:8px;background:#b48c4a;animation:boot235Sweep 1.5s ease-in-out infinite}
@@ -418,7 +418,7 @@ html.safirHomeV1 #serviceStrip139 .v1OtherServices summary{min-height:44px!impor
 .boot235Panel .boot235Caption{font-size:12px;color:#65716f}
 .boot235Panel .boot235Caption a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#795b2c;text-decoration:underline;text-underline-offset:3px;font-weight:700}
 @media(max-width:800px){.boot235Grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.boot235Grid a{min-height:91px}.boot235Panel{padding:16px}}
-@media(max-width:470px){.boot235Panel{margin:8px auto;padding:12px 9px;border-radius:17px}.boot235Grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.boot235Grid a{min-height:80px;font-size:12px;gap:5px}.boot235Grid svg{width:30px;height:30px}.boot235Panel header{margin-bottom:12px!important}.boot235Panel p{font-size:13px}}
+@media(max-width:470px){.boot235Panel{margin:8px auto;padding:12px 9px;border-radius:17px}.boot235Grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.boot235Grid a{min-height:80px;font-size:12px;line-height:1.35;gap:4px;padding:6px 3px}.boot235Grid svg{width:38px;height:38px}.boot235Panel header{margin-bottom:12px!important}.boot235Panel p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.boot235Progress:after{animation:none;width:100%}.boot235Grid a{transition:none}}
 
 body:has(#portalBootR27) .ayahTrack51{display:none!important}body:has(#portalBootR27) .ayahStatic51{display:block!important}

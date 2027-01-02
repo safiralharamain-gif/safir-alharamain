@@ -1,0 +1,1341 @@
+{
+  "build": 320,
+  "requirement": "SF-0047",
+  "baselineBuild": 319,
+  "fixture": "Local Chromium, catalogue data.js delayed 3500 ms (controlled fixture, not a field LCP benchmark).",
+  "before": [
+    {
+      "width": 320,
+      "dark": false,
+      "chooserMs": 1064,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 90.78125
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 90.78125
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 90.78125
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "dark": true,
+      "chooserMs": 701,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 90.78125
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 90.78125
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 30,
+          "w": 86.65625,
+          "h": 90.78125
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 30,
+          "w": 86.671875,
+          "h": 90.78125
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dark": false,
+      "chooserMs": 547,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dark": true,
+      "chooserMs": 746,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 30,
+          "w": 110,
+          "h": 80
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dark": false,
+      "chooserMs": 441,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dark": true,
+      "chooserMs": 508,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 36,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 36,
+          "w": 138.5625,
+          "h": 100
+        }
+      ]
+    }
+  ],
+  "after": [
+    {
+      "width": 320,
+      "dark": false,
+      "chooserMs": 616,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 91.375
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 91.375
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 91.375
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "dark": true,
+      "chooserMs": 521,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 91.375
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 91.375
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 38,
+          "w": 86.65625,
+          "h": 91.375
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 38,
+          "w": 86.671875,
+          "h": 91.375
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dark": false,
+      "chooserMs": 494,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "dark": true,
+      "chooserMs": 413,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 38,
+          "w": 110,
+          "h": 80
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dark": false,
+      "chooserMs": 480,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "dark": true,
+      "chooserMs": 447,
+      "ready": false,
+      "entry": "chooser",
+      "overflow": false,
+      "icons": [
+        {
+          "text": "العمرة",
+          "href": "/umrah-catalogue/web-r1/?section=programs",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الحج",
+          "href": "/umrah-catalogue/web-r1/services/hajj.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الرحلات الداخلية",
+          "href": "/umrah-catalogue/web-r1/services/travel.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفنادق",
+          "href": "/umrah-catalogue/web-r1/services/hotels.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "الطيران",
+          "href": "/umrah-catalogue/web-r1/services/flights.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "النقل",
+          "href": "/umrah-catalogue/web-r1/services/transport.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "التأشيرات",
+          "href": "/umrah-catalogue/web-r1/services/visa.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "متجر سفير",
+          "href": "/umrah-catalogue/web-r1/services/store.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الفلل والمصيف",
+          "href": "/umrah-catalogue/web-r1/services/stay-preview.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "إهداء عمرة",
+          "href": "/umrah-catalogue/web-r1/services/gift.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "الباركود",
+          "href": "/umrah-catalogue/web-r1/services/barcode.html",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "صمّم رحلتك",
+          "href": "/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        },
+        {
+          "text": "شركات السياحة",
+          "href": "/umrah-catalogue/web-r1/?section=companies",
+          "icon": 44,
+          "w": 138.578125,
+          "h": 100
+        },
+        {
+          "text": "كل خدمات سفير",
+          "href": "/umrah-catalogue/web-r1/services/",
+          "icon": 44,
+          "w": 138.5625,
+          "h": 100
+        }
+      ]
+    }
+  ],
+  "allColdEntryRoutes": [
+    "الرحلات الداخلية",
+    "الحج",
+    "الطيران",
+    "الفنادق",
+    "النقل",
+    "التأشيرات",
+    "العمرة",
+    "متجر سفير",
+    "الفلل والمصيف",
+    "إهداء عمرة",
+    "الباركود",
+    "صمّم رحلتك",
+    "كل خدمات سفير",
+    "شركات السياحة",
+    "direct trip and same-session reload quiet"
+  ],
+  "routeFixture": "All 14 links plus direct trip and same-session reload quiet; no real submissions.",
+  "immutableDataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "physicalAndroid": "Not tested; tracked separately.",
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "status": "PASS",
+    "dataUnchanged": true,
+    "startupAndPacks": "PASS",
+    "logSha256": "3dcb5e0d180ae3f4676247c488806439ee36201a1601873732acc8778179fb4f"
+  }
+}
