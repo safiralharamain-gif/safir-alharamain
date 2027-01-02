@@ -9,7 +9,7 @@
  if(path==='/details.html'){
   const id=q.get('id');target=id&&own(domestic,id)?domestic[id]:base+'?section=programs';
  }else if(own(anchors,hash)){target=anchors[hash]}
- else if(path==='/umrah-trips.html'||path==='/umrah-programs.html'){target=base+'?section=programs'}
+ else if(path==='/umrah-trips.html'||path==='/umrah-programs.html'||path==='/umrah-trips-old.html'){target=base+'?section=programs'}
  const dest=new URL(target,location.origin);
  const id=v=>/^[A-Za-z0-9_-]{1,120}$/.test(v);
  const ids=(v,n)=>v.length<=6050&&v.split(',').length<=n&&v.split(',').every(id);
@@ -27,6 +27,9 @@
    if(own(valid,k)&&valid[k](v)&&!(legacySection&&k==='section'))dest.searchParams.set(k,v);
    else if(/^utm_(?:source|medium|campaign|content|term|id)$/.test(k)&&/^[A-Za-z0-9_.-]{1,100}$/.test(v)&&!/^\d{7,}$/.test(v))dest.searchParams.set(k,v);
   }
+  // A single public inquiry-preview flag may accompany a valid single programme.
+  // It never creates a real booking or carries a private token.
+  if(q.getAll('ask').length===1&&q.get('ask')==='1'&&dest.searchParams.has('trip')&&!q.has('compare')&&!q.has('catalog')&&!q.has('results'))dest.searchParams.set('ask','1');
  }
  // Account personal fragments contain private payloads and must never be forwarded here.
  const gateway=document.getElementById('rootGateway235');

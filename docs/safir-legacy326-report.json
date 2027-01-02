@@ -1,0 +1,677 @@
+{
+  "release": 326,
+  "before": [
+    {
+      "src": "barcode.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/barcode.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/barcode.html",
+      "ok": true
+    },
+    {
+      "src": "flight-booking.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/flights.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/flights.html",
+      "ok": true
+    },
+    {
+      "src": "gallery.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "ok": true
+    },
+    {
+      "src": "go.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "ok": true
+    },
+    {
+      "src": "hajj-guide.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#hajj",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#hajj",
+      "ok": true
+    },
+    {
+      "src": "hajj-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hajj.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hajj.html",
+      "ok": true
+    },
+    {
+      "src": "hotel-booking.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hotels.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hotels.html",
+      "ok": true
+    },
+    {
+      "src": "news-content.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "ok": true
+    },
+    {
+      "src": "news.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "ok": true
+    },
+    {
+      "src": "previous-travel-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html#trips",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html#trips",
+      "ok": true,
+      "note": "Confirmed actual #trips is the correct 24-record archive section; initial fixture expectation was corrected."
+    },
+    {
+      "src": "previous-umrah-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "ok": true
+    },
+    {
+      "src": "questions.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/faq.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/faq.html",
+      "ok": true
+    },
+    {
+      "src": "transport.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/transport.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/transport.html",
+      "ok": true
+    },
+    {
+      "src": "travel-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-booking.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-guide.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#umrah",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#umrah",
+      "ok": true
+    },
+    {
+      "src": "umrah-past-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-programs.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "ok": true
+    },
+    {
+      "src": "umrah-trips-old.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "ok": false
+    },
+    {
+      "src": "umrah-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "ok": true
+    },
+    {
+      "src": "visa.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/visa.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/visa.html",
+      "ok": true
+    },
+    {
+      "src": "who-are-we.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/about.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/about.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-catalogue/index.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=7T95JxWMAzZOSHdAVycY",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-7T95JxWMAzZOSHdAVycY.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-7T95JxWMAzZOSHdAVycY.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=9vrHOgxtnndo4G2IPRxn",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-9vrHOgxtnndo4G2IPRxn.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-9vrHOgxtnndo4G2IPRxn.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=FAUnfkagePaZEK84gPyQ",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-FAUnfkagePaZEK84gPyQ.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-FAUnfkagePaZEK84gPyQ.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=Irt3pUbiHqSWpQpeNwPh",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Irt3pUbiHqSWpQpeNwPh.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Irt3pUbiHqSWpQpeNwPh.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=OS3VtRED1BGHrj1DUQoa",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-OS3VtRED1BGHrj1DUQoa.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-OS3VtRED1BGHrj1DUQoa.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=Pa2P4hJ4ayO5CVClPgKp",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Pa2P4hJ4ayO5CVClPgKp.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Pa2P4hJ4ayO5CVClPgKp.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=RKOznlPTK2OAMZ5qkh9F",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-RKOznlPTK2OAMZ5qkh9F.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-RKOznlPTK2OAMZ5qkh9F.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=SDCioIKeodJvyCsbbajf",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-SDCioIKeodJvyCsbbajf.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-SDCioIKeodJvyCsbbajf.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=UOQGCKKqMfkuJG2iyEi1",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-UOQGCKKqMfkuJG2iyEi1.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-UOQGCKKqMfkuJG2iyEi1.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=WeoJCTQueK8IpyzUeYHr",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-WeoJCTQueK8IpyzUeYHr.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-WeoJCTQueK8IpyzUeYHr.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=X6ukMnwcyZNfsK53z10W",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-X6ukMnwcyZNfsK53z10W.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-X6ukMnwcyZNfsK53z10W.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=YP4VgzapMi88i5k8XrD1",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-YP4VgzapMi88i5k8XrD1.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-YP4VgzapMi88i5k8XrD1.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=fmIlxXeqcxGKqQb7uzCR",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-fmIlxXeqcxGKqQb7uzCR.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-fmIlxXeqcxGKqQb7uzCR.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=ihsodLsxRvsOz2nobxsz",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-ihsodLsxRvsOz2nobxsz.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-ihsodLsxRvsOz2nobxsz.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=nC56R65jbkoxVA8IDKNn",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-nC56R65jbkoxVA8IDKNn.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-nC56R65jbkoxVA8IDKNn.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=qzeqaA5qbFuH0ocFhyzS",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=trebbtcwQgd6mRb0jZii",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-trebbtcwQgd6mRb0jZii.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-trebbtcwQgd6mRb0jZii.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=xJNu45QjFemdv46Sh3U3",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-xJNu45QjFemdv46Sh3U3.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-xJNu45QjFemdv46Sh3U3.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=yfMKg1HQDL1sO6OeJ3Vk",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=wtTR0lgltuBwGkS9Yb6w",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-wtTR0lgltuBwGkS9Yb6w.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-wtTR0lgltuBwGkS9Yb6w.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=51",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-51.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-51.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=52",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-52.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-52.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=53",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-53.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-53.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=54",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-54.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-54.html",
+      "ok": true
+    },
+    {
+      "src": "root safe query with private/duplicate fields",
+      "actual": {
+        "trip": [
+          "asl1448_13_jan21"
+        ],
+        "adults": [
+          "2"
+        ],
+        "children": [
+          "1"
+        ],
+        "room": [
+          "0"
+        ],
+        "pay": [
+          "installment"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "src": "root ask preview",
+      "actual": {
+        "trip": [
+          "asl1448_13_jan21"
+        ],
+        "room": [
+          "0"
+        ]
+      },
+      "ok": false
+    }
+  ],
+  "after": [
+    {
+      "src": "barcode.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/barcode.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/barcode.html",
+      "ok": true
+    },
+    {
+      "src": "flight-booking.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/flights.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/flights.html",
+      "ok": true
+    },
+    {
+      "src": "gallery.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "ok": true
+    },
+    {
+      "src": "go.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "ok": true
+    },
+    {
+      "src": "hajj-guide.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#hajj",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#hajj",
+      "ok": true
+    },
+    {
+      "src": "hajj-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hajj.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hajj.html",
+      "ok": true
+    },
+    {
+      "src": "hotel-booking.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hotels.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/hotels.html",
+      "ok": true
+    },
+    {
+      "src": "news-content.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "ok": true
+    },
+    {
+      "src": "news.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html",
+      "ok": true
+    },
+    {
+      "src": "previous-travel-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html#trips",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html#trips",
+      "ok": true
+    },
+    {
+      "src": "previous-umrah-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "ok": true
+    },
+    {
+      "src": "questions.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/faq.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/faq.html",
+      "ok": true
+    },
+    {
+      "src": "transport.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/transport.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/transport.html",
+      "ok": true
+    },
+    {
+      "src": "travel-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/travel.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-booking.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/umrah-enquiry.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-guide.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#umrah",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/guides.html#umrah",
+      "ok": true
+    },
+    {
+      "src": "umrah-past-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/gallery.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-programs.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "ok": true
+    },
+    {
+      "src": "umrah-trips-old.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "ok": true
+    },
+    {
+      "src": "umrah-trips.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/?section=programs",
+      "ok": true
+    },
+    {
+      "src": "visa.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/visa.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/visa.html",
+      "ok": true
+    },
+    {
+      "src": "who-are-we.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/about.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/about.html",
+      "ok": true
+    },
+    {
+      "src": "umrah-catalogue/index.html",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=7T95JxWMAzZOSHdAVycY",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-7T95JxWMAzZOSHdAVycY.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-7T95JxWMAzZOSHdAVycY.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=9vrHOgxtnndo4G2IPRxn",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-9vrHOgxtnndo4G2IPRxn.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-9vrHOgxtnndo4G2IPRxn.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=FAUnfkagePaZEK84gPyQ",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-FAUnfkagePaZEK84gPyQ.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-FAUnfkagePaZEK84gPyQ.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=Irt3pUbiHqSWpQpeNwPh",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Irt3pUbiHqSWpQpeNwPh.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Irt3pUbiHqSWpQpeNwPh.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=OS3VtRED1BGHrj1DUQoa",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-OS3VtRED1BGHrj1DUQoa.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-OS3VtRED1BGHrj1DUQoa.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=Pa2P4hJ4ayO5CVClPgKp",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Pa2P4hJ4ayO5CVClPgKp.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-Pa2P4hJ4ayO5CVClPgKp.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=RKOznlPTK2OAMZ5qkh9F",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-RKOznlPTK2OAMZ5qkh9F.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-RKOznlPTK2OAMZ5qkh9F.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=SDCioIKeodJvyCsbbajf",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-SDCioIKeodJvyCsbbajf.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-SDCioIKeodJvyCsbbajf.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=UOQGCKKqMfkuJG2iyEi1",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-UOQGCKKqMfkuJG2iyEi1.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-UOQGCKKqMfkuJG2iyEi1.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=WeoJCTQueK8IpyzUeYHr",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-WeoJCTQueK8IpyzUeYHr.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-WeoJCTQueK8IpyzUeYHr.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=X6ukMnwcyZNfsK53z10W",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-X6ukMnwcyZNfsK53z10W.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-X6ukMnwcyZNfsK53z10W.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=YP4VgzapMi88i5k8XrD1",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-YP4VgzapMi88i5k8XrD1.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-YP4VgzapMi88i5k8XrD1.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=fmIlxXeqcxGKqQb7uzCR",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-fmIlxXeqcxGKqQb7uzCR.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-fmIlxXeqcxGKqQb7uzCR.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=ihsodLsxRvsOz2nobxsz",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-ihsodLsxRvsOz2nobxsz.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-ihsodLsxRvsOz2nobxsz.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=nC56R65jbkoxVA8IDKNn",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-nC56R65jbkoxVA8IDKNn.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-nC56R65jbkoxVA8IDKNn.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=qzeqaA5qbFuH0ocFhyzS",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-qzeqaA5qbFuH0ocFhyzS.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=trebbtcwQgd6mRb0jZii",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-trebbtcwQgd6mRb0jZii.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-trebbtcwQgd6mRb0jZii.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=xJNu45QjFemdv46Sh3U3",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-xJNu45QjFemdv46Sh3U3.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-xJNu45QjFemdv46Sh3U3.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=yfMKg1HQDL1sO6OeJ3Vk",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-yfMKg1HQDL1sO6OeJ3Vk.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=wtTR0lgltuBwGkS9Yb6w",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-wtTR0lgltuBwGkS9Yb6w.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-fb-wtTR0lgltuBwGkS9Yb6w.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=51",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-51.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-51.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=52",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-52.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-52.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=53",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-53.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-53.html",
+      "ok": true
+    },
+    {
+      "src": "details.html?id=54",
+      "actual": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-54.html",
+      "expected": "https://safiralharamain.com/umrah-catalogue/web-r1/services/trip-legacy-54.html",
+      "ok": true
+    },
+    {
+      "src": "root safe query with private/duplicate fields",
+      "actual": {
+        "trip": [
+          "asl1448_13_jan21"
+        ],
+        "adults": [
+          "2"
+        ],
+        "children": [
+          "1"
+        ],
+        "room": [
+          "0"
+        ],
+        "pay": [
+          "installment"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "src": "root ask preview",
+      "actual": {
+        "trip": [
+          "asl1448_13_jan21"
+        ],
+        "room": [
+          "0"
+        ],
+        "ask": [
+          "1"
+        ]
+      },
+      "ok": true
+    }
+  ],
+  "actualDestinations": [
+    {
+      "width": 1366,
+      "cases": 4,
+      "status": "PASS"
+    },
+    {
+      "width": 1440,
+      "cases": 4,
+      "status": "PASS"
+    }
+  ],
+  "rootGateway": [
+    {
+      "mode": "automatic",
+      "status": "PASS"
+    },
+    {
+      "mode": "manual",
+      "status": "PASS"
+    }
+  ],
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "status": "PASS",
+    "sha256": "015710cbf2bb965535957ca5ca8e7246a7f7e5702b77bd38bc059be691a3d943"
+  },
+  "scope": "Local browser routing, no messages, no real customer data, no Google index claim."
+}
