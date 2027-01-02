@@ -1,0 +1,112 @@
+{
+  "build": 340,
+  "base": "bff88096b5f4aaafbe6a7960f5fd2ec6170801cb",
+  "scope": "visual card layout on desktop/mobile, no data change",
+  "visual": [
+    {
+      "width": 360,
+      "dark": false,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 586.90625,
+        "photo": 144.734375,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "dark": false,
+      "count": 369,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 600.0625,
+        "photo": 157.890625,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "dark": true,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 600.0625,
+        "photo": 157.890625,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 768,
+      "dark": false,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 741.71875,
+        "photo": 314.90625,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "dark": false,
+      "count": 369,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 1199.328125,
+        "photo": 750.734375,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "dark": true,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 1296.65625,
+        "photo": 844.734375,
+        "airport": null
+      },
+      "errors": []
+    }
+  ],
+  "dataSHA256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "limitations": [
+    "actual phone app not tested directly",
+    "share artwork and Google SEO still pending",
+    "generic image accessible alt retained"
+  ],
+  "rollbackLibraryId": "libfile_003b44e1e1e08191ad68fe57e98b0317",
+  "rollbackSHA256": "2e118a4a8357b4d3c9724f90ad87b35e7765c2fa1ac3879100bda9cb6c90eeaa",
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "sha256": "0226b002cf1d02c31e23cfc245316f2c9d16c56cfb0da8c83ea6631a4dad84f7",
+    "result": "all 7 groups passed"
+  }
+}
