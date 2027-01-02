@@ -1,0 +1,272 @@
+{
+  "candidate": "R341",
+  "parent": "b653ef6a2b3b5a34159f9b0fe585e50ef637dedd",
+  "status_tests": [
+    {
+      "w": 360,
+      "dark": false,
+      "metric": {
+        "navy": "rgb(31, 53, 84)",
+        "check": "flex",
+        "ribbon": "استفسر عن الحجز",
+        "transform": "matrix(0.731354, -0.681998, 0.681998, 0.731354, 0, 0)",
+        "number": "رقم البرنامج:\n368",
+        "overflow": 0
+      },
+      "states": [
+        {
+          "days": 30,
+          "value": "استفسر عن الحجز"
+        },
+        {
+          "days": 10,
+          "value": "السفر قرب"
+        },
+        {
+          "days": 7,
+          "value": "فاضل أسبوع"
+        },
+        {
+          "days": 5,
+          "value": "السفر خلال أيام"
+        },
+        {
+          "days": 0,
+          "value": "السفر النهارده"
+        },
+        {
+          "days": -1,
+          "value": "موعد السفر فات"
+        }
+      ]
+    },
+    {
+      "w": 390,
+      "dark": true,
+      "metric": {
+        "navy": "rgb(31, 53, 84)",
+        "check": "flex",
+        "ribbon": "استفسر عن الحجز",
+        "transform": "matrix(0.731354, -0.681998, 0.681998, 0.731354, 0, 0)",
+        "number": "رقم البرنامج:\n368",
+        "overflow": 0
+      },
+      "states": [
+        {
+          "days": 30,
+          "value": "استفسر عن الحجز"
+        },
+        {
+          "days": 10,
+          "value": "السفر قرب"
+        },
+        {
+          "days": 7,
+          "value": "فاضل أسبوع"
+        },
+        {
+          "days": 5,
+          "value": "السفر خلال أيام"
+        },
+        {
+          "days": 0,
+          "value": "السفر النهارده"
+        },
+        {
+          "days": -1,
+          "value": "موعد السفر فات"
+        }
+      ]
+    },
+    {
+      "w": 1280,
+      "dark": false,
+      "metric": {
+        "navy": "rgb(31, 53, 84)",
+        "check": "flex",
+        "ribbon": "استفسر عن الحجز",
+        "transform": "matrix(0.731354, -0.681998, 0.681998, 0.731354, 0, 0)",
+        "number": "رقم البرنامج:\n368",
+        "overflow": 0
+      },
+      "states": [
+        {
+          "days": 30,
+          "value": "استفسر عن الحجز"
+        },
+        {
+          "days": 10,
+          "value": "السفر قرب"
+        },
+        {
+          "days": 7,
+          "value": "فاضل أسبوع"
+        },
+        {
+          "days": 5,
+          "value": "السفر خلال أيام"
+        },
+        {
+          "days": 0,
+          "value": "السفر النهارده"
+        },
+        {
+          "days": -1,
+          "value": "موعد السفر فات"
+        }
+      ]
+    },
+    {
+      "w": 1440,
+      "dark": true,
+      "metric": {
+        "navy": "rgb(31, 53, 84)",
+        "check": "flex",
+        "ribbon": "استفسر عن الحجز",
+        "transform": "matrix(0.731354, -0.681998, 0.681998, 0.731354, 0, 0)",
+        "number": "رقم البرنامج:\n368",
+        "overflow": 0
+      },
+      "states": [
+        {
+          "days": 30,
+          "value": "استفسر عن الحجز"
+        },
+        {
+          "days": 10,
+          "value": "السفر قرب"
+        },
+        {
+          "days": 7,
+          "value": "فاضل أسبوع"
+        },
+        {
+          "days": 5,
+          "value": "السفر خلال أيام"
+        },
+        {
+          "days": 0,
+          "value": "السفر النهارده"
+        },
+        {
+          "days": -1,
+          "value": "موعد السفر فات"
+        }
+      ]
+    }
+  ],
+  "phrase_layout": [
+    {
+      "width": 360,
+      "dark": false,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 586.90625,
+        "photo": 144.734375,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "dark": false,
+      "count": 369,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 600.0625,
+        "photo": 157.890625,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "dark": true,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 600.0625,
+        "photo": 157.890625,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 768,
+      "dark": false,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 741.71875,
+        "photo": 314.90625,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 1280,
+      "dark": false,
+      "count": 369,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 1199.328125,
+        "photo": 750.734375,
+        "airport": null
+      },
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "dark": true,
+      "count": 24,
+      "bad": [],
+      "first": {
+        "id": "asl1448_01",
+        "why": [],
+        "height": 1296.65625,
+        "photo": 844.734375,
+        "airport": null
+      },
+      "errors": []
+    }
+  ],
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "exit_code": 0,
+    "sha256": "29df40bf08ff961cfb843c5e59e64013d9c566d0352a859ff3357aae5840df72"
+  },
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollback_library_id": "libfile_f3c2be8758bc8191bf9913d39ec0a7e0",
+  "rollback_sha256": "10f1985d135945311253cd252b51eff5b64c23b92323839ba0e3e998826039d3",
+  "discount_active": false,
+  "motion_diagnosis": {
+    "before": "Chrome and Edge R340, 1920px, reduce true, 12 icon animations none",
+    "after": "Owner authorized Windows Show animations On; Chrome reduced false, 12 named animations running and transforms changed on successive reads; Edge post-check timed out",
+    "site_control_pending": true
+  },
+  "requirements": {
+    "E": 86,
+    "P": 136,
+    "B": 17,
+    "N": 62
+  }
+}
