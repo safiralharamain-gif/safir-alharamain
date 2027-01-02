@@ -1,0 +1,6 @@
+/* Store first paint: reserve existing public catalogue space, not invented products/prices. */
+.storeCategories .storeCat:disabled{opacity:1;cursor:wait}
+.storeLoading358{grid-column:1/-1;min-height:clamp(280px,55vw,520px);margin:0;padding:18px;text-align:center;color:#795b2c;background:transparent}
+html[data-safir-theme218=dark] .storeLoading358{color:#eed398}
+/* Keep the existing count legible on its white badge in both themes. */
+.storeCartBtn #cartCount{color:#1f3554;background:#fff;font-weight:700}
