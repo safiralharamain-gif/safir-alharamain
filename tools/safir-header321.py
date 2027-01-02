@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit,unquote
 from playwright.async_api import async_playwright
 P=Path(__file__).resolve().parents[1];U='https://safiralharamain.com/umrah-catalogue/web-r1/'
-ap=argparse.ArgumentParser();ap.add_argument('--chrome',required=True);ap.add_argument('--out',required=True);ap.add_argument('--quick',action='store_true');ap.add_argument('--extra',action='store_true');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--chrome',required=True);ap.add_argument('--out',required=True);ap.add_argument('--quick',action='store_true');ap.add_argument('--extra',action='store_true');ap.add_argument('--catalogue',action='store_true');ap.add_argument('--catalogue-quick',action='store_true');a=ap.parse_args()
 async def route(r):
  u=urlsplit(r.request.url)
  if u.hostname=='safiralharamain.com':
@@ -21,10 +21,13 @@ async def main():
  if a.extra:
   paths += [str(p.relative_to(P/'umrah-catalogue/web-r1')) for p in sorted((P/'umrah-catalogue/web-r1/guides').glob('*/index.html'))]
   paths += [str(p.relative_to(P/'umrah-catalogue/web-r1')) for p in sorted((P/'umrah-catalogue/web-r1/hotels').glob('*/*/index.html'))[:5]]
+ if a.catalogue or a.catalogue_quick:
+  paths=[str(p.relative_to(P/'umrah-catalogue/web-r1')) for d in ('guides','hotels') for p in sorted((P/'umrah-catalogue/web-r1'/d).rglob('index.html'))]
+  if a.catalogue_quick:paths=['guides/index.html','guides/umrah-from-cairo/index.html','hotels/index.html','hotels/makkah/abraj-al-wahda/index.html','hotels/madinah/al-marsa-advertised/index.html']
  print('pages',len(paths),flush=True)
  async with async_playwright() as pw:
   b=await pw.chromium.launch(executable_path=str(Path(a.chrome).resolve()),args=['--no-sandbox','--disable-dev-shm-usage'])
-  sem=asyncio.Semaphore(5);out=[]
+  sem=asyncio.Semaphore(8 if a.catalogue else 5);out=[]
   async def test(path,w,dark,native=False):
    async with sem:
     kv={'viewport':{'width':w,'height':900},'service_workers':'block','reduced_motion':'reduce'}
@@ -44,6 +47,8 @@ async def main():
     out.append(row);await c.close()
   for w,dark in [(390,False),(1440,True)]:
    await asyncio.gather(*(test(path,w,dark) for path in paths))
-  await test('services/video.html',390,False,True)
+  if a.catalogue or a.catalogue_quick:
+   for path in ['guides/index.html','hotels/index.html','hotels/makkah/abraj-al-wahda/index.html']:await test(path,390,False,True)
+  else:await test('services/video.html',390,False,True)
   Path(a.out).write_text(json.dumps(out,ensure_ascii=False,indent=2));await b.close()
 asyncio.run(main())

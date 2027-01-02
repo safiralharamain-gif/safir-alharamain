@@ -1,0 +1,2 @@
+/* Restore precisely the original guide/hotel native header before app rendering. */
+(()=>{'use strict';if(!/(?:SafirLiveApp\/|(?:^|[;\s(])wv(?:[;\s)]|$))/i.test(navigator.userAgent||''))return;const h=document.querySelector('header:is(.guide-head,.site-head).safirStatic266');if(!h)return;const p=h.querySelector('.servicePanel238'),n=p?.querySelector('.serviceMenuToolsV1 > a');if(n)p.replaceWith(n);h.querySelector(':scope > .serviceUtility37')?.remove();h.querySelector('[data-service-boot266]')?.remove();h.classList.remove('safirUnifiedHeader238','safirStatic266')})();
