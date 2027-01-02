@@ -1,0 +1,28 @@
+/* R339 narrow-screen illustrated icons: no desktop layouts or card dimensions changed. */
+@media(max-width:1279px){
+html.safirMotion339 .livingIcon336{display:inline-block;flex:none;vertical-align:middle;overflow:visible;pointer-events:none;filter:drop-shadow(0 1px 1px #6f442a1c)}
+html.safirMotion339 #serviceStrip139 .service139Rail a .livingIcon336{width:30px!important;height:30px!important;min-width:30px!important;max-width:none!important;max-height:none!important;margin:0!important}
+html.safirMotion339 body #page [data-action-icon220]>.livingIcon336{width:24px!important;height:24px!important;min-width:24px!important;max-width:none!important;max-height:none!important;margin-inline:0!important}
+html.safirMotion339 #appearanceMode121>.livingIcon336,html.safirMotion339 .appearanceHead122 button>.livingIcon336{width:22px!important;height:22px!important}
+@media(prefers-reduced-motion:no-preference){
+@keyframes safir339Lift{0%,100%{transform:translateY(0)}35%{transform:translateY(-3px)}60%{transform:translateY(0)}}
+@keyframes safir339Fly{0%,100%{transform:translate(0,0) rotate(0)}35%{transform:translate(2px,-3px) rotate(-5deg)}65%{transform:translate(-1px,-1px) rotate(2deg)}}
+@keyframes safir339Roll{0%,100%{transform:translateX(0)}35%{transform:translateX(2px)}65%{transform:translateX(-2px)}}
+@keyframes safir339Heart{0%,100%{transform:scale(1)}28%{transform:scale(1.09)}42%{transform:scale(1)}55%{transform:scale(1.06)}70%{transform:scale(1)}}
+@keyframes safir339Tilt{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}58%{transform:rotate(4deg)}75%{transform:rotate(0)}}
+html.safirMotion339 #serviceStrip139 .service139Rail a .livingIcon336{animation:safir339Lift 4.2s ease-in-out infinite;transform-origin:center}
+html.safirMotion339 #serviceStrip139 .service139Rail a:nth-child(2n) .livingIcon336{animation-delay:-1.5s}
+html.safirMotion339 #serviceStrip139 .service139Rail a:nth-child(3n) .livingIcon336{animation-delay:-2.6s}
+html.safirMotion339 #serviceStrip139 .service139Rail a .livingIcon-plane{animation-name:safir339Fly}
+html.safirMotion339 #serviceStrip139 .service139Rail a .livingIcon-bus{animation-name:safir339Roll}
+html.safirMotion339 #serviceStrip139 .service139Rail a .livingIcon-visa{animation-name:safir339Tilt}
+html.safirMotion339 body #page [data-action-icon220]>.livingIcon-favorite{animation:safir339Heart 5.5s ease-in-out infinite}
+html.safirMotion339 body #page [data-action-icon220]>.livingIcon-comment{animation:safir339Lift 5.5s ease-in-out infinite}
+html.safirMotion339 body #page [data-action-icon220]>.livingIcon-compare{animation:safir339Tilt 5.5s ease-in-out infinite}
+html.safirMotion339 body #page [data-action-icon220]>.livingIcon-share{animation:safir339Fly 5.5s ease-in-out infinite}
+html.safirMotion339 .safirCard235:nth-child(3n) .livingIcon336{animation-delay:-2s}
+html.safirMotion339 .safirCard235:nth-child(3n+1) .livingIcon336{animation-delay:-3.7s}
+html.safirMotion339 body.motionHidden119 .livingIcon336,html.safirMotion339 body.motionHidden119 .livingIcon336 *{animation-play-state:paused!important}
+}
+@media(prefers-reduced-motion:reduce){html.safirMotion339 .livingIcon336,html.safirMotion339 .livingIcon336 *{animation:none!important;transition:none!important}}
+}

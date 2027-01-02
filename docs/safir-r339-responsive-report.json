@@ -1,0 +1,601 @@
+{
+  "build": 339,
+  "base": "5f848a6d1d41d0c0ced26133d442ae26607028b1",
+  "scope": "website responsive icons only, no desktop grid changes",
+  "rootCause": "R338 illustrated icon script and motion CSS were restricted to >=1280 pixels; owner confirmed mobile",
+  "responsive": [
+    {
+      "w": 360,
+      "motion": "no-preference",
+      "dark": false,
+      "result": {
+        "width": 360,
+        "overflow": 0,
+        "desktop": false,
+        "responsive": true,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hajj",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "travel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hotel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "plane",
+            "w": 30,
+            "animation": "safir339Fly"
+          },
+          {
+            "kind": "bus",
+            "w": 30,
+            "animation": "safir339Roll"
+          },
+          {
+            "kind": "visa",
+            "w": 30,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "store",
+            "w": 30,
+            "animation": "safir339Lift"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 24,
+            "animation": "safir339Heart"
+          },
+          {
+            "kind": "compare",
+            "w": 24,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "comment",
+            "w": 24,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "share",
+            "w": 24,
+            "animation": "safir339Fly"
+          }
+        ]
+      }
+    },
+    {
+      "w": 390,
+      "motion": "no-preference",
+      "dark": false,
+      "result": {
+        "width": 390,
+        "overflow": 0,
+        "desktop": false,
+        "responsive": true,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hajj",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "travel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hotel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "plane",
+            "w": 30,
+            "animation": "safir339Fly"
+          },
+          {
+            "kind": "bus",
+            "w": 30,
+            "animation": "safir339Roll"
+          },
+          {
+            "kind": "visa",
+            "w": 30,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "store",
+            "w": 30,
+            "animation": "safir339Lift"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 24,
+            "animation": "safir339Heart"
+          },
+          {
+            "kind": "compare",
+            "w": 24,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "comment",
+            "w": 24,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "share",
+            "w": 24,
+            "animation": "safir339Fly"
+          }
+        ]
+      }
+    },
+    {
+      "w": 390,
+      "motion": "reduce",
+      "dark": false,
+      "result": {
+        "width": 390,
+        "overflow": 0,
+        "desktop": false,
+        "responsive": true,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "hajj",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "travel",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "hotel",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "plane",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "bus",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "visa",
+            "w": 30,
+            "animation": "none"
+          },
+          {
+            "kind": "store",
+            "w": 30,
+            "animation": "none"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 24,
+            "animation": "none"
+          },
+          {
+            "kind": "compare",
+            "w": 24,
+            "animation": "none"
+          },
+          {
+            "kind": "comment",
+            "w": 24,
+            "animation": "none"
+          },
+          {
+            "kind": "share",
+            "w": 24,
+            "animation": "none"
+          }
+        ]
+      }
+    },
+    {
+      "w": 768,
+      "motion": "no-preference",
+      "dark": true,
+      "result": {
+        "width": 768,
+        "overflow": 0,
+        "desktop": false,
+        "responsive": true,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hajj",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "travel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hotel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "plane",
+            "w": 30,
+            "animation": "safir339Fly"
+          },
+          {
+            "kind": "bus",
+            "w": 30,
+            "animation": "safir339Roll"
+          },
+          {
+            "kind": "visa",
+            "w": 30,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "store",
+            "w": 30,
+            "animation": "safir339Lift"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 24,
+            "animation": "safir339Heart"
+          },
+          {
+            "kind": "compare",
+            "w": 24,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "comment",
+            "w": 24,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "share",
+            "w": 24,
+            "animation": "safir339Fly"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1024,
+      "motion": "no-preference",
+      "dark": false,
+      "result": {
+        "width": 1024,
+        "overflow": 0,
+        "desktop": false,
+        "responsive": true,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hajj",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "travel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hotel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "plane",
+            "w": 30,
+            "animation": "safir339Fly"
+          },
+          {
+            "kind": "bus",
+            "w": 30,
+            "animation": "safir339Roll"
+          },
+          {
+            "kind": "visa",
+            "w": 30,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "store",
+            "w": 30,
+            "animation": "safir339Lift"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 24,
+            "animation": "safir339Heart"
+          },
+          {
+            "kind": "compare",
+            "w": 24,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "comment",
+            "w": 24,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "share",
+            "w": 24,
+            "animation": "safir339Fly"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1200,
+      "motion": "no-preference",
+      "dark": false,
+      "result": {
+        "width": 1200,
+        "overflow": 0,
+        "desktop": false,
+        "responsive": true,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hajj",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "travel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "hotel",
+            "w": 30,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "plane",
+            "w": 30,
+            "animation": "safir339Fly"
+          },
+          {
+            "kind": "bus",
+            "w": 30,
+            "animation": "safir339Roll"
+          },
+          {
+            "kind": "visa",
+            "w": 30,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "store",
+            "w": 30,
+            "animation": "safir339Lift"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 24,
+            "animation": "safir339Heart"
+          },
+          {
+            "kind": "compare",
+            "w": 24,
+            "animation": "safir339Tilt"
+          },
+          {
+            "kind": "comment",
+            "w": 24,
+            "animation": "safir339Lift"
+          },
+          {
+            "kind": "share",
+            "w": 24,
+            "animation": "safir339Fly"
+          }
+        ]
+      }
+    },
+    {
+      "w": 1440,
+      "motion": "no-preference",
+      "dark": false,
+      "result": {
+        "width": 1440,
+        "overflow": 0,
+        "desktop": true,
+        "responsive": false,
+        "services": [
+          {
+            "kind": "kaaba",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "hajj",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "travel",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "hotel",
+            "w": 40,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "plane",
+            "w": 40,
+            "animation": "safir338IconFly"
+          },
+          {
+            "kind": "bus",
+            "w": 40,
+            "animation": "safir338IconRoll"
+          },
+          {
+            "kind": "visa",
+            "w": 40,
+            "animation": "safir338IconTilt"
+          },
+          {
+            "kind": "store",
+            "w": 40,
+            "animation": "safir338IconLift"
+          }
+        ],
+        "actions": 4,
+        "cardIcons": [
+          {
+            "kind": "favorite",
+            "w": 29,
+            "animation": "safir338IconHeart"
+          },
+          {
+            "kind": "compare",
+            "w": 29,
+            "animation": "safir338IconTilt"
+          },
+          {
+            "kind": "comment",
+            "w": 29,
+            "animation": "safir338IconLift"
+          },
+          {
+            "kind": "share",
+            "w": 29,
+            "animation": "safir338IconFly"
+          }
+        ]
+      }
+    }
+  ],
+  "androidEmulation": [
+    {
+      "ua": "android chrome",
+      "result": {
+        "width": 390,
+        "overflow": 0,
+        "motion": false,
+        "services": [
+          "safir339Lift",
+          "safir339Lift",
+          "safir339Lift",
+          "safir339Lift",
+          "safir339Fly",
+          "safir339Roll",
+          "safir339Tilt",
+          "safir339Lift"
+        ],
+        "actions": 4
+      }
+    },
+    {
+      "ua": "webview",
+      "result": {
+        "width": 390,
+        "overflow": 0,
+        "motion": false,
+        "services": [
+          "safir339Lift",
+          "safir339Lift",
+          "safir339Lift",
+          "safir339Lift",
+          "safir339Fly",
+          "safir339Roll",
+          "safir339Tilt",
+          "safir339Lift"
+        ],
+        "actions": 4
+      }
+    }
+  ],
+  "dataSHA256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollbackLibraryId": "libfile_67f4f970ecf88191854dd5cd18ec6806",
+  "rollbackSHA256": "3e1509d153478c9083b6ee4c0dd517db6babd3d793be4df56129e987c2d68c64",
+  "limitations": [
+    "emulated Android Chrome/WebView, not physical device",
+    "other service pages and responsive full visual design pending",
+    "reduced motion preference respected"
+  ],
+  "regression": {
+    "groups": [
+      "cards",
+      "rooms",
+      "search",
+      "domestic",
+      "share",
+      "reload",
+      "compare"
+    ],
+    "sha256": "a90d490b5c60d25b0ab13eaa3dc2285131b9c63472b7c9b6e0ca0aaa24b3f32c",
+    "result": "passed 7 groups; 390/1440 as applicable"
+  }
+}
