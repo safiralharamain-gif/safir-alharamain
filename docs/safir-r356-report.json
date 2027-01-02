@@ -1,0 +1,104 @@
+{
+  "release": 356,
+  "parent": "f728915e6ca40ddc4a78fc00af7171bf09ddea8b",
+  "status": "tested candidate; pending live verification",
+  "ids": [
+    "SF-0115",
+    "SF-0119",
+    "SF-0262"
+  ],
+  "total": 333,
+  "counts": {
+    "E": 111,
+    "U": 0,
+    "P": 142,
+    "N": 61,
+    "B": 19,
+    "R": 0
+  },
+  "open": 222,
+  "root_cause": "location52 init runs before first boot render and schedules a redundant re-ranking even though the sort wrapper already installed; desktop post-render overlays initially spread across RAFs",
+  "change": "skip redundant preboot ranking when actual results not yet rendered, apply existing desktop layers on first-layout event and retain observers for future actions",
+  "paired_cases": [
+    {
+      "width": 390,
+      "dark": false,
+      "province": "guest",
+      "render_calls_before": 2,
+      "render_calls_after": 1,
+      "cls_before": 0.2473,
+      "cls_after": 0.2465,
+      "render_time_before_ms": 469,
+      "render_time_after_ms": 176,
+      "exact_order_preserved": true
+    },
+    {
+      "width": 1440,
+      "dark": false,
+      "province": "guest",
+      "render_calls_before": 2,
+      "render_calls_after": 1,
+      "cls_before": 1.209,
+      "cls_after": 0.6484,
+      "render_time_before_ms": 344,
+      "render_time_after_ms": 214,
+      "exact_order_preserved": true
+    },
+    {
+      "width": 390,
+      "dark": true,
+      "province": "الإسكندرية",
+      "render_calls_before": 2,
+      "render_calls_after": 1,
+      "cls_before": 0.1404,
+      "cls_after": 0.1404,
+      "render_time_before_ms": 313,
+      "render_time_after_ms": 162,
+      "exact_order_preserved": true
+    },
+    {
+      "width": 1280,
+      "dark": true,
+      "province": "الإسكندرية",
+      "render_calls_before": 2,
+      "render_calls_after": 1,
+      "cls_before": 1.1324,
+      "cls_after": 0.6442,
+      "render_time_before_ms": 471,
+      "render_time_after_ms": 190,
+      "exact_order_preserved": true
+    },
+    {
+      "width": 1440,
+      "dark": true,
+      "province": "الإسكندرية",
+      "render_calls_before": 2,
+      "render_calls_after": 1,
+      "cls_before": 1.2161,
+      "cls_after": 0.6421,
+      "render_time_before_ms": 405,
+      "render_time_after_ms": 307,
+      "exact_order_preserved": true
+    },
+    {
+      "width": 320,
+      "dark": false,
+      "province": "guest",
+      "render_calls_before": 2,
+      "render_calls_after": 1,
+      "cls_before": 0.1601,
+      "cls_after": 0.1626,
+      "render_time_before_ms": 620,
+      "render_time_after_ms": 302,
+      "exact_order_preserved": true
+    }
+  ],
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "limitations": "Local Chromium exact checkout with fixture control snapshot; simulated desktop/mobile viewports; no field CWV/real device. CLS varies and desktop still above target; mobile changes depend on existing other UI layers.",
+  "regression": "cards 2952; rooms, search, compare, domestic, share and release restore; no real booking/send",
+  "next": "SF-0118/0145 public error/link monitoring and remaining safe tasks, adviser last",
+  "normal_motion": {
+    "390": "34 existing illustrated icon nodes, results visible and no page error",
+    "1440": "158 nodes, results visible and no page error"
+  }
+}

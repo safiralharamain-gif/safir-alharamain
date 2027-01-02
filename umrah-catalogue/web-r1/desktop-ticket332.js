@@ -45,7 +45,7 @@ const cards=()=>{for(const card of D.querySelectorAll('#results .safirCard235:no
  }
 };
 let queued=false;function apply(){queued=false;layout();hero();head();fieldArt();cards()}
-apply();new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(apply)}}).observe(D.body,{childList:true,subtree:true});
+D.addEventListener('safir-first-layout257',apply,{once:true});apply();new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(apply)}}).observe(D.body,{childList:true,subtree:true});
 })();
 
 /* Working overlay on the decorative layer derived from the owner's exact reference. Desktop only. */
@@ -80,7 +80,7 @@ function refresh(){
 
 
 }
-refresh();new MutationObserver(()=>requestAnimationFrame(refresh)).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});new MutationObserver(()=>requestAnimationFrame(refresh)).observe(root,{attributes:true,attributeFilter:['data-safir-theme218']});addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh,{passive:true});
+D.addEventListener('safir-first-layout257',refresh,{once:true});refresh();new MutationObserver(()=>requestAnimationFrame(refresh)).observe(D.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});new MutationObserver(()=>requestAnimationFrame(refresh)).observe(root,{attributes:true,attributeFilter:['data-safir-theme218']});addEventListener('scroll',refresh,{passive:true});addEventListener('resize',refresh,{passive:true});
 })();
 
 /* Presentation-only: use the approved public contact registry and existing cards, no data mutations. */
@@ -147,5 +147,5 @@ apply();new MutationObserver(apply).observe(D.body,{subtree:true,childList:true}
   const serviceIcons=['kaaba','hajj','travel','hotel','plane','bus','visa','store'];for(const [i,el] of [...D.querySelectorAll('#serviceStrip139 .service139Rail a')].entries()){const old=Q('svg',el);if(old&&!old.classList.contains('livingIcon336')){old.insertAdjacentHTML('beforebegin',svg(serviceIcons[i]||'grid'));old.remove()}}
   const header=Q('body>.ayah49'),original=Q('.safirTopDate255'),ram=Q('.v1Ramadan255 [data-safir-ramadan205]');if(header&&original&&ram&&!Q('.refTopUtilities336',header)){const wrap=D.createElement('div');wrap.className='refTopUtilities336';wrap.setAttribute('aria-label','الوقت ورمضان');const d=D.createElement('span'),r=D.createElement('span');d.innerHTML=svg('clock');for(const el of original.querySelectorAll('time,[data-safir-greg205]'))d.append(el.cloneNode(true));r.innerHTML=svg('moon');r.append(ram.cloneNode(true));wrap.append(d,r);header.append(wrap)}
  }
- let queued=false;const run=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint()})}};paint();new MutationObserver(run).observe(D.body,{childList:true,subtree:true});addEventListener('resize',run,{passive:true});
+ let queued=false;const run=()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;paint()})}};D.addEventListener('safir-first-layout257',paint,{once:true});paint();new MutationObserver(run).observe(D.body,{childList:true,subtree:true});addEventListener('resize',run,{passive:true});
 })();

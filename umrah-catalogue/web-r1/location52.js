@@ -251,6 +251,9 @@
    if(main&&typeof active==='string'&&active==='home'){
      // The sort wrapper is installed before boot. Do not repaint an already correct result.
      const result=D.getElementById('results'),cached=result?.renderRows127,select=result?.querySelector('select[aria-label="ترتيب البرامج"]');
+     // Before the first real render? The installed sort wrapper already reads the current preference.
+     // Scheduling a second render here wastes a complete card layout and can reset pagination.
+     if(!result&&D.getElementById('portalBootR27')){pendingSort=false;return;}
      let same=false;if(cached&&typeof filteredOffers100==='function'&&typeof effectiveFeed==='function'&&cached.feed===effectiveFeed()&&cached.room===room&&shopPage110===1){
        const ids=filteredOffers100().map(o=>o.id),label=select?.querySelector('option[value="default"]')?.textContent;
        same=ids.length===cached.ids.length&&ids.every((id,i)=>id===cached.ids[i])&&label===window.safirLocationSortLabel52();
