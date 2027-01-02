@@ -21,8 +21,9 @@ p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--chrome',required=True);p.add_argument('--expected-feed-sha',required=True)
 p.add_argument('--write-review-art',action='store_true');p.add_argument('--fixture-feed',type=Path);p.add_argument('--plan',type=Path)
 p.add_argument('--refresh-title',action='append',default=[],help='Review and rebuild only the title text for this exact unchanged approved offer; preserve photo, price, identity and other layout data.')
+p.add_argument('--review-photo-map',type=Path,help='Explicit owner-reviewed photo-only mapping with prior/new approved bank files and exact feed SHA. Retain all text, monetary and identity fields.')
 a=p.parse_args()
-if a.fixture_feed and a.refresh_title:raise SystemExit('Title review requires the real approved feed')
+if a.fixture_feed and (a.refresh_title or a.review_photo_map):raise SystemExit('Review requires the real approved feed')
 if len(set(a.refresh_title))!=len(a.refresh_title):raise SystemExit('Duplicate title-review ID')
 if a.fixture_feed and a.write_review_art:raise SystemExit('Synthetic or alternate feed is dry-run only')
 feed_path=a.fixture_feed or P/'data.js';raw=feed_path.read_bytes();data_sha=sha(raw)
@@ -34,6 +35,15 @@ if feed.get('schema')!=1 or feed.get('preview') is not False or not feed.get('of
 bank_src=(P/'card-photos234.js').read_text()
 bank=json.JSONDecoder().raw_decode(bank_src.split('window.SafirCardPhotos234 = ',1)[1])[0]
 bank=set(bank)
+photo_review={}
+if a.review_photo_map:
+ doc=json.loads(a.review_photo_map.read_text())
+ if doc.get('schema')!=1 or doc.get('dataSHA256')!=data_sha or not isinstance(doc.get('changedActive'),dict):raise SystemExit('Photo map must match the exact reviewed feed')
+ photo_review=doc['changedActive']
+ for id,v in photo_review.items():
+  if not re.fullmatch(r'[A-Za-z0-9_-]{1,120}',id) or set(v)!= {'previous','new'} or v['previous']==v['new'] or v['previous'] not in bank or v['new'] not in bank or not (P/v['new']).is_file():raise SystemExit('Invalid reviewed photo map '+id)
+ if set(photo_review)&set(a.refresh_title):raise SystemExit('Do not combine photo and title review on the same id')
+
 for o in feed['offers']:
  if 'designPhoto' in o and (not isinstance(o['designPhoto'],str) or not re.fullmatch(r'card-photos234/[0-9]{3}\.webp',o['designPhoto']) or o['designPhoto'] not in bank or not (P/o['designPhoto']).is_file()):
   raise SystemExit('Unapproved design bank entry for '+str(o.get('id')))
@@ -91,6 +101,11 @@ for o in feed['offers']:
  # Some existing cards intentionally use approved original-photo variant.
  # Keep unchanged exact previous assignment when no explicit new design.
  same=old and op and old['identityPin']==fixed['identityPin'] and old['pricePin']==fixed['pricePin'] and old.get('quad')==m['quad'] and oldlogos.get(id)==logos.get(id)
+ if id in photo_review:
+  approved=photo_review[id]
+  if not same or o.get('designPhoto') or Path(old.get('file','')).name!=Path(approved['previous']).name or Path(m.get('file','')).name!=Path(approved['new']).name:
+   raise SystemExit('Refuse non-photo or nonreviewed design change '+id)
+  m={**old,'file':m['file']};rebuild.append(id);out.append(m);continue
  if id in a.refresh_title:
   if not same or not isinstance(m.get('title'),str) or m['title']==old.get('title') or not m['title'].strip():raise SystemExit('Refuse non-title or unchanged review for '+id)
   m={**old,'title':m['title'],'reviewedTitle313':True};rebuild.append(id);out.append(m);continue
@@ -101,6 +116,7 @@ for o in feed['offers']:
   rebuild.append(id)
  out.append(m)
 if set(a.refresh_title)-set(rebuild):raise SystemExit('Missing reviewed title IDs')
+if set(photo_review)-set(rebuild):raise SystemExit('Missing reviewed photo IDs')
 plan={'schema':1,'dataSha256':data_sha,'programs':out,'rebuildIds':rebuild,'logos':logos,'retainedCount':len(accepted)}
 if a.plan:a.plan.write_text(json.dumps(plan,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'programs':len(out),'rebuild':rebuild,'retained':len(accepted),'verifiedLogos':len(logos),'writes':a.write_review_art},ensure_ascii=False))

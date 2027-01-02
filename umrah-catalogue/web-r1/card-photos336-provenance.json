@@ -1,0 +1,410 @@
+{
+  "schema": 1,
+  "purpose": "Owner-supplied general illustration bank; originals retained in Library. No hotel/property claims.",
+  "originalZipSHA256": "735a225834a06b0846bf34dfc16c21cc65ceba88e71f9959828054a133d2fcf3",
+  "review": [
+    {
+      "sourceSHA256": "fb9977ee7df77cd2beaceb4567e632cee03b4fc7aa040d19ac8aa6a658cd6a0b",
+      "sourceName": "01aa03d4ef157899ffb4251170e3f729.jpg",
+      "index": 1,
+      "state": "candidate",
+      "thumbnail": "card-photos234/139.webp",
+      "sha256": "9139e1d9f379b024d9549813831285b823cbf5f7ce1afa5bdb7eb767d67dda57",
+      "size": [
+        736,
+        552
+      ],
+      "aspect": 1.333,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "a7aef08e2b229a0ab1719e905fce6a327787fa84580abd6fd54591fa7eee761f",
+      "sourceName": "10a215b57df67ebc40e154bb1e494547.jpg",
+      "index": 2,
+      "state": "candidate",
+      "thumbnail": "card-photos234/140.webp",
+      "sha256": "25ee229c6b8e077d4701f6e7658b782c40a91ecea911ce7e4c157e70faa66383",
+      "size": [
+        736,
+        552
+      ],
+      "aspect": 1.333,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "88a34addad056ff0c199d7112a708fe34ac2e18b8c81690bc67adaa43fdecb67",
+      "sourceName": "bde47f9f9b081c124599bff397b2c9ef.jpg",
+      "index": 3,
+      "state": "candidate",
+      "thumbnail": "card-photos234/141.webp",
+      "sha256": "194a0331ae7d23ca56d019576760f1ec70509eb068d115aed3830dd8b8df8086",
+      "size": [
+        1200,
+        900
+      ],
+      "aspect": 1.333,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "f94c934226c093b01bbf4db23e27de1d2cde90f0f18712fb21007ed365dc7f27",
+      "sourceName": "e12428f60ffb5b12dcef2f5af7df7de5.jpg",
+      "index": 4,
+      "state": "hold",
+      "reason": "Visible watermark"
+    },
+    {
+      "sourceSHA256": "8ef235f214334e8a31d35d8895816f2f10d294b142e535eda79901b70a5c3e31",
+      "sourceName": "541ed72cbe58dd5f4a3ec4e9a323cb46.jpg",
+      "index": 5,
+      "state": "hold",
+      "reason": "Visible watermark"
+    },
+    {
+      "sourceSHA256": "a8dfdec3bf8bf15804c8151946b365ed9b73132a1cbbe7171e247878f718ab9f",
+      "sourceName": "113b50a5fcc3705b8df96f19d3c3828d.jpg",
+      "index": 6,
+      "state": "candidate",
+      "thumbnail": "card-photos234/142.webp",
+      "sha256": "c7e7d35c6cc8a24ad5cf19c078af576d8b52ca6d5f48649b34d898c92afb3986",
+      "size": [
+        735,
+        494
+      ],
+      "aspect": 1.488,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "cae01128effce731786fffa865b3b84b1392b6b20d095ff0d9df0a3d39198060",
+      "sourceName": "cdd5454af398dff1cd075c1bd3bfc2bd.jpg",
+      "index": 7,
+      "state": "candidate",
+      "thumbnail": "card-photos234/143.webp",
+      "sha256": "fde5d425fdfcb6579c9454b0b0fb6b8eb4e22014b1784823d84e1d8e704f3799",
+      "size": [
+        735,
+        494
+      ],
+      "aspect": 1.488,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "a286ce3d4f6da8e3cce1f8722ad213c63ca0ae68cf86e282293286c04c15ee1f",
+      "sourceName": "31888de28122e9702dcc97013bc14e18.jpg",
+      "index": 8,
+      "state": "candidate",
+      "thumbnail": "card-photos234/144.webp",
+      "sha256": "de6b3873138266df0ed3d8139403f25efef6c0404a324e7a839ac4813c5e7775",
+      "size": [
+        735,
+        490
+      ],
+      "aspect": 1.5,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "a039f3e15789889cdbc1301b0f9f81dc1cb5a228986ce7135e194d30a9e82f4b",
+      "sourceName": "09206cf1c384d2e9e6591b37242660d3.jpg",
+      "index": 9,
+      "state": "candidate",
+      "thumbnail": "card-photos234/145.webp",
+      "sha256": "3ad36c85ac0bb31feedd4d4226fedcec11f3ac9529ad4642aec0e90c555d1a1e",
+      "size": [
+        640,
+        425
+      ],
+      "aspect": 1.506,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "7aba2ea74c9655ca26d7d3728891e54de3ab591d50b7e45bd6b4e96f2347e3ea",
+      "sourceName": "2461ccb6fe5c16a401dd7781f3e3bb37.jpg",
+      "index": 10,
+      "state": "candidate",
+      "thumbnail": "card-photos234/146.webp",
+      "sha256": "e23af49f6268cb8aee79d13303a8ff8da6c6b27aeeed7baf2d0f04dccf3261e1",
+      "size": [
+        735,
+        486
+      ],
+      "aspect": 1.512,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "705fc40ed2a4bcdc64df11a01555aa503d8fbb99da0d983cd4648c58588ddaeb",
+      "sourceName": "371531ee5204c4a718df251ad39bbb93.jpg",
+      "index": 11,
+      "state": "candidate",
+      "thumbnail": "card-photos234/147.webp",
+      "sha256": "37c86e71f7b4def343752a36e8fb7dbe2a82d0d39460d0c38da0b66177293034",
+      "size": [
+        735,
+        485
+      ],
+      "aspect": 1.515,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "4b886b1922ef68b998a76623606a54847cb552efbb235d298cc14a51d1ef0dd1",
+      "sourceName": "745c81c9997183e2bc84409a6ccd740a.jpg",
+      "index": 12,
+      "state": "candidate",
+      "thumbnail": "card-photos234/148.webp",
+      "sha256": "fa4ee43ec9e6437e17f92e83268c58d499c7ac395af2f4264e5a33a8e3a9261e",
+      "size": [
+        1044,
+        671
+      ],
+      "aspect": 1.556,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "4d604d5344b8d0e7e38d8091c1eda442265c8b98633b9929923a830b51e085fb",
+      "sourceName": "d35c9712973a6f449d1fdc291b92ebd7.jpg",
+      "index": 13,
+      "state": "candidate",
+      "thumbnail": "card-photos234/149.webp",
+      "sha256": "b5fb582d418bdec0f0ff8262986ef3a1fcbbb5ce2038c5c047eff91dab662aba",
+      "size": [
+        735,
+        683
+      ],
+      "aspect": 1.076,
+      "city": "madina",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "53bf96a3b0a95d223f5c8e8214da73c1327d4451156040072de96139dd9fe26b",
+      "sourceName": "4839f0fec6c67714f026326fabc03874.jpg",
+      "index": 14,
+      "state": "candidate",
+      "thumbnail": "card-photos234/150.webp",
+      "sha256": "7d8c2c510572e5385b2734f084a27ca0ae109a79e1e66a87b73b65463c27d615",
+      "size": [
+        640,
+        640
+      ],
+      "aspect": 1.0,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "d9d96c752964e89d59caac4c277c54c75b0990432ad63d6d4677a2e638664117",
+      "sourceName": "b85235e859b80e02689e86f469adf156.jpg",
+      "index": 15,
+      "state": "hold",
+      "reason": "Stylized people image: not selected for natural-photo default bank"
+    },
+    {
+      "sourceSHA256": "85e4abfeac826fc0c4815dabfd17790513a3f2aa6ca57bd660aedf1947dd3117",
+      "sourceName": "dd43fb3adb362b25821e5f8d8c406a0e.jpg",
+      "index": 16,
+      "state": "hold",
+      "reason": "Stylized people image: not selected for natural-photo default bank"
+    },
+    {
+      "sourceSHA256": "9526b80dcd278c5adc019c045bfa8820edc335b6b752267fe09c86c911da4580",
+      "sourceName": "c3d4370e591ce23f45b1c760f89cb551.jpg",
+      "index": 17,
+      "state": "candidate",
+      "thumbnail": "card-photos234/151.webp",
+      "sha256": "17333c28e41a7374f28ca7327da3e754072cf50a0c2547cf2028eed47227f3d3",
+      "size": [
+        736,
+        428
+      ],
+      "aspect": 1.72,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "f4b702db800f31a88a3ae7d4a05af973875439cd26e7aff7f97cb248ce5f9b68",
+      "sourceName": "4b6406ae1f3538a1ce2e75787c21156f.jpg",
+      "index": 18,
+      "state": "candidate",
+      "thumbnail": "card-photos234/152.webp",
+      "sha256": "b3e231977f3d4f4723851811cdd8fa8ef51f11b0fd59ad3db16161aad764978d",
+      "size": [
+        700,
+        400
+      ],
+      "aspect": 1.75,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "467d1aae859cb7364594217f202ba76067f3282a70af7f53a39e056e68a9d748",
+      "sourceName": "e2ff8e479c69508e0806db0d68ea112d.jpg",
+      "index": 19,
+      "state": "candidate",
+      "thumbnail": "card-photos234/153.webp",
+      "sha256": "18867497b94704fdb4e1c5ca0c9a640444f5d1ccd7e38b413c682064c046be8b",
+      "size": [
+        735,
+        414
+      ],
+      "aspect": 1.775,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "d96fa6cf50726862927ae85220a19356717d6c468573ce78465bf36e6200cdef",
+      "sourceName": "2d734ccb8e7939a4531bb79384645e29.jpg",
+      "index": 20,
+      "state": "candidate",
+      "thumbnail": "card-photos234/154.webp",
+      "sha256": "0fce10e67a67056362eb97ecdcac69ad2fe245cab6c9141c1469f8445d4bc7fd",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "madina",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "d95cd28237167eca687cefb9b3dd1af587dceed3840de896eba983380c59c7f4",
+      "sourceName": "3bb04434057493b34c9e679f4edef308.jpg",
+      "index": 21,
+      "state": "candidate",
+      "thumbnail": "card-photos234/155.webp",
+      "sha256": "548da9a81b2d6cbe4009c17f9e89b4cdcc48121e658a45a1d77e0ee6a49e1b28",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "78004da2283a5fe705d31566cc1a096f97db315967c3f57ef95acdfb752697ac",
+      "sourceName": "5ee309bac76472a91dd0ae3bdfd773dc.jpg",
+      "index": 22,
+      "state": "candidate",
+      "thumbnail": "card-photos234/156.webp",
+      "sha256": "d8154da03d02821a7e577565886b49495b9391ac34c3e42925096b87558a7137",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "madina",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "fb44ad7db1086134205aea10fc270c7b84af088b4b811631bac34e8de6d855db",
+      "sourceName": "6dd6a95a4a7d24a941ce32a68c3fcbda.jpg",
+      "index": 23,
+      "state": "candidate",
+      "thumbnail": "card-photos234/157.webp",
+      "sha256": "4d240ac03d84875d7316e58b468c9b67ee112ae7a925906d3d62656d8ce3abeb",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "madina",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "734b8da1aa2e71acdcba65b91eddcb2644484ec5026276879d96093e3f0cd918",
+      "sourceName": "db94bc339a355bf5e787b8f755054d0e.jpg",
+      "index": 24,
+      "state": "candidate",
+      "thumbnail": "card-photos234/158.webp",
+      "sha256": "3987a866373d3bbe184522249e27660209441ad0df3d23c7bcab24c6808666ee",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "9791e272f4396d46067881d1feda78220d08ce53e0a5dd8db2242cbc3900eb1c",
+      "sourceName": "e69b176e5b4c48ba4b0d47595e3849a4.jpg",
+      "index": 25,
+      "state": "candidate",
+      "thumbnail": "card-photos234/159.webp",
+      "sha256": "2d6c5683fde9868d4c756c478aec789711229cf31794dfff4783d63705ec4fc2",
+      "size": [
+        1024,
+        576
+      ],
+      "aspect": 1.778,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "479482fc83c380e0312d99bf76a9a419c3ea6a5cf3bc6564a6a7c81d550d825f",
+      "sourceName": "ea0816e7046455f7fbaa7fe7f8684db6.jpg",
+      "index": 26,
+      "state": "candidate",
+      "thumbnail": "card-photos234/160.webp",
+      "sha256": "dd24fabece5dd76c1c813ef947751f6f8deb0097f86bc6738b8766594b0c2b22",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "e549f92346df9182ac5aeade142fdd4e05edb95b60f7fdc95bd16f0d5f0e8b9c",
+      "sourceName": "ef05e1ac8acb1be218023f566b0cb7c0.jpg",
+      "index": 27,
+      "state": "candidate",
+      "thumbnail": "card-photos234/161.webp",
+      "sha256": "5a0b62b58694748172131884e3a5355bfbb9a6848052583dc69cb77b604be9b2",
+      "size": [
+        736,
+        414
+      ],
+      "aspect": 1.778,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "7991ab953da658fb717bb24579b78ed25c10bb17fd1b5c978bb13ba358f4a3f9",
+      "sourceName": "e3cb96a6bf24eb62e6e4dee35540fe5f.jpg",
+      "index": 28,
+      "state": "candidate",
+      "thumbnail": "card-photos234/162.webp",
+      "sha256": "28132478f8619610f3d6b20f09836661face50827c47d402b04a6ff80d08f706",
+      "size": [
+        720,
+        404
+      ],
+      "aspect": 1.782,
+      "city": "madina",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    },
+    {
+      "sourceSHA256": "b3ecc6b41cdbdc980fab1207594ab535b7ef3c4af7aea14218ac50a8174e3dcc",
+      "sourceName": "6d17201f42caff3edc40a1e7e22bec21.jpg",
+      "index": 29,
+      "state": "candidate",
+      "thumbnail": "card-photos234/163.webp",
+      "sha256": "21aca5253bbf1a6017d22085d778b4769c2ff957076fe6f0231d8df78191aa0a",
+      "size": [
+        1200,
+        630
+      ],
+      "aspect": 1.905,
+      "city": "makkah",
+      "source": "Owner-supplied Downloads archive, general illustrative imagery; not hotel-specific; no crop or upscaling."
+    }
+  ]
+}

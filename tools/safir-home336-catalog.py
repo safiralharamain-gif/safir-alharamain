@@ -1,0 +1,16 @@
+"""R336 all real catalogue visual cards at the narrowest desktop width, no external writes."""
+import sys,importlib.util,json,argparse
+from pathlib import Path
+ROOT=Path(__file__).resolve().parent.parent
+a=argparse.ArgumentParser();a.add_argument('--chrome',required=True);args=a.parse_args()
+sys.argv=['fixture','--chrome',str(Path(args.chrome).resolve()),'--scenario','cards']
+s=importlib.util.spec_from_file_location('fixture',str(ROOT/'tools/safir-regression293.py'));m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+with m.sync_playwright() as p:
+ b=p.chromium.launch(executable_path=str(m.CHROME),args=['--no-sandbox','--disable-dev-shm-usage']);c=b.new_context(viewport={'width':1280,'height':900},service_workers='block',reduced_motion='reduce');c.route('**/*',m.route);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.goto(m.U,wait_until='domcontentloaded',timeout=60000);pg.wait_for_function('()=>window.safirReady83===true',timeout=60000);pg.wait_for_selector('#results .refCard332');pg.evaluate('document.fonts.ready')
+ g=pg.locator('.loc201Guest')
+ if g.count() and g.first.is_visible():g.first.click()
+ n=pg.evaluate("""()=>{const r=document.getElementById('results'),rows=data();r.innerHTML='<div class="shopGrid110" id="all336"></div>';r.querySelector('#all336').innerHTML=rows.map(o=>SafirCompactCard235(o,0)).join('');return rows.length}""")
+ pg.wait_for_function("n=>document.querySelectorAll('#all336 .refCard332').length===n",arg=n,timeout=60000)
+ x=pg.evaluate("""()=>{const rows=data(),by=new Map(rows.map(o=>[o.id,o])),bad=[];let checked=0,minW=Infinity,maxW=0;for(const c of document.querySelectorAll('#all336 .refCard332')){const id=c.dataset.offer234,o=by.get(id),r=c.getBoundingClientRect(),p=c.querySelector('.safirCardPhoto234'),pr=p.getBoundingClientRect(),img=p.querySelector('img'),title=c.querySelector('.safirCardSummary234>strong'),tr=title.getBoundingClientRect(),date=c.querySelector('.safirDate235'),price=c.querySelector('.refPrices332'),b=[...price.querySelectorAll(':scope>div b')],expect=[0,1,2].map(i=>priceDisplay106(o,i)),actual=b.map(e=>e.textContent),tools=[...c.querySelectorAll('.safirTools235 button')],issues=[];minW=Math.min(minW,r.width);maxW=Math.max(maxW,r.width);if(!o||actual.join('|')!==expect.join('|'))issues.push('prices');if(getComputedStyle(p).clipPath!=='none'||getComputedStyle(img).objectFit!=='contain')issues.push('photo crop');if(pr.left-r.left>5||r.right-pr.right>5)issues.push('photo edge');if(date&&tr.bottom>date.getBoundingClientRect().top+2)issues.push('title overlap');if(title.scrollWidth>title.clientWidth+2)issues.push('title horizontal overflow');if(b.some(e=>e.scrollWidth>e.clientWidth+2))issues.push('price overflow');if(tools.length!==4||tools.some(e=>e.getBoundingClientRect().height<44-1))issues.push('touch actions');if(!c.querySelector('.refPriceHeading332 .refTicketIcon336'))issues.push('missing price icon');if(issues.length)bad.push({id,issues,price:actual,width:r.width});checked++}return {checked,total:rows.length,minW,maxW,overflow:document.documentElement.scrollWidth-innerWidth,bad}}""")
+ x['errors']=errs;print(json.dumps(x,ensure_ascii=False,indent=2),flush=True);assert x['checked']==n and x['overflow']<=2 and not x['bad'] and not errs,x
+ c.close();b.close()

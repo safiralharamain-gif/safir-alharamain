@@ -1,0 +1,165 @@
+{
+  "release": 336,
+  "parent": "3e2a60a6ff291dec42f998387633005e3fcefdaf",
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "requirements": {
+    "total": 280,
+    "tested": 72,
+    "partial": 132,
+    "not_implemented": 60,
+    "blocked": 16,
+    "tested_this_batch": [
+      "SF-0270",
+      "SF-0271",
+      "SF-0272",
+      "SF-0273",
+      "SF-0274",
+      "SF-0275",
+      "SF-0277",
+      "SF-0278",
+      "SF-0279"
+    ],
+    "partial_this_batch": [
+      "SF-0276",
+      "SF-0280"
+    ]
+  },
+  "tests": {
+    "catalog": {
+      "checked": 369,
+      "total": 369,
+      "minW": 290.296875,
+      "maxW": 290.296875,
+      "overflow": 0,
+      "bad": [],
+      "errors": []
+    },
+    "viewports": [
+      {
+        "w": 1280,
+        "overflow": 0,
+        "utility": "٠٧:٠٣\nالسبت، ٢ يناير ٢٠٢٧\nرمضان متوقع بعد ٣٧ يوم · حسب الرؤية",
+        "columns": 4,
+        "cardWidth": 290.2833251953125,
+        "edge": [
+          0.99993896484375,
+          1
+        ],
+        "clip": "none",
+        "fit": "contain",
+        "animation": "ayahMove51",
+        "transform": "matrix(1, 0, 0, 1, -28.2977, 0)",
+        "icons": 10,
+        "first": "alex415_101_0",
+        "firstFour": true,
+        "ratio": 1.600121891850964,
+        "shadow": "rgb(255, 255, 255) 0px 1px 0px 0px inset, rgb(226, 205, 164) 0px 2px 0px 0px, rgb(191, 149, 88) 0px 5px 0px 0px, rgba(104, 69, 31, 0.137) 0px 12px 22px 0px",
+        "errors": []
+      },
+      {
+        "w": 1536,
+        "overflow": 0,
+        "utility": "٠٧:٠٤\nالسبت، ٢ يناير ٢٠٢٧\nرمضان متوقع بعد ٣٧ يومًا · حسب الرؤية",
+        "columns": 4,
+        "cardWidth": 344.5,
+        "edge": [
+          1,
+          1
+        ],
+        "clip": "none",
+        "fit": "contain",
+        "animation": "ayahMove51",
+        "transform": "matrix(1, 0, 0, 1, -24.4419, 0)",
+        "icons": 10,
+        "first": "alex415_101_0",
+        "firstFour": true,
+        "ratio": 1.6,
+        "shadow": "rgb(255, 255, 255) 0px 1px 0px 0px inset, rgb(226, 205, 164) 0px 2px 0px 0px, rgb(191, 149, 88) 0px 5px 0px 0px, rgba(104, 69, 31, 0.137) 0px 12px 22px 0px",
+        "errors": []
+      },
+      {
+        "w": 1920,
+        "overflow": 0,
+        "utility": "٠٧:٠٤\nالسبت، ٢ يناير ٢٠٢٧\nرمضان متوقع بعد ٣٧ يوم · حسب الرؤية",
+        "columns": 4,
+        "cardWidth": 344.5,
+        "edge": [
+          1,
+          1
+        ],
+        "clip": "none",
+        "fit": "contain",
+        "animation": "ayahMove51",
+        "transform": "matrix(1, 0, 0, 1, -19.2949, 0)",
+        "icons": 10,
+        "first": "alex415_101_0",
+        "firstFour": true,
+        "ratio": 1.6,
+        "shadow": "rgb(255, 255, 255) 0px 1px 0px 0px inset, rgb(226, 205, 164) 0px 2px 0px 0px, rgb(191, 149, 88) 0px 5px 0px 0px, rgba(104, 69, 31, 0.137) 0px 12px 22px 0px",
+        "errors": []
+      },
+      {
+        "w": 390,
+        "overflow": 0,
+        "utility": "",
+        "columns": 1,
+        "cardWidth": null,
+        "edge": null,
+        "clip": null,
+        "fit": null,
+        "animation": "none",
+        "transform": "none",
+        "icons": 0,
+        "first": null,
+        "firstFour": false,
+        "ratio": null,
+        "shadow": null,
+        "errors": []
+      },
+      {
+        "w": 1440,
+        "theme": "dark",
+        "overflow": 0,
+        "track": "none",
+        "staticVerse": "block",
+        "sheen": "none",
+        "priceColor": "rgb(255, 235, 186)",
+        "refColor": "rgb(56, 40, 23)",
+        "errors": []
+      }
+    ],
+    "photo_and_sharing": {
+      "activeArt": 369,
+      "regenerated": 312,
+      "retainedExact": 57,
+      "oldShortAndLegacyLinks": "pass",
+      "newImages": 25,
+      "held": 4,
+      "dataSHA256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2"
+    },
+    "regression": {
+      "exit_code": 0,
+      "groups": [
+        "cards",
+        "rooms",
+        "search",
+        "domestic",
+        "share",
+        "reload",
+        "compare"
+      ],
+      "log": "Running cards\nRunning cards\n390 comment route OK alex415_101_0\n390 278 369 bad 0 []\n390 332 369 bad 0 []\n390 362 369 bad 0 []\n390 375 369 bad 0 []\n390 PASS []\n1440 comment route OK alex415_101_0\n1440 278 369 bad 0 []\n1440 332 369 bad 0 []\n1440 362 369 bad 0 []\n1440 375 369 bad 0 []\n1440 PASS []\nRunning rooms\nRunning rooms\n390 room inherited valid, 2 double /3 triple totals exact\n390 group budget preserved after room facet removal and open trip hamsa2244_116_0\n390 5 adult installment exact, known child 33,500, unknown infant withheld, fifth unavailable fixture correct\n390 errors []\n1440 room inherited valid, 2 double /3 triple totals exact\n1440 group budget preserved after room facet removal and open trip hamsa2244_116_0\n1440 5 adult installment exact, known child 33,500, unknown infant withheld, fifth unavailable fixture correct\n1440 errors []\nRunning search\nRunning search\n390 budget {'expected': ['moon23a', 'alex415_101_1', 'rts2112_105_2', 'classy1183_r8_feb22'], 'strict': [], 'alt': ['alex415_101_1', 'classy1183_r8_feb22', 'rts2112_105_2', 'moon23a'], 'sections': [{'text': 'رحلات سعرها المعلن في حدود فلوسك (4)', 'n': 4}], 'results': 'رحلات بسعر معلن في حدود فلوسك (4)\\nالسعر النهائي محتاج تأكيد\\nرتّب الرحلات على مزاجك\\nبرامج حالية · رباعي · كل العروض\\nلقينالك 4 رحلات سعرها المعلن في حدود فلوسك 🎉\\n\\nمحتاجين بس نأكد التكلفة النهائية مع الشركة؛ ممكن تزيد عن ميزانيتك.\\n\\nرحلات سعرها المعلن في حدود فلوسك (4)\\n\\nالأسعار المعلنة في حدود اختيارك. محتاجين نأكد التكلفة النهائية مع الشركة، وممكن تزيد عن الميزانية.\\n\\nمحتاجين نأكد السعر والخدمات المشمولة مع الشركة\\nباقي 23 يومًا\\nعمرة شعبان\\nمنازل العين\\n٢٥ يناير ٢٠٢٧\\n10 أيام\\nالسفر من القاهرة\\n37,500 ج\\n'}\n390 advisor parsed {'criteria': {'service': 'umrah', 'origin': 'برج العرب', 'season': 'رمضان', 'basis': 'total', 'adults': 2, 'priority': 'near', 'budget': 120000}, 'issues': [], 'complete': True, 'found': ['service', 'origin', 'season', 'basis', 'adults', 'priority', 'budget']} UI فهمنا طلبك صح؟\nالخدمة: العمرة\nالانطلاق: برج العرب\nالموسم: رمضان\nالميزانية: إجمالي الأسرة\nعدد الأشخاص: 2\nأهم حاجة عندك: فندق قريب من الحرم\nحد الميزانية بالجنيه: 120000\nلو ما اخترتش غرفة، هنبدأ بـ ثنائي، وتقدر تعدّلها.\nتمام، ورّيني الاختيارات\n390 new structured fixture {'f': {'n': 46000, 'adult': 92000, 'child': [34000], 'infant': [19000], 'ck': 1, 'ik': 1, 'childTotal': 34000, 'infantTotal': 19000, 'pending': 0, 'total': 145000, 'minor': 53000, 'partial': True, 'variable': False}, 't': {'total': 92000, 'down': 46000, 'left': 46000, 'months': 10, 'regular': 4600, 'last': 4600, 'advertised': True}, 'stale': {'n': 46000, 'adult': 92000, 'child': [None], 'infant': [None], 'ck': 0, 'ik': 0, 'childTotal': 0, 'infantTotal': 0, 'pending': 2, 'total': None, 'minor': 0, 'partial': True, 'variable': False}}\n390 PASS budget results, number, advisor, dynamic verified child/infant/installment, errors []\n1440 budget {'expected': ['moon23a', 'alex415_101_1', 'rts2112_105_2', 'classy1183_r8_feb22'], 'strict': [], 'alt': ['alex415_101_1', 'classy1183_r8_feb22', 'rts2112_105_2', 'moon23a'], 'sections': [{'text': 'رحلات سعرها المعلن في حدود فلوسك (4)', 'n': 4}], 'results': 'رحلات بسعر معلن في حدود فلوسك\\n(4)\\nالسعر النهائي محتاج تأكيد\\nرتّب الرحلات على مزاجك\\nبرامج حالية · رباعي · كل العروض\\nلقينالك 4 رحلات سعرها المعلن في حدود فلوسك 🎉\\n\\nمحتاجين بس نأكد التكلفة النهائية مع الشركة؛ ممكن تزيد عن ميزانيتك.\\n\\nرحلات سعرها المعلن في حدود فلوسك (4)\\n\\nالأسعار المعلنة في حدود اختيارك. محتاجين نأكد التكلفة النهائية مع الشركة، وممكن تزيد عن الميزانية.\\n\\nمحتاجين نأكد السعر والخدمات المشمولة مع الشركة\\nصورة توضيحية\\nرقم البرنامج: 369\\nباقي 23 يومًا\\nعمرة شعبان\\n٢٥ يناير ٢٠٢٧\\n10 أيام\\nالسفر م'}\n1440 advisor parsed {'criteria': {'service': 'umrah', 'origin': 'برج العرب', 'season': 'رمضان', 'basis': 'total', 'adults': 2, 'priority': 'near', 'budget': 120000}, 'issues': [], 'complete': True, 'found': ['service', 'origin', 'season', 'basis', 'adults', 'priority', 'budget']} UI فهمنا طلبك صح؟\nالخدمة: العمرة\nالانطلاق: برج العرب\nالموسم: رمضان\nالميزانية: إجمالي الأسرة\nعدد الأشخاص: 2\nأهم حاجة عندك: فندق قريب من الحرم\nحد الميزانية بالجنيه: 120000\nلو ما اخترتش غرفة، هنبدأ بـ ثنائي، وتقدر تعدّلها.\nتمام، ورّيني الاختيارات\n1440 new structured fixture {'f': {'n': 46000, 'adult': 92000, 'child': [34000], 'infant': [19000], 'ck': 1, 'ik': 1, 'childTotal': 34000, 'infantTotal': 19000, 'pending': 0, 'total': 145000, 'minor': 53000, 'partial': True, 'variable': False}, 't': {'total': 92000, 'down': 46000, 'left': 46000, 'months': 10, 'regular': 4600, 'last': 4600, 'advertised': True}, 'stale': {'n': 46000, 'adult': 92000, 'child': [None], 'infant': [None], 'ck': 0, 'ik': 0, 'childTotal': 0, 'infantTotal': 0, 'pending': 2, 'total': None, 'minor': 0, 'partial': True, 'variable': False}}\n1440 PASS budget results, number, advisor, dynamic verified child/infant/installment, errors []\nRunning domestic\nRunning domestic\n390 Siwa review {'filter': 'triple', 'room': 'triple', 'adults': '3', 'trip': 'dom-kadmar1247-siwa-shali-20270125', 'result': '3 بالغين × 7,750 ج.م = 23,250 ج.م للبالغين فقط، ثلاثي | إجمالي الأسرة غير مؤكد ولا نحسبه قبل تأكيد الإشغال والتكاليف.', 'request': False, 'visible': ['dom-kadmar1247-siwa-shali-20270125']}\n390 phone validator [['1234567', ''], ['+0000000', ''], ['01012345678', '+201012345678'], ['٠١٠١٢٣٤٥٦٧٨', '+201012345678'], ['abc', ''], ['+447911123456', '+447911123456']]\n390 PASS exact domestic reviewer case, 4 labels, comment/fav/compare, phone normalization, errors [] [{'id': 'dom-kadmar1247-siwa-shali-20270125', 'overlap': False, 'left': False, 'right': False, 'overflow': 0}]\n1440 Siwa review {'filter': 'triple', 'room': 'triple', 'adults': '3', 'trip': 'dom-kadmar1247-siwa-shali-20270125', 'result': '3 بالغين × 7,750 ج.م = 23,250 ج.م للبالغين فقط، ثلاثي | إجمالي الأسرة غير مؤكد ولا نحسبه قبل تأكيد الإشغال والتكاليف.', 'request': False, 'visible': ['dom-kadmar1247-siwa-shali-20270125']}\n1440 phone validator [['1234567', ''], ['+0000000', ''], ['01012345678', '+201012345678'], ['٠١٠١٢٣٤٥٦٧٨', '+201012345678'], ['abc', ''], ['+447911123456', '+447911123456']]\n1440 PASS exact domestic reviewer case, 4 labels, comment/fav/compare, phone normalization, errors [] [{'id': 'dom-kadmar1247-siwa-shali-20270125', 'overlap': False, 'left': False, 'right': False, 'overflow': 0}]\nRunning share\nRunning share\nphoto [1440, 1872] caption برنامج عمرة يناير بالتقسيط\nالسفر: 21 يناير 2027 · 13 يومًا\nأصل المقام · سفير الحرمين (التسويق والمتابعة)\nرقم البرنامج: 567\nمكة حسب الإعلان: سنود الريان\nالمدينة حسب الإعلان: جوهرة الرشيد\nسعر الفرد المعلن: رباعي 45,000 ج | ثلاثي 51,000 ج | ثنائي 55,000 ج\nالتقسيط متاح وفق شروط الإعلان.\nالسعر للخدمات المعلنة\nتفاصيل العرض في الرابط.\n\n01150337383  |  01155011636  |  01200207235  |  01040558052\n01200208245  |  01206858005  |  01121024354\n\nhttps://safiralharamain.com/p/SF-GYPY1YAX2C/\nSHARE {'text': 'برنامج عمرة يناير بالتقسيط\\nالسفر: 21 يناير 2027 · 13 يومًا\\nأصل المقام · سفير الحرمين (التسويق والمتابعة)\\nرقم البرنامج: 567\\nمكة حسب الإعلان: سنود الريان\\nالمدينة حسب الإعلان: جوهرة الرشيد\\nسعر الفرد المعلن: رباعي 45,000 ج | ثلاثي 51,000 ج | ثنائي 55,000 ج\\nالتقسيط متاح وفق شروط الإعلان.\\nالسعر للخدمات المعلنة\\nتفاصيل العرض في الرابط.\\n\\n01150337383  |  01155011636  |  01200207235  |  01040558052\\n01200208245  |  01206858005  |  01121024354\\n\\nhttps://safiralharamain.com/p/SF-GYPY1YAX2C/', 'title': 'برنامج عمرة يناير بالتقسيط | 21 يناير 2027', 'files': [{'name': 'Safir-asl1448_13_jan21-info.jpg', 'type': 'image/jpeg', 'size': 345484}]}\nRunning reload\nRunning reload\nbuilds {'schema': 1, 'revision': '4bd91654deff279be56d088e1b0e39bf2dd96c6ec0f49c1dfb845cbb5637a0e7', 'build': 335} {'schema': 1, 'revision': '8adb0ef3fe8650aa02d1c4805c75825120dde0bf0109cb28c0853f88504acef0', 'build': 336}\nafter update {'group': {'count': 2, 'room': 2, 'total': '120000', 'limit': '60000'}, 'room': 2, 'limit': '60000', 'month': '8', 'hotel': 'hotel:افاق السد', 'madina': 'madina:اركان المنار', 'scroll': 498, 'build': '336'} navs 2\nRunning compare\nRunning compare\nafter immediate reload 390 https://safiralharamain.com/umrah-catalogue/web-r1/?compare=hamsa2244_116_0%2Casl1448_01%2Casl1448_02%2Casl1448_04&room=0&adults=5&localcompare=1 {'active': 'summary', 'pair': ['hamsa2244_116_0', 'asl1448_01', 'asl1448_02', 'asl1448_04'], 'group180': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'room': 0, 'limit': '60000', 'compareCount': 5, 'shared': False, 'history': {'safirBack65': {'v': 1, 'i': 2, 'r': 'summary', 'at': 1798866373446, 'y': 2335, 'z': 0, 'detail': '', 'prev': 'home', 'firm': '', 'lastFirm': 'companies', 'hub': '', 'catalog': 'home', 'month234': '', 'hotel234': '', 'madina234': '', 'q': '', 'chip': 'الكل', 'payment154': 'all', 'room': 0, 'limit': '60000', 'area': '', 'airport': '', 'region': '', 'sort': 'default', 'dateFrom': '', 'dateTo': '', 'durationMin': '', 'durationMax': '', 'searchCompany': '', 'shop': 1, 'cost82': 'all', 'priceDays95': 15, 'compareCount122': 5, 'compareGroup295': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'adults': 4}}}\n390 PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation\nafter immediate reload 1440 https://safiralharamain.com/umrah-catalogue/web-r1/?compare=hamsa2244_116_0%2Casl1448_01%2Casl1448_02%2Casl1448_04&room=0&adults=5&localcompare=1 {'active': 'summary', 'pair': ['hamsa2244_116_0', 'asl1448_01', 'asl1448_02', 'asl1448_04'], 'group180': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'room': 0, 'limit': '60000', 'compareCount': 5, 'shared': False, 'history': {'safirBack65': {'v': 1, 'i': 2, 'r': 'summary', 'at': 1798866393801, 'y': 1527, 'z': 0, 'detail': '', 'prev': 'home', 'firm': '', 'lastFirm': 'companies', 'hub': '', 'catalog': 'home', 'month234': '', 'hotel234': '', 'madina234': '', 'q': '', 'chip': 'الكل', 'payment154': 'all', 'room': 0, 'limit': '60000', 'area': '', 'airport': '', 'region': '', 'sort': 'default', 'dateFrom': '', 'dateTo': '', 'durationMin': '', 'durationMax': '', 'searchCompany': '', 'shop': 1, 'cost82': 'all', 'priceDays95': 15, 'compareCount122': 5, 'compareGroup295': {'count': 2, 'room': 0, 'total': '120000', 'limit': '60000'}, 'adults': 4}}}\n1440 PASS 4-program replacement/cancel, 120k group 2 vs 5, invalid private room, local refresh, shared isolation\n"
+    }
+  },
+  "assets": {
+    "originals_reviewed": 29,
+    "new_bank": 25,
+    "held": 4,
+    "total_bank": 161,
+    "landscape_pool": 44,
+    "regenerated_og": 312,
+    "retained_exact": 57
+  },
+  "scope": "Homepage desktop >=1280 only for new visuals; photo and paired public share updates across website, old links retained. No customer, booking, pricing, permission or Android change.",
+  "rollbackSHA256": "65b5855a3b0d11af1ab58831978028fa1b6bd25f34fec0ff7a1dd646cc750269"
+}
