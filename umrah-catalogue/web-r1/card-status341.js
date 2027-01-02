@@ -21,12 +21,22 @@ function cardStatus(o,now=new Date()){return labelFromPublishedStatus(o,window.p
 window.SafirCardStatus341=Object.freeze({travelDays,cardStatus,labelFromPublishedStatus});
 // Arabic kashida keeps the letters connected, while accessible text stays unmodified.
 const leftJoin=/[بتثجحخسشصضطظعغفقكلمنهيئ]/u,rightJoin=/[اأإآابتثجحخدذرزسشصضطظعغفقكلمنهوىيئؤة]/u;
+/* R351: short expressions keep the requested connected look. Longer lines
+   get fewer elongations, spread across words rather than clumped in word one. */
 function stretch340(text){
- const words=String(text||'').split(/(\s+)/);let budget=5;
- return words.map(word=>{if(!budget||/^\s+$/.test(word))return word;const a=[...word];let out='';
-  for(let i=0;i<a.length;i++){out+=a[i];if(budget&&i<a.length-1&&leftJoin.test(a[i])&&rightJoin.test(a[i+1])){const n=budget>2&&i%2===1&&a.length>3?2:1;out+='ـ'.repeat(Math.min(n,budget));budget-=Math.min(n,budget)}}
-  return out
- }).join('')
+ const original=String(text||''),words=original.split(/(\s+)/),letters=(original.match(/\p{L}/gu)||[]).length;
+ let budget=letters<=8?4:letters<=12?3:letters<=15?2:1;
+ const items=words.map(word=>{
+  const clusters=word.match(/\P{M}\p{M}*|\p{M}+/gu)||[],positions=[];
+  for(let i=0;i<clusters.length-1;i++){
+   const a=[...clusters[i]][0],b=[...clusters[i+1]][0];
+   if(leftJoin.test(a)&&rightJoin.test(b)&&!(a==='ل'&&/[اأإآ]/u.test(b)))positions.push(i)
+  }
+  positions.sort((a,b)=>Math.abs(a-(clusters.length-2)/2)-Math.abs(b-(clusters.length-2)/2)||a-b);
+  return {clusters,positions,chosen:new Set()}
+ });
+ while(budget>0){let used=false;for(const item of items){if(!budget)break;if(item.positions.length){item.chosen.add(item.positions.shift());budget--;used=true}}if(!used)break}
+ return items.map(item=>item.clusters.map((part,i)=>part+(item.chosen.has(i)?'ـ':'')).join('')).join('')
 }
 function edges341(){
  if(D.getElementById('safirFlowEdges341'))return;

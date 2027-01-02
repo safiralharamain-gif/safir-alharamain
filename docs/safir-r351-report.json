@@ -1,0 +1,480 @@
+{
+  "release": 351,
+  "parent": "8a4433df43f31872036086d1109c3576f158c1b2",
+  "requirement": "SF-0314",
+  "scope": "Card phrase rendering only, no phrase bank changes, no title/date/price/booking or app changes.",
+  "beforeDistribution": {
+    "4": 1,
+    "5": 54,
+    "3": 3
+  },
+  "afterDistribution": {
+    "3": 44,
+    "2": 8,
+    "4": 5,
+    "1": 1
+  },
+  "phrasePairs": [
+    {
+      "original": "لبِّ النداء",
+      "before": "لـبِّ الــنـداء",
+      "after": "لـبِّ الـنـداء",
+      "beforeCount": 4,
+      "afterCount": 3
+    },
+    {
+      "original": "شوق الحرمين",
+      "before": "شـوق الــحـرمـين",
+      "after": "شـوق الـحـرمين",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "نداء الروح",
+      "before": "نـداء الــروح",
+      "after": "نـداء الـروح",
+      "beforeCount": 3,
+      "afterCount": 2
+    },
+    {
+      "original": "رحلة السكينة",
+      "before": "رحــلـة الـسـكينة",
+      "after": "رحـلـة السـكينة",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "وجهة القلوب",
+      "before": "وجــهـة الـقـلوب",
+      "after": "وجـهـة القـلوب",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "سكينة الروح",
+      "before": "سـكــيـنـة الروح",
+      "after": "سكـيـنة الـروح",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "نسائم الحرم",
+      "before": "نـســائـم الـحرم",
+      "after": "نـسـائم الـحرم",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "عبق الحرمين",
+      "before": "عـبـق الــحـرمين",
+      "after": "عـبـق الحـرمين",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "شوق اللقاء",
+      "before": "شـوق الــلـقـاء",
+      "after": "شـوق الـلـقاء",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "طمأنينة القلب",
+      "before": "طـمــأنـيـنة القلب",
+      "after": "طمـأنـينة الـقلب",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "نور الحرمين",
+      "before": "نـور الــحـرمـين",
+      "after": "نـور الـحـرمين",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "حنين الروح",
+      "before": "حـنــيـن الـروح",
+      "after": "حـنـين الـروح",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "رحاب الطمأنينة",
+      "before": "رحــاب الــطـمأنينة",
+      "after": "رحـاب الطمـأنينة",
+      "beforeCount": 5,
+      "afterCount": 2
+    },
+    {
+      "original": "القلب هناك",
+      "before": "الــقـلـب هـناك",
+      "after": "الـقـلب هنـاك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "اشتاقت روحي",
+      "before": "اشــتـاقـت روحـي",
+      "after": "اشـتـاقت روحـي",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "مكة تناديك",
+      "before": "مـكـة تـنـاديـك",
+      "after": "مـكـة تنـاديك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "اقترب اللقاء",
+      "before": "اقــتـرب الـلـقاء",
+      "after": "اقـتـرب اللـقاء",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "أمنية العمر",
+      "before": "أمــنـيـة الـعمر",
+      "after": "أمـنـية الـعمر",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "حلم السنين",
+      "before": "حـلـم الــسـنين",
+      "after": "حـلـم السـنين",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "حنين مكة",
+      "before": "حـنــيـن مـكة",
+      "after": "حـنـين مـكـة",
+      "beforeCount": 5,
+      "afterCount": 4
+    },
+    {
+      "original": "وللقلب وجهة",
+      "before": "ولــلـقـلـب وجهة",
+      "after": "ولـلـقلب وجـهة",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "وللكعبة حنين",
+      "before": "ولــلـكـعـبة حنين",
+      "after": "وللـكـعبة حنـين",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "يا رب زيارة",
+      "before": "يـا رب زيــارة",
+      "after": "يـا رب زيـارة",
+      "beforeCount": 3,
+      "afterCount": 2
+    },
+    {
+      "original": "موعد السكينة",
+      "before": "مـوعـد الــسـكينة",
+      "after": "مـوعـد السـكينة",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "رحلة اشتياق",
+      "before": "رحــلـة اشـتـياق",
+      "after": "رحـلـة اشتـياق",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "هناك السكينة",
+      "before": "هـنــاك الـسـكينة",
+      "after": "هـنـاك السـكينة",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "شوق يتجدد",
+      "before": "شـوق يـتــجـدد",
+      "after": "شـوق يـتـجـدد",
+      "beforeCount": 5,
+      "afterCount": 4
+    },
+    {
+      "original": "حقّق أمنيتك",
+      "before": "حـقّق أمــنـيـتك",
+      "after": "حـقّـق أمنـيتك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "لبِّ شوقك",
+      "before": "لـبِّ شـوقـك",
+      "after": "لـبِّ شـوقـك",
+      "beforeCount": 3,
+      "afterCount": 3
+    },
+    {
+      "original": "ابدأ رحلتك",
+      "before": "ابــدأ رحــلـتك",
+      "after": "ابـدأ رحـلـتك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "حقّق حلمك",
+      "before": "حـقّق حـلــمـك",
+      "after": "حـقّـق حـلـمك",
+      "beforeCount": 5,
+      "afterCount": 4
+    },
+    {
+      "original": "عمرتك تنتظرك",
+      "before": "عـمــرتـك تـنتظرك",
+      "after": "عـمـرتك تنتـظرك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "اتبع شوقك",
+      "before": "اتــبـع شـوقـك",
+      "after": "اتـبـع شـوقـك",
+      "beforeCount": 5,
+      "afterCount": 4
+    },
+    {
+      "original": "عمرتك أقرب",
+      "before": "عـمــرتـك أقـرب",
+      "after": "عـمـرتك أقـرب",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "متأجلش حلمك",
+      "before": "مـتــأجـلـش حلمك",
+      "after": "متـأجـلش حلـمك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "اختر عمرتك",
+      "before": "اخــتـر عـمـرتك",
+      "after": "اخـتـر عمـرتك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "وجهتك مكة",
+      "before": "وجــهـتـك مـكة",
+      "after": "وجـهـتك مـكـة",
+      "beforeCount": 5,
+      "afterCount": 4
+    },
+    {
+      "original": "رحلة تليق بك",
+      "before": "رحــلـة تـلـيق بك",
+      "after": "رحـلة تلـيق بـك",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "مقام من نور",
+      "before": "مـقــام مـن نـور",
+      "after": "مقـام مـن نـور",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "في رحاب السكينة",
+      "before": "فـي رحــاب الـسـكينة",
+      "after": "فـي رحـاب السكينة",
+      "beforeCount": 5,
+      "afterCount": 2
+    },
+    {
+      "original": "حيث يطمئن القلب",
+      "before": "حـيـث يـطـمـئن القلب",
+      "after": "حـيث يطـمئن القلب",
+      "beforeCount": 5,
+      "afterCount": 2
+    },
+    {
+      "original": "من الشوق للقاء",
+      "before": "مـن الــشـوق لـلقاء",
+      "after": "مـن الـشوق للـقاء",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "نفسك تكون هناك؟",
+      "before": "نـفــسـك تـكون هناك؟",
+      "after": "نفـسك تكـون هنـاك؟",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "إمتى عمرتك؟",
+      "before": "إمــتـى عـمـرتك؟",
+      "after": "إمـتـى عمـرتك؟",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "وحشتك الكعبة؟",
+      "before": "وحــشـتـك الـكعبة؟",
+      "after": "وحـشـتك الكـعبة؟",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "متأجلش الشوق",
+      "before": "مـتــأجـلـش الشوق",
+      "after": "متـأجـلش الـشوق",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "أمنية رمضان",
+      "before": "أمــنـيـة رمـضان",
+      "after": "أمـنـية رمـضان",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "رمضان الحرمين",
+      "before": "رمــضـان الـحـرمين",
+      "after": "رمـضـان الحـرمين",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "رمضان في مكة",
+      "before": "رمــضـان فـي مـكة",
+      "after": "رمـضان فـي مـكة",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "رمضان بجوار الكعبة",
+      "before": "رمــضـان بـجـوار الكعبة",
+      "after": "رمـضان بجوار الكعبة",
+      "beforeCount": 5,
+      "afterCount": 1
+    },
+    {
+      "original": "رمضان بين الحرمين",
+      "before": "رمــضـان بـيـن الحرمين",
+      "after": "رمـضان بـين الحرمين",
+      "beforeCount": 5,
+      "afterCount": 2
+    },
+    {
+      "original": "ليالي الحرم",
+      "before": "لـيــالـي الـحرم",
+      "after": "لـيـالي الـحرم",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "نفحات رمضان",
+      "before": "نـفــحـات رمـضان",
+      "after": "نفـحـات رمـضان",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "رمضان أقرب لقلبك",
+      "before": "رمــضـان أقـرب لـقلبك",
+      "after": "رمـضان أقـرب لقلبك",
+      "beforeCount": 5,
+      "afterCount": 2
+    },
+    {
+      "original": "شعبان في الحرم",
+      "before": "شـعــبـان فـي الحرم",
+      "after": "شعـبان فـي الـحرم",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "استعد لرمضان",
+      "before": "اســتـعـد لـرمضان",
+      "after": "اسـتـعد لرمـضان",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "نفحات شعبان",
+      "before": "نـفــحـات شـعبان",
+      "after": "نفـحـات شعـبان",
+      "beforeCount": 5,
+      "afterCount": 3
+    },
+    {
+      "original": "استقبل رمضان هناك",
+      "before": "اســتـقـبـل رمضان هناك",
+      "after": "استـقبل رمـضان هناك",
+      "beforeCount": 5,
+      "afterCount": 2
+    }
+  ],
+  "actualViews": {
+    "320 light": {
+      "allIdPhraseAssignments": 369,
+      "assignmentSha256": "769d9bb67a85b42de589166911b18a82806cbd2a489b0465aff2e51dd3b1a81c",
+      "samples": 58,
+      "beforeMean": 4.879310344827586,
+      "afterMean": 2.913793103448276,
+      "noOverflow": true
+    },
+    "390 dark": {
+      "allIdPhraseAssignments": 369,
+      "assignmentSha256": "769d9bb67a85b42de589166911b18a82806cbd2a489b0465aff2e51dd3b1a81c",
+      "samples": 58,
+      "beforeMean": 4.879310344827586,
+      "afterMean": 2.913793103448276,
+      "noOverflow": true
+    },
+    "1440 light": {
+      "allIdPhraseAssignments": 369,
+      "assignmentSha256": "769d9bb67a85b42de589166911b18a82806cbd2a489b0465aff2e51dd3b1a81c",
+      "samples": 58,
+      "beforeMean": 4.879310344827586,
+      "afterMean": 2.913793103448276,
+      "noOverflow": true
+    }
+  },
+  "fix": "Count Arabic letters, cap 4/3/2/1 by length, use connected grapheme clusters and distributed eligible joins, avoid lam-alef and double elongation, exact source/aria text unchanged.",
+  "visuals": [
+    "phrase-320-light-actual.png",
+    "phrase-390-dark-actual.png",
+    "phrase-1440-light-actual.png"
+  ],
+  "visualRegression": "3 real photo loaded cases with compare marker toggle and all369 noninvented availability ribbons, no stale/missing photos for chosen case.",
+  "regression": {
+    "cards": "2952 geometry, four buttons favorite/compare/comments",
+    "compare": "390/1440 4-program cancellation/replacement, budget, shared isolation and reload",
+    "share": "generated JPEG plus exact caption/direct link, stubbed send",
+    "smoke": "R351 390/1440 homepage, 368 price, hajj/travel first frame and trust"
+  },
+  "startup": "Node syntax plus 37 scripts/5 groups verified",
+  "counts": {
+    "E": 105,
+    "P": 140,
+    "N": 71,
+    "B": 17,
+    "R": 0,
+    "total": 333,
+    "open": 228
+  },
+  "rollback": {
+    "library_id": "libfile_71d28d4629708191b49abe6b7db022e6",
+    "sha256": "07c3f36753eee11ed1131a2b18a2825de325db66642b408863f061ba3804e9ce",
+    "validated": true
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2"
+}
