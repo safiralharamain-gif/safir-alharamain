@@ -1,0 +1,271 @@
+{
+  "release": 361,
+  "parent": "21c3cef34a6f6bf550a579132b9185f52e880fa5",
+  "requirements": {
+    "total": 333,
+    "E": 112,
+    "P": 146,
+    "N": 56,
+    "B": 19,
+    "R": 0,
+    "moved": [
+      "SF-0283 N→P"
+    ]
+  },
+  "priorComparison": [
+    {
+      "id": "alex415_101_0",
+      "sameShareModelCaption": true,
+      "sameSourcePhoto": true,
+      "phraseBefore": false,
+      "phraseAfter": true
+    },
+    {
+      "id": "asl1448_13_jan21",
+      "sameShareModelCaption": true,
+      "sameSourcePhoto": true,
+      "phraseBefore": false,
+      "phraseAfter": true
+    },
+    {
+      "id": "moon23a",
+      "sameShareModelCaption": true,
+      "sameSourcePhoto": true,
+      "phraseBefore": false,
+      "phraseAfter": true
+    },
+    {
+      "id": "mahmoud999_r49_415",
+      "sameShareModelCaption": true,
+      "sameSourcePhoto": true,
+      "phraseBefore": false,
+      "phraseAfter": true
+    }
+  ],
+  "actualBrowserTests": [
+    {
+      "width": 390,
+      "allProgramCanvasCount": 369,
+      "bad": []
+    },
+    {
+      "width": 390,
+      "id": "alex415_101_0",
+      "type": "info",
+      "scope": "program",
+      "variant": "classic",
+      "phrase": "حقّق أمنيتك",
+      "size": [
+        1440,
+        1931
+      ],
+      "bytes": 390059,
+      "imageExists": true
+    },
+    {
+      "width": 390,
+      "id": "asl1448_13_jan21",
+      "type": "info",
+      "scope": "selection",
+      "variant": "navy",
+      "phrase": "وحشتك الكعبة؟",
+      "size": [
+        1440,
+        2222
+      ],
+      "bytes": 444762,
+      "imageExists": true
+    },
+    {
+      "width": 390,
+      "id": "moon23a",
+      "type": "ad",
+      "scope": "program",
+      "variant": "ivory",
+      "phrase": "رحلة اشتياق",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 322190,
+      "imageExists": true
+    },
+    {
+      "width": 390,
+      "id": "mahmoud999_r49_415",
+      "type": "status",
+      "scope": "program",
+      "variant": "cream",
+      "phrase": "رمضان في مكة",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 300038,
+      "imageExists": true
+    },
+    {
+      "width": 390,
+      "id": "asl1448_13_jan21",
+      "type": "ad",
+      "scope": "program",
+      "variant": "center",
+      "phrase": "وحشتك الكعبة؟",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 264905,
+      "imageExists": true
+    },
+    {
+      "width": 390,
+      "id": "alex415_101_0",
+      "type": "status",
+      "scope": "program",
+      "variant": "white",
+      "phrase": "حقّق أمنيتك",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 270790,
+      "imageExists": true
+    },
+    {
+      "width": 1440,
+      "id": "alex415_101_0",
+      "type": "info",
+      "scope": "program",
+      "variant": "classic",
+      "phrase": "حقّق أمنيتك",
+      "size": [
+        1440,
+        1931
+      ],
+      "bytes": 390059,
+      "imageExists": true
+    },
+    {
+      "width": 1440,
+      "id": "asl1448_13_jan21",
+      "type": "info",
+      "scope": "selection",
+      "variant": "navy",
+      "phrase": "وحشتك الكعبة؟",
+      "size": [
+        1440,
+        2222
+      ],
+      "bytes": 444762,
+      "imageExists": true
+    },
+    {
+      "width": 1440,
+      "id": "moon23a",
+      "type": "ad",
+      "scope": "program",
+      "variant": "ivory",
+      "phrase": "رحلة اشتياق",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 322154,
+      "imageExists": true
+    },
+    {
+      "width": 1440,
+      "id": "mahmoud999_r49_415",
+      "type": "status",
+      "scope": "program",
+      "variant": "cream",
+      "phrase": "رمضان في مكة",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 300038,
+      "imageExists": true
+    },
+    {
+      "width": 1440,
+      "id": "asl1448_13_jan21",
+      "type": "ad",
+      "scope": "program",
+      "variant": "center",
+      "phrase": "وحشتك الكعبة؟",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 264905,
+      "imageExists": true
+    },
+    {
+      "width": 1440,
+      "id": "alex415_101_0",
+      "type": "status",
+      "scope": "program",
+      "variant": "white",
+      "phrase": "حقّق أمنيتك",
+      "size": [
+        1080,
+        1920
+      ],
+      "bytes": 270790,
+      "imageExists": true
+    }
+  ],
+  "canvasFixture": "all 369 active programs use actual draw code with only JPEG serialization stubbed; the 12 sample JPEG files are fully encoded and decoded",
+  "staticAudit": {
+    "schema": 1,
+    "build": 361,
+    "revision": "77ae408fcb4714793b634f839fa0e2738658df40459d10a13efa1eb318e56b70",
+    "checked_utc": "2027-01-02T11:22:08.472964+00:00",
+    "scope": "public checkout; external resources excluded; no user data, real account or network writes; browser metrics local fixture samples only",
+    "static": {
+      "html_documents": 1043,
+      "css_files": 97,
+      "links": 5416,
+      "assets": 8804,
+      "css_assets": 47,
+      "versions": {
+        "244": 1,
+        "303": 1,
+        "312": 2,
+        "319": 10,
+        "321": 19,
+        "323": 150,
+        "333": 1,
+        "353": 33,
+        "354": 9,
+        "357": 1,
+        "358": 3,
+        "361": 1
+      }
+    },
+    "browser_samples": [],
+    "live_samples": [],
+    "issues": []
+  },
+  "unchangedDataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "remaining": "Static link JPEG and guides, real Android device; no changes to programme records, financial settings, personal data, permissions or advisor engine. No actual external messages.",
+  "regression": {
+    "exitCode": 0,
+    "scenarios": [
+      "cards",
+      "rooms",
+      "search",
+      "compare",
+      "domestic",
+      "share",
+      "reload"
+    ],
+    "cardGeometryCases": 2952
+  },
+  "rollback": {
+    "library": "libfile_a2ae7443d8588191b69bf7480bfe68e9",
+    "sha256": "e9986f05b5a69b501efdaf1eaac4a60385d8cc3d7b2b710c54a0faa8edf501fe"
+  }
+}

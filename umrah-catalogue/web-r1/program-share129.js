@@ -40,6 +40,33 @@
  function balancedWords(ctx,text,max){const units=String(text||'').trim().replace(/(\d[\d,٬.]*)(?=\s+(?:جنيه|ج(?:\s|$)|يومًا|أيام|ليالٍ|ليلة))/g,'$1').split(/\s+/).filter(Boolean),out=[];let line='';for(let i=0;i<units.length;i++){let w=units[i];if(/^\d[\d,٬.]*$/.test(w)&&/^(?:جنيه|ج|يومًا|أيام|ليالٍ|ليلة)$/.test(units[i+1]||''))w+=' '+units[++i];const next=line?line+' '+w:w;if(ctx.measureText(next).width<=max){line=next;continue}if(line){out.push(line);line=''}if(ctx.measureText(w).width<=max){line=w;continue}for(const c of Array.from(w)){if(line&&ctx.measureText(line+c).width>max){out.push(line);line=''}line+=c}}if(line)out.push(line);if(out.length>1&&out.at(-1).split(' ').length===1){const p=out.at(-2).split(' '),last=out.at(-1);const take=/^(?:جنيه|ج|يومًا|أيام|ليالٍ|ليلة)$/.test(p.at(-1))&&/^\d[\d,٬.]*$/.test(p.at(-2)||'')?2:1,tail=p.slice(-take).join(' ');if(p.length>take+1&&ctx.measureText(tail+' '+last).width<=max){out[out.length-2]=p.slice(0,-take).join(' ');out[out.length-1]=tail+' '+last}}return out}
  function wrap(ctx,text,max,size,bold){ctx.font=font(size,bold);return balancedWords(ctx,text,max)}
  async function photos(d){return Promise.all(d.media.map(async v=>{const img=new Image;img.src='/umrah-catalogue/web-r1/'+v.file;await Promise.race([img.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('photo timeout')),4000))]);if(!img.naturalWidth||!img.naturalHeight||v.ref&&(img.naturalWidth!==v.ref.p.thumbWidth||img.naturalHeight!==v.ref.p.thumbHeight))throw Error('invalid photo');return {...v,img}}))}
+ // Match the existing programme card's phrase bank and eyebrow treatment.
+ // Paint inside the fitted image rectangle; no source photo cropping or enlargement.
+ async function fadedPhoto361(img,iw,ih){
+  const pc=document.createElement('canvas');pc.width=iw;pc.height=ih;const g=pc.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(img,0,0,iw,ih);
+  g.globalCompositeOperation='destination-in';
+  try{const cloud=new Image();cloud.src='/umrah-catalogue/web-r1/guides/guide-cloud318.svg';await Promise.race([cloud.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('fade mask timeout')),1600))]);if(!cloud.naturalWidth)throw Error('fade mask');g.drawImage(cloud,0,0,iw,ih)}
+  catch(_){const mask=g.createLinearGradient(0,0,iw,0);mask.addColorStop(0,'transparent');mask.addColorStop(.07,'#000');mask.addColorStop(.58,'#000');mask.addColorStop(.74,'rgba(0,0,0,.92)');mask.addColorStop(.87,'rgba(0,0,0,.43)');mask.addColorStop(1,'transparent');g.fillStyle=mask;g.fillRect(0,0,iw,ih);const fog=g.createLinearGradient(0,0,0,ih);fog.addColorStop(0,'transparent');fog.addColorStop(.08,'#000');fog.addColorStop(.92,'#000');fog.addColorStop(1,'transparent');g.fillStyle=fog;g.fillRect(0,0,iw,ih)}
+  return pc
+ }
+ function phrase361(ctx,o,px,py,iw,ih,vertical){
+  const original=window.SafirCardPhrase339?.phrase(o);if(!original||!iw||!ih)return;
+  const words=window.SafirCardStatus341?.stretch(original)||original;
+  const maxWidth=iw*.78,pad=14,allowed=maxWidth-pad*2;let size=Math.min(vertical?23:28,Math.floor(ih*.13));
+  if(size<13||allowed<45)return;
+  ctx.save();ctx.direction='rtl';ctx.textAlign='center';ctx.textBaseline='middle';
+  let phraseLines;
+  do{ctx.font=font(size,true);phraseLines=balancedWords(ctx,words,allowed);if(phraseLines.length<=2&&phraseLines.every(t=>ctx.measureText(t).width<=allowed))break;size--}while(size>=13);
+  if(size<13||phraseLines.length>2){ctx.restore();return}
+  const lineHeight=Math.ceil(size*1.35),height=lineHeight*phraseLines.length+12,width=Math.min(maxWidth,Math.max(...phraseLines.map(t=>ctx.measureText(t).width))+pad*2);
+  if(height>ih*.45){ctx.restore();return}
+  // Keep the lower-edge feather visible; the text stays clear even on a bright photograph.
+  const left=px+(iw-width)/2,top=py+ih-height-Math.max(8,Math.round(ih*.075)),r=Math.min(height/2,17);
+  ctx.beginPath();ctx.moveTo(left+r,top);ctx.arcTo(left+width,top,left+width,top+height,r);ctx.arcTo(left+width,top+height,left,top+height,r);ctx.arcTo(left,top+height,left,top,r);ctx.arcTo(left,top,left+width,top,r);ctx.closePath();
+  ctx.fillStyle='rgba(31,43,43,.90)';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='#e2c594';ctx.stroke();
+  ctx.fillStyle='#fff6da';for(let i=0;i<phraseLines.length;i++)ctx.fillText(phraseLines[i],px+iw/2,top+6+lineHeight*(i+.5));
+  ctx.restore()
+ }
  async function render(o,selection,scope='selection',type='info',variant='classic'){
   if(!labels[type]||!Object.hasOwn(portraitLayouts220,variant))throw Error('template');const portrait=await safirOwnerPortrait220(),style=portraitLayouts220[variant],d=model(o,selection,scope);await window.SafirQR129.ready();const vertical=type!=='info',W=vertical?1080:1200,M=48,c=document.createElement('canvas');c.width=W;const x=c.getContext('2d');if(!x||!c.toBlob)throw Error('canvas');
   try{await Promise.race([document.fonts?.ready||Promise.resolve(),new Promise(ok=>setTimeout(ok,1500))])}catch(_){}
@@ -67,15 +94,13 @@
   function center(t,y,n=30,b=false,color='#292e33',cx=W/2){x.font=font(n,b);x.fillStyle=color;x.direction='rtl';x.textAlign='center';x.fillText(String(t),cx,y)}
   if(tripPhoto){const w=W-2*M,h=tripHeight-23,top=207;
    if(art){const pw=Math.round(w*.59),k=Math.min((pw-6)/tripPhoto.naturalWidth,(h-4)/tripPhoto.naturalHeight),iw=Math.round(tripPhoto.naturalWidth*k),ih=Math.round(tripPhoto.naturalHeight*k);
-    const pc=document.createElement('canvas');pc.width=iw;pc.height=ih;const g=pc.getContext('2d');g.drawImage(tripPhoto,0,0,iw,ih);
-    g.globalCompositeOperation='destination-in';try{const cloud=new Image();cloud.src='/umrah-catalogue/web-r1/guides/guide-cloud318.svg';await Promise.race([cloud.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('fade mask timeout')),1600))]);if(!cloud.naturalWidth)throw Error('fade mask');g.drawImage(cloud,0,0,iw,ih)}catch(_){const mask=g.createLinearGradient(0,0,iw,0);mask.addColorStop(0,'transparent');mask.addColorStop(.07,'#000');mask.addColorStop(.58,'#000');mask.addColorStop(.74,'rgba(0,0,0,.92)');mask.addColorStop(.87,'rgba(0,0,0,.43)');mask.addColorStop(1,'transparent');g.fillStyle=mask;g.fillRect(0,0,iw,ih);const fog=g.createLinearGradient(0,0,0,ih);fog.addColorStop(0,'transparent');fog.addColorStop(.08,'#000');fog.addColorStop(.92,'#000');fog.addColorStop(1,'transparent');g.fillStyle=fog;g.fillRect(0,0,iw,ih)}
-
+    const pc=await fadedPhoto361(tripPhoto,iw,ih);
     x.fillStyle='#F6F2E9';x.fillRect(M,top,w,h);const px=M+(pw-iw)/2,py=top+(h-ih)/2;
-    x.save();x.shadowBlur=15;x.shadowColor='#5c462c33';x.shadowOffsetY=5;x.drawImage(pc,px,py);x.restore();
-    const textW=w-pw+35,right=W-M-14,cx=right-textW/2,values=[[art.title,32,true,'#1F2B2B'],[art.hotel,27,true,'#1F2B2B'],[art.date,25,true,'#1F2B2B'],[art.duration,24,true,'#1F2B2B'],[art.price,42,true,'#795B2C'],[art.basis,20,true,'#1F2B2B']].filter(z=>z[0]);
+    x.save();x.shadowBlur=15;x.shadowColor='#5c462c33';x.shadowOffsetY=5;x.drawImage(pc,px,py);x.restore();phrase361(x,o,px,py,iw,ih,vertical);
+    const textW=w-pw+35,right=W-M-14,cx=right-textW/2,values=[[window.SafirMarketingName338?.name(o)||art.title,32,true,'#1F2B2B'],[art.hotel,27,true,'#1F2B2B'],[art.date,25,true,'#1F2B2B'],[art.duration,24,true,'#1F2B2B'],[art.price,42,true,'#795B2C'],[art.basis,20,true,'#1F2B2B']].filter(z=>z[0]);
     let factor=vertical?.8:1,ls,total;do{ls=values.map(([v,sz,b,col])=>{const fs=Math.max(14,Math.floor(sz*factor));return {lines:wrap(x,v,textW-16,fs,b),fs,b,col}});total=ls.reduce((n,a)=>n+a.lines.length*Math.ceil(a.fs*1.17)+4,0);if(total<=h-14||factor<=.52)break;factor-=.05}while(true);
     let yy=top+(h-total)/2;for(const a of ls){for(const ln of a.lines){yy+=Math.ceil(a.fs*1.17);center(ln,yy-a.fs*.48,a.fs,a.b,a.col,cx)}yy+=4}
-   }else{const k=Math.min(w/tripPhoto.naturalWidth,h/tripPhoto.naturalHeight);x.save();x.beginPath();x.rect(M,top,w,h);x.clip();x.drawImage(tripPhoto,M+(w-tripPhoto.naturalWidth*k)/2,top+(h-tripPhoto.naturalHeight*k)/2,tripPhoto.naturalWidth*k,tripPhoto.naturalHeight*k);x.restore()}
+   }else{const k=Math.min(w/tripPhoto.naturalWidth,h/tripPhoto.naturalHeight),iw=Math.round(tripPhoto.naturalWidth*k),ih=Math.round(tripPhoto.naturalHeight*k),px=M+(w-iw)/2,py=top+(h-ih)/2,pc=await fadedPhoto361(tripPhoto,iw,ih);x.drawImage(pc,px,py);phrase361(x,o,px,py,iw,ih,vertical)}
    center('سفير الحرمين',top+h+10,14,false)}
   let y=header+18;for(const r of layoutResult.rs){const h=r.lh*r.lines.length;if(['price','rate'].includes(r.row.kind)){x.fillStyle=type==='ad'?'#eadcc0':'#f4ebd9';x.fillRect(M,y-3,W-2*M,h+4)}const color=r.row.kind==='warning'?'#87492f':r.row.kind==='title'?'#896326':'#292e33';for(let j=0;j<r.lines.length;j++)center(r.lines[j],y+r.lh*j+r.lh/2,r.fs,r.bold,color);
    if(r.row.kind==='company'&&companyStamp288){x.font=font(r.fs,r.bold);const mw=Math.max(...r.lines.map(a=>x.measureText(a).width)),k=Math.min(100/companyStamp288.naturalWidth,40/companyStamp288.naturalHeight,1),w=companyStamp288.naturalWidth*k,hg=companyStamp288.naturalHeight*k;x.drawImage(companyStamp288,W/2-mw/2-10-w,y+(h-hg)/2,w,hg)}y+=h+r.space;}

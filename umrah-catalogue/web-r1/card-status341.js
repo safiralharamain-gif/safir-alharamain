@@ -18,7 +18,7 @@ function labelFromPublishedStatus(o,status,now=new Date()){
  return {kind:d<=10?'date':'info',text:d===0?'السفر النهارده':d<=5?'السفر خلال أيام':d===7?'فاضل أسبوع':d<=10?'السفر قرب':'استفسر عن الحجز',title:status.title}
 }
 function cardStatus(o,now=new Date()){return labelFromPublishedStatus(o,window.programThumb106?.ribbonStatus195(o,now),now)}
-window.SafirCardStatus341=Object.freeze({travelDays,cardStatus,labelFromPublishedStatus});
+window.SafirCardStatus341=Object.freeze({travelDays,cardStatus,labelFromPublishedStatus,stretch:stretch340});
 // Arabic kashida keeps the letters connected, while accessible text stays unmodified.
 const leftJoin=/[بتثجحخسشصضطظعغفقكلمنهيئ]/u,rightJoin=/[اأإآابتثجحخدذرزسشصضطظعغفقكلمنهوىيئؤة]/u;
 /* R351: short expressions keep the requested connected look. Longer lines
