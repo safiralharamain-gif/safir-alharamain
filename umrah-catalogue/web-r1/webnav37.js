@@ -148,7 +148,7 @@ function launch(){let attempt=0;function later(){if(!init()&&++attempt<100)setTi
   for(const k of headKeys)set(k,values[k]??null)
  }
  function title(){if(typeof active==='undefined')return;let t=HOME;
-  if(active==='details'){const o=typeof activeBooking112==='function'&&activeBooking112(detail);t=o?String(o.title||'تفاصيل رحلة العمرة').trim().slice(0,120)+BRAND:(window.SafirControl81&&!window.SafirControl81.fresh()?'جاري التحقق من البرنامج':'برنامج غير متاح')+BRAND}
+  if(active==='details'){const o=typeof activeBooking112==='function'&&activeBooking112(detail);t=o?String(window.SafirMarketingName338?.label(o)||o.title||'تفاصيل رحلة العمرة').trim().slice(0,160)+BRAND:(window.SafirControl81&&!window.SafirControl81.fresh()?'جاري التحقق من البرنامج':'برنامج غير متاح')+BRAND}
   else if(active==='firm')t=(window.SafirCompanyPage200?.byKey(chosenFirm)?.name||'الشركة غير متاحة')+BRAND;
   else if(active==='summary')t='مقارنة برامج العمرة'+BRAND;
   else if(active==='compare')t='سلة المقارنة'+BRAND;

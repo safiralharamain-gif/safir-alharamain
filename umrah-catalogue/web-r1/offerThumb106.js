@@ -43,7 +43,7 @@
   let deadline=null;try{deadline=root.Itinerary121?.deadline(o,now)||null}catch(_){}
   if(deadline&&Number.isInteger(deadline.days)&&deadline.days>=0&&deadline.days<=7)return {kind:'deadline',text:deadline.days===0?'آخر يوم للحجز المعلن':'باقي '+remaining195(deadline.days)+' على آخر حجز معلن',title:'آخر موعد حجز موثّق: '+deadline.date+'؛ حسب الإعلان، لا يضمن التوفر.'};
   if(d===null)return {kind:'unknown',text:'موعد السفر يحتاج تأكيدًا',title:'لم يتوفر تاريخ سفر ميلادي دقيق منشور.'};
-  return {kind:d<=7?'near':'travel',text:d===0?'موعد السفر اليوم':'باقي '+remaining195(d)+' على السفر',title:'العدّ حسب موعد السفر المعلن '+o.start+' بتوقيت القاهرة؛ ليس موعد إغلاق الحجز ولا تأكيدًا لتوفر مقاعد.'};
+  return {kind:d<=7?'near':'travel',text:d===0?'السفر النهارده':d===1?'السفر بكرة':d===2?'السفر بعد يومين':'السفر بعد '+d+' '+(d<=10?'أيام':'يوم'),title:'العدّ حسب موعد السفر المعلن '+o.start+' بتوقيت القاهرة؛ ليس موعد إغلاق الحجز ولا تأكيدًا لتوفر مقاعد.'};
  }
  // Promotional labels are derived from known public fields only. No scarcity, ranking or sales claims.
  let priceRibbonCache205=null;

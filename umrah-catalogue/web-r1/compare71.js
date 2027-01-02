@@ -21,9 +21,9 @@ function exportFields203(rows,fields,r){return fields.filter(([label])=>label!==
 function caption(rows,r,url,diffs,fields,compact=false){
  const n=Number(new URL(url).searchParams.get('adults')),adults=Number.isInteger(n)&&n>=1&&n<=50?n:[4,3,2][r];const lines=['🕋 مقارنة برامج العمرة | سفير الحرمين','✨ التسكين: '+roomPriceLabel114(r).replace('سعر الفرد في ','')+' · '+programsLabel122(rows.length)+' · '+adultsLabel122(adults),trip72Occupancy114({r,a:adults}),''];
  rows.slice(0,8).forEach((o,i)=>{
-  if(diffs||compact){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(durationCopy122(o.title)));for(const [label,values] of fields)if(label!=='تنبيه السعر والفندق'&&label!=='التسكين وعدد البالغين'){const v=publicShareKnown203(clean(values[i]));if(v)lines.push(clean(label)+': '+v)};if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
+  if(diffs||compact){lines.push((i+1)+') '+clean(companyName(o))+' · '+clean(window.SafirMarketingName338?.label(o,durationCopy122(o.title))||durationCopy122(o.title)));for(const [label,values] of fields)if(label!=='تنبيه السعر والفندق'&&label!=='التسكين وعدد البالغين'){const v=publicShareKnown203(clean(values[i]));if(v)lines.push(clean(label)+': '+v)};if(!fields.length)lines.push('لا توجد تفاصيل مختلفة بين القيم المعلنة.');lines.push('');return}
   const date=compare71Date(o),end=compareReturn166(o),days=DurationPrice119.duration(o),period=comparePeriod166(o);
-  lines.push((i+1)+') '+[publicShareKnown203(companyName(o)),clean(durationCopy122(o.title))].filter(Boolean).join(' · '));if(date)lines.push('موعد السفر: '+date);if(end)lines.push('موعد العودة: '+end);if(days)lines.push('مدة الرحلة: '+daysLabel122(days));
+  lines.push((i+1)+') '+[publicShareKnown203(companyName(o)),clean(window.SafirMarketingName338?.label(o,durationCopy122(o.title))||durationCopy122(o.title))].filter(Boolean).join(' · '));if(date)lines.push('موعد السفر: '+date);if(end)lines.push('موعد العودة: '+end);if(days)lines.push('مدة الرحلة: '+daysLabel122(days));
   if(publicShareKnown203(period))lines.push('الفترة المعلنة: '+period);
   const hotels=[publicShareKnown203(o.hotel)?'مكة: '+publicShareKnown203(o.hotel):'',publicShareKnown203(o.madina)?'المدينة: '+publicShareKnown203(o.madina):''].filter(Boolean);if(hotels.length)lines.push(hotels.join(' | '));const air=[publicShareKnown203(o.airport),publicShareKnown203(o.flight)].filter(Boolean);if(air.length)lines.push(air.join(' · '));if(o.prices?.[r]>0)lines.push(roomPriceLabel114(r)+' حسب الإعلان: '+priceDisplay106(o,r));
   if(validRoom139(r,adults)&&DurationPrice119.currency(o)==='EGP'&&Number.isFinite(o.prices?.[r])&&o.prices[r]>0)lines.push('إجمالي أسعار البالغين المعلنة: '+(startPrice95(o)?'يبدأ من ':'')+fmt(o.prices[r]*adults));
@@ -53,7 +53,7 @@ async function image(rows,table,r,i,total,mode){
  const n=rows.length,pad=22,labelW=280,cellW=440,W=labelW+n*cellW;
  const c=document.createElement('canvas');c.width=W;c.height=900;const g=c.getContext('2d');if(!g)throw Error('canvas');
  const font=(size,b=false)=>(b?'700 ':'400 ')+size+'px Shamel, Arial, sans-serif';
- const blocks=[['التفاصيل',rows.map(o=>[publicShareKnown203(companyName(o)),clean(durationCopy122(o.title))].filter(Boolean).join(' | '))],...exportFields203(rows,table,r)];
+ const blocks=[['التفاصيل',rows.map(o=>[publicShareKnown203(companyName(o)),clean(window.SafirMarketingName338?.label(o,durationCopy122(o.title))||durationCopy122(o.title))].filter(Boolean).join(' | '))],...exportFields203(rows,table,r)];
  const layouts=blocks.map(([label,values],k)=>{
   g.font=font(k===0?30:27,k===0||label===roomPriceLabel114(r));const merged=k>0&&['تنبيه السعر والفندق','التسكين وعدد البالغين'].includes(label)&&values.every(v=>v===values[0]);let lines=merged?[wrap(g,values[0],n*cellW-pad*2,label==='تنبيه السعر والفندق')]:values.map(v=>wrap(g,v,cellW-pad*2,label==='تنبيه السعر والفندق'));g.font=font(26,true);let labels=wrap(g,label,labelW-pad*2);
   let h=Math.max(k===0?104:74,Math.max(labels.length,...lines.map(a=>a.length))*40+pad*2);return {label,labels,lines,h,merged}

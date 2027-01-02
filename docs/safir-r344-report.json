@@ -1,0 +1,69 @@
+{
+  "release": 344,
+  "parent": "aab23f16a3adef039555c15073049ad0c3983d65",
+  "requirements": [
+    "SF-0309",
+    "SF-0310"
+  ],
+  "counts": {
+    "E": 98,
+    "P": 142,
+    "B": 17,
+    "N": 75,
+    "R": 1
+  },
+  "scope": "public web incl static social preview metadata; no personal/financial/permission/data changes; no physical Android or real outbound messages",
+  "rootCauses": [
+    "detail skipped marketing-name paint; hotel-aware search override bypassed alias matcher; countdown stripped travel context; date and program-number badges could overlap at 278 desktop test width"
+  ],
+  "tests": {
+    "dateCaseCount": 12,
+    "caseWidths": [
+      278,
+      332,
+      362,
+      375
+    ],
+    "viewports": [
+      390,
+      1440
+    ],
+    "activeOffers": 369,
+    "cardCases": 2952,
+    "aliasAndBadgeCases": 2952,
+    "overlapFailuresAfterFix": 0,
+    "detailActualProgram": {
+      "id": "alex415_101_0",
+      "ref": 368,
+      "alias": "عمرة نور الطريق",
+      "source": "عمرة نصف العام",
+      "price": 42500,
+      "countdown": "السفر بعد 19 يوم"
+    },
+    "staticRoutes": {
+      "ids": 397,
+      "pages": 794,
+      "onlyFourTitleFieldsChanged": true,
+      "imagesPricesURLsAndCanonicalUnchanged": true,
+      "browserPaths": [
+        "/p/SF-GYPY1YAX2C/",
+        "/umrah-catalogue/web-r1/trip/alex415_101_0/"
+      ],
+      "crawlerNoJSAndRedirectJSBothPass": true
+    },
+    "regression": {
+      "cards": "390/1440 passed",
+      "search": "390/1440 budget4, hotel/name/number, family and verified installment passed",
+      "comparison": "both widths four-replace, budget, invalid occupancy, shared isolation and reload passed",
+      "share": "567 actual rendered JPEG 1440+ width, 367857 bytes, caption with alias and original plus 7 contact numbers and same short URL; simulated share only"
+    },
+    "startup239": "37 scripts and 5 css packs checked",
+    "comparePack": "exact source bytes verified"
+  },
+  "dataSha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "rollback": {
+    "library": "libfile_51b44528b7bc8191abd002eec73ac6e1",
+    "sha256": "3126d4bb71537223df0c176dfbb86068c4d4e319303fe035bc5597967ec49a74"
+  },
+  "staticManifestSha256": "6e184abbafc2275181515e5ad202ff05d2dc3e8bc8fe6dc36a2f4302dcb86329"
+}

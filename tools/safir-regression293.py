@@ -138,7 +138,7 @@ def search():
    # Direct search by real visible name, different orthography and program Arabic number.
    pg.evaluate("homeReset109();go('home')");pg.wait_for_selector('#query234');pg.locator('#query234').fill('سنود الريان');pg.locator('#query234').press('Enter');pg.wait_for_function("q==='سنود الريان'")
    assert pg.evaluate('filteredOffers100().length')>0
-   pg.evaluate("go('home')");pg.wait_for_selector('#query234');pg.locator('#query234').fill('٣٦٨');pg.locator('#query234').press('Enter');pg.wait_for_selector('.safirDetailArt237[data-offer234="alex415_101_0"]');assert '42,500' in pg.locator('.safirDetailArt237 .safirPrice235').inner_text()
+   pg.evaluate("go('home')");pg.wait_for_selector('#query234');pg.locator('#query234').fill('٣٦٨');pg.locator('#query234').press('Enter');pg.wait_for_selector('.safirDetailArt237[data-offer234="alex415_101_0"]');assert '42,500' in pg.locator('.safirUnifiedDetail238 [data-detail-price219]').inner_text()
    pg.evaluate("go('home'); advisor117.start()");pg.wait_for_selector('#advSentence231')
    sentence='أنا ومراتي عايزين عمرة في رمضان من برج العرب معانا 120 ألف جنيه إجمالي وعايزين فندق قريب من الحرم'
    pg.locator('#advSentence231').fill(sentence);pg.get_by_role('button',name='شوف اللي فهمناه من طلبك').click()

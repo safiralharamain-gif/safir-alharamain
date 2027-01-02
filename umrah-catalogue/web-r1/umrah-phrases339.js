@@ -22,15 +22,16 @@ function paint(){
   if(!label){label=D.createElement('span');label.className='safirPhotoPhrase339';host.append(label)}
   const msg=phrase(offer);if(label.dataset.msg339!==msg||label.querySelector('.safirMarketingName339')){label.replaceChildren();const t=D.createElement('span');t.className='safirSlogan339';t.textContent=msg;label.append(t);label.dataset.msg339=msg}
   const shape=String(hash(id+'-shape')%4);if(host.dataset.phraseShape339!==shape)host.dataset.phraseShape339=shape;
-  if(c.classList.contains('safirDetailArt237'))continue;
-  const summary=c.querySelector('.safirCardSummary234'),title=summary?.querySelector(':scope>strong');if(!summary||!title)continue;
+  const isDetail=c.classList.contains('safirDetailArt237');
+  const summary=c.querySelector('.safirCardSummary234'),title=summary?.querySelector(isDetail?':scope>h1':':scope>strong');if(!summary||!title)continue;
   const name=window.SafirMarketingName338?.name(offer)||'';
   if(name&&title.dataset.marketing340!==name){
    const original=title.textContent.trim();title.dataset.original340=original;title.dataset.marketing340=name;title.textContent=name;
    title.setAttribute('aria-label',name+'، '+(title.title||original));
    const sub=original.replace(/^عمرة\s*/u,'').trim();
-   if(sub&&sub!==name){const el=D.createElement('span');el.className='safirSeason340';el.textContent=sub;el.title=title.title||original;title.after(el)}
+   if(sub&&original!==name){const el=D.createElement('span');el.className=isDetail?'safirSeason340 safirOriginalName344':'safirSeason340';el.textContent=isDetail?original:sub;el.title=title.title||original;title.after(el)}
   }
+  if(isDetail)continue;
   let ref=c.querySelector('[data-program-ref173]');if(ref&&ref.parentElement!==host){ref.classList.add('safirNumber340');host.append(ref)}
   // Reuse the real, computed publication countdown and its explanatory tooltip.
   const ribbon=summary.querySelector('[data-program-ribbon195]');if(ribbon){ribbon.classList.add('safirCountdown340');host.append(ribbon)}

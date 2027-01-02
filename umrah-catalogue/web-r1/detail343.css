@@ -97,3 +97,7 @@ html.safirHomeV1 body[data-view=details] #page .safirDetailTwo343 .safirUnifiedM
 html.safirHomeV1 body[data-view=details] #page .safirDetailTwo343 .safirDetailActions343 .safirTools235{display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;gap:7px!important;min-width:0}
 html.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailTwo343 :is(.safirDetailRef235,.safirActionLabel220){color:#f8e7c5!important}
 }
+
+/* R344: show the original advertised title under the same stable marketing name in details. */
+html.safirHomeV1 body[data-view=details] #page .safirDetailTwo343 .safirCardSummary234 .safirOriginalName344{grid-column:1/-1!important;display:block!important;min-width:0!important;text-align:center!important;font-size:clamp(14px,1.25vw,18px)!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#665341!important}
+html.safirHomeV1[data-safir-theme218=dark] body[data-view=details] #page .safirDetailTwo343 .safirCardSummary234 .safirOriginalName344{color:#f0e1c8!important}

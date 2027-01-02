@@ -19,7 +19,7 @@ function share69Caption(o){if(window.safirRevisionPending50?.())return '';
  const safe=s=>safePublicText100(String(s||'')),t=safe(o.title),hotel=safe(o.hotel),madina=safe(o.madina),title=isAslBrand105(o.company)&&o.installments===true?'عمرة بالتقسيط'+(hotel?' | '+hotel:''):/\d|[٠-٩]/.test(t)?'عمرة'+(hotel?' | '+hotel:''):t||'عمرة';
  const start=share69Date(o.start),end=share69Date(o.returnDate||o.end),period=start?start+(end?' إلى '+end:'')+(o.days?' | '+daysLabel122(o.days):''):safe(o.period);
  const selected=trip72State(o),n=trip72Price(o,selected.r),price=['• التسكين: '+rooms[selected.r]+' · '+trip81CountText(selected),n!==null?'• '+roomPriceLabel114(selected.r)+': '+priceDisplay106(o,selected.r):'• سعر التسكين غير معلن',...trip81CostLines(o,selected).map(v=>'• '+v)].filter(Boolean);if(selected.c||selected.i)price.push('• '+trip81AgeText(selected));if(selected.pay!=='ask')price.push('• السداد المطلوب: '+trip72Pays[selected.pay]);
- let result=['📅 '+travelDate116(o)+(o.days?' · '+daysLabel122(o.days):''),'🕋 '+title,(isAslBrand105(o.company)?'✨ مع سفير الحرمين (التسويق والمتابعة)':'✨ مع '+safe(companyName(o))),''];
+ let result=['📅 '+travelDate116(o)+(o.days?' · '+daysLabel122(o.days):''),'🕋 '+(window.SafirMarketingName338?.label(o,title)||title),(isAslBrand105(o.company)?'✨ مع سفير الحرمين (التسويق والمتابعة)':'✨ مع '+safe(companyName(o))),''];
  if(companyVerified115(o.company,o.license))result.push('• تم التحقق من بيانات الترخيص رقم '+String(o.license)+'؛ لا يعني اعتماد الرحلة.','');
 
  if(o.airport||o.flight)result.push('✈️ '+[o.airport==='غير مذكور بالإعلان'?'مطار السفر غير مذكور بالإعلان':o.airport?'من '+safe(o.airport):'',o.flight?safe(o.flight):''].filter(Boolean).join(' | '));
@@ -54,7 +54,7 @@ function share69LoadModule251(){
   const script=document.createElement('script');let done=false;
   const finish=(ok)=>{if(done)return;done=true;clearTimeout(timer);script.onload=script.onerror=null;if(ok&&ready())resolve(window.SafirProgramShare129);else{script.remove();reject(Error('share module unavailable'))}};
   const timer=setTimeout(()=>finish(false),8000);
-  script.src='/umrah-catalogue/web-r1/program-share129.js?site=click329-ecb93a902f23';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
+  script.src='/umrah-catalogue/web-r1/program-share129.js?site=names344-2448d65ac2bb';script.async=true;script.onload=()=>finish(true);script.onerror=()=>finish(false);document.head.append(script)
  }).finally(()=>{share69LoadJob251=null});
  return share69LoadJob251
 }
