@@ -1,0 +1,293 @@
+{
+  "build": 332,
+  "scope": "Desktop at 1280 pixels and wider only. Home artwork, search and Umrah ticket cards. Mobile, Android release, hotel data, advisor engine, admin and all booking rules unchanged.",
+  "source_parent": "f0afe59cc6703600c9f370d8fa2144cdac94e74d",
+  "owner_approval": "Sentinel_383c6339c90881919f9a7db5bf320437",
+  "requirements": [
+    "SF-0258",
+    "SF-0259",
+    "SF-0260"
+  ],
+  "status": "partial across site; this batch tested",
+  "data_sha256": "157f20592aa55c699fb447b26bccf2900790b659d900fd76cb8bdce5fda4f3b2",
+  "assets": {
+    "hero-decor332.webp": {
+      "bytes": 399402,
+      "sha256": "91d9655463531bd031e5c03940d11ae6290457ca99eb5bf9963627655bbfe874",
+      "quality": 96
+    },
+    "card-decor332.webp": {
+      "bytes": 134900,
+      "sha256": "e832e0e8d68687d83ccae274a7b468eabc56590d6b30fa261b735069f438c179",
+      "quality": 96
+    }
+  },
+  "desktop": [
+    {
+      "viewport": 1536,
+      "pageWidth": 1536,
+      "hero": {
+        "x": 0,
+        "y": 168.640625,
+        "width": 1536,
+        "height": 511,
+        "top": 168.640625,
+        "right": 1536,
+        "bottom": 679.640625,
+        "left": 0
+      },
+      "search": {
+        "x": 127.53125,
+        "y": 688.640625,
+        "width": 1280.953125,
+        "height": 162.390625,
+        "top": 688.640625,
+        "right": 1408.484375,
+        "bottom": 851.03125,
+        "left": 127.53125
+      },
+      "services": {
+        "x": 84.484375,
+        "y": 835.53125,
+        "width": 1367.03125,
+        "height": 411.953125,
+        "top": 835.53125,
+        "right": 1451.515625,
+        "bottom": 1247.484375,
+        "left": 84.484375
+      },
+      "actions": [
+        [
+          "دوّر",
+          65,
+          48
+        ],
+        [
+          "كل المحافظات",
+          134.75,
+          44
+        ],
+        [
+          "أي مدة",
+          134.75,
+          44
+        ],
+        [
+          "أي مطار",
+          134.75,
+          44
+        ],
+        [
+          "أي وقت",
+          134.75,
+          44
+        ],
+        [
+          "أي سعر",
+          134.75,
+          44
+        ],
+        [
+          "دوّرلي",
+          202.234375,
+          55
+        ],
+        [
+          "بحث أوسع⌄",
+          220,
+          48
+        ],
+        [
+          "صمّم عمرتك",
+          256,
+          48
+        ],
+        [
+          "مستشار العمرة",
+          256,
+          48
+        ],
+        [
+          "مؤشر الأسعار",
+          256,
+          48
+        ]
+      ],
+      "cards": 12,
+      "search368": true,
+      "favCompare": true,
+      "errors": [],
+      "advancedExpandedClosed": true
+    },
+    {
+      "viewport": 1366,
+      "pageWidth": 1366,
+      "hero": {
+        "x": 0,
+        "y": 149.984375,
+        "width": 1366,
+        "height": 455,
+        "top": 149.984375,
+        "right": 1366,
+        "bottom": 604.984375,
+        "left": 0
+      },
+      "search": {
+        "x": 115.625,
+        "y": 613.984375,
+        "width": 1134.75,
+        "height": 159.34375,
+        "top": 613.984375,
+        "right": 1250.375,
+        "bottom": 773.328125,
+        "left": 115.625
+      },
+      "services": {
+        "x": 75.140625,
+        "y": 743.625,
+        "width": 1215.734375,
+        "height": 389.171875,
+        "top": 743.625,
+        "right": 1290.875,
+        "bottom": 1132.796875,
+        "left": 75.140625
+      },
+      "actions": [
+        [
+          "دوّر",
+          65,
+          48
+        ],
+        [
+          "كل المحافظات",
+          118.1875,
+          44
+        ],
+        [
+          "أي مدة",
+          118.203125,
+          44
+        ],
+        [
+          "أي مطار",
+          118.203125,
+          44
+        ],
+        [
+          "أي وقت",
+          118.203125,
+          44
+        ],
+        [
+          "أي سعر",
+          118.1875,
+          44
+        ],
+        [
+          "دوّرلي",
+          178.78125,
+          55
+        ],
+        [
+          "بحث أوسع⌄",
+          220,
+          48
+        ],
+        [
+          "صمّم عمرتك",
+          256,
+          48
+        ],
+        [
+          "مستشار العمرة",
+          256,
+          48
+        ],
+        [
+          "مؤشر الأسعار",
+          256,
+          48
+        ]
+      ],
+      "cards": 12,
+      "search368": true,
+      "favCompare": true,
+      "errors": [],
+      "advancedExpandedClosed": true
+    }
+  ],
+  "day_night": [
+    {
+      "width": 1280,
+      "overflow": 0,
+      "overlay": true,
+      "darkOverflow": 0,
+      "dark": {
+        "root": "<html class=\"safirHomeV1 safirRef332 safirArt332 home134-paused refArtHome332\" lang=\"ar\" dir=\"rtl\" data-safir-theme218=\"dark\" data-boot-entry235=\"chooser\" data-boot-route235=\"other\" data-boot117=\"home\" data-boot-trip117=\"0\" data-r24-contact-desk=\"true\"><head><meta charset=\"utf-8\"><meta name=\"safir-site-build\" content=\"332\"><link rel=\"preload\" as=\"s",
+        "body": "shopHome110 darkType"
+      },
+      "errors": []
+    },
+    {
+      "width": 1920,
+      "overflow": 0,
+      "overlay": true,
+      "darkOverflow": 0,
+      "dark": {
+        "root": "<html class=\"safirHomeV1 safirRef332 safirArt332 home134-paused refArtHome332\" lang=\"ar\" dir=\"rtl\" data-safir-theme218=\"dark\" data-boot-entry235=\"chooser\" data-boot-route235=\"other\" data-boot117=\"home\" data-boot-trip117=\"0\" data-r24-contact-desk=\"true\"><head><meta charset=\"utf-8\"><meta name=\"safir-site-build\" content=\"332\"><link rel=\"preload\" as=\"s",
+        "body": "shopHome110 darkType"
+      },
+      "errors": []
+    },
+    {
+      "width": 1536,
+      "overflow": 0,
+      "overlay": true,
+      "darkOverflow": 0,
+      "dark": {
+        "root": "<html class=\"safirHomeV1 safirRef332 safirArt332 home134-paused refArtHome332\" lang=\"ar\" dir=\"rtl\" data-safir-theme218=\"dark\" data-boot-entry235=\"chooser\" data-boot-route235=\"other\" data-boot117=\"home\" data-boot-trip117=\"0\" data-r24-contact-desk=\"true\"><head><meta charset=\"utf-8\"><meta name=\"safir-site-build\" content=\"332\"><link rel=\"preload\" as=\"s",
+        "body": "shopHome110 darkType"
+      },
+      "errors": []
+    },
+    {
+      "width": 1120,
+      "overflow": 0,
+      "overlay": false,
+      "darkOverflow": 0,
+      "dark": {
+        "root": "<html class=\"safirHomeV1 home134-paused\" lang=\"ar\" dir=\"rtl\" data-safir-theme218=\"dark\" data-boot-entry235=\"chooser\" data-boot-route235=\"other\" data-boot117=\"home\" data-boot-trip117=\"0\" data-r24-contact-desk=\"true\"><head><meta charset=\"utf-8\"><meta name=\"safir-site-build\" content=\"332\"><link rel=\"preload\" as=\"script\" href=\"ui.js?site=perf256-af3a85",
+        "body": "shopHome110 darkType"
+      },
+      "errors": []
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "overlay": false,
+      "darkOverflow": 0,
+      "dark": {
+        "root": "<html class=\"safirHomeV1 home134-paused\" lang=\"ar\" dir=\"rtl\" data-safir-theme218=\"dark\" data-boot-entry235=\"chooser\" data-boot-route235=\"other\" data-boot117=\"home\" data-boot-trip117=\"0\" data-r24-contact-desk=\"true\"><head><meta charset=\"utf-8\"><meta name=\"safir-site-build\" content=\"332\"><link rel=\"preload\" as=\"script\" href=\"ui.js?site=perf256-af3a85",
+        "body": "shopHome110 darkType"
+      },
+      "errors": []
+    }
+  ],
+  "regression": {
+    "cards": "PASS 369 x 4 widths at 390 and 1440",
+    "rooms": "PASS 390 and 1440",
+    "search": "PASS 390 and 1440",
+    "domestic": "PASS 390 and 1440",
+    "share": "PASS captured image, text and owner contact; no message sent",
+    "reload": "PASS group 120k with filters preserved",
+    "compare": "PASS 390 and 1440 after freezing revision. First run had an artificial navigation caused by marker rewritten while test was in progress; reran compare on frozen final files.",
+    "startup": "PASS",
+    "packs": "PASS",
+    "knowledge_inventory": "227 total /13 reviewed/214 upcoming, unchanged"
+  },
+  "scope_limits": [
+    "Responsive narrow desktop and mobile keep existing design; fresh navigation checked, resize across breakpoint will be reviewed in next batch.",
+    "Service visual redesign candidate not included."
+  ],
+  "rollback_sha256": "012ec474890f5d1d3d5430a68d85e0a9f06ce08f7493b17c53fdd08ec15fd5c7"
+}
