@@ -1,5 +1,5 @@
 'use strict';
-/* Four-field local enquiry. The detailed photo flow remains the existing form.js path.
+/* Four required fields, plus any optional choices already supplied. Detailed photo flow stays unchanged.
    No storage, requests, bookings, or automatic contact. Only the reviewed link opens WhatsApp. */
 (()=>{
  const D=document,form=D.querySelector('form[data-umrah-quick183]');
@@ -28,15 +28,24 @@
  for(const c of list)contact.add(new Option(c.label+' · '+c.phone,c.id));
  if(list.some(c=>c.id==='ahmed'))contact.value='ahmed';
  const native=(navigator.userAgent||'').split(/\s+/).includes('SafirLiveApp/40');
+ // Keep the four required fields. Optional values that were explicitly selected
+ // or carried in a programme link are included, never converted into a quote.
+ const optionalNames=['المحافظة / المدينة (اختياري)','الشهر','عدد الأطفال','عدد الرضع','نوع الغرفة','طلب الإقامة معًا','الوجبات','طريقة الدفع','ملاحظات / استفسار'];
+ function optionalSelections(){
+  const rows=[];for(const key of optionalNames){const el=get(key);if(!el||el.disabled||!String(el.value).trim())continue;
+   if(!el.validity.valid)return null;const value=key==='عدد الأطفال'||key==='عدد الرضع'?mark(el.value):safeText(el.value);
+   if(value)rows.push([key,value]);
+  }return rows
+ }
  function snapshot(){
-  const fullName=safeText(name.value),mobile=safePhone(phone.value),want=safeText(program.value),people=mark(adults.value);
-  if(!fullName||fullName.length>120||!mobile||!want||want.length>120||!validCount(people,1,100))return null;
-  return {fullName,mobile,want,people:Number(people),ref:currentRef()}
+  const fullName=safeText(name.value),mobile=safePhone(phone.value),want=safeText(program.value),people=mark(adults.value),optional=optionalSelections();
+  if(!fullName||fullName.length>120||!mobile||!want||want.length>120||!validCount(people,1,100)||!optional)return null;
+  return {fullName,mobile,want,people:Number(people),ref:currentRef(),optional}
  }
  function text(s){
   const url=s.ref?new URL('/umrah-catalogue/web-r1/',location.origin):null;
   if(url)url.searchParams.set('trip',s.ref);
-  return ['📩 الرسالة دي جاية من '+(native?'تطبيق':'موقع')+' سفير','السلام عليكم، عندي استفسار مبدئي عن حجز عمرة.','الاسم بالكامل: '+s.fullName,'رقم واتساب: '+s.mobile,'البرنامج المطلوب: '+s.want,'عدد البالغين: '+s.people,s.people>50?'طلب مجموعة كبيرة يحتاج مراجعة وتأكيدًا خاصًا.':'',s.ref?'مرجع عرض من الرابط: '+s.ref+' (يحتاج تأكيدًا)':'',url?url.href:'','برجاء تأكيد السعر والتوفر؛ ده استفسار مش حجزًا نهائيًا.'].filter(Boolean).join('\n')
+  return ['📩 الرسالة دي جاية من '+(native?'تطبيق':'موقع')+' سفير','السلام عليكم، عندي استفسار مبدئي عن حجز عمرة.','الاسم بالكامل: '+s.fullName,'رقم واتساب: '+s.mobile,'البرنامج المطلوب: '+s.want,'عدد البالغين: '+s.people,...s.optional.map(([k,v])=>k+': '+v),s.people>50?'طلب مجموعة كبيرة يحتاج مراجعة وتأكيدًا خاصًا.':'',s.ref?'مرجع عرض من الرابط: '+s.ref+' (يحتاج تأكيدًا)':'',url?url.href:'','برجاء تأكيد السعر والتوفر؛ ده استفسار مش حجزًا نهائيًا.'].filter(Boolean).join('\n')
  }
  let reviewed=null;
  function clear(){
@@ -61,6 +70,7 @@
   if(event.submitter===by('quick-detailed183')){clear();return} // existing detailed photo flow unchanged
   event.preventDefault();event.stopImmediatePropagation();
   requiredTrim();for(const field of [name,phone,program,adults])if(!field.reportValidity())return;
+  for(const k of optionalNames){const el=get(k);if(el&&!el.disabled&&String(el.value).trim()&&!el.validity.valid){by('quick-advanced183').open=true;el.reportValidity();return}}
   const s=snapshot();if(!s){clear();status.textContent='راجع البيانات الأربعة المطلوبة.';return}
   // Invalidate any preceding detailed photo draft without resetting customer choices.
   form.dispatchEvent(new Event('input',{bubbles:true}));
